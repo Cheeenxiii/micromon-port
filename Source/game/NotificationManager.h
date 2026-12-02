@@ -15,8 +15,8 @@ public:
     ~NotificationManager() override = default;
 
     bool init() override;  // -[NotificationManager init]
-    void addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeader(const ax::ValueVector& lines0, ax::Object* icon1, const std::string& sound2, float duration3, ax::Object* background4, ax::Object* header5);  // -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:]
-    void addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(const ax::ValueVector& lines0, ax::Object* icon1, const std::string& sound2, float duration3, ax::Object* background4, ax::Object* header5, float delay6);  // -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:withDelay:]
+    void addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeader(const ax::ValueVector& lines0, const std::string& icon1, const std::string& sound2, float duration3, const std::string& background4, const std::string& header5);  // -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:]
+    void addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(const ax::ValueVector& lines0, const std::string& icon1, const std::string& sound2, float duration3, const std::string& background4, const std::string& header5, float delay6);  // -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:withDelay:]
     void executeNotification();  // -[NotificationManager executeNotification]
     void playSavedSound();  // -[NotificationManager playSavedSound]
     void toggleVisibility(ax::Object* visibility0);  // -[NotificationManager toggleVisibility:]

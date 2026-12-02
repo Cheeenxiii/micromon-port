@@ -1,6 +1,7 @@
 #include "game/Game.h"
 
 #include "core/Input.h"
+#include "game/DialogManager.h"
 #include "game/Event.h"
 #include "game/GameData.h"
 #include "game/OMap.h"
@@ -62,7 +63,14 @@ bool Game::init()
     const Vec2 tp = gd->playerPosition();
     _player->setPosition(Vec2(tp.x * ts.width - ts.width * 0.5f, tp.y * ts.height - ts.height * 0.5f + 5.0f) +
                          gd->extraPostion());
+    // -[Game init]: bubblexes are updated every 0.02 s (the dictionary lives in EventActions).
+    schedule([this](float) { updateBubblexes(); }, 0.02f, "updateBubblexes");
     createEvents();
+    createActionButton();
+    _dialogManager = mm::create<DialogManager>();
+    _dialogManager->setPosition(Vec2::ZERO);
+    addChild(_dialogManager, 100001);
+    schedule([this](float) { checkForPressedActionButton(); }, "checkForPressedActionButton");
 
     // Joystick (replaces SneakyJoystick; see -[Game createJoystick]).
     const Size vis = Director::getInstance()->getVisibleSize();
@@ -74,6 +82,17 @@ bool Game::init()
     keys->onKeyPressed = [this](EventKeyboard::KeyCode code, ax::Event*) {
         if (code == EventKeyboard::KeyCode::KEY_F3)
             toggleDebugOverlay();
+        // port: desktop input. Space acts as a finger on the action button
+        // (held = run, released = talk/interact), like the touch button.
+        if (code == EventKeyboard::KeyCode::KEY_SPACE && _actionButton && _actionButton->isEnabled())
+            _actionButton->selected();
+    };
+    keys->onKeyReleased = [this](EventKeyboard::KeyCode code, ax::Event*) {
+        if (code == EventKeyboard::KeyCode::KEY_SPACE && _actionButton && _actionButton->isSelected())
+        {
+            _actionButton->unselected();
+            _actionButton->activate();
+        }
     };
     getEventDispatcher()->addEventListenerWithSceneGraphPriority(keys, this);
     if (const char* d = std::getenv("MICROMON_DEBUG"); d && *d == '1')
@@ -146,11 +165,17 @@ void Game::e()
     TODO_PORT();
 }
 
-// PORT: -[Game onEnter]  @ 0x0006ef2c
+// PORT: -[Game onEnter]
 void Game::onEnter()
 {
-    TODO_PORT();
+    // TODO_PORT: only the event part is translated (quest signals, automatic
+    // events, event z-order); the rest of the method is not.
     ax::Layer::onEnter();
+    for (auto* ev : _eventNodes)
+        ev->refreshQuestSignal();
+    if (!_automaticEventsInterpreted)
+        interpretAutomaticEvents();
+    checkForEventZPosition();
 }
 
 // PORT: -[Game onExit]  @ 0x00071624
@@ -260,7 +285,8 @@ void Game::checkJoystick(float joystick0)
     default: return;
     }
     _player->changeDirection(facing);
-    const bool running = in.runHeld();  // TODO_PORT: requires the HaveRunningShoes switch
+    // Running: action button held (or Shift on desktop). TODO_PORT: HaveRunningShoes switch.
+    const bool running = in.runHeld() || (_actionButton && _actionButton->isSelected());
     const float factor = running ? kRunFactor : kWalkFactor;
     _player->sprite()->playAnimationAndForced(running ? "Run" : "Walk", false);
 

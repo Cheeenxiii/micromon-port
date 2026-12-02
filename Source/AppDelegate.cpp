@@ -57,6 +57,8 @@ bool AppDelegate::applicationDidFinishLaunching()
 
     if (!mm::assets::init() || !mm::GameData::sharedData())
         return false;
+    // -[AppDelegate applicationDidFinishLaunching:]: saving needs the password file.
+    mm::GameData::sharedData()->createEncryptionPassword();
     // New game, as the title screen would start one (title screen not ported yet).
     mm::GameData::sharedData()->resetAllData();
 

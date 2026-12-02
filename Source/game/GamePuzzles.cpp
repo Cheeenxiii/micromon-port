@@ -25,6 +25,11 @@ constexpr float kFeetWidth  = 20.0f;
 constexpr float kFeetHeight = 12.0f;
 }  // namespace
 
+#include "game/All.h"
+#include "game/DialogManager.h"
+#include "game/Event.h"
+#include "game/Player.h"
+
 using namespace ax;
 
 // Game methods: Puzzles (split by tools/codegen/split_class.py)
@@ -112,7 +117,46 @@ void Game::confirmationBoxReported()
 // PORT: -[Game closeMessageBox]  @ 0x000a4e08
 void Game::closeMessageBox()
 {
-    TODO_PORT();
+    if (_usingConfirmationBox)
+        return;
+    if (!_dialogManager || !_dialogManager->isActive())
+        return;
+    removeBubble();
+    _dialogManager->clearExistingDialogs();
+    if (!_movieMode)
+    {
+        // Members that ObjC would message as nil (or that aren't nodes in the port) are skipped.
+        auto show = [](auto* o) {
+            if (auto* n = dynamic_cast<ax::Node*>(o))
+                n->setVisible(true);
+        };
+        show(_vehicleMenu);
+        show(_actionButton);
+        show(_keyItems);
+        show(_backpackButton);
+        show(_microDexButton);
+        show(_newQuestButton);
+        show(_eagleMap);
+        show(_currencyView);
+    }
+    if (!_tempEventToRunAfterDialog)
+    {
+        auto* ev = dynamic_cast<Event*>(eventCollidesWith(_player ? _player->getFrontRect() : Rect::ZERO));
+        if (ev && at(ev->eventData(), "_trigger").asString() == "ACTION")
+        {
+            if ((_canInteract || !_playerRunning) && _canTalkToEvent)
+            {
+                interpretEvent(ev);
+                _canInteract = true;
+                return;
+            }
+        }
+    }
+    else
+    {
+        interpretEvent(_tempEventToRunAfterDialog);
+    }
+    _canInteract = true;
 }
 
 // PORT: -[Game createBalanceObjects]  @ 0x000a5afc

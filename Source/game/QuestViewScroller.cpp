@@ -96,7 +96,7 @@ ax::ValueVector QuestViewScroller::getHatcheryList()
 
 // PORT: -[QuestViewScroller getMenu]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* QuestViewScroller::getMenu()
+ax::Menu* QuestViewScroller::getMenu()
 {
   return _menu;
 }

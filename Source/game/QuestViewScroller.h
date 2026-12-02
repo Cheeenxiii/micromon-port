@@ -25,7 +25,7 @@ public:
     void downButton();  // -[QuestViewScroller downButton]
     ax::Object* getQuestView();  // -[QuestViewScroller getQuestView]
     ax::ValueVector getHatcheryList();  // -[QuestViewScroller getHatcheryList]
-    ax::Object* getMenu();  // -[QuestViewScroller getMenu]
+    ax::Menu* getMenu();  // -[QuestViewScroller getMenu]
 
 protected:
     ax::Sprite* _background{nullptr};  // @"CCSprite" @+236

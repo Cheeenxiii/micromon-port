@@ -17,14 +17,14 @@ bool NotificationManager::init()
 
 // PORT: -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-void NotificationManager::addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeader(const ax::ValueVector& lines0, ax::Object* icon1, const std::string& sound2, float duration3, ax::Object* background4, ax::Object* header5)
+void NotificationManager::addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeader(const ax::ValueVector& lines0, const std::string& icon1, const std::string& sound2, float duration3, const std::string& background4, const std::string& header5)
 {
   this->addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(lines0, icon1, sound2, duration3, background4, header5, 0.01f);
   return;
 }
 
 // PORT: -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:withDelay:]  @ 0x0018d5ec
-void NotificationManager::addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(const ax::ValueVector& lines0, ax::Object* icon1, const std::string& sound2, float duration3, ax::Object* background4, ax::Object* header5, float delay6)
+void NotificationManager::addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(const ax::ValueVector& lines0, const std::string& icon1, const std::string& sound2, float duration3, const std::string& background4, const std::string& header5, float delay6)
 {
     TODO_PORT();
 }
