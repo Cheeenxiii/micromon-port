@@ -9,8 +9,12 @@
 
 namespace mm
 {
+struct EventActions;  // event-script action handlers (Source/game/EventActions*.cpp)
+
 class Game : public ax::Layer
 {
+    friend struct EventActions;
+
 public:
     Game() = default;
     ~Game() override = default;
