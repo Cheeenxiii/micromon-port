@@ -117,3 +117,24 @@ The repo starts with P0+P1 and `ipa2apk` together, because the tool is needed to
    - PC comes almost for free: Axmol builds for Linux and Windows natively, and a Linux desktop build will already exist as the dev loop.
 6. **No original art.** Every visual and audio element comes from the game's own assets, extracted from the user's IPA. We don't draw, generate or add art, fonts or sounds. Engine template assets are removed. App icons are generated at build time from the game's own icon (`iTunesArtwork`). Debug overlays (collision boxes) are plain lines, off by default.
 5. **Android NDK.** r27d (27.3.13750724). Axmol's default r23d is only on Google's CI and no longer downloadable, and r27+ also covers the 16 KB page-size requirement of Android 15+.
+
+## 7. Status and next steps (2026-12-03)
+
+Done:
+- Tooling: converter, reverse-engineering pipeline, generated skeleton (all classes compile), transpiler (289 methods), porting guide.
+- Translated: GameData (complete), the event system (interpreter framework plus all 101 action handlers), Event, the dialog and message boxes, bubbles and emotions, overworld movement and collisions.
+- In game (desktop build): the start map, NPCs and B002's opening cutscene with dialogs, effects and animations.
+- Progress: 1177/3184 game methods (37%). The event handlers count as parts of one original method (-[Game interpretEvent:]).
+
+Open integration items:
+- Game container ivars hold nodes in the original: retype `_grasses` to `ax::Vector<Grass*>`, `_agujas` to `ax::Vector<Aguja*>`, `_particles` to a node vector and `_bubblexes` to `ax::Map<std::string, Bubblex*>` (EventActions keeps bubblexes in side storage for now).
+- Getters that return ax::Object* but should be typed: `Sunburst::getBase` (Node*), `SpawnAnimation::getBody` (Sprite*), `Bubble::getSprite` (Sprite*), `MicroWheel::sceneWithEggType` (Scene*), `Game::eventCollidesWith`/`eventOverlapsWith` (Event*), `EagleView::getEvents` (mutable container).
+- `Treasure` (gold/diamond storage) and `Guardian` are stubs: gold and diamonds read as 0.
+- A screenshot-to-texture helper for Hatchery/Shop (`AWScreenshot takeAsTexture`).
+- `perfectCamera` and the camera, `checkJoystick:` (corner push, stamina, grass), `Player::getFrontRect` and the title screen (`GameTitle`, which also does the new-game flow) are not translated yet.
+
+Next steps:
+1. The rest of Game: the themed files GameGrass, GameVisuals, GameMap, GamePuzzles, GameInterface and Game.cpp (one file at a time).
+2. The battle system (PROBattle*, split PROBattleScene like Game), plus AnimationEngine.
+3. Menus and meta screens (title, backpack, album, hatchery, quests, shop, MicroWheel).
+4. Review pass over PORT-AUTO methods; run the transpiler again after the type fixes.
