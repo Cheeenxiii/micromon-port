@@ -28,6 +28,32 @@ What the converter does:
 - **Audio:** encodes WAV as OGG Vorbis. Renamed files are listed in `micromon_assets.json`.
 - **Duplicates:** drops SD files that have an `-hd` version.
 
+## Building the port
+
+The toolchain is the Android SDK (build-tools 35, platform 35, NDK r27d), Axmol 2.11.5 (`AX_ROOT`) and PowerShell 7.
+
+Android shell APK (code only):
+
+```bash
+axmol build -p android -a arm64 -cc clang-r27d
+```
+
+The APK appears in `proj.android/app/build/outputs/apk/release/`. Pass it to `ipa2apk.py build --shell`.
+
+Linux desktop build (the fast dev loop):
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo && cmake --build build --target Micromon -j
+```
+
+```bash
+MICROMON_ASSETS=/path/to/assets_out build/bin/Micromon/Micromon
+```
+
+Controls on desktop:
+- Arrows or WASD move the player; Shift runs.
+- F3 toggles the collision overlay (`MICROMON_DEBUG=1` starts with it on).
+
 ## Known gaps in the original data
 
 - `route_5.tmx` is listed in `MapPropertyData_SYSTEM.plist` but isn't in the IPA.
