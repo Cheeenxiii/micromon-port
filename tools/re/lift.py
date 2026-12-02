@@ -294,6 +294,10 @@ def lift_method(body: str) -> str:
     body = re.sub(r"\(([\w.>-]+) \+ \w+::(\w+)\)", r"&\1->\2", body)
     body = rewrite_calls(body)
     body = re.sub(r"&(cf_\w+)", lambda m: cfstring(m.group(1)), body)
+    # Raw CFString pointers (e.g. [CCSprite spriteWithFile:0x288118]).
+    body = re.sub(r"(?<![\w.])0x([0-9a-f]{5,8})\b(?! /\*)",
+                  lambda m: objc_string_literal(CFSTRINGS[f"@0x{int(m.group(1), 16):x}"])
+                  if f"@0x{int(m.group(1), 16):x}" in CFSTRINGS else m.group(0), body)
     body = re.sub(r"\b0x[0-9a-f]{8}\b", lambda m: m.group(0) + (f" /*{nf}*/" if (nf := nice_float(m.group(0))) else ""), body)
     body = re.sub(r"\n/\* Function Stack Size: 0x[0-9a-f]+ bytes \*/\n", "\n", body)
     return body

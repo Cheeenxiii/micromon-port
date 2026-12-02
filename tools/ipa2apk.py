@@ -245,6 +245,25 @@ def safe_rel(name: str) -> str | None:
     return rel
 
 
+HD_REF_RE = re.compile(rb"([^\s\"'<>/=]+?)-hd(\.(?:png|plist|fnt|tmx|pvr|ccz))", re.I)
+
+
+def strip_hd_name(rel: str) -> str:
+    """X-hd.png -> X.png. The port only ships Retina assets, so it loads them
+    under the plain names the original code asks for (cocos2d-iphone added the
+    -hd suffix itself; Axmol has no such lookup)."""
+    d, base = posixpath.split(rel)
+    stem, ext = posixpath.splitext(base)
+    if stem.endswith("-hd"):
+        base = stem[:-3] + ext
+    return posixpath.join(d, base)
+
+
+def strip_hd_refs(data: bytes) -> bytes:
+    """Rewrite references to -hd files inside text assets (TMX, FNT, XML plists)."""
+    return HD_REF_RE.sub(rb"\1\2", data)
+
+
 def select_assets(names: list[str]) -> dict[str, str]:
     """Map relative output path -> zip entry name, preferring -hd over SD duplicates."""
     picked: dict[str, str] = {}
@@ -263,7 +282,8 @@ def select_assets(names: list[str]) -> dict[str, str]:
         stem, ext = posixpath.splitext(base)
         if not stem.endswith("-hd") and posixpath.join(d, f"{stem}-hd{ext}") in picked:
             del picked[rel]
-    return picked
+    # Output names drop the -hd suffix (see strip_hd_name).
+    return {strip_hd_name(rel): entry for rel, entry in picked.items()}
 
 
 def _job(ipa: str, entry: str, rel: str, out_dir: str, ogg: bool) -> tuple[str, str, str]:
@@ -281,11 +301,14 @@ def _job(ipa: str, entry: str, rel: str, out_dir: str, ogg: bool) -> tuple[str, 
         return rel, rel, "png"
     if ext == ".plist":
         xml, kind = convert_plist(data)
-        out.write_bytes(xml)
+        out.write_bytes(strip_hd_refs(xml))
         return rel, rel, kind
     if ext == ".tmx":
-        out.write_bytes(convert_tmx(data))
+        out.write_bytes(strip_hd_refs(convert_tmx(data)))
         return rel, rel, "tmx"
+    if ext == ".fnt":
+        out.write_bytes(strip_hd_refs(data))
+        return rel, rel, "fnt"
     if ext == ".wav" and ogg:
         new = out.with_suffix(".ogg")
         convert_wav_to_ogg(data, new)
@@ -349,7 +372,8 @@ def extract(ipa: Path, out_dir: Path, jobs: int, ogg: bool) -> dict:
         die(f"{len(failures)} file(s) failed to convert:\n  " + "\n  ".join(failures[:50]))
 
     manifest = {
-        "format": 1,
+        "format": 2,
+        "hd_suffix_stripped": True,
         "source_sha256": digest,
         "source_version": known,
         "files": len(picked),
@@ -396,6 +420,29 @@ def ensure_keystore(path: Path, alias: str, password: str) -> None:
                     "-dname", "CN=Micromon local build"], check=True, capture_output=True)
 
 
+ICON_RE = re.compile(r"^res/mipmap-[a-z]+(?:-v\d+)?/ic_launcher(?:_round)?\.png$")
+
+
+def read_game_icon(ipa: Path) -> bytes | None:
+    """The game's own App Store icon (iTunesArtwork, a standard PNG at the IPA root)."""
+    with zipfile.ZipFile(ipa) as z:
+        for name in ("iTunesArtwork", "iTunesArtwork@2x"):
+            if name in z.namelist():
+                data = z.read(name)
+                if data[:8] == PNG_SIG:
+                    return data
+    return None
+
+
+def scaled_icon(icon: bytes, size: int) -> bytes:
+    p = subprocess.run(["ffmpeg", "-v", "error", "-f", "png_pipe", "-i", "-", "-vf",
+                        f"scale={size}:{size}:flags=lanczos", "-frames:v", "1", "-f", "image2pipe",
+                        "-vcodec", "png", "-"], input=icon, capture_output=True)
+    if p.returncode != 0:
+        raise RuntimeError(f"ffmpeg icon scaling failed: {p.stderr.decode(errors='replace')[:300]}")
+    return p.stdout
+
+
 def pack_apk(shell: Path, assets: Path, out: Path, args) -> None:
     if not shell.is_file():
         die(f"shell APK {shell} not found")
@@ -403,13 +450,21 @@ def pack_apk(shell: Path, assets: Path, out: Path, args) -> None:
     apksigner = find_build_tool("apksigner", args.build_tools)
     unaligned = out.with_suffix(".unaligned.apk")
     aligned = out.with_suffix(".aligned.apk")
+    icon = read_game_icon(args.ipa)
+    if icon is None:
+        log("  warning: no iTunesArtwork in the IPA; the launcher icon stays blank")
     log("Packing assets into the APK ...")
     with zipfile.ZipFile(shell) as src, zipfile.ZipFile(unaligned, "w") as dst:
         for info in src.infolist():
             n = info.filename
             if n.startswith(ASSET_ROOT_IN_APK) or n.startswith("META-INF/"):
                 continue  # old assets / old signature
-            dst.writestr(info, src.read(n))
+            data = src.read(n)
+            if icon is not None and ICON_RE.match(n) and data[:8] == PNG_SIG:
+                # Shell icons are blank placeholders: use the game's own icon at the same size.
+                w = struct.unpack(">I", data[16:20])[0]
+                data = scaled_icon(icon, w)
+            dst.writestr(info, data)
         for p in sorted(assets.rglob("*")):
             if not p.is_file():
                 continue

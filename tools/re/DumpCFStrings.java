@@ -45,6 +45,8 @@ public class DumpCFStrings extends GhidraScript {
                     if (!first) w.write(",\n");
                     first = false;
                     w.write("\"" + esc(name) + "\": \"" + esc(text) + "\"");
+                    // Also by address: the decompiler sometimes prints the raw pointer.
+                    w.write(",\n\"@" + String.format("0x%x", a.getOffset()) + "\": \"" + esc(text) + "\"");
                     n++;
                 } catch (Exception e) {
                     // not a CFString struct at this label; skip
