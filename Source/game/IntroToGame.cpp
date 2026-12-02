@@ -1,0 +1,109 @@
+#include "game/IntroToGame.h"
+
+using namespace ax;
+
+namespace mm
+{
+// PORT: -[IntroToGame init]  @ 0x001adac0
+bool IntroToGame::init()
+{
+    TODO_PORT(); return ax::Layer::init();
+}
+
+// PORT: -[IntroToGame loadBackground]  @ 0x001adb60
+void IntroToGame::loadBackground()
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame loadParticles]  @ 0x001adc28
+void IntroToGame::loadParticles()
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame loadPlayer]  @ 0x001adde0
+void IntroToGame::loadPlayer()
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame rotatePlayerBase]  @ 0x001ae16c
+void IntroToGame::rotatePlayerBase()
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame loadFlares]  @ 0x001ae268
+void IntroToGame::loadFlares()
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame reduceFlares]  @ 0x001ae6c8
+void IntroToGame::reduceFlares()
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame reduceParticles]  @ 0x001ae7e8
+void IntroToGame::reduceParticles()
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame showStar]  @ 0x001ae930
+void IntroToGame::showStar()
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame killStuff]  @ 0x001aeb6c
+void IntroToGame::killStuff()
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame blackOut]  @ 0x001aecfc
+void IntroToGame::blackOut()
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame showMessage]  @ 0x001aee50
+void IntroToGame::showMessage()
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame goToGame]  @ 0x001aeeb8
+void IntroToGame::goToGame()
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame flash]  @ 0x001aeff0
+void IntroToGame::flash()
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame killSprite:]  @ 0x001af1b4
+void IntroToGame::killSprite(ax::Object* sprite0)
+{
+    TODO_PORT();
+}
+
+// PORT: -[IntroToGame dismissDialog]  @ 0x001af1c8
+void IntroToGame::dismissDialog()
+{
+    TODO_PORT();
+}
+
+// PORT: +[IntroToGame scene]  @ 0x001ada70
+ax::Object* IntroToGame::scene()
+{
+    TODO_PORT(); return nullptr;
+}
+
+}  // namespace mm

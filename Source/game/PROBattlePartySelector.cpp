@@ -1,0 +1,145 @@
+#include "game/PROBattlePartySelector.h"
+
+using namespace ax;
+
+namespace mm
+{
+// PORT: -[PROBattlePartySelector initWithMode:]  @ 0x0011a228
+bool PROBattlePartySelector::initWithMode(const std::string& mode0)
+{
+    TODO_PORT(); return {};
+}
+
+// PORT: -[PROBattlePartySelector onEnter]  @ 0x0011a2dc
+void PROBattlePartySelector::onEnter()
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector loadBackground]  @ 0x0011a3b8
+void PROBattlePartySelector::loadBackground()
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector loadMonsters]  @ 0x0011a538
+void PROBattlePartySelector::loadMonsters()
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector refreshBars]  @ 0x0011a588
+void PROBattlePartySelector::refreshBars()
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector killSprite:]  @ 0x0011a960
+void PROBattlePartySelector::killSprite(ax::Object* sprite0)
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector showHandCursorOnAllSlots]  @ 0x0011a974
+void PROBattlePartySelector::showHandCursorOnAllSlots()
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector destroy]  @ 0x0011ac24
+void PROBattlePartySelector::destroy()
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector loadMenu]  @ 0x0011ac58
+void PROBattlePartySelector::loadMenu()
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector slotForMonsterData:]  @ 0x0011af70
+ax::ValueMap PROBattlePartySelector::slotForMonsterData(const ax::ValueMap& data0)
+{
+    TODO_PORT(); return {};
+}
+
+// PORT: -[PROBattlePartySelector monsterSlotPressed:]  @ 0x0011bcd8
+void PROBattlePartySelector::monsterSlotPressed(ax::Object* pressed0)
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector backButtonPressed]  @ 0x0011ca10
+void PROBattlePartySelector::backButtonPressed()
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector showMessageWithText:]  @ 0x0011cb10
+void PROBattlePartySelector::showMessageWithText(const std::string& text0)
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector battleMenu]  @ 0x0011ce48
+ax::Object* PROBattlePartySelector::battleMenu()
+{
+    TODO_PORT(); return nullptr;
+}
+
+// PORT: -[PROBattlePartySelector battleScene]  @ 0x0011ce58
+ax::Object* PROBattlePartySelector::battleScene()
+{
+    TODO_PORT(); return nullptr;
+}
+
+// PORT: -[PROBattlePartySelector setItemName:]  @ 0x0011ce78
+void PROBattlePartySelector::setItemName(const std::string& name0)
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector showConfirmationWithText:]  @ 0x0011d08c
+void PROBattlePartySelector::showConfirmationWithText(const std::string& text0)
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector confirmationYesPressed]  @ 0x0011d538
+void PROBattlePartySelector::confirmationYesPressed()
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector confirmationNoPressed]  @ 0x0011db98
+void PROBattlePartySelector::confirmationNoPressed()
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector closeConfirmationBox]  @ 0x0011dc04
+void PROBattlePartySelector::closeConfirmationBox()
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector getMenu]  @ 0x0011dcdc
+ax::Object* PROBattlePartySelector::getMenu()
+{
+    TODO_PORT(); return nullptr;
+}
+
+// PORT: -[PROBattlePartySelector ccTouchesEnded:withEvent:]  @ 0x0011dcec
+void PROBattlePartySelector::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
+{
+    TODO_PORT();
+}
+
+// PORT: -[PROBattlePartySelector modifyMenu:withEnabledValue:]  @ 0x0011de80
+void PROBattlePartySelector::modifyMenuWithEnabledValue(ax::Object* menu0, bool value1)
+{
+    TODO_PORT();
+}
+
+}  // namespace mm

@@ -32,8 +32,12 @@ def main() -> None:
 
     ported: set[tuple[str, str, str]] = set()
     stubbed: set[tuple[str, str, str]] = set()
-    for f in a.source.rglob("*.cpp"):
+    for f in [*a.source.rglob("*.cpp"), *a.source.rglob("*.h")]:
         text = f.read_text(errors="replace")
+        if f.suffix == ".h":  # generated accessors are one-line, complete
+            for m in MARK_RE.finditer(text):
+                ported.add((m.group(1), m.group(2), m.group(3).strip()))
+            continue
         marks = list(MARK_RE.finditer(text))
         for i, m in enumerate(marks):
             end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
