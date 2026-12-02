@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[WalkSmokeEmitter init]  @ 0x000e3320
 bool WalkSmokeEmitter::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[WalkSmokeEmitter loadCache]  @ 0x000e3364

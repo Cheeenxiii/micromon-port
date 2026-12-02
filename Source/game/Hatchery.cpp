@@ -7,13 +7,15 @@ namespace mm
 // PORT: -[Hatchery init]  @ 0x0013d680
 bool Hatchery::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[Hatchery onEnter]  @ 0x0013d83c
 void Hatchery::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[Hatchery loadBackground]  @ 0x0013d8d4
@@ -155,7 +157,7 @@ void Hatchery::barsWantToBuyGold()
 }
 
 // PORT: +[Hatchery scene]  @ 0x0013d630
-ax::Object* Hatchery::scene()
+ax::Scene* Hatchery::scene()
 {
     TODO_PORT(); return nullptr;
 }

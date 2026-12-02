@@ -45,7 +45,7 @@ public:
     void loadMessageWithText(const std::string& text0);  // -[PremiumShop loadMessageWithText:]
     void closeMessageDialog();  // -[PremiumShop closeMessageDialog]
     ax::ValueMap getPromoData();  // -[PremiumShop getPromoData]
-    static ax::Object* scene();  // +[PremiumShop scene]
+    static ax::Scene* scene();  // +[PremiumShop scene]
     static ax::Object* sceneForBuyingDiamonds();  // +[PremiumShop sceneForBuyingDiamonds]
     static ax::Object* sceneForBuyingGold();  // +[PremiumShop sceneForBuyingGold]
     static ax::Object* sceneForBuyingSilverEggs();  // +[PremiumShop sceneForBuyingSilverEggs]

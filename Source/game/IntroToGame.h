@@ -30,7 +30,7 @@ public:
     void flash();  // -[IntroToGame flash]
     void killSprite(ax::Object* sprite0);  // -[IntroToGame killSprite:]
     void dismissDialog();  // -[IntroToGame dismissDialog]
-    static ax::Object* scene();  // +[IntroToGame scene]
+    static ax::Scene* scene();  // +[IntroToGame scene]
 
 protected:
     ax::Node* _playerBase{nullptr};  // @"CCNode" @+236

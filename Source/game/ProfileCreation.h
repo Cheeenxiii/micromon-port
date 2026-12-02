@@ -40,7 +40,7 @@ public:
     void confirmNo();  // -[ProfileCreation confirmNo]
     void goToMap();  // -[ProfileCreation goToMap]
     void doLogic();  // -[ProfileCreation doLogic]
-    static ax::Object* scene();  // +[ProfileCreation scene]
+    static ax::Scene* scene();  // +[ProfileCreation scene]
 
 protected:
     int _step{};  // i @+236

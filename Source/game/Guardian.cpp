@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[Guardian init]  @ 0x0000cff0
 bool Guardian::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[Guardian update]  @ 0x0000d04c
@@ -65,7 +66,7 @@ void Guardian::addCorrecti0n()
 }
 
 // PORT: +[Guardian sharedGuardian]  @ 0x0000da14
-ax::Object* Guardian::sharedGuardian()
+Guardian* Guardian::sharedGuardian()
 {
     TODO_PORT(); return nullptr;
 }

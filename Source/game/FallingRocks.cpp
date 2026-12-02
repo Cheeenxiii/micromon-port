@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[FallingRocks init]  @ 0x001c66f0
 bool FallingRocks::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[FallingRocks spawnRockAt:]  @ 0x001c6908

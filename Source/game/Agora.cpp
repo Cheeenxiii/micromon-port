@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[Agora init]  @ 0x0013bc08
 bool Agora::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[Agora updateTrainerTimers]  @ 0x0013bd10
@@ -20,12 +21,14 @@ void Agora::updateTrainerTimers()
 void Agora::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[Agora onExit]  @ 0x0013be28
 void Agora::onExit()
 {
     TODO_PORT();
+    ax::Layer::onExit();
 }
 
 // PORT: -[Agora loadBackground]  @ 0x0013be74
@@ -191,7 +194,7 @@ void Agora::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& e
 }
 
 // PORT: +[Agora scene]  @ 0x0013bbb8
-ax::Object* Agora::scene()
+ax::Scene* Agora::scene()
 {
     TODO_PORT(); return nullptr;
 }

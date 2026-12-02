@@ -38,11 +38,12 @@ public:
     void setCurrentMatch(void* /*GKMatch*/ v) { _currentMatch = v; }  // PORT: -[GKNexus setCurrentMatch:] (generated)
     void* /*UIViewController*/ gameViewController() const { return _gameViewController; }  // PORT: -[GKNexus gameViewController] (generated)
     void setGameViewController(void* /*UIViewController*/ v) { _gameViewController = v; }  // PORT: -[GKNexus setGameViewController:] (generated)
-    ax::ValueVector friendIDs() const { return _friendIDs; }  // PORT: -[GKNexus friendIDs] (generated)
+    ax::ValueVector& friendIDs() { return _friendIDs; }  // PORT: -[GKNexus friendIDs] (generated)
+    const ax::ValueVector& friendIDs() const { return _friendIDs; }
     void setFriendIDs(const ax::ValueVector& v) { _friendIDs = v; }  // PORT: -[GKNexus setFriendIDs:] (generated)
     bool isInvitationHanderPushed() const { return _isInvitationHanderPushed; }  // PORT: -[GKNexus isInvitationHanderPushed] (generated)
     void setIsInvitationHanderPushed(bool v) { _isInvitationHanderPushed = v; }  // PORT: -[GKNexus setIsInvitationHanderPushed:] (generated)
-    static ax::Object* sharedNexus();  // +[GKNexus sharedNexus]
+    static GKNexus* sharedNexus();  // +[GKNexus sharedNexus]
     static ax::Object* alloc();  // +[GKNexus alloc]
 
 protected:

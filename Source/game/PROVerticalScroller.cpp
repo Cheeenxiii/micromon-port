@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PROVerticalScroller init]  @ 0x00147c40
 bool PROVerticalScroller::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[PROVerticalScroller loadGraphicsWithBar:andButton:andCursor:]  @ 0x00147cac

@@ -26,7 +26,8 @@ public:
     void setDownloadedData(void* /*NSMutableData*/ v) { _downloadedData = v; }  // PORT: -[WebRequest setDownloadedData:] (generated)
     void* /*NSURLConnection*/ conn() const { return _conn; }  // PORT: -[WebRequest conn] (generated)
     void setConn(void* /*NSURLConnection*/ v) { _conn = v; }  // PORT: -[WebRequest setConn:] (generated)
-    ax::ValueMap userData() const { return _userData; }  // PORT: -[WebRequest userData] (generated)
+    ax::ValueMap& userData() { return _userData; }  // PORT: -[WebRequest userData] (generated)
+    const ax::ValueMap& userData() const { return _userData; }
     void setUserData(const ax::ValueMap& v) { _userData = v; }  // PORT: -[WebRequest setUserData:] (generated)
 
 protected:

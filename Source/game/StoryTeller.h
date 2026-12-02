@@ -26,7 +26,7 @@ public:
     void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[StoryTeller ccTouchesEnded:withEvent:]
     void goToProfileCreation();  // -[StoryTeller goToProfileCreation]
     void tiledAnimation();  // -[StoryTeller tiledAnimation]
-    static ax::Object* scene();  // +[StoryTeller scene]
+    static ax::Scene* scene();  // +[StoryTeller scene]
 
 protected:
     DialogManager* _dialog{nullptr};  // @"DialogManager" @+236

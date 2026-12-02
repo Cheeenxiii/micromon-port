@@ -125,7 +125,7 @@ void GKNexus::determineIfEnemyPlayerIsFriendWithID(const std::string& id0)
 }
 
 // STUB (online feature): +[GKNexus sharedNexus]
-ax::Object* GKNexus::sharedNexus()
+GKNexus* GKNexus::sharedNexus()
 {
     return nullptr;
 }

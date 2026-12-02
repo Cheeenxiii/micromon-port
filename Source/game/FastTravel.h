@@ -29,7 +29,7 @@ public:
     void barsWantToBuyDiamonds();  // -[FastTravel barsWantToBuyDiamonds]
     void barsWantToBuyGold();  // -[FastTravel barsWantToBuyGold]
     void barsCloseButtonPressed();  // -[FastTravel barsCloseButtonPressed]
-    static ax::Object* scene();  // +[FastTravel scene]
+    static ax::Scene* scene();  // +[FastTravel scene]
 
 protected:
     ax::Sprite* _background{nullptr};  // @"CCSprite" @+236

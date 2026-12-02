@@ -7,7 +7,8 @@ namespace mm
 // STUB (online feature): -[Leaderboards init]
 bool Leaderboards::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // STUB (online feature): -[Leaderboards request:finishedWithData:]
@@ -71,7 +72,7 @@ void Leaderboards::barsCloseButtonPressed()
 }
 
 // STUB (online feature): +[Leaderboards scene]
-ax::Object* Leaderboards::scene()
+ax::Scene* Leaderboards::scene()
 {
     return nullptr;
 }

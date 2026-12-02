@@ -24,7 +24,7 @@ public:
     void confirmationSaveYes();  // -[CreditsScene confirmationSaveYes]
     void confirmationSaveNo();  // -[CreditsScene confirmationSaveNo]
     void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[CreditsScene ccTouchesEnded:withEvent:]
-    static ax::Object* scene();  // +[CreditsScene scene]
+    static ax::Scene* scene();  // +[CreditsScene scene]
 
 protected:
     bool _thanked{};  // c @+234

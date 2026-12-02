@@ -23,7 +23,7 @@ public:
     void ccTouchesBeganWithEvent(ax::Object* began0, const ax::ValueVector& event1);  // -[CapturePositioner ccTouchesBegan:withEvent:]
     void ccTouchesMovedWithEvent(ax::Object* moved0, const ax::ValueVector& event1);  // -[CapturePositioner ccTouchesMoved:withEvent:]
     void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[CapturePositioner ccTouchesEnded:withEvent:]
-    static ax::Object* scene();  // +[CapturePositioner scene]
+    static ax::Scene* scene();  // +[CapturePositioner scene]
 
 protected:
     ax::Sprite* _dexSprite{nullptr};  // @"CCSprite" @+236

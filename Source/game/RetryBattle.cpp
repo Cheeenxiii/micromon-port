@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[RetryBattle init]  @ 0x001b6e8c
 bool RetryBattle::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[RetryBattle doRetry]  @ 0x001b7248
@@ -35,7 +36,7 @@ void RetryBattle::noTitle()
 }
 
 // PORT: +[RetryBattle scene]  @ 0x001b6e3c
-ax::Object* RetryBattle::scene()
+ax::Scene* RetryBattle::scene()
 {
     TODO_PORT(); return nullptr;
 }

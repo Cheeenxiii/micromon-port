@@ -30,7 +30,8 @@ public:
     void setLifted(bool v) { _lifted = v; }  // PORT: -[Aguja setLifted:] (generated)
     bool moving() const { return _moving; }  // PORT: -[Aguja moving] (generated)
     void setMoving(bool v) { _moving = v; }  // PORT: -[Aguja setMoving:] (generated)
-    std::string myAxis() const { return _myAxis; }  // PORT: -[Aguja myAxis] (generated)
+    std::string& myAxis() { return _myAxis; }  // PORT: -[Aguja myAxis] (generated)
+    const std::string& myAxis() const { return _myAxis; }
     void setMyAxis(const std::string& v) { _myAxis = v; }  // PORT: -[Aguja setMyAxis:] (generated)
 
 protected:

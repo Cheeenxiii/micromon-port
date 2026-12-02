@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[EagleViewController init]  @ 0x0012a3f0
 bool EagleViewController::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[EagleViewController loadButton]  @ 0x0012a4f4

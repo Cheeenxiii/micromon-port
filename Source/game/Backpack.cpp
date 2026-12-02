@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[Backpack init]  @ 0x0012c350
 bool Backpack::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[Backpack updateTrainerTimers]  @ 0x0012c590
@@ -20,12 +21,14 @@ void Backpack::updateTrainerTimers()
 void Backpack::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[Backpack onExit]  @ 0x0012c6bc
 void Backpack::onExit()
 {
     TODO_PORT();
+    ax::Layer::onExit();
 }
 
 // PORT: -[Backpack loadBars]  @ 0x0012c708
@@ -185,7 +188,7 @@ void Backpack::mlinkerPartyCancel()
 }
 
 // PORT: +[Backpack scene]  @ 0x0012c300
-ax::Object* Backpack::scene()
+ax::Scene* Backpack::scene()
 {
     TODO_PORT(); return nullptr;
 }

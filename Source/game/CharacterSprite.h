@@ -26,7 +26,8 @@ public:
     int getCurrentAnimationFrames();  // -[CharacterSprite getCurrentAnimationFrames]
     ax::Sprite* sprite() const { return _sprite; }  // PORT: -[CharacterSprite sprite] (generated)
     void setSprite(ax::Sprite* v) { _sprite = v; }  // PORT: -[CharacterSprite setSprite:] (generated)
-    std::string direction() const { return _direction; }  // PORT: -[CharacterSprite direction] (generated)
+    std::string& direction() { return _direction; }  // PORT: -[CharacterSprite direction] (generated)
+    const std::string& direction() const { return _direction; }
     void setDirection(const std::string& v) { _direction = v; }  // PORT: -[CharacterSprite setDirection:] (generated)
 
 protected:

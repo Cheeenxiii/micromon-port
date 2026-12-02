@@ -28,8 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "re"))
 from class_groups import group_of  # noqa: E402
 
 # Classes already ported by hand (their files live in core/ and world/).
-HAND_PORTED = {"Game": "world/Game.h", "GameData": "core/GameData.h", "SpriteCharacter": "world/SpriteCharacter.h",
-               "OMap": "world/OMap.h"}
+HAND_PORTED: dict[str, str] = {}  # every class is generated; hand work goes into the generated files
 
 ENGINE = {
     "NSObject": "ax::Object", "CCNode": "ax::Node", "CCLayer": "ax::Layer", "CCScene": "ax::Scene",
@@ -244,7 +243,11 @@ def gen_class(cls: dict, classes: set[str], stub: bool) -> tuple[str, str, int, 
                 ptype, ivar, _, _ = props[pname]
                 t = cpp_type(ptype, classes, words(pname))
                 mname = method_name(sel)
-                if what == "get":
+                if what == "get" and t in ("std::string", "ax::ValueMap", "ax::ValueVector", "ax::Value"):
+                    # By reference: the original mutates these (NSMutable*) in place.
+                    decls.append(f"    {t}& {mname}() {{ return _{ivar}; }}  // PORT: {tag} (generated)")
+                    decls.append(f"    const {t}& {mname}() const {{ return _{ivar}; }}")
+                elif what == "get":
                     decls.append(f"    {t} {mname}() const {{ return _{ivar}; }}  // PORT: {tag} (generated)")
                 else:
                     decls.append(f"    void {mname}({pass_type(t)} v) {{ _{ivar} = v; }}  // PORT: {tag} (generated)")
@@ -257,7 +260,10 @@ def gen_class(cls: dict, classes: set[str], stub: bool) -> tuple[str, str, int, 
                 rtype = sig.split(" ")[0]
                 params = sig[sig.index("(") + 1:sig.rindex(")")]
                 decls.append(f"    {decl};  // {tag}")
-                body = f"    TODO_PORT();{' return ' + base + '::' + mname + '();' if rtype == 'bool' else ''}"
+                argnames = ", ".join(p.split(" ")[-1] for p in params.split(", ") if p)
+                call = f"{base}::{mname}({argnames});"
+                # Always chain to the engine: skipping e.g. Node::onEnter leaves the node paused.
+                body = f"    TODO_PORT();\n    {'return ' if rtype == 'bool' else ''}{call}"
                 defs.append((tag, m, f"{rtype} {name}::{mname}({params})", body))
                 n_methods += 1
                 continue
@@ -267,6 +273,12 @@ def gen_class(cls: dict, classes: set[str], stub: bool) -> tuple[str, str, int, 
             used_names[mname] = kind
             if sel.startswith("init"):
                 ret = "bool"
+            if kind == "+" and sel.startswith("shared") and ":" not in sel:
+                ret = f"{name}*"  # singleton accessor (+sharedData, +sharedManager...)
+            if kind == "+" and sel == "scene":
+                ret = "ax::Scene*"  # cocos2d convention: +scene builds a scene holding the layer
+            if kind == "+" and sel == "node":
+                ret = f"{name}*"
             static = "static " if kind == "+" else ""
             params = ", ".join(f"{t} {n}" for t, n in args)
             decls.append(f"    {static}{ret} {mname}({params});  // {tag}")

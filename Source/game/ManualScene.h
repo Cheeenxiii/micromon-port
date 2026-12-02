@@ -25,7 +25,7 @@ public:
     void destroyMenu();  // -[ManualScene destroyMenu]
     void destroySlide();  // -[ManualScene destroySlide]
     void barsCloseButtonPressed();  // -[ManualScene barsCloseButtonPressed]
-    static ax::Object* scene();  // +[ManualScene scene]
+    static ax::Scene* scene();  // +[ManualScene scene]
 
 protected:
     ax::Sprite* _background{nullptr};  // @"CCSprite" @+236

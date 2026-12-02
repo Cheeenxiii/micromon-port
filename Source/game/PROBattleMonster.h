@@ -73,7 +73,8 @@ public:
     void reposition();  // -[PROBattleMonster reposition]
     std::string getDirection();  // -[PROBattleMonster getDirection]
     ax::Sprite* sprite() const { return _sprite; }  // PORT: -[PROBattleMonster sprite] (generated)
-    std::string currentAnimation() const { return _currentAnimation; }  // PORT: -[PROBattleMonster currentAnimation] (generated)
+    std::string& currentAnimation() { return _currentAnimation; }  // PORT: -[PROBattleMonster currentAnimation] (generated)
+    const std::string& currentAnimation() const { return _currentAnimation; }
     void setCurrentAnimation(const std::string& v) { _currentAnimation = v; }  // PORT: -[PROBattleMonster setCurrentAnimation:] (generated)
     bool reversibleAnimation() const { return _reversibleAnimation; }  // PORT: -[PROBattleMonster reversibleAnimation] (generated)
     void setReversibleAnimation(bool v) { _reversibleAnimation = v; }  // PORT: -[PROBattleMonster setReversibleAnimation:] (generated)

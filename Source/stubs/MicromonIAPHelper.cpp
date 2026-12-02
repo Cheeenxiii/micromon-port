@@ -5,7 +5,7 @@ using namespace ax;
 namespace mm
 {
 // STUB (online feature): +[MicromonIAPHelper sharedInstance]
-ax::Object* MicromonIAPHelper::sharedInstance()
+MicromonIAPHelper* MicromonIAPHelper::sharedInstance()
 {
     return nullptr;
 }

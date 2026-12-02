@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PremiumShop init]  @ 0x001cf3ac
 bool PremiumShop::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[PremiumShop initWithPromoOffer:]  @ 0x001cf598
@@ -26,12 +27,14 @@ void PremiumShop::updateTrainerTimers()
 void PremiumShop::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[PremiumShop onExit]  @ 0x001cfce4
 void PremiumShop::onExit()
 {
     TODO_PORT();
+    ax::Layer::onExit();
 }
 
 // PORT: -[PremiumShop goToBuyDiamonds]  @ 0x001cfd30
@@ -191,7 +194,7 @@ ax::ValueMap PremiumShop::getPromoData()
 }
 
 // PORT: +[PremiumShop scene]  @ 0x001cef9c
-ax::Object* PremiumShop::scene()
+ax::Scene* PremiumShop::scene()
 {
     TODO_PORT(); return nullptr;
 }

@@ -14,18 +14,21 @@ void ScrollingNode::scrollViewDidScroll(ax::Object* scroll0)
 void ScrollingNode::onEnter()
 {
     TODO_PORT();
+    ax::Node::onEnter();
 }
 
 // PORT: -[ScrollingNode onExit]  @ 0x0011f99c
 void ScrollingNode::onExit()
 {
     TODO_PORT();
+    ax::Node::onExit();
 }
 
 // PORT: -[ScrollingNode init]  @ 0x0011f9e8
 bool ScrollingNode::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 }  // namespace mm

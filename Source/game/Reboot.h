@@ -21,7 +21,7 @@ public:
     void allowTap();  // -[Reboot allowTap]
     void sound();  // -[Reboot sound]
     void change();  // -[Reboot change]
-    static ax::Object* scene();  // +[Reboot scene]
+    static ax::Scene* scene();  // +[Reboot scene]
 
 protected:
     ax::Sprite* _blueBG{nullptr};  // @"CCSprite" @+236

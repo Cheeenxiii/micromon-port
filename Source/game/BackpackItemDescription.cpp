@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[BackpackItemDescription init]  @ 0x0012fe28
 bool BackpackItemDescription::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[BackpackItemDescription loadBackground]  @ 0x0012feb8

@@ -14,6 +14,7 @@ bool PROBattleChips::initWithChanceForAAndChanceForBAndCategory(float a0, float 
 void PROBattleChips::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[PROBattleChips loadBackground]  @ 0x001b822c

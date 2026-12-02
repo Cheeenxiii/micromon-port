@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[Seaman init]  @ 0x001b4308
 bool Seaman::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[Seaman loadOcean]  @ 0x001b44f4

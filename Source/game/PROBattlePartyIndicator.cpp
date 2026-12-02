@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PROBattlePartyIndicator init]  @ 0x001223e0
 bool PROBattlePartyIndicator::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[PROBattlePartyIndicator loadBackground]  @ 0x00122460

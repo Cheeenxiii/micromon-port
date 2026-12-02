@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[AudioMenu init]  @ 0x00121300
 bool AudioMenu::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[AudioMenu loadBackground]  @ 0x00121470
@@ -59,7 +60,7 @@ void AudioMenu::barsCloseButtonPressed()
 }
 
 // PORT: +[AudioMenu scene]  @ 0x001212b0
-ax::Object* AudioMenu::scene()
+ax::Scene* AudioMenu::scene()
 {
     TODO_PORT(); return nullptr;
 }

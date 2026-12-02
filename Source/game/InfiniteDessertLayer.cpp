@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[InfiniteDessertLayer init]  @ 0x00129dc4
 bool InfiniteDessertLayer::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[InfiniteDessertLayer loadBatchNode]  @ 0x00129e1c

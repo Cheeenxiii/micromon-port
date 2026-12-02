@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[DataScreen init]  @ 0x0019905c
 bool DataScreen::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[DataScreen shouldCallSupport]  @ 0x0019911c
@@ -20,6 +21,7 @@ void DataScreen::shouldCallSupport()
 void DataScreen::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[DataScreen loadBG]  @ 0x001991b0
@@ -65,7 +67,7 @@ void DataScreen::loadGame()
 }
 
 // PORT: +[DataScreen scene]  @ 0x0019900c
-ax::Object* DataScreen::scene()
+ax::Scene* DataScreen::scene()
 {
     TODO_PORT(); return nullptr;
 }

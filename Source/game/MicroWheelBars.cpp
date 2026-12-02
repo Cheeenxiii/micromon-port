@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[MicroWheelBars init]  @ 0x001c986c
 bool MicroWheelBars::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[MicroWheelBars loadBars]  @ 0x001c9980

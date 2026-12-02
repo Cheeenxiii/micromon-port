@@ -59,11 +59,12 @@ public:
     void setDelegate(int v) { _delegate = v; }  // PORT: -[GameKitHelper setDelegate:] (generated)
     bool isGameCenterAvailable() const { return _isGameCenterAvailable; }  // PORT: -[GameKitHelper isGameCenterAvailable] (generated)
     void* /*NSError*/ lastError() const { return _lastError; }  // PORT: -[GameKitHelper lastError] (generated)
-    ax::ValueMap achievements() const { return _achievements; }  // PORT: -[GameKitHelper achievements] (generated)
+    ax::ValueMap& achievements() { return _achievements; }  // PORT: -[GameKitHelper achievements] (generated)
+    const ax::ValueMap& achievements() const { return _achievements; }
     void* /*GKMatch*/ currentMatch() const { return _currentMatch; }  // PORT: -[GameKitHelper currentMatch] (generated)
     bool matchStarted() const { return _matchStarted; }  // PORT: -[GameKitHelper matchStarted] (generated)
     static ax::Object* alloc();  // +[GameKitHelper alloc]
-    static ax::Object* sharedGameKitHelper();  // +[GameKitHelper sharedGameKitHelper]
+    static GameKitHelper* sharedGameKitHelper();  // +[GameKitHelper sharedGameKitHelper]
 
 protected:
     int _delegate{};  // @"<GameKitHelperProtocol>" @+4

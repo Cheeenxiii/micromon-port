@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[NotificationManager init]  @ 0x0018d4e4
 bool NotificationManager::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:]  @ 0x0018d5a4

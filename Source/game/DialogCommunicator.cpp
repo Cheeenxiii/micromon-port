@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[DialogCommunicator init]  @ 0x001d8728
 bool DialogCommunicator::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[DialogCommunicator setPortrait:]  @ 0x001d87bc

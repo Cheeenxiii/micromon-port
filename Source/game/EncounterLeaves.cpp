@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[EncounterLeaves init]  @ 0x000e1ce8
 bool EncounterLeaves::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[EncounterLeaves loadSprites]  @ 0x000e1d50

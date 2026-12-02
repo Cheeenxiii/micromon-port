@@ -41,7 +41,7 @@ public:
     void repositionScrollingTexture();  // -[MicroWheelSelection repositionScrollingTexture]
     void enableMenu();  // -[MicroWheelSelection enableMenu]
     void disableMenu();  // -[MicroWheelSelection disableMenu]
-    static ax::Object* scene();  // +[MicroWheelSelection scene]
+    static ax::Scene* scene();  // +[MicroWheelSelection scene]
 
 protected:
     ax::Sprite* _scrollingTexture{nullptr};  // @"CCSprite" @+236

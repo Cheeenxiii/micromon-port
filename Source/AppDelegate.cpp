@@ -6,8 +6,8 @@
 
 #include "audio/AudioEngine.h"
 #include "core/Assets.h"
-#include "core/GameData.h"
-#include "world/Game.h"
+#include "game/Game.h"
+#include "game/GameData.h"
 
 #if _AX_TESTS
 #    include "doctest/doctest.h"
@@ -55,8 +55,10 @@ bool AppDelegate::applicationDidFinishLaunching()
     renderView->setDesignResolutionSize(kDesignWidth, kDesignHeight, ResolutionPolicy::FIXED_HEIGHT);
     director->setContentScaleFactor(kContentScale);
 
-    if (!mm::assets::init() || !mm::GameData::shared().load())
+    if (!mm::assets::init() || !mm::GameData::sharedData())
         return false;
+    // New game, as the title screen would start one (title screen not ported yet).
+    mm::GameData::sharedData()->resetAllData();
 
 #if !_AX_TESTS
     director->runWithScene(mm::Game::scene());

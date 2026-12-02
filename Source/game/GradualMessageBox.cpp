@@ -20,6 +20,7 @@ ax::Object* GradualMessageBox::getBG()
 void GradualMessageBox::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[GradualMessageBox loadNameLabel]  @ 0x000b71e8

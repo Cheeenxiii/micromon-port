@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PROBattleScore init]  @ 0x00122768
 bool PROBattleScore::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[PROBattleScore loadBlackScreen]  @ 0x00122830

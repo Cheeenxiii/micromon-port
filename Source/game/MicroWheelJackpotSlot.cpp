@@ -14,6 +14,7 @@ bool MicroWheelJackpotSlot::initWithMonsterAndIndexWithLevelAndGrowth(const ax::
 void MicroWheelJackpotSlot::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[MicroWheelJackpotSlot loadSlot]  @ 0x001c3870

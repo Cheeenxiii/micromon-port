@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[StoryTellerDialog init]  @ 0x0019c36c
 bool StoryTellerDialog::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[StoryTellerDialog loadBox]  @ 0x0019c3f4

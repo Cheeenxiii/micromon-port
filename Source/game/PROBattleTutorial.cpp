@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PROBattleTutorial init]  @ 0x001a53d8
 bool PROBattleTutorial::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[PROBattleTutorial nextStep]  @ 0x001a549c

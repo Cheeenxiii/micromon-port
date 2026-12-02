@@ -7,13 +7,15 @@ namespace mm
 // PORT: -[SplashScreen init]  @ 0x00044a84
 bool SplashScreen::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[SplashScreen onEnter]  @ 0x00044aec
 void SplashScreen::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[SplashScreen sound]  @ 0x00044e88
@@ -41,7 +43,7 @@ void SplashScreen::four()
 }
 
 // PORT: +[SplashScreen scene]  @ 0x00044a34
-ax::Object* SplashScreen::scene()
+ax::Scene* SplashScreen::scene()
 {
     TODO_PORT(); return nullptr;
 }

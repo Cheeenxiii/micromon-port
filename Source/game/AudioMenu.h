@@ -23,7 +23,7 @@ public:
     void seButtonPressed(ax::Object* pressed0);  // -[AudioMenu seButtonPressed:]
     void repositionScrollingTexture();  // -[AudioMenu repositionScrollingTexture]
     void barsCloseButtonPressed();  // -[AudioMenu barsCloseButtonPressed]
-    static ax::Object* scene();  // +[AudioMenu scene]
+    static ax::Scene* scene();  // +[AudioMenu scene]
 
 protected:
     ax::ValueVector _bgmList{};  // @"NSMutableArray" @+236

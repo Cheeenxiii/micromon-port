@@ -20,12 +20,14 @@ void MicroWheel::updateTrainerTimers()
 void MicroWheel::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[MicroWheel onExit]  @ 0x001be1b4
 void MicroWheel::onExit()
 {
     TODO_PORT();
+    ax::Layer::onExit();
 }
 
 // PORT: -[MicroWheel loadBackground]  @ 0x001be200

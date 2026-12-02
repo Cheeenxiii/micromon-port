@@ -45,7 +45,7 @@ public:
     void yesBuyMoreGold();  // -[Agora yesBuyMoreGold]
     void noBuyMoreGold();  // -[Agora noBuyMoreGold]
     void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[Agora ccTouchesEnded:withEvent:]
-    static ax::Object* scene();  // +[Agora scene]
+    static ax::Scene* scene();  // +[Agora scene]
 
 protected:
     ax::Sprite* _background{nullptr};  // @"CCSprite" @+236

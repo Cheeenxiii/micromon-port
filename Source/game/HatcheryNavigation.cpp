@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[HatcheryNavigation init]  @ 0x0013f998
 bool HatcheryNavigation::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[HatcheryNavigation loadMainMenu]  @ 0x0013fa18

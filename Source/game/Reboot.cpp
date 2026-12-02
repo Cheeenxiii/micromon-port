@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[Reboot init]  @ 0x00018ff4
 bool Reboot::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[Reboot ccTouchesEnded:withEvent:]  @ 0x0001952c
@@ -47,7 +48,7 @@ void Reboot::change()
 }
 
 // PORT: +[Reboot scene]  @ 0x00018fa4
-ax::Object* Reboot::scene()
+ax::Scene* Reboot::scene()
 {
     TODO_PORT(); return nullptr;
 }

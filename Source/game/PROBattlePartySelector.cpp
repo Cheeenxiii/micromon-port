@@ -14,6 +14,7 @@ bool PROBattlePartySelector::initWithMode(const std::string& mode0)
 void PROBattlePartySelector::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[PROBattlePartySelector loadBackground]  @ 0x0011a3b8

@@ -14,6 +14,7 @@ bool MLinkerParty::initWithModeAndItem(const std::string& mode0, const ax::Value
 void MLinkerParty::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // STUB (online feature): -[MLinkerParty loadHandCursorForSlotIndex:]

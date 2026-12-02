@@ -20,7 +20,7 @@ public:
     void two();  // -[SplashScreen two]
     void three();  // -[SplashScreen three]
     void four();  // -[SplashScreen four]
-    static ax::Object* scene();  // +[SplashScreen scene]
+    static ax::Scene* scene();  // +[SplashScreen scene]
 
 protected:
     ax::Sprite* _splash1{nullptr};  // @"CCSprite" @+236

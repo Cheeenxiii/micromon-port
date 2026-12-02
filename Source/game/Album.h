@@ -42,7 +42,7 @@ public:
     void yesBuyMoreDiamonds();  // -[Album yesBuyMoreDiamonds]
     void noBuyMoreDiamonds();  // -[Album noBuyMoreDiamonds]
     void closeHatch();  // -[Album closeHatch]
-    static ax::Object* scene();  // +[Album scene]
+    static ax::Scene* scene();  // +[Album scene]
 
 protected:
     ax::Sprite* _scrollingTexture{nullptr};  // @"CCSprite" @+236

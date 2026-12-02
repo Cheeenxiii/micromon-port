@@ -14,6 +14,7 @@ bool MLinkerPartyInfo::initWithData(const ax::ValueMap& data0)
 void MLinkerPartyInfo::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // STUB (online feature): -[MLinkerPartyInfo loadDialog]

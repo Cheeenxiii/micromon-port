@@ -7,7 +7,8 @@ namespace mm
 // STUB (online feature): -[AuthenticationBox init]
 bool AuthenticationBox::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // STUB (online feature): -[AuthenticationBox reset]

@@ -13,7 +13,8 @@ bool ColoredSquareSprite::initWithColorSize(const ax::Color4B& color0, const ax:
 // PORT: -[ColoredSquareSprite init]  @ 0x000b1548
 bool ColoredSquareSprite::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[ColoredSquareSprite setContentSize:]  @ 0x000b1700
@@ -32,12 +33,14 @@ void ColoredSquareSprite::updateContentSize()
 void ColoredSquareSprite::setColor(const ax::Color3B& color)
 {
     TODO_PORT();
+    ax::Node::setColor(color);
 }
 
 // PORT: -[ColoredSquareSprite setOpacity:]  @ 0x000b1878
 void ColoredSquareSprite::setOpacity(uint8_t opacity)
 {
     TODO_PORT();
+    ax::Node::setOpacity(opacity);
 }
 
 // PORT: -[ColoredSquareSprite containsPoint:]  @ 0x000b1898

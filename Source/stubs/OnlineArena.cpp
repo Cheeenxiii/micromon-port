@@ -7,7 +7,8 @@ namespace mm
 // STUB (online feature): -[OnlineArena init]
 bool OnlineArena::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // STUB (online feature): -[OnlineArena initWithAcceptedInvite:orPlayersToInvite:]
@@ -26,12 +27,14 @@ void OnlineArena::applicationEnteredForeground()
 void OnlineArena::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // STUB (online feature): -[OnlineArena onExit]
 void OnlineArena::onExit()
 {
     TODO_PORT();
+    ax::Layer::onExit();
 }
 
 // STUB (online feature): -[OnlineArena loadBackground]
@@ -197,7 +200,7 @@ void OnlineArena::leaderboardViewControllerDidFinish(ax::Object* finish0)
 }
 
 // STUB (online feature): +[OnlineArena scene]
-ax::Object* OnlineArena::scene()
+ax::Scene* OnlineArena::scene()
 {
     return nullptr;
 }

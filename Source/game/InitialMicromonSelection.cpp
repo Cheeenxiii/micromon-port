@@ -7,13 +7,15 @@ namespace mm
 // PORT: -[InitialMicromonSelection init]  @ 0x001a8630
 bool InitialMicromonSelection::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[InitialMicromonSelection onEnter]  @ 0x001a877c
 void InitialMicromonSelection::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[InitialMicromonSelection loadBackground]  @ 0x001a88cc
@@ -95,7 +97,7 @@ void InitialMicromonSelection::setSlotToSelected(int selected0)
 }
 
 // PORT: +[InitialMicromonSelection scene]  @ 0x001a85e0
-ax::Object* InitialMicromonSelection::scene()
+ax::Scene* InitialMicromonSelection::scene()
 {
     TODO_PORT(); return nullptr;
 }

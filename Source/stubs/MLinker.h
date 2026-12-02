@@ -52,7 +52,7 @@ public:
     void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[MLinker ccTouchesEnded:withEvent:]
     ax::Sprite* savedConfirmationDialog() const { return _savedConfirmationDialog; }  // PORT: -[MLinker savedConfirmationDialog] (generated)
     void setSavedConfirmationDialog(ax::Sprite* v) { _savedConfirmationDialog = v; }  // PORT: -[MLinker setSavedConfirmationDialog:] (generated)
-    static ax::Object* scene();  // +[MLinker scene]
+    static ax::Scene* scene();  // +[MLinker scene]
 
 protected:
     ax::MenuItemImage* _backButton{nullptr};  // @"CCMenuItemImage" @+236

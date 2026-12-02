@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[RotatingWheelText init]  @ 0x000b8e60
 bool RotatingWheelText::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[RotatingWheelText move]  @ 0x000b9064

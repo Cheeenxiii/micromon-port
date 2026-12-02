@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[DigitalFloor init]  @ 0x001b05d8
 bool DigitalFloor::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[DigitalFloor flipStatic]  @ 0x001b0658

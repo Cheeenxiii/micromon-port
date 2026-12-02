@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[WaterGlow init]  @ 0x000e6748
 bool WaterGlow::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[WaterGlow loadInitialGlows]  @ 0x000e67e4

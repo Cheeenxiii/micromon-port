@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PROBattleMenu init]  @ 0x001157e0
 bool PROBattleMenu::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[PROBattleMenu updateSkillButtonPress]  @ 0x001158c8

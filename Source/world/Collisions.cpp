@@ -1,6 +1,6 @@
 #include "world/Collisions.h"
 
-#include "world/OMap.h"
+#include "game/OMap.h"
 
 #include <unordered_map>
 

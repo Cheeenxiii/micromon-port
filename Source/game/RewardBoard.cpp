@@ -7,13 +7,15 @@ namespace mm
 // PORT: -[RewardBoard init]  @ 0x00020a68
 bool RewardBoard::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[RewardBoard onEnter]  @ 0x00020c94
 void RewardBoard::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[RewardBoard loadBackground]  @ 0x00020dc0
@@ -107,7 +109,7 @@ void RewardBoard::barsCloseButtonPressed()
 }
 
 // PORT: +[RewardBoard scene]  @ 0x00020a18
-ax::Object* RewardBoard::scene()
+ax::Scene* RewardBoard::scene()
 {
     TODO_PORT(); return nullptr;
 }

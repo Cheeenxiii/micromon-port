@@ -52,11 +52,11 @@ T* create()
 // ---- Strings ---------------------------------------------------------------
 // [NSString stringWithFormat:@"%@_%d", a, b]  ->  nsformat("%@_%d", a, b)
 // Supports the printf specifiers the game uses (%@ %d %i %u %f %.Nf %s %x %%).
-std::string nsformat(std::string_view fmt, const std::vector<ax::Value>& args);
+std::string nsformatv(std::string_view fmt, const std::vector<ax::Value>& args);
 template <class... A>
 std::string nsformat(std::string_view fmt, A&&... args)
 {
-    return nsformat(fmt, std::vector<ax::Value>{ax::Value(std::forward<A>(args))...});
+    return nsformatv(fmt, std::vector<ax::Value>{ax::Value(std::forward<A>(args))...});
 }
 
 inline bool hasPrefix(std::string_view s, std::string_view p)

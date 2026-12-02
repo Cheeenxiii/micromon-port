@@ -14,6 +14,7 @@ bool Foam::initWithName(const std::string& name0)
 void Foam::onEnter()
 {
     TODO_PORT();
+    ax::Node::onEnter();
 }
 
 // PORT: -[Foam appear]  @ 0x000d9920

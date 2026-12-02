@@ -24,7 +24,7 @@ public:
     void analyzeGoldAndCorrectIt(bool it0);  // -[Guardian analyzeGoldAndCorrectIt:]
     void analyzeDiamondsAndCorrectThem(bool them0);  // -[Guardian analyzeDiamondsAndCorrectThem:]
     void addCorrecti0n();  // -[Guardian addCorrecti0n]
-    static ax::Object* sharedGuardian();  // +[Guardian sharedGuardian]
+    static Guardian* sharedGuardian();  // +[Guardian sharedGuardian]
     static ax::Object* alloc();  // +[Guardian alloc]
 
 protected:

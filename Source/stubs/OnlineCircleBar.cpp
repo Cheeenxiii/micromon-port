@@ -7,7 +7,8 @@ namespace mm
 // STUB (online feature): -[OnlineCircleBar init]
 bool OnlineCircleBar::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // STUB (online feature): -[OnlineCircleBar updateDisplay]

@@ -83,7 +83,7 @@ void GCHelper::matchDidFailWithError(ax::Object* match0, ax::Object* error1)
 }
 
 // STUB (online feature): +[GCHelper sharedInstance]
-ax::Object* GCHelper::sharedInstance()
+GCHelper* GCHelper::sharedInstance()
 {
     return nullptr;
 }

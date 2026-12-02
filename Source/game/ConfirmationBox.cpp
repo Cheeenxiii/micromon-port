@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[ConfirmationBox init]  @ 0x000e2940
 bool ConfirmationBox::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[ConfirmationBox startConfirmation]  @ 0x000e29e0

@@ -14,6 +14,7 @@ bool MicroWheelSpinner::initWithRewards(const ax::ValueVector& rewards0)
 void MicroWheelSpinner::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[MicroWheelSpinner loadTextures]  @ 0x001c5138

@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PROBattleExperienceBar init]  @ 0x00119040
 bool PROBattleExperienceBar::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[PROBattleExperienceBar loadSprites]  @ 0x00119098

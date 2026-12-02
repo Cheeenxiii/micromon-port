@@ -7,7 +7,8 @@ namespace mm
 // STUB (online feature): -[FriendList init]
 bool FriendList::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // STUB (online feature): -[FriendList spawnDot]
@@ -26,6 +27,7 @@ void FriendList::killNode(ax::Object* node0)
 void FriendList::onExit()
 {
     TODO_PORT();
+    ax::Layer::onExit();
 }
 
 // STUB (online feature): -[FriendList loadBackIcons]
@@ -137,7 +139,7 @@ void FriendList::barsCloseButtonPressed()
 }
 
 // STUB (online feature): +[FriendList scene]
-ax::Object* FriendList::scene()
+ax::Scene* FriendList::scene()
 {
     return nullptr;
 }

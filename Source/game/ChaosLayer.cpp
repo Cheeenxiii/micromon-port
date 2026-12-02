@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[ChaosLayer init]  @ 0x001c6ea8
 bool ChaosLayer::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[ChaosLayer loadBlack]  @ 0x001c6f70

@@ -14,6 +14,7 @@ bool AgoraItemViewer::initWithMode(const std::string& mode0)
 void AgoraItemViewer::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[AgoraItemViewer loadCategoryMenu]  @ 0x0014a610

@@ -14,6 +14,7 @@ bool AgoraBuySellDialog::initWithDataAndCurrencyAndMode(const ax::ValueMap& data
 void AgoraBuySellDialog::onEnter()
 {
     TODO_PORT();
+    ax::Node::onEnter();
 }
 
 // PORT: -[AgoraBuySellDialog loadBackground]  @ 0x0014ceac

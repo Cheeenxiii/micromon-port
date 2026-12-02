@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[Darkness init]  @ 0x001a3f50
 bool Darkness::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[Darkness loadCircle]  @ 0x001a3fb8

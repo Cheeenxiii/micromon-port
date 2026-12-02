@@ -30,7 +30,7 @@ public:
     void activatePassiveSkillAtSlotIndex(int index0);  // -[SkillTree activatePassiveSkillAtSlotIndex:]
     void deactivateSkillAtSlotIndex(int index0);  // -[SkillTree deactivateSkillAtSlotIndex:]
     void deactivatePassiveSkillAtSlotIndex(int index0);  // -[SkillTree deactivatePassiveSkillAtSlotIndex:]
-    static ax::Object* scene();  // +[SkillTree scene]
+    static ax::Scene* scene();  // +[SkillTree scene]
 
 protected:
     ax::ValueMap _data{};  // @"NSMutableDictionary" @+236

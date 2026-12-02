@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[KeyItems init]  @ 0x000e3728
 bool KeyItems::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[KeyItems loadBackground]  @ 0x000e393c

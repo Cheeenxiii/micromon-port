@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[FogScreen init]  @ 0x001af350
 bool FogScreen::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[FogScreen loadFog]  @ 0x001af3f4

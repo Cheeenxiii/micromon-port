@@ -71,7 +71,7 @@ bool Treasure::arePricesOK()
 }
 
 // PORT: +[Treasure sharedTreasure]  @ 0x00129bd4
-ax::Object* Treasure::sharedTreasure()
+Treasure* Treasure::sharedTreasure()
 {
     TODO_PORT(); return nullptr;
 }

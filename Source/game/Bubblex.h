@@ -22,9 +22,11 @@ public:
     ax::Object* getSprite();  // -[Bubblex getSprite]
     float timer() const { return _timer; }  // PORT: -[Bubblex timer] (generated)
     void setTimer(float v) { _timer = v; }  // PORT: -[Bubblex setTimer:] (generated)
-    std::string type() const { return _type; }  // PORT: -[Bubblex type] (generated)
+    std::string& type() { return _type; }  // PORT: -[Bubblex type] (generated)
+    const std::string& type() const { return _type; }
     void setType(const std::string& v) { _type = v; }  // PORT: -[Bubblex setType:] (generated)
-    std::string eventName() const { return _eventName; }  // PORT: -[Bubblex eventName] (generated)
+    std::string& eventName() { return _eventName; }  // PORT: -[Bubblex eventName] (generated)
+    const std::string& eventName() const { return _eventName; }
     void setEventName(const std::string& v) { _eventName = v; }  // PORT: -[Bubblex setEventName:] (generated)
 
 protected:

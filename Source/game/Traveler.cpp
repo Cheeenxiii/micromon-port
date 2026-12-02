@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[Traveler init]  @ 0x000d945c
 bool Traveler::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[Traveler buttonPressed:]  @ 0x000d9644

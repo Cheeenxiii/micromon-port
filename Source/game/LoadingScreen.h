@@ -18,7 +18,7 @@ public:
     void onEnter() override;  // -[LoadingScreen onEnter]
     void startLoading();  // -[LoadingScreen startLoading]
     void loadBackground();  // -[LoadingScreen loadBackground]
-    static ax::Object* scene();  // +[LoadingScreen scene]
+    static ax::Scene* scene();  // +[LoadingScreen scene]
 
 protected:
     // (no ivars)

@@ -26,6 +26,7 @@ void MicroWheelJackpot::reloadWithMonstersWithEnterAnimation(const ax::ValueVect
 void MicroWheelJackpot::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[MicroWheelJackpot loadHeader]  @ 0x001c2244

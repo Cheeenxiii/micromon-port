@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[LeavesLayer init]  @ 0x001b62d8
 bool LeavesLayer::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[LeavesLayer spawnLeaves]  @ 0x001b63d8

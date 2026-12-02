@@ -14,6 +14,7 @@ bool MLinkerPartySkills::initWithData(const ax::ValueMap& data0)
 void MLinkerPartySkills::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // STUB (online feature): -[MLinkerPartySkills loadLeftPanel]

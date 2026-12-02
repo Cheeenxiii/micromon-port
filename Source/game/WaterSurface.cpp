@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[WaterSurface init]  @ 0x000dc670
 bool WaterSurface::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[WaterSurface repositionBatch]  @ 0x000dc864

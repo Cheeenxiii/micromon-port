@@ -46,7 +46,7 @@ public:
     void matchmakerViewControllerDidFailWithError(ax::Object* controller0, ax::Object* error1);  // -[OnlineArena matchmakerViewController:didFailWithError:]
     void matchmakerViewControllerWasCancelled(ax::Object* cancelled0);  // -[OnlineArena matchmakerViewControllerWasCancelled:]
     void leaderboardViewControllerDidFinish(ax::Object* finish0);  // -[OnlineArena leaderboardViewControllerDidFinish:]
-    static ax::Object* scene();  // +[OnlineArena scene]
+    static ax::Scene* scene();  // +[OnlineArena scene]
     static ax::Object* sceneWithAcceptedInviteOrPlayersToInvite(ax::Object* invite0, ax::Object* invite1);  // +[OnlineArena sceneWithAcceptedInvite:orPlayersToInvite:]
 
 protected:

@@ -14,6 +14,7 @@ bool LootLayer::initWithRewardWithHPValueAndStaminaValue(int reward0, int value1
 void LootLayer::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[LootLayer loadGoldBar]  @ 0x001d5558

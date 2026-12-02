@@ -14,6 +14,7 @@ bool BackpackItemDiscardDialog::initWithItem(const ax::ValueVector& item0)
 void BackpackItemDiscardDialog::onEnter()
 {
     TODO_PORT();
+    ax::Node::onEnter();
 }
 
 // PORT: -[BackpackItemDiscardDialog calculateMaxQuantityToDiscardValue]  @ 0x0013646c

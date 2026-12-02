@@ -31,7 +31,7 @@ public:
     void barsWantToBuyDiamonds();  // -[RewardBoard barsWantToBuyDiamonds]
     void barsWantToBuyGold();  // -[RewardBoard barsWantToBuyGold]
     void barsCloseButtonPressed();  // -[RewardBoard barsCloseButtonPressed]
-    static ax::Object* scene();  // +[RewardBoard scene]
+    static ax::Scene* scene();  // +[RewardBoard scene]
 
 protected:
     bool _usingIPad{};  // c @+234

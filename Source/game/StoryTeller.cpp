@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[StoryTeller init]  @ 0x0019ac68
 bool StoryTeller::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[StoryTeller loadSkipButton]  @ 0x0019adc0
@@ -77,7 +78,7 @@ void StoryTeller::tiledAnimation()
 }
 
 // PORT: +[StoryTeller scene]  @ 0x0019ac18
-ax::Object* StoryTeller::scene()
+ax::Scene* StoryTeller::scene()
 {
     TODO_PORT(); return nullptr;
 }

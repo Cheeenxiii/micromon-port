@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[GameOver init]  @ 0x001b3d58
 bool GameOver::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[GameOver loadTap]  @ 0x001b3e04
@@ -41,7 +42,7 @@ void GameOver::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector
 }
 
 // PORT: +[GameOver scene]  @ 0x001b3d08
-ax::Object* GameOver::scene()
+ax::Scene* GameOver::scene()
 {
     TODO_PORT(); return nullptr;
 }

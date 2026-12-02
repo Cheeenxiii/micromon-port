@@ -19,7 +19,7 @@ public:
     void doTitle();  // -[RetryBattle doTitle]
     void yesTitle();  // -[RetryBattle yesTitle]
     void noTitle();  // -[RetryBattle noTitle]
-    static ax::Object* scene();  // +[RetryBattle scene]
+    static ax::Scene* scene();  // +[RetryBattle scene]
 
 protected:
     ax::Menu* _menu{nullptr};  // @"CCMenu" @+236

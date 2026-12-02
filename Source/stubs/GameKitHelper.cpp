@@ -257,7 +257,7 @@ ax::Object* GameKitHelper::alloc()
 }
 
 // STUB (online feature): +[GameKitHelper sharedGameKitHelper]
-ax::Object* GameKitHelper::sharedGameKitHelper()
+GameKitHelper* GameKitHelper::sharedGameKitHelper()
 {
     return nullptr;
 }

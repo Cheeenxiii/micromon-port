@@ -20,7 +20,7 @@ public:
     void playMusic();  // -[GameOver playMusic]
     void allowTap();  // -[GameOver allowTap]
     void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[GameOver ccTouchesEnded:withEvent:]
-    static ax::Object* scene();  // +[GameOver scene]
+    static ax::Scene* scene();  // +[GameOver scene]
 
 protected:
     bool _tapAllowed{};  // c @+234

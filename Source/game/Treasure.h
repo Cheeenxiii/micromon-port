@@ -25,7 +25,7 @@ public:
     ax::Object* getDiamondPieces();  // -[Treasure getDiamondPieces]
     static bool ready();  // +[Treasure ready]
     static bool arePricesOK();  // +[Treasure arePricesOK]
-    static ax::Object* sharedTreasure();  // +[Treasure sharedTreasure]
+    static Treasure* sharedTreasure();  // +[Treasure sharedTreasure]
     static ax::Object* alloc();  // +[Treasure alloc]
 
 protected:

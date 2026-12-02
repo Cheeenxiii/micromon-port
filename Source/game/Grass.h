@@ -54,7 +54,8 @@ public:
     void setMobID(int v) { _mobID = v; }  // PORT: -[Grass setMobID:] (generated)
     int grassBlockIndex() const { return _grassBlockIndex; }  // PORT: -[Grass grassBlockIndex] (generated)
     void setGrassBlockIndex(int v) { _grassBlockIndex = v; }  // PORT: -[Grass setGrassBlockIndex:] (generated)
-    ax::ValueVector items() const { return _items; }  // PORT: -[Grass items] (generated)
+    ax::ValueVector& items() { return _items; }  // PORT: -[Grass items] (generated)
+    const ax::ValueVector& items() const { return _items; }
     void setItems(const ax::ValueVector& v) { _items = v; }  // PORT: -[Grass setItems:] (generated)
     int monsterLevel() const { return _monsterLevel; }  // PORT: -[Grass monsterLevel] (generated)
     void setMonsterLevel(int v) { _monsterLevel = v; }  // PORT: -[Grass setMonsterLevel:] (generated)

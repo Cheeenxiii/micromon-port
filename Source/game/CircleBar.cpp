@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[CircleBar init]  @ 0x000e23c4
 bool CircleBar::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[CircleBar updateDisplay]  @ 0x000e2678

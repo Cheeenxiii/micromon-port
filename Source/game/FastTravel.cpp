@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[FastTravel init]  @ 0x0011fc70
 bool FastTravel::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[FastTravel loadBackground]  @ 0x0011fd80
@@ -95,7 +96,7 @@ void FastTravel::barsCloseButtonPressed()
 }
 
 // PORT: +[FastTravel scene]  @ 0x0011fc20
-ax::Object* FastTravel::scene()
+ax::Scene* FastTravel::scene()
 {
     TODO_PORT(); return nullptr;
 }

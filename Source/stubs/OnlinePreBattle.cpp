@@ -26,6 +26,7 @@ void OnlinePreBattle::killNode(ax::Object* node0)
 void OnlinePreBattle::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // STUB (online feature): -[OnlinePreBattle loadBackgroundIcons]

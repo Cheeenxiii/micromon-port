@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[ErrorScene init]  @ 0x001d210c
 bool ErrorScene::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[ErrorScene finish]  @ 0x001d2278
@@ -17,7 +18,7 @@ void ErrorScene::finish()
 }
 
 // PORT: +[ErrorScene scene]  @ 0x001d20bc
-ax::Object* ErrorScene::scene()
+ax::Scene* ErrorScene::scene()
 {
     TODO_PORT(); return nullptr;
 }

@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[SpawnAnimation init]  @ 0x001b57b4
 bool SpawnAnimation::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[SpawnAnimation initForPowerRay]  @ 0x001b5898

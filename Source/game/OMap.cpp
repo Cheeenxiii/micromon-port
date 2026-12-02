@@ -1,32 +1,19 @@
-#include "world/OMap.h"
+#include "game/OMap.h"
 
 using namespace ax;
 
 namespace mm
 {
-OMap* OMap::create(const std::string& mapFile)
+// PORT: -[OMap initWithMapFile:]  @ 0x000b5300
+bool OMap::initWithMapFile(const std::string& file0)
 {
-    auto* m = new OMap();
-    if (m->initWithMapFile(mapFile))
-    {
-        m->autorelease();
-        return m;
-    }
-    delete m;
-    return nullptr;
-}
-
-// PORT: -[OMap initWithMapFile:]  (TODO_PORT: low-quality mode, route_1 tile animations)
-bool OMap::initWithMapFile(const std::string& mapFile)
-{
-    // -[OMap initWithMapFile:]. The low-quality texture format switch and the
-    // route_1 tile animations are not ported yet.
+    // TODO_PORT: low-quality texture formats and the route_1 tile animations.
     if (!Layer::init())
         return false;
-    _map = TMXTiledMap::create(mapFile);
+    _map = TMXTiledMap::create(file0);
     if (!_map)
     {
-        AXLOGE("OMap: cannot load {}", mapFile);
+        AXLOGE("OMap: cannot load {}", file0);
         return false;
     }
     _map->setPosition(Vec2::ZERO);
@@ -52,4 +39,17 @@ Size OMap::sizeInPoints() const
     const Size ts = tileSizeInPoints(_map);
     return Size(ms.width * ts.width, ms.height * ts.height);
 }
+
+// PORT: -[OMap animateTiles]  @ 0x000b5940
+void OMap::animateTiles()
+{
+    TODO_PORT();
+}
+
+// PORT: -[OMap updateTilesFromPlayerPosition:]  @ 0x000b5bf8
+void OMap::updateTilesFromPlayerPosition(const ax::Vec2& position0)
+{
+    TODO_PORT();
+}
+
 }  // namespace mm

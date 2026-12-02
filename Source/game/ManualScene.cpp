@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[ManualScene init]  @ 0x001ddfcc
 bool ManualScene::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[ManualScene loadBackground]  @ 0x001de0bc
@@ -71,7 +72,7 @@ void ManualScene::barsCloseButtonPressed()
 }
 
 // PORT: +[ManualScene scene]  @ 0x001ddf7c
-ax::Object* ManualScene::scene()
+ax::Scene* ManualScene::scene()
 {
     TODO_PORT(); return nullptr;
 }

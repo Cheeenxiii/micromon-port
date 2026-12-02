@@ -46,7 +46,7 @@ public:
     void mlinkerPartyCancel();  // -[Backpack mlinkerPartyCancel]
     BackpackItemDialog* itemDialog() const { return _itemDialog; }  // PORT: -[Backpack itemDialog] (generated)
     void setItemDialog(BackpackItemDialog* v) { _itemDialog = v; }  // PORT: -[Backpack setItemDialog:] (generated)
-    static ax::Object* scene();  // +[Backpack scene]
+    static ax::Scene* scene();  // +[Backpack scene]
 
 protected:
     int _categoryIndex{};  // i @+236

@@ -14,6 +14,7 @@ bool PROBattlePostScreen::initWithMode(const std::string& mode0)
 void PROBattlePostScreen::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[PROBattlePostScreen spawnEvolutionBalls]  @ 0x00154968

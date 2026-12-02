@@ -24,7 +24,7 @@ public:
     void yesNew();  // -[DataScreen yesNew]
     void noNew();  // -[DataScreen noNew]
     void loadGame();  // -[DataScreen loadGame]
-    static ax::Object* scene();  // +[DataScreen scene]
+    static ax::Scene* scene();  // +[DataScreen scene]
 
 protected:
     ax::Sprite* _dialog{nullptr};  // @"CCSprite" @+236

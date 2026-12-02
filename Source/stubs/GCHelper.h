@@ -34,13 +34,15 @@ public:
     void setMatch(void* /*GKMatch*/ v) { _match = v; }  // PORT: -[GCHelper setMatch:] (generated)
     int delegate() const { return _delegate; }  // PORT: -[GCHelper delegate] (generated)
     void setDelegate(int v) { _delegate = v; }  // PORT: -[GCHelper setDelegate:] (generated)
-    ax::ValueMap playersDict() const { return _playersDict; }  // PORT: -[GCHelper playersDict] (generated)
+    ax::ValueMap& playersDict() { return _playersDict; }  // PORT: -[GCHelper playersDict] (generated)
+    const ax::ValueMap& playersDict() const { return _playersDict; }
     void setPlayersDict(const ax::ValueMap& v) { _playersDict = v; }  // PORT: -[GCHelper setPlayersDict:] (generated)
     void* /*GKInvite*/ pendingInvite() const { return _pendingInvite; }  // PORT: -[GCHelper pendingInvite] (generated)
     void setPendingInvite(void* /*GKInvite*/ v) { _pendingInvite = v; }  // PORT: -[GCHelper setPendingInvite:] (generated)
-    ax::ValueVector pendingPlayersToInvite() const { return _pendingPlayersToInvite; }  // PORT: -[GCHelper pendingPlayersToInvite] (generated)
+    ax::ValueVector& pendingPlayersToInvite() { return _pendingPlayersToInvite; }  // PORT: -[GCHelper pendingPlayersToInvite] (generated)
+    const ax::ValueVector& pendingPlayersToInvite() const { return _pendingPlayersToInvite; }
     void setPendingPlayersToInvite(const ax::ValueVector& v) { _pendingPlayersToInvite = v; }  // PORT: -[GCHelper setPendingPlayersToInvite:] (generated)
-    static ax::Object* sharedInstance();  // +[GCHelper sharedInstance]
+    static GCHelper* sharedInstance();  // +[GCHelper sharedInstance]
 
 protected:
     bool _gameCenterAvailable{};  // c @+4

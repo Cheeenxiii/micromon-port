@@ -22,7 +22,7 @@ std::string valueToString(const Value& v)
 }
 }  // namespace
 
-std::string nsformat(std::string_view fmt, const std::vector<Value>& args)
+std::string nsformatv(std::string_view fmt, const std::vector<Value>& args)
 {
     std::string out;
     size_t argi = 0;

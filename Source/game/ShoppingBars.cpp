@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[ShoppingBars init]  @ 0x001cd2ac
 bool ShoppingBars::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[ShoppingBars initForMLinker]  @ 0x001cd3d8
@@ -26,6 +27,7 @@ bool ShoppingBars::initForManual()
 void ShoppingBars::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[ShoppingBars loadBars]  @ 0x001cd720

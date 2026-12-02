@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[ProfileCreation init]  @ 0x0019dc44
 bool ProfileCreation::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[ProfileCreation loadBackground]  @ 0x0019dde4
@@ -161,7 +162,7 @@ void ProfileCreation::doLogic()
 }
 
 // PORT: +[ProfileCreation scene]  @ 0x0019dbf4
-ax::Object* ProfileCreation::scene()
+ax::Scene* ProfileCreation::scene()
 {
     TODO_PORT(); return nullptr;
 }

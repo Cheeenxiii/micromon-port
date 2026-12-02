@@ -188,7 +188,8 @@ public:
     void setVaitheBattle(bool v) { _vaitheBattle = v; }  // PORT: -[PROBattleScene setVaitheBattle:] (generated)
     bool multiplayerBattle() const { return _multiplayerBattle; }  // PORT: -[PROBattleScene multiplayerBattle] (generated)
     void setMultiplayerBattle(bool v) { _multiplayerBattle = v; }  // PORT: -[PROBattleScene setMultiplayerBattle:] (generated)
-    ax::ValueMap tempPrecalculatedData() const { return _tempPrecalculatedData; }  // PORT: -[PROBattleScene tempPrecalculatedData] (generated)
+    ax::ValueMap& tempPrecalculatedData() { return _tempPrecalculatedData; }  // PORT: -[PROBattleScene tempPrecalculatedData] (generated)
+    const ax::ValueMap& tempPrecalculatedData() const { return _tempPrecalculatedData; }
     void setTempPrecalculatedData(const ax::ValueMap& v) { _tempPrecalculatedData = v; }  // PORT: -[PROBattleScene setTempPrecalculatedData:] (generated)
     bool leavingBattle() const { return _leavingBattle; }  // PORT: -[PROBattleScene leavingBattle] (generated)
     void setLeavingBattle(bool v) { _leavingBattle = v; }  // PORT: -[PROBattleScene setLeavingBattle:] (generated)
@@ -196,7 +197,7 @@ public:
     void setIsMultiplayerHost(bool v) { _isMultiplayerHost = v; }  // PORT: -[PROBattleScene setIsMultiplayerHost:] (generated)
     bool capturedMicromonIsInParty() const { return _capturedMicromonIsInParty; }  // PORT: -[PROBattleScene capturedMicromonIsInParty] (generated)
     void setCapturedMicromonIsInParty(bool v) { _capturedMicromonIsInParty = v; }  // PORT: -[PROBattleScene setCapturedMicromonIsInParty:] (generated)
-    static ax::Object* scene();  // +[PROBattleScene scene]
+    static ax::Scene* scene();  // +[PROBattleScene scene]
 
 protected:
     int _currentZoom{};  // i @+236

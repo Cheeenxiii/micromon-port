@@ -7,13 +7,15 @@ namespace mm
 // PORT: -[MicroWheelFever init]  @ 0x001c26e0
 bool MicroWheelFever::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[MicroWheelFever onEnter]  @ 0x001c27d4
 void MicroWheelFever::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[MicroWheelFever loadBase]  @ 0x001c2800

@@ -15,7 +15,7 @@ public:
     MicromonIAPHelper() = default;
     ~MicromonIAPHelper() override = default;
 
-    static ax::Object* sharedInstance();  // +[MicromonIAPHelper sharedInstance]
+    static MicromonIAPHelper* sharedInstance();  // +[MicromonIAPHelper sharedInstance]
 
 protected:
     // (no ivars)

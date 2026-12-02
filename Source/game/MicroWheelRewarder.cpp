@@ -14,6 +14,7 @@ bool MicroWheelRewarder::initWithRewardAndData(const ax::ValueVector& reward0, c
 void MicroWheelRewarder::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[MicroWheelRewarder loadPlatform]  @ 0x001c584c

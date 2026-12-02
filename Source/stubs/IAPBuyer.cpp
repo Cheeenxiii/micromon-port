@@ -14,6 +14,7 @@ bool IAPBuyer::initWithProductIDAndReceiveData(const std::string& id0, const ax:
 void IAPBuyer::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // STUB (online feature): -[IAPBuyer loadBackground]

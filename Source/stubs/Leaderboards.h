@@ -25,7 +25,7 @@ public:
     void loadRotator();  // -[Leaderboards loadRotator]
     void repositionScrollingTexture();  // -[Leaderboards repositionScrollingTexture]
     void barsCloseButtonPressed();  // -[Leaderboards barsCloseButtonPressed]
-    static ax::Object* scene();  // +[Leaderboards scene]
+    static ax::Scene* scene();  // +[Leaderboards scene]
 
 protected:
     ShoppingBars* _bars{nullptr};  // @"ShoppingBars" @+236

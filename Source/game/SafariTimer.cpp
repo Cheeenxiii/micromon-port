@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[SafariTimer init]  @ 0x001b1390
 bool SafariTimer::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[SafariTimer loadTimer]  @ 0x001b14d0

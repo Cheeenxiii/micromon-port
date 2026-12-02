@@ -29,7 +29,7 @@ public:
     void checkForSlotPress();  // -[InitialMicromonSelection checkForSlotPress]
     void setAllSlotsToDefault();  // -[InitialMicromonSelection setAllSlotsToDefault]
     void setSlotToSelected(int selected0);  // -[InitialMicromonSelection setSlotToSelected:]
-    static ax::Object* scene();  // +[InitialMicromonSelection scene]
+    static ax::Scene* scene();  // +[InitialMicromonSelection scene]
 
 protected:
     int _index{};  // i @+236

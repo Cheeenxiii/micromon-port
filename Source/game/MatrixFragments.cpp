@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[MatrixFragments init]  @ 0x001b0e50
 bool MatrixFragments::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[MatrixFragments loadCache]  @ 0x001b0fb4

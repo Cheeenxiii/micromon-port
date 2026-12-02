@@ -14,6 +14,7 @@ bool OnlinePostBattle::initWithStatus(int status0)
 void OnlinePostBattle::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // STUB (online feature): -[OnlinePostBattle loadBackground]

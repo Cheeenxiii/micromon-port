@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PopupManager init]  @ 0x001b697c
 bool PopupManager::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[PopupManager addWithText:]  @ 0x001b6a08

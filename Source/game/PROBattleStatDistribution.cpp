@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PROBattleStatDistribution init]  @ 0x001237e0
 bool PROBattleStatDistribution::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[PROBattleStatDistribution loadWithMonsters:]  @ 0x0012380c

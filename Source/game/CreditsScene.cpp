@@ -7,13 +7,15 @@ namespace mm
 // PORT: -[CreditsScene init]  @ 0x001af798
 bool CreditsScene::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[CreditsScene onEnter]  @ 0x001afab0
 void CreditsScene::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[CreditsScene playMusic]  @ 0x001afb0c
@@ -65,7 +67,7 @@ void CreditsScene::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVe
 }
 
 // PORT: +[CreditsScene scene]  @ 0x001af748
-ax::Object* CreditsScene::scene()
+ax::Scene* CreditsScene::scene()
 {
     TODO_PORT(); return nullptr;
 }

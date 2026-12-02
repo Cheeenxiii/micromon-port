@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PROBattleBuyLegendary init]  @ 0x001baf2c
 bool PROBattleBuyLegendary::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[PROBattleBuyLegendary loadDialog]  @ 0x001bafdc

@@ -78,9 +78,11 @@ public:
     void killNode(ax::Object* node0);  // -[PROBattlePostScreen killNode:]
     void killPixel();  // -[PROBattlePostScreen killPixel]
     void killStream();  // -[PROBattlePostScreen killStream]
-    std::string mode() const { return _mode; }  // PORT: -[PROBattlePostScreen mode] (generated)
+    std::string& mode() { return _mode; }  // PORT: -[PROBattlePostScreen mode] (generated)
+    const std::string& mode() const { return _mode; }
     void setMode(const std::string& v) { _mode = v; }  // PORT: -[PROBattlePostScreen setMode:] (generated)
-    std::string animationMode() const { return _animationMode; }  // PORT: -[PROBattlePostScreen animationMode] (generated)
+    std::string& animationMode() { return _animationMode; }  // PORT: -[PROBattlePostScreen animationMode] (generated)
+    const std::string& animationMode() const { return _animationMode; }
     void setAnimationMode(const std::string& v) { _animationMode = v; }  // PORT: -[PROBattlePostScreen setAnimationMode:] (generated)
 
 protected:

@@ -16,7 +16,7 @@ public:
 
     bool init() override;  // -[ErrorScene init]
     void finish();  // -[ErrorScene finish]
-    static ax::Object* scene();  // +[ErrorScene scene]
+    static ax::Scene* scene();  // +[ErrorScene scene]
 
 protected:
     // (no ivars)

@@ -7,13 +7,15 @@ namespace mm
 // PORT: -[CurrencyView init]  @ 0x00127c80
 bool CurrencyView::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[CurrencyView onEnter]  @ 0x00127d64
 void CurrencyView::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[CurrencyView loadMenu]  @ 0x00127e2c

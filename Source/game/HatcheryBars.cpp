@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[HatcheryBars init]  @ 0x0013f718
 bool HatcheryBars::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[HatcheryBars loadBars]  @ 0x0013f770

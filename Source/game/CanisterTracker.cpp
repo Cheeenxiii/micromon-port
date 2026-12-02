@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[CanisterTracker init]  @ 0x0003edd0
 bool CanisterTracker::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[CanisterTracker loadBackground]  @ 0x0003ee5c

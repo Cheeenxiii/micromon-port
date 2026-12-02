@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PROBattleBuyLegendaryMissingDialog init]  @ 0x001bbce0
 bool PROBattleBuyLegendaryMissingDialog::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[PROBattleBuyLegendaryMissingDialog loadDialog]  @ 0x001bbd38

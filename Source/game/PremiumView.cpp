@@ -14,12 +14,14 @@ bool PremiumView::initWithCategoryIndexAtPage(int index0, int page1)
 void PremiumView::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[PremiumView onExit]  @ 0x001d2478
 void PremiumView::onExit()
 {
     TODO_PORT();
+    ax::Layer::onExit();
 }
 
 // PORT: -[PremiumView loadTitle]  @ 0x001d24d4

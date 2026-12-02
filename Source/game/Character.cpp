@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[Character init]  @ 0x000b03c8
 bool Character::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[Character changeDirection:]  @ 0x000b05f0

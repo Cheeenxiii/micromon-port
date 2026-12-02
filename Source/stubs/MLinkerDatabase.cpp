@@ -7,13 +7,15 @@ namespace mm
 // STUB (online feature): -[MLinkerDatabase init]
 bool MLinkerDatabase::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // STUB (online feature): -[MLinkerDatabase onEnter]
 void MLinkerDatabase::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // STUB (online feature): -[MLinkerDatabase loadBackground]

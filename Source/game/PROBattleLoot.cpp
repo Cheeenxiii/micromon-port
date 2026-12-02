@@ -7,13 +7,15 @@ namespace mm
 // PORT: -[PROBattleLoot init]  @ 0x00124d74
 bool PROBattleLoot::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[PROBattleLoot onEnter]  @ 0x00124dfc
 void PROBattleLoot::onEnter()
 {
     TODO_PORT();
+    ax::Node::onEnter();
 }
 
 // PORT: -[PROBattleLoot reportTimesUsedGreed:]  @ 0x00124e50

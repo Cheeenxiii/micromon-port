@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[DialogCommunicatorSprite init]  @ 0x00015e28
 bool DialogCommunicatorSprite::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[DialogCommunicatorSprite load]  @ 0x00015eec

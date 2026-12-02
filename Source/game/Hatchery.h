@@ -49,7 +49,7 @@ public:
     void setConfirmationDialog(ax::Sprite* v) { _confirmationDialog = v; }  // PORT: -[Hatchery setConfirmationDialog:] (generated)
     HatcheryCurrencyView* currencyView() const { return _currencyView; }  // PORT: -[Hatchery currencyView] (generated)
     void setCurrencyView(HatcheryCurrencyView* v) { _currencyView = v; }  // PORT: -[Hatchery setCurrencyView:] (generated)
-    static ax::Object* scene();  // +[Hatchery scene]
+    static ax::Scene* scene();  // +[Hatchery scene]
 
 protected:
     ShoppingBars* _bars{nullptr};  // @"ShoppingBars" @+236

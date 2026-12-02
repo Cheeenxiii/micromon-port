@@ -25,7 +25,8 @@ void GameTitle::requestFailedWithError(ax::Object* request0, ax::Object* error1)
 // PORT: -[GameTitle init]  @ 0x00151380
 bool GameTitle::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[GameTitle bah]  @ 0x001518a0
@@ -134,6 +135,7 @@ void GameTitle::loadDigiFlow()
 void GameTitle::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[GameTitle loadBackground]  @ 0x00153068
@@ -191,7 +193,7 @@ void GameTitle::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVecto
 }
 
 // PORT: +[GameTitle scene]  @ 0x00151098
-ax::Object* GameTitle::scene()
+ax::Scene* GameTitle::scene()
 {
     TODO_PORT(); return nullptr;
 }

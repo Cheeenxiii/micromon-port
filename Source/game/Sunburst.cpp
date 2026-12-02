@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[Sunburst init]  @ 0x001c1cf0
 bool Sunburst::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[Sunburst initWithScaling:]  @ 0x001c1d48

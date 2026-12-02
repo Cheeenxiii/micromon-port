@@ -13,7 +13,8 @@ void PROBattleScene::setPassiveLabelTextTo(const std::string& to0)
 // PORT: -[PROBattleScene init]  @ 0x000f0744
 bool PROBattleScene::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[PROBattleScene showGoSprite]  @ 0x000f159c
@@ -56,6 +57,7 @@ void PROBattleScene::postIntro()
 void PROBattleScene::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[PROBattleScene loadBattleTester]  @ 0x000f21c4
@@ -977,7 +979,7 @@ void PROBattleScene::playMissAnimationOnMonster(const ax::ValueVector& monster0)
 }
 
 // PORT: +[PROBattleScene scene]  @ 0x000f06f0
-ax::Object* PROBattleScene::scene()
+ax::Scene* PROBattleScene::scene()
 {
     TODO_PORT(); return nullptr;
 }

@@ -18,7 +18,7 @@ public:
     void loadBackground();  // -[Apostoli loadBackground]
     void loadTitle();  // -[Apostoli loadTitle]
     void loadQuestView();  // -[Apostoli loadQuestView]
-    static ax::Object* scene();  // +[Apostoli scene]
+    static ax::Scene* scene();  // +[Apostoli scene]
 
 protected:
     ax::Sprite* _background{nullptr};  // @"CCSprite" @+236

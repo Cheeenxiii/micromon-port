@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[Apostoli init]  @ 0x00137450
 bool Apostoli::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[Apostoli loadBackground]  @ 0x00137584
@@ -29,7 +30,7 @@ void Apostoli::loadQuestView()
 }
 
 // PORT: +[Apostoli scene]  @ 0x00137400
-ax::Object* Apostoli::scene()
+ax::Scene* Apostoli::scene()
 {
     TODO_PORT(); return nullptr;
 }

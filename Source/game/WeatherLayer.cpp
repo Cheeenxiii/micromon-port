@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[WeatherLayer init]  @ 0x000b9600
 bool WeatherLayer::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[WeatherLayer setWeather:]  @ 0x000b9658

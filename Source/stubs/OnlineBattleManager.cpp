@@ -107,7 +107,7 @@ ax::Object* OnlineBattleManager::currentMatch()
 }
 
 // STUB (online feature): +[OnlineBattleManager sharedManager]
-ax::Object* OnlineBattleManager::sharedManager()
+OnlineBattleManager* OnlineBattleManager::sharedManager()
 {
     return nullptr;
 }

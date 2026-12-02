@@ -36,7 +36,7 @@ public:
     void challengeButtonPressedForPlayerAtIndex(int index0);  // -[FriendList challengeButtonPressedForPlayerAtIndex:]
     void friendSlotPressed(ax::Object* pressed0);  // -[FriendList friendSlotPressed:]
     void barsCloseButtonPressed();  // -[FriendList barsCloseButtonPressed]
-    static ax::Object* scene();  // +[FriendList scene]
+    static ax::Scene* scene();  // +[FriendList scene]
 
 protected:
     ax::Sprite* _statusBar{nullptr};  // @"CCSprite" @+236

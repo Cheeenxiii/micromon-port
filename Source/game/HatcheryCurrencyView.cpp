@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[HatcheryCurrencyView init]  @ 0x00149dc0
 bool HatcheryCurrencyView::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[HatcheryCurrencyView loadLabels]  @ 0x00149e18

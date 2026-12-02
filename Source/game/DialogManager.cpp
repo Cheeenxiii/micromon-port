@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[DialogManager init]  @ 0x000bbec0
 bool DialogManager::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[DialogManager clearCommunicator]  @ 0x000bbf6c

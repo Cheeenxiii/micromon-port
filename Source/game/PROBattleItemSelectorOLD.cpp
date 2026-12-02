@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PROBattleItemSelectorOLD init]  @ 0x0011df98
 bool PROBattleItemSelectorOLD::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[PROBattleItemSelectorOLD loadItemsMenu]  @ 0x0011e074

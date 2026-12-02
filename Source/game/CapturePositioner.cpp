@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[CapturePositioner init]  @ 0x001dc808
 bool CapturePositioner::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[CapturePositioner loadMenu]  @ 0x001dcb34
@@ -59,7 +60,7 @@ void CapturePositioner::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::Va
 }
 
 // PORT: +[CapturePositioner scene]  @ 0x001dc7b8
-ax::Object* CapturePositioner::scene()
+ax::Scene* CapturePositioner::scene()
 {
     TODO_PORT(); return nullptr;
 }

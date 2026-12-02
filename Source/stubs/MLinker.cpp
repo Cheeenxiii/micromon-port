@@ -19,7 +19,8 @@ void MLinker::checkForSupport()
 // STUB (online feature): -[MLinker init]
 bool MLinker::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // STUB (online feature): -[MLinker initForItem:]
@@ -44,12 +45,14 @@ bool MLinker::initForRetrieveSwitch()
 void MLinker::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // STUB (online feature): -[MLinker onExit]
 void MLinker::onExit()
 {
     TODO_PORT();
+    ax::Layer::onExit();
 }
 
 // STUB (online feature): -[MLinker loadBars]
@@ -221,7 +224,7 @@ void MLinker::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector&
 }
 
 // STUB (online feature): +[MLinker scene]
-ax::Object* MLinker::scene()
+ax::Scene* MLinker::scene()
 {
     return nullptr;
 }

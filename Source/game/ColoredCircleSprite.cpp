@@ -13,7 +13,8 @@ bool ColoredCircleSprite::initWithColorRadius(const ax::Color4B& color0, float r
 // PORT: -[ColoredCircleSprite init]  @ 0x000b0f48
 bool ColoredCircleSprite::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[ColoredCircleSprite setContentSize:]  @ 0x000b1154
@@ -32,12 +33,14 @@ void ColoredCircleSprite::updateContentSize()
 void ColoredCircleSprite::setColor(const ax::Color3B& color)
 {
     TODO_PORT();
+    ax::Node::setColor(color);
 }
 
 // PORT: -[ColoredCircleSprite setOpacity:]  @ 0x000b12f0
 void ColoredCircleSprite::setOpacity(uint8_t opacity)
 {
     TODO_PORT();
+    ax::Node::setOpacity(opacity);
 }
 
 // PORT: -[ColoredCircleSprite containsPoint:]  @ 0x000b1310

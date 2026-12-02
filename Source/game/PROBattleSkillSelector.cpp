@@ -7,13 +7,15 @@ namespace mm
 // PORT: -[PROBattleSkillSelector init]  @ 0x00119310
 bool PROBattleSkillSelector::init()
 {
-    TODO_PORT(); return ax::Node::init();
+    TODO_PORT();
+    return ax::Node::init();
 }
 
 // PORT: -[PROBattleSkillSelector onEnter]  @ 0x00119368
 void PROBattleSkillSelector::onEnter()
 {
     TODO_PORT();
+    ax::Node::onEnter();
 }
 
 // PORT: -[PROBattleSkillSelector loadBackground]  @ 0x001193bc

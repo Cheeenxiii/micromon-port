@@ -37,7 +37,8 @@ public:
     void setNpc(SpriteCharacter* v) { _npc = v; }  // PORT: -[Event setNpc:] (generated)
     ax::Sprite* sprite() const { return _sprite; }  // PORT: -[Event sprite] (generated)
     void setSprite(ax::Sprite* v) { _sprite = v; }  // PORT: -[Event setSprite:] (generated)
-    ax::ValueMap eventData() const { return _eventData; }  // PORT: -[Event eventData] (generated)
+    ax::ValueMap& eventData() { return _eventData; }  // PORT: -[Event eventData] (generated)
+    const ax::ValueMap& eventData() const { return _eventData; }
     void setEventData(const ax::ValueMap& v) { _eventData = v; }  // PORT: -[Event setEventData:] (generated)
     int actionIndex() const { return _actionIndex; }  // PORT: -[Event actionIndex] (generated)
     void setActionIndex(int v) { _actionIndex = v; }  // PORT: -[Event setActionIndex:] (generated)
@@ -47,7 +48,8 @@ public:
     void setUniqueID(int v) { _uniqueID = v; }  // PORT: -[Event setUniqueID:] (generated)
     bool tempGotPuzzleFloorSwitch() const { return _tempGotPuzzleFloorSwitch; }  // PORT: -[Event tempGotPuzzleFloorSwitch] (generated)
     void setTempGotPuzzleFloorSwitch(bool v) { _tempGotPuzzleFloorSwitch = v; }  // PORT: -[Event setTempGotPuzzleFloorSwitch:] (generated)
-    ax::ValueVector possibleTriggerDirections() const { return _possibleTriggerDirections; }  // PORT: -[Event possibleTriggerDirections] (generated)
+    ax::ValueVector& possibleTriggerDirections() { return _possibleTriggerDirections; }  // PORT: -[Event possibleTriggerDirections] (generated)
+    const ax::ValueVector& possibleTriggerDirections() const { return _possibleTriggerDirections; }
     void setPossibleTriggerDirections(const ax::ValueVector& v) { _possibleTriggerDirections = v; }  // PORT: -[Event setPossibleTriggerDirections:] (generated)
     Sunburst* sun() const { return _sun; }  // PORT: -[Event sun] (generated)
     void setSun(Sunburst* v) { _sun = v; }  // PORT: -[Event setSun:] (generated)

@@ -7,13 +7,15 @@ namespace mm
 // PORT: -[FogTerrain init]  @ 0x001a2cf0
 bool FogTerrain::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[FogTerrain onEnter]  @ 0x001a2d54
 void FogTerrain::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[FogTerrain spawnInitialFogs]  @ 0x001a2dd0

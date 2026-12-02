@@ -33,9 +33,11 @@ public:
     ax::Object* currentMatch();  // -[OnlineBattleManager currentMatch]
     PROBattleScene* scene() const { return _scene; }  // PORT: -[OnlineBattleManager scene] (generated)
     void setScene(PROBattleScene* v) { _scene = v; }  // PORT: -[OnlineBattleManager setScene:] (generated)
-    ax::ValueMap localPlayerData() const { return _localPlayerData; }  // PORT: -[OnlineBattleManager localPlayerData] (generated)
+    ax::ValueMap& localPlayerData() { return _localPlayerData; }  // PORT: -[OnlineBattleManager localPlayerData] (generated)
+    const ax::ValueMap& localPlayerData() const { return _localPlayerData; }
     void setLocalPlayerData(const ax::ValueMap& v) { _localPlayerData = v; }  // PORT: -[OnlineBattleManager setLocalPlayerData:] (generated)
-    ax::ValueMap enemyPlayerData() const { return _enemyPlayerData; }  // PORT: -[OnlineBattleManager enemyPlayerData] (generated)
+    ax::ValueMap& enemyPlayerData() { return _enemyPlayerData; }  // PORT: -[OnlineBattleManager enemyPlayerData] (generated)
+    const ax::ValueMap& enemyPlayerData() const { return _enemyPlayerData; }
     void setEnemyPlayerData(const ax::ValueMap& v) { _enemyPlayerData = v; }  // PORT: -[OnlineBattleManager setEnemyPlayerData:] (generated)
     bool amIReadyForBattle() const { return _amIReadyForBattle; }  // PORT: -[OnlineBattleManager amIReadyForBattle] (generated)
     void setAmIReadyForBattle(bool v) { _amIReadyForBattle = v; }  // PORT: -[OnlineBattleManager setAmIReadyForBattle:] (generated)
@@ -45,13 +47,17 @@ public:
     void setEnemyGotFirstTurn(bool v) { _enemyGotFirstTurn = v; }  // PORT: -[OnlineBattleManager setEnemyGotFirstTurn:] (generated)
     bool isMultiplayerBattle() const { return _isMultiplayerBattle; }  // PORT: -[OnlineBattleManager isMultiplayerBattle] (generated)
     void setIsMultiplayerBattle(bool v) { _isMultiplayerBattle = v; }  // PORT: -[OnlineBattleManager setIsMultiplayerBattle:] (generated)
-    std::string myAlias() const { return _myAlias; }  // PORT: -[OnlineBattleManager myAlias] (generated)
+    std::string& myAlias() { return _myAlias; }  // PORT: -[OnlineBattleManager myAlias] (generated)
+    const std::string& myAlias() const { return _myAlias; }
     void setMyAlias(const std::string& v) { _myAlias = v; }  // PORT: -[OnlineBattleManager setMyAlias:] (generated)
-    std::string enemyAlias() const { return _enemyAlias; }  // PORT: -[OnlineBattleManager enemyAlias] (generated)
+    std::string& enemyAlias() { return _enemyAlias; }  // PORT: -[OnlineBattleManager enemyAlias] (generated)
+    const std::string& enemyAlias() const { return _enemyAlias; }
     void setEnemyAlias(const std::string& v) { _enemyAlias = v; }  // PORT: -[OnlineBattleManager setEnemyAlias:] (generated)
-    std::string enemyPlayerID() const { return _enemyPlayerID; }  // PORT: -[OnlineBattleManager enemyPlayerID] (generated)
+    std::string& enemyPlayerID() { return _enemyPlayerID; }  // PORT: -[OnlineBattleManager enemyPlayerID] (generated)
+    const std::string& enemyPlayerID() const { return _enemyPlayerID; }
     void setEnemyPlayerID(const std::string& v) { _enemyPlayerID = v; }  // PORT: -[OnlineBattleManager setEnemyPlayerID:] (generated)
-    std::string enemyAvatarFile() const { return _enemyAvatarFile; }  // PORT: -[OnlineBattleManager enemyAvatarFile] (generated)
+    std::string& enemyAvatarFile() { return _enemyAvatarFile; }  // PORT: -[OnlineBattleManager enemyAvatarFile] (generated)
+    const std::string& enemyAvatarFile() const { return _enemyAvatarFile; }
     void setEnemyAvatarFile(const std::string& v) { _enemyAvatarFile = v; }  // PORT: -[OnlineBattleManager setEnemyAvatarFile:] (generated)
     int myBattlePoints() const { return _myBattlePoints; }  // PORT: -[OnlineBattleManager myBattlePoints] (generated)
     void setMyBattlePoints(int v) { _myBattlePoints = v; }  // PORT: -[OnlineBattleManager setMyBattlePoints:] (generated)
@@ -75,7 +81,7 @@ public:
     void setIsMatchHost(bool v) { _isMatchHost = v; }  // PORT: -[OnlineBattleManager setIsMatchHost:] (generated)
     bool cameFromBackground() const { return _cameFromBackground; }  // PORT: -[OnlineBattleManager cameFromBackground] (generated)
     void setCameFromBackground(bool v) { _cameFromBackground = v; }  // PORT: -[OnlineBattleManager setCameFromBackground:] (generated)
-    static ax::Object* sharedManager();  // +[OnlineBattleManager sharedManager]
+    static OnlineBattleManager* sharedManager();  // +[OnlineBattleManager sharedManager]
     static ax::Object* alloc();  // +[OnlineBattleManager alloc]
 
 protected:

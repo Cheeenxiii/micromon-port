@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[IntroToGame init]  @ 0x001adac0
 bool IntroToGame::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[IntroToGame loadBackground]  @ 0x001adb60
@@ -101,7 +102,7 @@ void IntroToGame::dismissDialog()
 }
 
 // PORT: +[IntroToGame scene]  @ 0x001ada70
-ax::Object* IntroToGame::scene()
+ax::Scene* IntroToGame::scene()
 {
     TODO_PORT(); return nullptr;
 }

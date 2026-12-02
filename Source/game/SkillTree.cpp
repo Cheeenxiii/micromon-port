@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[SkillTree init]  @ 0x0014dd9c
 bool SkillTree::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[SkillTree initWithMicromonData:]  @ 0x0014df74
@@ -101,7 +102,7 @@ void SkillTree::deactivatePassiveSkillAtSlotIndex(int index0)
 }
 
 // PORT: +[SkillTree scene]  @ 0x0014dd4c
-ax::Object* SkillTree::scene()
+ax::Scene* SkillTree::scene()
 {
     TODO_PORT(); return nullptr;
 }

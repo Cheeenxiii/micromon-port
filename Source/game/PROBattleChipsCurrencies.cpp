@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PROBattleChipsCurrencies init]  @ 0x001bd038
 bool PROBattleChipsCurrencies::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[PROBattleChipsCurrencies loadBackground]  @ 0x001bd0f0

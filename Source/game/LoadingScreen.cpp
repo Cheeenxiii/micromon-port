@@ -7,13 +7,15 @@ namespace mm
 // PORT: -[LoadingScreen init]  @ 0x0019c7e0
 bool LoadingScreen::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[LoadingScreen onEnter]  @ 0x0019c8bc
 void LoadingScreen::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[LoadingScreen startLoading]  @ 0x0019c928
@@ -29,7 +31,7 @@ void LoadingScreen::loadBackground()
 }
 
 // PORT: +[LoadingScreen scene]  @ 0x0019c790
-ax::Object* LoadingScreen::scene()
+ax::Scene* LoadingScreen::scene()
 {
     TODO_PORT(); return nullptr;
 }

@@ -7,13 +7,15 @@ namespace mm
 // PORT: -[MicroWheelSelection init]  @ 0x001c77f0
 bool MicroWheelSelection::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[MicroWheelSelection onEnter]  @ 0x001c794c
 void MicroWheelSelection::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[MicroWheelSelection loadBackground]  @ 0x001c79ac
@@ -167,7 +169,7 @@ void MicroWheelSelection::disableMenu()
 }
 
 // PORT: +[MicroWheelSelection scene]  @ 0x001c77a0
-ax::Object* MicroWheelSelection::scene()
+ax::Scene* MicroWheelSelection::scene()
 {
     TODO_PORT(); return nullptr;
 }

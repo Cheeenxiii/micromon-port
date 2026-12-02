@@ -45,7 +45,7 @@ public:
     void loadTap();  // -[GameTitle loadTap]
     void playMusic();  // -[GameTitle playMusic]
     void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[GameTitle ccTouchesEnded:withEvent:]
-    static ax::Object* scene();  // +[GameTitle scene]
+    static ax::Scene* scene();  // +[GameTitle scene]
 
 protected:
     ax::SpriteBatchNode* _particlesBatch{nullptr};  // @"CCSpriteBatchNode" @+236

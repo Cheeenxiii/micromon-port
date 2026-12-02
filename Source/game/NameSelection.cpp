@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[NameSelection init]  @ 0x00196f38
 bool NameSelection::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[NameSelection loadBackground]  @ 0x00196fa0

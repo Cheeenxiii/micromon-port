@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[Album init]  @ 0x0003cba0
 bool Album::init()
 {
-    TODO_PORT(); return ax::Layer::init();
+    TODO_PORT();
+    return ax::Layer::init();
 }
 
 // PORT: -[Album updateTrainerTimers]  @ 0x0003cd60
@@ -20,12 +21,14 @@ void Album::updateTrainerTimers()
 void Album::onEnter()
 {
     TODO_PORT();
+    ax::Layer::onEnter();
 }
 
 // PORT: -[Album onExit]  @ 0x0003cec4
 void Album::onExit()
 {
     TODO_PORT();
+    ax::Layer::onExit();
 }
 
 // PORT: -[Album loadBackground]  @ 0x0003cf10
@@ -173,7 +176,7 @@ void Album::closeHatch()
 }
 
 // PORT: +[Album scene]  @ 0x0003cb50
-ax::Object* Album::scene()
+ax::Scene* Album::scene()
 {
     TODO_PORT(); return nullptr;
 }
