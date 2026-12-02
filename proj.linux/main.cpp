@@ -29,6 +29,18 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <string>
+#include <csignal>
+#include <execinfo.h>
+
+// Port dev aid: print a stack trace on crashes (resolve with addr2line -e Micromon).
+static void micromonCrashHandler(int sig)
+{
+    void* frames[64];
+    int n = backtrace(frames, 64);
+    fprintf(stderr, "*** Micromon crashed (signal %d), backtrace:\n", sig);
+    backtrace_symbols_fd(frames, n, 2);
+    _exit(128 + sig);
+}
 
 using namespace ax;
 
@@ -41,6 +53,8 @@ int axmol_main()
 
 int main(int argc, char** argv)
 {
+    signal(SIGSEGV, micromonCrashHandler);
+    signal(SIGABRT, micromonCrashHandler);
 #if _AX_TESTS
     AppDelegate app;
     return app.run(argc, argv);

@@ -485,7 +485,8 @@ ax::Vec2 Game::tileCoordForPosition(const ax::Vec2& position0)
 // PORT: -[Game killSprite:]  @ 0x00097aac
 void Game::killSprite(ax::Object* sprite0)
 {
-    TODO_PORT();
+    if (auto* n = dynamic_cast<ax::Node*>(sprite0))
+        n->removeFromParentAndCleanup(true);
 }
 
 // PORT: -[Game spawnJoystickSplash:]  @ 0x00097ac0

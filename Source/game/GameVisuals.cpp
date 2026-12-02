@@ -25,6 +25,8 @@ constexpr float kFeetWidth  = 20.0f;
 constexpr float kFeetHeight = 12.0f;
 }  // namespace
 
+#include "game/All.h"
+
 using namespace ax;
 
 // Game methods: Visuals (split by tools/codegen/split_class.py)
@@ -70,7 +72,8 @@ void Game::updateParticles()
 // PORT: -[Game perfectCamera]  @ 0x0008b4dc
 void Game::perfectCamera()
 {
-    TODO_PORT();
+    TODO_PORT();  // not translated yet: fall back to the provisional camera
+    updateCamera();
 }
 
 // PORT: -[Game perfectCameraForIpad]  @ 0x0008c0ac
@@ -220,13 +223,25 @@ void Game::updateDarknessDisplay()
 // PORT: -[Game shakeScreenWithDuration:andIntensity:]  @ 0x000ab19c
 void Game::shakeScreenWithDurationAndIntensity(float duration0, float intensity1)
 {
-    TODO_PORT();
+    _screenShaking = true;
+    perfectCamera();
+    auto* tmx = _map->map();
+    tmx->stopAllActions();
+    auto* seq = Sequence::create(MoveBy::create(0.03f, Vec2(intensity1, 0)),
+                                 MoveBy::create(0.06f, Vec2(-(intensity1 + intensity1), 0)),
+                                 MoveBy::create(0.03f, Vec2(intensity1, 0)), nullptr);
+    tmx->runAction(RepeatForever::create(seq));
+    schedule([this](float) { stopShake(); }, duration0, "stopShake");
 }
 
 // PORT: -[Game stopShake]  @ 0x000ab300
 void Game::stopShake()
 {
-    TODO_PORT();
+    unschedule("stopShake");
+    _map->map()->stopAllActions();
+    _map->map()->setPosition(Vec2::ZERO);
+    _screenShaking = false;
+    perfectCamera();
 }
 
 // PORT: -[Game checkForAutoFootprintsAndSmoke]  @ 0x000ab3a4
@@ -238,13 +253,25 @@ void Game::checkForAutoFootprintsAndSmoke()
 // PORT: -[Game startInfiniteShake]  @ 0x000abfd4
 void Game::startInfiniteShake()
 {
-    TODO_PORT();
+    _infiniteShakeActive = true;
+    _map->map()->stopAllActions();
+    updateCamera();
+    // iPhone values (iPad doubled them).
+    auto* seq = Sequence::create(MoveBy::create(0.04f, Vec2(-4.0f, 0)), MoveBy::create(0.08f, Vec2(8.0f, 0)),
+                                 MoveBy::create(0.04f, Vec2(-4.0f, 0)), nullptr);
+    _map->map()->runAction(RepeatForever::create(seq));
 }
 
 // PORT: -[Game stopInfiniteShake]  @ 0x000ac140
 void Game::stopInfiniteShake()
 {
-    TODO_PORT();
+    _infiniteShakeActive = false;
+    _map->map()->stopAllActions();
+    if (!_fallingRocks)
+        return;
+    _fallingRocks->pause();
+    _fallingRocks->removeFromParentAndCleanup(true);
+    _fallingRocks = nullptr;  // owned by its parent in the port (see EventActions StartInfiniteShake)
 }
 
 // PORT: -[Game doRedFlash]  @ 0x000ac23c

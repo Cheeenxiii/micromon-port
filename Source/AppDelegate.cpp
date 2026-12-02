@@ -8,6 +8,7 @@
 #include "core/Assets.h"
 #include "game/Game.h"
 #include "game/GameData.h"
+#include "game/GameTitle.h"
 
 #if _AX_TESTS
 #    include "doctest/doctest.h"
@@ -61,6 +62,8 @@ bool AppDelegate::applicationDidFinishLaunching()
     mm::GameData::sharedData()->createEncryptionPassword();
     // New game, as the title screen would start one (title screen not ported yet).
     mm::GameData::sharedData()->resetAllData();
+    // The title screen's one-time preload (title screen not ported yet).
+    mm::GameTitle::initialLoad();
 
 #if !_AX_TESTS
     director->runWithScene(mm::Game::scene());

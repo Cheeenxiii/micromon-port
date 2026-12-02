@@ -47,6 +47,11 @@ public:
     void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[GameTitle ccTouchesEnded:withEvent:]
     static ax::Scene* scene();  // +[GameTitle scene]
 
+    // Port helper (not a separate method in the original): the one-time
+    // asset preload at the start of -[GameTitle init]. Called from AppDelegate
+    // until the title screen is ported; GameTitle::init will call it too.
+    static void initialLoad();
+
 protected:
     ax::SpriteBatchNode* _particlesBatch{nullptr};  // @"CCSpriteBatchNode" @+236
     bool _iPad{};  // c @+240

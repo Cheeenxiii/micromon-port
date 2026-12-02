@@ -4,10 +4,45 @@
 #include "core/ObjC.h"
 #include "game/All.h"
 
+#include "game/GameData.h"
+
 using namespace ax;
 
 namespace mm
 {
+// From -[GameTitle init] @ 0x00151380 (the initialLoadComplete block).
+void GameTitle::initialLoad()
+{
+    auto* gd = GameData::sharedData();
+    if (gd->initialLoadComplete())
+        return;
+    if (!gd->ultraLowQualityMode())
+    {
+        Texture2D::setDefaultAlphaPixelFormat(backend::PixelFormat::RGB5A1);  // cocos2d format 7
+        for (int i = 1; i != 0x1c; ++i)
+            if (auto* s = Sprite::create(nsformat("SpawnAnimation%d.png", i)))
+                gd->getSpawnAnimationTextures().pushBack(s->getTexture());
+        auto* cache = SpriteFrameCache::getInstance();
+        cache->addSpriteFramesWithFile("TeleportAnimation1.plist");
+        cache->addSpriteFramesWithFile("TeleportAnimation2.plist");
+        cache->addSpriteFramesWithFile("HitEffect.plist");
+        cache->addSpriteFramesWithFile("HealAnimation.plist");
+        // NSMutableArray addObject:nil would raise; missing frames are skipped.
+        for (int i = 1; i != 0x14; ++i)
+            if (auto* f = cache->getSpriteFrameByName(nsformat("TeleportAnimation%d.png", i)))
+                gd->getRecallAnimationFrames().pushBack(f);
+        for (int i = 1; i != 8; ++i)
+            if (auto* f = cache->getSpriteFrameByName(nsformat("HitEffect%d.png", i)))
+                gd->getHitAnimationFrames().pushBack(f);
+        for (int i = 1; i != 0x1f; ++i)
+            if (auto* f = cache->getSpriteFrameByName(nsformat("HealAnimation_%d.png", i)))
+                gd->getHealAnimationFrames().pushBack(f);
+        Texture2D::setDefaultAlphaPixelFormat(gd->lowQualityMode() ? backend::PixelFormat::RGB5A1
+                                                                   : backend::PixelFormat::RGBA8);
+    }
+    gd->setInitialLoadComplete(true);
+}
+
 // PORT: -[GameTitle request:finishedWithData:]  @ 0x001510e8
 void GameTitle::requestFinishedWithData(ax::Object* request0, const ax::ValueMap& data1)
 {
