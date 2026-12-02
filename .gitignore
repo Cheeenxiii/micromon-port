@@ -19,3 +19,13 @@ __pycache__/
 *.pyc
 .idea/
 .vscode/
+
+# Axmol / CMake / Gradle build output
+/build_*/
+*-build/
+/out*/
+CMakeCache.txt
+CMakeFiles/
+proj.android/app/build/
+proj.android/build/
+**/jniLibs/*/*.so

@@ -115,4 +115,5 @@ The repo starts with P0+P1 and `ipa2apk` together, because the tool is needed to
    - Input goes through an abstract action layer (`Move`, `Confirm`, `Cancel`, `Menu`…), fed by touch now and by gamepad and keyboard later. No game logic reads raw touches.
    - Asset access and save paths go through one interface, so they can be swapped per platform.
    - PC comes almost for free: Axmol builds for Linux and Windows natively, and a Linux desktop build will already exist as the dev loop.
+6. **No original art.** Every visual and audio element comes from the game's own assets, extracted from the user's IPA. We don't draw, generate or add art, fonts or sounds. Engine template assets are removed. App icons are generated at build time from the game's own icon (`iTunesArtwork`). Debug overlays (collision boxes) are plain lines, off by default.
 5. **Android NDK.** r27d (27.3.13750724). Axmol's default r23d is only on Google's CI and no longer downloadable, and r27+ also covers the 16 KB page-size requirement of Android 15+.

@@ -1,0 +1,6 @@
+package_name=org.micromonport.game
+engine_version=2.11.5
+project_type=cpp
+
+ndk=r27d
+min_sdk=24
