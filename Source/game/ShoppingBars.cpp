@@ -1,26 +1,80 @@
 #include "game/ShoppingBars.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[ShoppingBars init]  @ 0x001cd2ac
+// PORT: -[ShoppingBars init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool ShoppingBars::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+  if (!ax::Layer::init())
+    return false;
+  {
+    auto IVar2 = GameData::sharedData();
+    auto cVar1 = (IVar2)->ipad();
+    _usingIPad = cVar1;
+    _decidedChange = 0;
+    _decidedChangeDiamonds = 0;
+    _enteredOnce = 0;
+    this->loadBars();
+    this->loadMenu();
+    this->loadCloseButton();
+    this->loadDiamonds();
+    this->loadGold();
+    this->loadBottomLabel();
+    this->schedule([this](float dt) { (void)dt; updateDisplayedData(); }, 0.08f, "updateDisplayedData");
+  }
+  return true;
 }
 
-// PORT: -[ShoppingBars initForMLinker]  @ 0x001cd3d8
+// PORT: -[ShoppingBars initForMLinker]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool ShoppingBars::initForMLinker()
 {
-    TODO_PORT(); return {};
+  if (!ax::Layer::init())
+    return false;
+  {
+    auto IVar2 = GameData::sharedData();
+    auto cVar1 = (IVar2)->ipad();
+    _usingIPad = cVar1;
+    _decidedChange = 0;
+    _decidedChangeDiamonds = 0;
+    _enteredOnce = 0;
+    _mLinkerMode = 1;
+    this->loadBars();
+    this->loadMenu();
+    this->loadDiamonds();
+    this->loadGold();
+    this->schedule([this](float dt) { (void)dt; updateDisplayedData(); }, 0.08f, "updateDisplayedData");
+  }
+  return true;
 }
 
-// PORT: -[ShoppingBars initForManual]  @ 0x001cd4f0
+// PORT: -[ShoppingBars initForManual]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool ShoppingBars::initForManual()
 {
-    TODO_PORT(); return {};
+  if (!ax::Layer::init())
+    return false;
+  {
+    auto IVar2 = GameData::sharedData();
+    auto cVar1 = (IVar2)->ipad();
+    _usingIPad = cVar1;
+    _decidedChange = 0;
+    _decidedChangeDiamonds = 0;
+    _enteredOnce = 0;
+    _manualMode = 1;
+    this->loadBars();
+    this->loadMenu();
+    this->loadCloseButton();
+    this->loadBottomLabel();
+  }
+  return true;
 }
 
 // PORT: -[ShoppingBars onEnter]  @ 0x001cd5e4
@@ -42,10 +96,15 @@ void ShoppingBars::hideBotBar()
     TODO_PORT();
 }
 
-// PORT: -[ShoppingBars hideCloseButton]  @ 0x001cd90c
+// PORT: -[ShoppingBars hideCloseButton]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void ShoppingBars::hideCloseButton()
 {
-    TODO_PORT();
+  if (_closeButton == 0) {
+    return;
+  }
+  (_closeButton)->setVisible(0);
+  return;
 }
 
 // PORT: -[ShoppingBars loadMenu]  @ 0x001cd934
@@ -102,10 +161,17 @@ void ShoppingBars::setBottomText(const std::string& text0)
     TODO_PORT();
 }
 
-// PORT: -[ShoppingBars updateData]  @ 0x001ce834
+// PORT: -[ShoppingBars updateData]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void ShoppingBars::updateData()
 {
-    TODO_PORT();
+  auto IVar2 = _diamondsLabel;
+  auto IVar1 = mm::nsformat(std::string("%d"));
+  (IVar2)->setString(IVar1);
+  IVar2 = _goldLabel;
+  IVar1 = mm::nsformat(std::string("%d"));
+  (IVar2)->setString(IVar1);
+  return;
 }
 
 // PORT: -[ShoppingBars updateDisplayedData]  @ 0x001ce8d8

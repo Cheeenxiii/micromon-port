@@ -1,5 +1,9 @@
 #include "game/CircleBar.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -11,10 +15,11 @@ bool CircleBar::init()
     return ax::Node::init();
 }
 
-// PORT: -[CircleBar updateDisplay]  @ 0x000e2678
+// PORT: -[CircleBar updateDisplay]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void CircleBar::updateDisplay()
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[CircleBar maskedTextureWithSprite:maskSprite:]  @ 0x000e267c

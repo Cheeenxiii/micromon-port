@@ -1,5 +1,9 @@
 #include "game/AlbumHatch.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -10,10 +14,13 @@ bool AlbumHatch::initWithMonsterDataAndSentToPartyAndAlbum(const ax::ValueMap& d
     TODO_PORT(); return {};
 }
 
-// PORT: -[AlbumHatch allowQuit]  @ 0x00066ec8
+// PORT: -[AlbumHatch allowQuit]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void AlbumHatch::allowQuit()
 {
-    TODO_PORT();
+  this->unschedule("allowQuit");
+  _canQuit = 1;
+  return;
 }
 
 // PORT: -[AlbumHatch ccTouchesEnded:withEvent:]  @ 0x00066f00

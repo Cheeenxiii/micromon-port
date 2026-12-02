@@ -1,5 +1,9 @@
 #include "game/Seaman.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -47,10 +51,19 @@ void Seaman::killSmoke(ax::Object* smoke0)
     TODO_PORT();
 }
 
-// PORT: -[Seaman playSound]  @ 0x001b56a4
+// PORT: -[Seaman playSound]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Seaman::playSound()
 {
-    TODO_PORT();
+  auto IVar1 = (&mm::Audio::shared());
+  (IVar1)->playEffect(std::string("ShipSound.mp3"));
+  auto iVar2 = _timesSoundPlayed;
+  _timesSoundPlayed = iVar2 + 1;
+  if (iVar2 < 1) {
+    return;
+  }
+  this->unschedule("playSound");
+  return;
 }
 
 }  // namespace mm

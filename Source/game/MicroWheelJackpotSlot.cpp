@@ -1,5 +1,9 @@
 #include "game/MicroWheelJackpotSlot.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -10,11 +14,12 @@ bool MicroWheelJackpotSlot::initWithMonsterAndIndexWithLevelAndGrowth(const ax::
     TODO_PORT(); return {};
 }
 
-// PORT: -[MicroWheelJackpotSlot onEnter]  @ 0x001c3844
+// PORT: -[MicroWheelJackpotSlot onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MicroWheelJackpotSlot::onEnter()
 {
-    TODO_PORT();
-    ax::Layer::onEnter();
+  ax::Layer::onEnter();
+  return;
 }
 
 // PORT: -[MicroWheelJackpotSlot loadSlot]  @ 0x001c3870

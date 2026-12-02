@@ -1,5 +1,9 @@
 #include "game/ItemPage.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -52,16 +56,21 @@ ax::ValueVector ItemPage::itemButtonForItemWithTag(const ax::ValueVector& item0,
     TODO_PORT(); return {};
 }
 
-// PORT: -[ItemPage setMenuActive:]  @ 0x0012fcd0
+// PORT: -[ItemPage setMenuActive:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void ItemPage::setMenuActive(bool active0)
 {
-    TODO_PORT();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->setMenuToEnabledValue(_menu, active0);
+  return;
 }
 
-// PORT: -[ItemPage backpackScene]  @ 0x0012fd18
+// PORT: -[ItemPage backpackScene]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* ItemPage::backpackScene()
 {
-    TODO_PORT(); return nullptr;
+  auto IVar1 = this->getParent();
+  return IVar1;
 }
 
 // PORT: -[ItemPage getFirstItemName]  @ 0x0012fd28
@@ -76,16 +85,18 @@ std::string ItemPage::getCurrentItemName()
     TODO_PORT(); return {};
 }
 
-// PORT: -[ItemPage getRightArrow]  @ 0x0012fdbc
+// PORT: -[ItemPage getRightArrow]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* ItemPage::getRightArrow()
 {
-    TODO_PORT(); return nullptr;
+  return _rightArrow;
 }
 
-// PORT: -[ItemPage getLeftArrow]  @ 0x0012fdcc
+// PORT: -[ItemPage getLeftArrow]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* ItemPage::getLeftArrow()
 {
-    TODO_PORT(); return nullptr;
+  return _leftArrow;
 }
 
 }  // namespace mm

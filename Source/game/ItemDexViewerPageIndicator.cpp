@@ -1,13 +1,25 @@
 #include "game/ItemDexViewerPageIndicator.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[ItemDexViewerPageIndicator initWithNumberOfSlots:]  @ 0x00125644
+// PORT: -[ItemDexViewerPageIndicator initWithNumberOfSlots:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool ItemDexViewerPageIndicator::initWithNumberOfSlots(int slots0)
 {
-    TODO_PORT(); return {};
+  if (!ax::Node::init())
+    return false;
+  {
+    _numberOfSlots = slots0;
+    this->loadSlots();
+    this->setSlotWhiteAtIndex(0);
+  }
+  return true;
 }
 
 // PORT: -[ItemDexViewerPageIndicator loadSlots]  @ 0x001256ac

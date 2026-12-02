@@ -1,14 +1,27 @@
 #include "game/IntroToGame.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[IntroToGame init]  @ 0x001adac0
+// PORT: -[IntroToGame init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool IntroToGame::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+  if (!ax::Layer::init())
+    return false;
+  {
+    auto IVar1 = (&mm::Audio::shared());
+    (IVar1)->playEffect(std::string("Tunnel SFX.mp3"));
+    this->loadBackground();
+    this->loadParticles();
+    this->loadPlayer();
+  }
+  return true;
 }
 
 // PORT: -[IntroToGame loadBackground]  @ 0x001adb60
@@ -71,10 +84,15 @@ void IntroToGame::blackOut()
     TODO_PORT();
 }
 
-// PORT: -[IntroToGame showMessage]  @ 0x001aee50
+// PORT: -[IntroToGame showMessage]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void IntroToGame::showMessage()
 {
-    TODO_PORT();
+  auto IVar1 = (&mm::Audio::shared());
+  (IVar1)->stopBackgroundMusic();
+  this->unschedule("showMessage");
+  this->goToGame();
+  return;
 }
 
 // PORT: -[IntroToGame goToGame]  @ 0x001aeeb8

@@ -1,14 +1,24 @@
 #include "game/HatcheryBars.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[HatcheryBars init]  @ 0x0013f718
+// PORT: -[HatcheryBars init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool HatcheryBars::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+  if (!ax::Layer::init())
+    return false;
+  {
+    this->loadBars();
+    this->loadLabels();
+  }
+  return true;
 }
 
 // PORT: -[HatcheryBars loadBars]  @ 0x0013f770

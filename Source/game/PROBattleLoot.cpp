@@ -1,5 +1,9 @@
 #include "game/PROBattleLoot.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -11,17 +15,27 @@ bool PROBattleLoot::init()
     return ax::Node::init();
 }
 
-// PORT: -[PROBattleLoot onEnter]  @ 0x00124dfc
+// PORT: -[PROBattleLoot onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleLoot::onEnter()
 {
-    TODO_PORT();
-    ax::Node::onEnter();
+  ax::Node::onEnter();
+  this->loadBackground();
+  this->loadBox();
+  return;
 }
 
-// PORT: -[PROBattleLoot reportTimesUsedGreed:]  @ 0x00124e50
+// PORT: -[PROBattleLoot reportTimesUsedGreed:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleLoot::reportTimesUsedGreed(int greed0)
 {
-    TODO_PORT();
+  _timesUsedGreed = greed0;
+  auto iVar1 = greed0 * 3;
+  if (10 < iVar1) {
+    iVar1 = 10;
+  }
+  _extraLoot = iVar1;
+  return;
 }
 
 // PORT: -[PROBattleLoot loadBackground]  @ 0x00124e78

@@ -1,13 +1,32 @@
 #include "game/Selida.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[Selida initWithData:]  @ 0x00148798
+// PORT: -[Selida initWithData:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool Selida::initWithData(const ax::ValueMap& data0)
 {
-    TODO_PORT(); return {};
+  if (!ax::Layer::init())
+    return false;
+  {
+    this->loadBackground();
+    this->loadMicromonWithData(data0);
+    this->loadNameWithData(data0);
+    this->loadTypeWithData(data0);
+    this->loadLevelWithData(data0);
+    this->loadHPWithData(data0);
+    this->loadStaminaWithData(data0);
+    this->loadMovePoolWithData(data0);
+    this->loadStatsWithData(data0);
+    this->loadExperienceWithData(data0);
+  }
+  return true;
 }
 
 // PORT: -[Selida loadBackground]  @ 0x00148894
@@ -64,10 +83,11 @@ void Selida::loadStatsWithData(const ax::ValueMap& data0)
     TODO_PORT();
 }
 
-// PORT: -[Selida loadExperienceWithData:]  @ 0x00149260
+// PORT: -[Selida loadExperienceWithData:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Selida::loadExperienceWithData(const ax::ValueMap& data0)
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[Selida labelWithString:andFont:andSize:atPosition:]  @ 0x00149264

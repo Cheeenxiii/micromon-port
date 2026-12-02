@@ -1,5 +1,9 @@
 #include "game/Backpack.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -24,11 +28,13 @@ void Backpack::onEnter()
     ax::Layer::onEnter();
 }
 
-// PORT: -[Backpack onExit]  @ 0x0012c6bc
+// PORT: -[Backpack onExit]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Backpack::onExit()
 {
-    TODO_PORT();
-    ax::Layer::onExit();
+  ax::Layer::onExit();
+  this->unschedule("updateTrainerTimers");
+  return;
 }
 
 // PORT: -[Backpack loadBars]  @ 0x0012c708
@@ -133,10 +139,12 @@ void Backpack::itemSelected(ax::Object* selected0)
     TODO_PORT();
 }
 
-// PORT: -[Backpack refreshCategoryPages]  @ 0x0012e52c
+// PORT: -[Backpack refreshCategoryPages]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Backpack::refreshCategoryPages()
 {
-    TODO_PORT();
+  this->loadItemPagesForCategory(_lastCategoryName);
+  return;
 }
 
 // PORT: -[Backpack itemsForCategory:]  @ 0x0012e54c

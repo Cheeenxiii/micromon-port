@@ -1,14 +1,24 @@
 #include "game/InfiniteDessertLayer.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[InfiniteDessertLayer init]  @ 0x00129dc4
+// PORT: -[InfiniteDessertLayer init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool InfiniteDessertLayer::init()
 {
-    TODO_PORT();
-    return ax::Node::init();
+  if (!ax::Node::init())
+    return false;
+  {
+    this->loadBatchNode();
+    this->loadSprites();
+  }
+  return true;
 }
 
 // PORT: -[InfiniteDessertLayer loadBatchNode]  @ 0x00129e1c

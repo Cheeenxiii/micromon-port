@@ -1,13 +1,27 @@
 #include "game/RewardBox.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[RewardBox initWithRewardID:]  @ 0x000396f8
+// PORT: -[RewardBox initWithRewardID:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool RewardBox::initWithRewardID(int id0)
 {
-    TODO_PORT(); return {};
+  if (!ax::Node::init())
+    return false;
+  {
+    _rewardID = id0;
+    auto IVar2 = GameData::sharedData();
+    auto cVar1 = (IVar2)->ipad();
+    _usingIPad = cVar1;
+    this->load();
+  }
+  return true;
 }
 
 // PORT: -[RewardBox load]  @ 0x00039788
@@ -28,16 +42,20 @@ void RewardBox::buttonPressed()
     TODO_PORT();
 }
 
-// PORT: -[RewardBox enable]  @ 0x0003a22c
+// PORT: -[RewardBox enable]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void RewardBox::enable()
 {
-    TODO_PORT();
+  (_button)->setEnabled(1);
+  return;
 }
 
-// PORT: -[RewardBox disable]  @ 0x0003a24c
+// PORT: -[RewardBox disable]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void RewardBox::disable()
 {
-    TODO_PORT();
+  (_button)->setEnabled(0);
+  return;
 }
 
 }  // namespace mm

@@ -1,5 +1,9 @@
 #include "game/AlbumMenu.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -70,10 +74,11 @@ void AlbumMenu::queryXPosition()
     TODO_PORT();
 }
 
-// PORT: -[AlbumMenu buyButtonPressed:]  @ 0x0001dfc0
+// PORT: -[AlbumMenu buyButtonPressed:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void AlbumMenu::buyButtonPressed(ax::Object* pressed0)
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[AlbumMenu purchasedMicromonNamed:]  @ 0x0001dfc4
@@ -82,16 +87,22 @@ void AlbumMenu::purchasedMicromonNamed(ax::Object* named0)
     TODO_PORT();
 }
 
-// PORT: -[AlbumMenu enable]  @ 0x0001e0d0
+// PORT: -[AlbumMenu enable]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void AlbumMenu::enable()
 {
-    TODO_PORT();
+  _enabled = 1;
+  _mayTriggerButton = 0;
+  return;
 }
 
-// PORT: -[AlbumMenu disable]  @ 0x0001e0f4
+// PORT: -[AlbumMenu disable]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void AlbumMenu::disable()
 {
-    TODO_PORT();
+  _enabled = 0;
+  _mayTriggerButton = 0;
+  return;
 }
 
 }  // namespace mm

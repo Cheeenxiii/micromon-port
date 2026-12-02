@@ -1,5 +1,9 @@
 #include "game/MicroWheel.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -23,11 +27,13 @@ void MicroWheel::onEnter()
     ax::Layer::onEnter();
 }
 
-// PORT: -[MicroWheel onExit]  @ 0x001be1b4
+// PORT: -[MicroWheel onExit]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MicroWheel::onExit()
 {
-    TODO_PORT();
-    ax::Layer::onExit();
+  ax::Layer::onExit();
+  this->unschedule("updateTrainerTimers");
+  return;
 }
 
 // PORT: -[MicroWheel loadBackground]  @ 0x001be200
@@ -42,10 +48,11 @@ void MicroWheel::loadBackIcons()
     TODO_PORT();
 }
 
-// PORT: -[MicroWheel loadHeaderAndBottom]  @ 0x001be678
+// PORT: -[MicroWheel loadHeaderAndBottom]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MicroWheel::loadHeaderAndBottom()
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[MicroWheel loadPhone]  @ 0x001be67c
@@ -126,10 +133,13 @@ void MicroWheel::prepareForReSpin()
     TODO_PORT();
 }
 
-// PORT: -[MicroWheel reSpinReady]  @ 0x001bfa3c
+// PORT: -[MicroWheel reSpinReady]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MicroWheel::reSpinReady()
 {
-    TODO_PORT();
+  this->unschedule("reSpinReady");
+  this->startSpin();
+  return;
 }
 
 // PORT: -[MicroWheel chargeEgg]  @ 0x001bfa78
@@ -174,10 +184,12 @@ void MicroWheel::generateSpinRewards()
     TODO_PORT();
 }
 
-// PORT: -[MicroWheel chooseReward]  @ 0x001c08c4
+// PORT: -[MicroWheel chooseReward]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::ValueVector MicroWheel::chooseReward()
 {
-    TODO_PORT(); return {};
+  auto IVar1 = (_rewardTable)->getReward();
+  return IVar1;
 }
 
 // PORT: -[MicroWheel highestQualityRewardIndexFrom:]  @ 0x001c08e4
@@ -234,16 +246,18 @@ void MicroWheel::loadPromptWithTextAndYesSelectorAndNoSelector(const std::string
     TODO_PORT();
 }
 
-// PORT: -[MicroWheel levelForMonster:]  @ 0x001c0f84
+// PORT: -[MicroWheel levelForMonster:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 int MicroWheel::levelForMonster(const ax::ValueVector& monster0)
 {
-    TODO_PORT(); return {};
+  return _levelToUse;
 }
 
-// PORT: -[MicroWheel growthForMonster:]  @ 0x001c0f94
+// PORT: -[MicroWheel growthForMonster:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 int MicroWheel::growthForMonster(const ax::ValueVector& monster0)
 {
-    TODO_PORT(); return {};
+  return _growthRateToUse;
 }
 
 // PORT: -[MicroWheel exitScene]  @ 0x001c0fa4

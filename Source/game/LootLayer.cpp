@@ -1,5 +1,9 @@
 #include "game/LootLayer.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -10,11 +14,12 @@ bool LootLayer::initWithRewardWithHPValueAndStaminaValue(int reward0, int value1
     TODO_PORT(); return {};
 }
 
-// PORT: -[LootLayer onEnter]  @ 0x001d552c
+// PORT: -[LootLayer onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void LootLayer::onEnter()
 {
-    TODO_PORT();
-    ax::Layer::onEnter();
+  ax::Layer::onEnter();
+  return;
 }
 
 // PORT: -[LootLayer loadGoldBar]  @ 0x001d5558

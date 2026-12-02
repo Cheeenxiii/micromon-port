@@ -1,14 +1,31 @@
 #include "game/CurrencyView.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[CurrencyView init]  @ 0x00127c80
+// PORT: -[CurrencyView init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool CurrencyView::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+  if (!ax::Layer::init())
+    return false;
+  {
+    auto IVar1 = GameData::sharedData();
+    auto iVar2 = (IVar1)->diamonds();
+    _displayingDiamonds = iVar2;
+    _displayedTotalEggs = 0;
+    _pressAble = 1;
+    this->loadMenu();
+    this->updateCurrencyLabels();
+    this->schedule([this](float dt) { (void)dt; updateCurrencyLabels(); }, 0.09f, "updateCurrencyLabels");
+    this->loadEggsIndicator();
+  }
+  return true;
 }
 
 // PORT: -[CurrencyView onEnter]  @ 0x00127d64
@@ -84,10 +101,14 @@ void CurrencyView::wheelButtonPressed()
     TODO_PORT();
 }
 
-// PORT: -[CurrencyView onlineButtonPressed]  @ 0x00129618
+// PORT: -[CurrencyView onlineButtonPressed]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void CurrencyView::onlineButtonPressed()
 {
-    TODO_PORT();
+  auto IVar1 = ax::Director::getInstance();
+  auto IVar2 = OnlineArena::scene();
+  (IVar1)->pushScene(IVar2);
+  return;
 }
 
 }  // namespace mm

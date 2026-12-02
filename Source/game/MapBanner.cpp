@@ -1,5 +1,9 @@
 #include "game/MapBanner.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -16,16 +20,20 @@ void MapBanner::loadSprite()
     TODO_PORT();
 }
 
-// PORT: -[MapBanner getSprite]  @ 0x001ac378
+// PORT: -[MapBanner getSprite]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* MapBanner::getSprite()
 {
-    TODO_PORT(); return nullptr;
+  return _spriteNew;
 }
 
-// PORT: -[MapBanner killSprite]  @ 0x001ac388
+// PORT: -[MapBanner killSprite]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MapBanner::killSprite()
 {
-    TODO_PORT();
+  this->unschedule("killSprite");
+  (_spriteNew)->removeFromParentAndCleanup(1);
+  return;
 }
 
 }  // namespace mm

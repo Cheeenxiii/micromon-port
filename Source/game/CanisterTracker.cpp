@@ -1,14 +1,27 @@
 #include "game/CanisterTracker.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[CanisterTracker init]  @ 0x0003edd0
+// PORT: -[CanisterTracker init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool CanisterTracker::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+  if (!ax::Layer::init())
+    return false;
+  {
+    _canisterValue = 0;
+    this->loadCanisterBars();
+    this->loadCanisterLoading();
+    this->loadOverlay();
+    this->refresh();
+  }
+  return true;
 }
 
 // PORT: -[CanisterTracker loadBackground]  @ 0x0003ee5c
@@ -59,10 +72,15 @@ void CanisterTracker::refresh()
     TODO_PORT();
 }
 
-// PORT: -[CanisterTracker doEcho]  @ 0x0003f314
+// PORT: -[CanisterTracker doEcho]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void CanisterTracker::doEcho()
 {
-    TODO_PORT();
+  this->unschedule("doEcho");
+  this->echoFromSprite(_background);
+  this->echoFromSprite(_canisterBars);
+  this->echoFromSprite(_overlay);
+  return;
 }
 
 // PORT: -[CanisterTracker echoFromSprite:]  @ 0x0003f38c

@@ -1,5 +1,9 @@
 #include "game/EagleSpriteMap.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -10,16 +14,18 @@ bool EagleSpriteMap::initWithCanvasSize(const ax::Size& size0)
     TODO_PORT(); return {};
 }
 
-// PORT: -[EagleSpriteMap updateWithPlayerExtraPosition:]  @ 0x0013bbb0
+// PORT: -[EagleSpriteMap updateWithPlayerExtraPosition:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void EagleSpriteMap::updateWithPlayerExtraPosition(const ax::Vec2& position0)
 {
-    TODO_PORT();
+  return;
 }
 
-// PORT: -[EagleSpriteMap updateSpritesWithEvents:]  @ 0x0013bbb4
+// PORT: -[EagleSpriteMap updateSpritesWithEvents:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void EagleSpriteMap::updateSpritesWithEvents(const ax::ValueVector& events0)
 {
-    TODO_PORT();
+  return;
 }
 
 }  // namespace mm

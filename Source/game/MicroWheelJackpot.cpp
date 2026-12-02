@@ -1,5 +1,9 @@
 #include "game/MicroWheelJackpot.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -22,11 +26,12 @@ void MicroWheelJackpot::reloadWithMonstersWithEnterAnimation(const ax::ValueVect
     TODO_PORT();
 }
 
-// PORT: -[MicroWheelJackpot onEnter]  @ 0x001c2218
+// PORT: -[MicroWheelJackpot onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MicroWheelJackpot::onEnter()
 {
-    TODO_PORT();
-    ax::Layer::onEnter();
+  ax::Layer::onEnter();
+  return;
 }
 
 // PORT: -[MicroWheelJackpot loadHeader]  @ 0x001c2244
@@ -35,10 +40,12 @@ void MicroWheelJackpot::loadHeader()
     TODO_PORT();
 }
 
-// PORT: -[MicroWheelJackpot loadSlots]  @ 0x001c22f8
+// PORT: -[MicroWheelJackpot loadSlots]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MicroWheelJackpot::loadSlots()
 {
-    TODO_PORT();
+  this->loadSlotsWithEnterAnimation(0);
+  return;
 }
 
 // PORT: -[MicroWheelJackpot loadSlotsWithEnterAnimation:]  @ 0x001c2310

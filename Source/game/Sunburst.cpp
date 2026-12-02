@@ -1,14 +1,24 @@
 #include "game/Sunburst.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[Sunburst init]  @ 0x001c1cf0
+// PORT: -[Sunburst init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool Sunburst::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+  if (!ax::Layer::init())
+    return false;
+  {
+    _spriteScaling = 0.75f;
+    this->loadSprite();
+  }
+  return true;
 }
 
 // PORT: -[Sunburst initWithScaling:]  @ 0x001c1d48
@@ -23,10 +33,11 @@ void Sunburst::loadSprite()
     TODO_PORT();
 }
 
-// PORT: -[Sunburst getBase]  @ 0x001c1ffc
+// PORT: -[Sunburst getBase]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* Sunburst::getBase()
 {
-    TODO_PORT(); return nullptr;
+  return _base;
 }
 
 }  // namespace mm

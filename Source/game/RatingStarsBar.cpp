@@ -1,5 +1,9 @@
 #include "game/RatingStarsBar.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -22,10 +26,14 @@ bool RatingStarsBar::initWithStarsAndFlippedAndCompact(float stars0, bool flippe
     TODO_PORT(); return {};
 }
 
-// PORT: -[RatingStarsBar reloadWithStars:]  @ 0x001b7b10
+// PORT: -[RatingStarsBar reloadWithStars:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void RatingStarsBar::reloadWithStars(float stars0)
 {
-    TODO_PORT();
+  _stars = stars0;
+  this->removeAllChildrenWithCleanup(1);
+  this->loadStars();
+  return;
 }
 
 // PORT: -[RatingStarsBar loadStars]  @ 0x001b7b50

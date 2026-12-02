@@ -1,5 +1,9 @@
 #include "game/Foam.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -10,11 +14,12 @@ bool Foam::initWithName(const std::string& name0)
     TODO_PORT(); return {};
 }
 
-// PORT: -[Foam onEnter]  @ 0x000d9910
+// PORT: -[Foam onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Foam::onEnter()
 {
-    TODO_PORT();
-    ax::Node::onEnter();
+  this->appear();
+  return;
 }
 
 // PORT: -[Foam appear]  @ 0x000d9920

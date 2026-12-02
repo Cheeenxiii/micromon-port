@@ -1,5 +1,9 @@
 #include "game/Agora.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -24,11 +28,13 @@ void Agora::onEnter()
     ax::Layer::onEnter();
 }
 
-// PORT: -[Agora onExit]  @ 0x0013be28
+// PORT: -[Agora onExit]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Agora::onExit()
 {
-    TODO_PORT();
-    ax::Layer::onExit();
+  ax::Layer::onExit();
+  this->unschedule("updateTrainerTimers");
+  return;
 }
 
 // PORT: -[Agora loadBackground]  @ 0x0013be74
@@ -97,10 +103,12 @@ void Agora::backButtonPressed()
     TODO_PORT();
 }
 
-// PORT: -[Agora updateCurrency]  @ 0x0013cbf0
+// PORT: -[Agora updateCurrency]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Agora::updateCurrency()
 {
-    TODO_PORT();
+  (_bars)->updateData();
+  return;
 }
 
 // PORT: -[Agora showMessageDialogWithText:]  @ 0x0013cc10
@@ -127,28 +135,33 @@ ax::Object* Agora::getBackButton()
     TODO_PORT(); return nullptr;
 }
 
-// PORT: -[Agora getBuyButton]  @ 0x0013d16c
+// PORT: -[Agora getBuyButton]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* Agora::getBuyButton()
 {
-    TODO_PORT(); return nullptr;
+  return _buyButton;
 }
 
-// PORT: -[Agora getSellButton]  @ 0x0013d17c
+// PORT: -[Agora getSellButton]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* Agora::getSellButton()
 {
-    TODO_PORT(); return nullptr;
+  return _sellButton;
 }
 
-// PORT: -[Agora getCurrencyView]  @ 0x0013d18c
+// PORT: -[Agora getCurrencyView]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* Agora::getCurrencyView()
 {
-    TODO_PORT(); return nullptr;
+  return _currencyView;
 }
 
-// PORT: -[Agora barsCloseButtonPressed]  @ 0x0013d19c
+// PORT: -[Agora barsCloseButtonPressed]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Agora::barsCloseButtonPressed()
 {
-    TODO_PORT();
+  this->backButtonPressed();
+  return;
 }
 
 // PORT: -[Agora barsWantToBuyDiamonds]  @ 0x0013d1ac
@@ -163,10 +176,11 @@ void Agora::barsWantToBuyGold()
     TODO_PORT();
 }
 
-// PORT: -[Agora getBars]  @ 0x0013d25c
+// PORT: -[Agora getBars]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* Agora::getBars()
 {
-    TODO_PORT(); return nullptr;
+  return _bars;
 }
 
 // PORT: -[Agora loadPromptWithText:andYesSelector:andNoSelector:]  @ 0x0013d26c
@@ -187,10 +201,11 @@ void Agora::noBuyMoreGold()
     TODO_PORT();
 }
 
-// PORT: -[Agora ccTouchesEnded:withEvent:]  @ 0x0013d5c8
+// PORT: -[Agora ccTouchesEnded:withEvent:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Agora::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: +[Agora scene]  @ 0x0013bbb8

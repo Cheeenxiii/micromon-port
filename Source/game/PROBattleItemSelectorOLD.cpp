@@ -1,5 +1,9 @@
 #include "game/PROBattleItemSelectorOLD.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -53,10 +57,12 @@ void PROBattleItemSelectorOLD::confirmationMenuYes(ax::Object* yes0)
     TODO_PORT();
 }
 
-// PORT: -[PROBattleItemSelectorOLD confirmationMenuNo:]  @ 0x0011f560
+// PORT: -[PROBattleItemSelectorOLD confirmationMenuNo:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleItemSelectorOLD::confirmationMenuNo(ax::Object* no0)
 {
-    TODO_PORT();
+  this->closeConfirmationMenu();
+  return;
 }
 
 // PORT: -[PROBattleItemSelectorOLD closeConfirmationMenu]  @ 0x0011f570
@@ -95,16 +101,21 @@ void PROBattleItemSelectorOLD::backButtonPressed(ax::Object* pressed0)
     TODO_PORT();
 }
 
-// PORT: -[PROBattleItemSelectorOLD battleMenu]  @ 0x0011f824
+// PORT: -[PROBattleItemSelectorOLD battleMenu]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* PROBattleItemSelectorOLD::battleMenu()
 {
-    TODO_PORT(); return nullptr;
+  auto IVar1 = this->getParent();
+  return IVar1;
 }
 
-// PORT: -[PROBattleItemSelectorOLD battleScene]  @ 0x0011f834
+// PORT: -[PROBattleItemSelectorOLD battleScene]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* PROBattleItemSelectorOLD::battleScene()
 {
-    TODO_PORT(); return nullptr;
+  auto IVar1 = this->getParent();
+  IVar1 = (IVar1)->getParent();
+  return IVar1;
 }
 
 }  // namespace mm

@@ -1,5 +1,9 @@
 #include "game/RewardBoard.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -54,10 +58,11 @@ void RewardBoard::loadArrows()
     TODO_PORT();
 }
 
-// PORT: -[RewardBoard buttonPressed:]  @ 0x000219e4
+// PORT: -[RewardBoard buttonPressed:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void RewardBoard::buttonPressed(ax::Object* pressed0)
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[RewardBoard toRewardsPressed]  @ 0x000219e8

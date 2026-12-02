@@ -1,5 +1,9 @@
 #include "game/Album.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -24,11 +28,13 @@ void Album::onEnter()
     ax::Layer::onEnter();
 }
 
-// PORT: -[Album onExit]  @ 0x0003cec4
+// PORT: -[Album onExit]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Album::onExit()
 {
-    TODO_PORT();
-    ax::Layer::onExit();
+  ax::Layer::onExit();
+  this->unschedule("updateTrainerTimers");
+  return;
 }
 
 // PORT: -[Album loadBackground]  @ 0x0003cf10
@@ -67,10 +73,13 @@ void Album::loadComments()
     TODO_PORT();
 }
 
-// PORT: -[Album startUpdatingComments]  @ 0x0003d834
+// PORT: -[Album startUpdatingComments]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Album::startUpdatingComments()
 {
-    TODO_PORT();
+  this->unschedule("startUpdatingComments");
+  this->schedule([this](float dt) { (void)dt; updateComments(); }, 0.01f, "updateComments");
+  return;
 }
 
 // PORT: -[Album updateComments]  @ 0x0003d888
@@ -79,16 +88,24 @@ void Album::updateComments()
     TODO_PORT();
 }
 
-// PORT: -[Album disable]  @ 0x0003da98
+// PORT: -[Album disable]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Album::disable()
 {
-    TODO_PORT();
+  (_bars)->disable();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->setMenuToEnabledValue(_categoryMenu, '\0');
+  return;
 }
 
-// PORT: -[Album enable]  @ 0x0003dafc
+// PORT: -[Album enable]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Album::enable()
 {
-    TODO_PORT();
+  (_bars)->enable();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->setMenuToEnabledValue(_categoryMenu, '\x01');
+  return;
 }
 
 // PORT: -[Album categoryButtonPressed:]  @ 0x0003db60

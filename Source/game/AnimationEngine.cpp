@@ -1,5 +1,9 @@
 #include "game/AnimationEngine.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -22,10 +26,14 @@ void AnimationEngine::updateSounds()
     TODO_PORT();
 }
 
-// PORT: -[AnimationEngine finish]  @ 0x0015f600
+// PORT: -[AnimationEngine finish]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void AnimationEngine::finish()
 {
-    TODO_PORT();
+  this->unschedule("finish");
+  this->cleanCache();
+  this->removeFromParentAndCleanup(1);
+  return;
 }
 
 // PORT: -[AnimationEngine frameByFrameAnimationWithName:andFrames:andDelay:at:]  @ 0x0015f650

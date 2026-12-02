@@ -1,14 +1,29 @@
 #include "game/PROBattleChipsCurrencies.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[PROBattleChipsCurrencies init]  @ 0x001bd038
+// PORT: -[PROBattleChipsCurrencies init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool PROBattleChipsCurrencies::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+  if (!ax::Layer::init())
+    return false;
+  {
+    auto IVar2 = GameData::sharedData();
+    auto cVar1 = (IVar2)->ipad();
+    _usingIPad = cVar1;
+    this->loadBackground();
+    this->loadButton();
+    this->loadLabels();
+    this->updateLabels();
+  }
+  return true;
 }
 
 // PORT: -[PROBattleChipsCurrencies loadBackground]  @ 0x001bd0f0
@@ -41,16 +56,20 @@ void PROBattleChipsCurrencies::plusPressed()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleChipsCurrencies disable]  @ 0x001bda38
+// PORT: -[PROBattleChipsCurrencies disable]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleChipsCurrencies::disable()
 {
-    TODO_PORT();
+  (_plus)->setEnabled(0);
+  return;
 }
 
-// PORT: -[PROBattleChipsCurrencies enable]  @ 0x001bda58
+// PORT: -[PROBattleChipsCurrencies enable]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleChipsCurrencies::enable()
 {
-    TODO_PORT();
+  (_plus)->setEnabled(1);
+  return;
 }
 
 }  // namespace mm

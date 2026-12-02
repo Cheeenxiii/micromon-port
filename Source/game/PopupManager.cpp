@@ -1,5 +1,9 @@
 #include "game/PopupManager.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -23,10 +27,16 @@ void PopupManager::showNextPopup()
     TODO_PORT();
 }
 
-// PORT: -[PopupManager ccTouchesEnded:withEvent:]  @ 0x001b6d88
+// PORT: -[PopupManager ccTouchesEnded:withEvent:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PopupManager::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
 {
-    TODO_PORT();
+  auto IVar1 = this->active();
+  if ((IVar1 & 0xff) == 0) {
+    return;
+  }
+  this->showNextPopup();
+  return;
 }
 
 }  // namespace mm

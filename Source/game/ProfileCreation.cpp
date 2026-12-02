@@ -1,5 +1,9 @@
 #include "game/ProfileCreation.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -65,10 +69,18 @@ void ProfileCreation::makeIntro()
     TODO_PORT();
 }
 
-// PORT: -[ProfileCreation afterIntro]  @ 0x0019efe0
+// PORT: -[ProfileCreation afterIntro]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void ProfileCreation::afterIntro()
 {
-    TODO_PORT();
+  auto IVar1 = (&mm::Audio::shared());
+  (IVar1)->playEffect(std::string("UI Select Option.wav"));
+  this->unschedule("updateDots2");
+  mm::objc::removeAllObjects(_dots2);
+  (_introMessage)->removeFromParentAndCleanup(1);
+  (_introMenu)->removeFromParentAndCleanup(1);
+  this->doLogic();
+  return;
 }
 
 // PORT: -[ProfileCreation dismissDialog]  @ 0x0019f0a8
@@ -143,16 +155,29 @@ void ProfileCreation::confirmYes()
     TODO_PORT();
 }
 
-// PORT: -[ProfileCreation confirmNo]  @ 0x001a26dc
+// PORT: -[ProfileCreation confirmNo]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void ProfileCreation::confirmNo()
 {
-    TODO_PORT();
+  auto IVar1 = (&mm::Audio::shared());
+  (IVar1)->playEffect(std::string("UI Back.wav"));
+  _confirmed = 0;
+  (_confirmationDialog)->removeFromParentAndCleanup(1);
+  (_details)->removeFromParentAndCleanup(1);
+  (_confirmationMenu)->removeFromParentAndCleanup(1);
+  _step = 0;
+  this->doLogic();
+  return;
 }
 
-// PORT: -[ProfileCreation goToMap]  @ 0x001a279c
+// PORT: -[ProfileCreation goToMap]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void ProfileCreation::goToMap()
 {
-    TODO_PORT();
+  auto IVar1 = ax::Director::getInstance();
+  auto IVar2 = Game::scene();
+  (IVar1)->replaceScene(IVar2);
+  return;
 }
 
 // PORT: -[ProfileCreation doLogic]  @ 0x001a27f4

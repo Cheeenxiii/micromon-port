@@ -1,14 +1,25 @@
 #include "game/NameSelection.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[NameSelection init]  @ 0x00196f38
+// PORT: -[NameSelection init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool NameSelection::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+  if (!ax::Layer::init())
+    return false;
+  {
+    this->loadBackground();
+    this->loadTextField();
+    this->loadButton();
+  }
+  return true;
 }
 
 // PORT: -[NameSelection loadBackground]  @ 0x00196fa0

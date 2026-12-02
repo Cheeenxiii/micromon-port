@@ -1,5 +1,9 @@
 #include "game/ColoredCircleSprite.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -36,11 +40,13 @@ void ColoredCircleSprite::setColor(const ax::Color3B& color)
     ax::Node::setColor(color);
 }
 
-// PORT: -[ColoredCircleSprite setOpacity:]  @ 0x000b12f0
+// PORT: -[ColoredCircleSprite setOpacity:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void ColoredCircleSprite::setOpacity(uint8_t opacity)
 {
-    TODO_PORT();
-    ax::Node::setOpacity(opacity);
+  _opacity_ = opacity;
+  this->updateColor();
+  return;
 }
 
 // PORT: -[ColoredCircleSprite containsPoint:]  @ 0x000b1310

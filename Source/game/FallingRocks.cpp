@@ -1,5 +1,9 @@
 #include "game/FallingRocks.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -23,16 +27,22 @@ void FallingRocks::killRock(ax::Object* rock0)
     TODO_PORT();
 }
 
-// PORT: -[FallingRocks loadCache]  @ 0x001c6de8
+// PORT: -[FallingRocks loadCache]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void FallingRocks::loadCache()
 {
-    TODO_PORT();
+  auto IVar1 = ax::SpriteFrameCache::getInstance();
+  (IVar1)->addSpriteFramesWithFile(std::string("FallingRocks.plist"));
+  return;
 }
 
-// PORT: -[FallingRocks unloadCache]  @ 0x001c6e28
+// PORT: -[FallingRocks unloadCache]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void FallingRocks::unloadCache()
 {
-    TODO_PORT();
+  auto IVar1 = ax::SpriteFrameCache::getInstance();
+  (IVar1)->removeSpriteFramesFromFile(std::string("FallingRocks.plist"));
+  return;
 }
 
 }  // namespace mm

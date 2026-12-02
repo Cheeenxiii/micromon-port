@@ -1,5 +1,9 @@
 #include "game/StarterScene.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -34,10 +38,13 @@ void StarterScene::spawnMonster()
     TODO_PORT();
 }
 
-// PORT: -[StarterScene jumpSound]  @ 0x001dffb4
+// PORT: -[StarterScene jumpSound]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void StarterScene::jumpSound()
 {
-    TODO_PORT();
+  auto IVar1 = (&mm::Audio::shared());
+  (IVar1)->playEffect(std::string("JumpSound.wav"));
+  return;
 }
 
 // PORT: -[StarterScene spawnSunburst]  @ 0x001dfff4
@@ -64,10 +71,13 @@ void StarterScene::spawnMenu()
     TODO_PORT();
 }
 
-// PORT: -[StarterScene continuePressed]  @ 0x001e06f0
+// PORT: -[StarterScene continuePressed]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void StarterScene::continuePressed()
 {
-    TODO_PORT();
+  auto IVar1 = ax::Director::getInstance();
+  (IVar1)->popScene();
+  return;
 }
 
 // PORT: +[StarterScene sceneWithName:]  @ 0x001df588

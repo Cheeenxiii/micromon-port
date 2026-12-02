@@ -1,5 +1,9 @@
 #include "game/Guardian.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -59,10 +63,13 @@ void Guardian::analyzeDiamondsAndCorrectThem(bool them0)
     TODO_PORT();
 }
 
-// PORT: -[Guardian addCorrecti0n]  @ 0x0000d9e0
+// PORT: -[Guardian addCorrecti0n]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Guardian::addCorrecti0n()
 {
-    TODO_PORT();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->addCorrection();
+  return;
 }
 
 // PORT: +[Guardian sharedGuardian]  @ 0x0000da14

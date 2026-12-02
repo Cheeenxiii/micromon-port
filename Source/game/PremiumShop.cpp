@@ -1,5 +1,9 @@
 #include "game/PremiumShop.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -30,59 +34,79 @@ void PremiumShop::onEnter()
     ax::Layer::onEnter();
 }
 
-// PORT: -[PremiumShop onExit]  @ 0x001cfce4
+// PORT: -[PremiumShop onExit]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PremiumShop::onExit()
 {
-    TODO_PORT();
-    ax::Layer::onExit();
+  ax::Layer::onExit();
+  this->unschedule("updateTrainerTimers");
+  return;
 }
 
-// PORT: -[PremiumShop goToBuyDiamonds]  @ 0x001cfd30
+// PORT: -[PremiumShop goToBuyDiamonds]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PremiumShop::goToBuyDiamonds()
 {
-    TODO_PORT();
+  this->loadViewForButtonTagAtPage(0, 0);
+  return;
 }
 
-// PORT: -[PremiumShop goToBuyGold]  @ 0x001cfd44
+// PORT: -[PremiumShop goToBuyGold]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PremiumShop::goToBuyGold()
 {
-    TODO_PORT();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->setToBuyGold('\x01');
+  this->loadViewForButtonTagAtPage(0, 3);
+  return;
 }
 
-// PORT: -[PremiumShop goToBuySilverEggs]  @ 0x001cfd94
+// PORT: -[PremiumShop goToBuySilverEggs]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PremiumShop::goToBuySilverEggs()
 {
-    TODO_PORT();
+  this->loadViewForButtonTagAtPage(1, 1);
+  return;
 }
 
-// PORT: -[PremiumShop goToBuyGoldenEggs]  @ 0x001cfda8
+// PORT: -[PremiumShop goToBuyGoldenEggs]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PremiumShop::goToBuyGoldenEggs()
 {
-    TODO_PORT();
+  this->loadViewForButtonTagAtPage(1, 0);
+  return;
 }
 
-// PORT: -[PremiumShop goToBuyMasterChips]  @ 0x001cfdbc
+// PORT: -[PremiumShop goToBuyMasterChips]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PremiumShop::goToBuyMasterChips()
 {
-    TODO_PORT();
+  this->loadViewForButtonTagAtPage(2, 0);
+  return;
 }
 
-// PORT: -[PremiumShop goToBuyAvatars]  @ 0x001cfdd0
+// PORT: -[PremiumShop goToBuyAvatars]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PremiumShop::goToBuyAvatars()
 {
-    TODO_PORT();
+  this->loadViewForButtonTagAtPage(3, 0);
+  return;
 }
 
-// PORT: -[PremiumShop goToBuyPets]  @ 0x001cfde4
+// PORT: -[PremiumShop goToBuyPets]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PremiumShop::goToBuyPets()
 {
-    TODO_PORT();
+  this->loadViewForButtonTagAtPage(4, 0);
+  return;
 }
 
-// PORT: -[PremiumShop goToBuyVehicle]  @ 0x001cfdf8
+// PORT: -[PremiumShop goToBuyVehicle]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PremiumShop::goToBuyVehicle()
 {
-    TODO_PORT();
+  this->loadViewForButtonTagAtPage(6, 0);
+  return;
 }
 
 // PORT: -[PremiumShop loadBackground]  @ 0x001cfe0c
@@ -145,10 +169,11 @@ void PremiumShop::barsWantToBuyGold()
     TODO_PORT();
 }
 
-// PORT: -[PremiumShop getBars]  @ 0x001d1104
+// PORT: -[PremiumShop getBars]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* PremiumShop::getBars()
 {
-    TODO_PORT(); return nullptr;
+  return _bars;
 }
 
 // PORT: -[PremiumShop showDialogForCurrentShoppingTutorialStage]  @ 0x001d1114
@@ -187,10 +212,11 @@ void PremiumShop::closeMessageDialog()
     TODO_PORT();
 }
 
-// PORT: -[PremiumShop getPromoData]  @ 0x001d1fd8
+// PORT: -[PremiumShop getPromoData]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::ValueMap PremiumShop::getPromoData()
 {
-    TODO_PORT(); return {};
+  return _promoOfferData;
 }
 
 // PORT: +[PremiumShop scene]  @ 0x001cef9c

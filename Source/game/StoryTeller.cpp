@@ -1,5 +1,9 @@
 #include "game/StoryTeller.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -47,10 +51,11 @@ void StoryTeller::dismissDialog()
     TODO_PORT();
 }
 
-// PORT: -[StoryTeller doLogic]  @ 0x0019becc
+// PORT: -[StoryTeller doLogic]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void StoryTeller::doLogic()
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[StoryTeller finalSlide]  @ 0x0019bed0
@@ -65,10 +70,15 @@ void StoryTeller::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVec
     TODO_PORT();
 }
 
-// PORT: -[StoryTeller goToProfileCreation]  @ 0x0019c128
+// PORT: -[StoryTeller goToProfileCreation]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void StoryTeller::goToProfileCreation()
 {
-    TODO_PORT();
+  this->unschedule("goToProfileCreation");
+  auto IVar1 = ax::Director::getInstance();
+  auto IVar2 = ProfileCreation::scene();
+  (IVar1)->replaceScene(IVar2);
+  return;
 }
 
 // PORT: -[StoryTeller tiledAnimation]  @ 0x0019c19c

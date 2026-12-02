@@ -1,14 +1,27 @@
 #include "game/BackpackItemDescription.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[BackpackItemDescription init]  @ 0x0012fe28
+// PORT: -[BackpackItemDescription init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool BackpackItemDescription::init()
 {
-    TODO_PORT();
-    return ax::Node::init();
+  if (!ax::Node::init())
+    return false;
+  {
+    auto IVar2 = GameData::sharedData();
+    auto cVar1 = (IVar2)->ipad();
+    _usingIPad = cVar1;
+    this->loadBackground();
+    this->loadLabel();
+  }
+  return true;
 }
 
 // PORT: -[BackpackItemDescription loadBackground]  @ 0x0012feb8

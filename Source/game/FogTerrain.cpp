@@ -1,5 +1,9 @@
 #include "game/FogTerrain.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -11,11 +15,15 @@ bool FogTerrain::init()
     return ax::Layer::init();
 }
 
-// PORT: -[FogTerrain onEnter]  @ 0x001a2d54
+// PORT: -[FogTerrain onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void FogTerrain::onEnter()
 {
-    TODO_PORT();
-    ax::Layer::onEnter();
+  ax::Layer::onEnter();
+  this->spawnInitialFogs();
+  this->updateFogsZ();
+  this->schedule([this](float dt) { (void)dt; updateWind(); }, 0.05f, "updateWind");
+  return;
 }
 
 // PORT: -[FogTerrain spawnInitialFogs]  @ 0x001a2dd0

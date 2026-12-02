@@ -1,5 +1,9 @@
 #include "game/GameOver.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -29,10 +33,13 @@ void GameOver::playMusic()
     TODO_PORT();
 }
 
-// PORT: -[GameOver allowTap]  @ 0x001b41c8
+// PORT: -[GameOver allowTap]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void GameOver::allowTap()
 {
-    TODO_PORT();
+  this->unschedule("allowTap");
+  _tapAllowed = 1;
+  return;
 }
 
 // PORT: -[GameOver ccTouchesEnded:withEvent:]  @ 0x001b4200

@@ -1,5 +1,9 @@
 #include "game/SpawnAnimation.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -29,10 +33,11 @@ void SpawnAnimation::loadBody()
     TODO_PORT();
 }
 
-// PORT: -[SpawnAnimation getBody]  @ 0x001b5b68
+// PORT: -[SpawnAnimation getBody]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* SpawnAnimation::getBody()
 {
-    TODO_PORT(); return nullptr;
+  return _body;
 }
 
 // PORT: -[SpawnAnimation start]  @ 0x001b5b78
@@ -47,10 +52,11 @@ void SpawnAnimation::step()
     TODO_PORT();
 }
 
-// PORT: -[SpawnAnimation isFinished]  @ 0x001b5cc0
+// PORT: -[SpawnAnimation isFinished]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool SpawnAnimation::isFinished()
 {
-    TODO_PORT(); return {};
+  return _finished;
 }
 
 }  // namespace mm

@@ -1,5 +1,9 @@
 #include "game/DataScreen.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -11,17 +15,23 @@ bool DataScreen::init()
     return ax::Layer::init();
 }
 
-// PORT: -[DataScreen shouldCallSupport]  @ 0x0019911c
+// PORT: -[DataScreen shouldCallSupport]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void DataScreen::shouldCallSupport()
 {
-    TODO_PORT();
+  this->unschedule("shouldCallSupport");
+  _callSupport = 1;
+  return;
 }
 
-// PORT: -[DataScreen onEnter]  @ 0x00199154
+// PORT: -[DataScreen onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void DataScreen::onEnter()
 {
-    TODO_PORT();
-    ax::Layer::onEnter();
+  ax::Layer::onEnter();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->setGameState(1);
+  return;
 }
 
 // PORT: -[DataScreen loadBG]  @ 0x001991b0

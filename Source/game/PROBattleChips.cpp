@@ -1,5 +1,9 @@
 #include "game/PROBattleChips.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -107,10 +111,12 @@ void PROBattleChips::dismissNotEnoughDiamondsDialog()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleChips battleScene]  @ 0x001ba6a4
+// PORT: -[PROBattleChips battleScene]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* PROBattleChips::battleScene()
 {
-    TODO_PORT(); return nullptr;
+  auto IVar1 = this->getParent();
+  return IVar1;
 }
 
 // PORT: -[PROBattleChips showErrorSprite]  @ 0x001ba6b4
@@ -131,10 +137,17 @@ void PROBattleChips::randomizeChanceLabels()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleChips ccTouchesEnded:withEvent:]  @ 0x001bae48
+// PORT: -[PROBattleChips ccTouchesEnded:withEvent:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleChips::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
 {
-    TODO_PORT();
+  if (_errorSprite == 0) {
+    return;
+  }
+  this->killErrorSprite();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->setMenuToEnabledValue(_slotsMenu, '\x01');
+  return;
 }
 
 }  // namespace mm

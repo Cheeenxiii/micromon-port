@@ -1,5 +1,9 @@
 #include "game/PROBattleMonster.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -46,16 +50,22 @@ void PROBattleMonster::playAnimationWithName(const std::string& name0)
     TODO_PORT();
 }
 
-// PORT: -[PROBattleMonster playIdleAnimation]  @ 0x000eb828
+// PORT: -[PROBattleMonster playIdleAnimation]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleMonster::playIdleAnimation()
 {
-    TODO_PORT();
+  this->unschedule("playIdleAnimation");
+  this->playAnimationWithName(std::string("Idle"));
+  return;
 }
 
-// PORT: -[PROBattleMonster playAttackAnimation]  @ 0x000eb86c
+// PORT: -[PROBattleMonster playAttackAnimation]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleMonster::playAttackAnimation()
 {
-    TODO_PORT();
+  this->unschedule("playAttackAnimation");
+  this->playAnimationWithName(std::string("Attack"));
+  return;
 }
 
 // PORT: -[PROBattleMonster playDeathAnimation]  @ 0x000eb8b0
@@ -70,10 +80,12 @@ void PROBattleMonster::spawnShadow()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleMonster stopSpawningShadows]  @ 0x000ebb7c
+// PORT: -[PROBattleMonster stopSpawningShadows]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleMonster::stopSpawningShadows()
 {
-    TODO_PORT();
+  this->unschedule("spawnShadow");
+  return;
 }
 
 // PORT: -[PROBattleMonster playReviveAnimation]  @ 0x000ebb98
@@ -94,10 +106,12 @@ std::string PROBattleMonster::animationFramesForName(const std::string& name0)
     TODO_PORT(); return {};
 }
 
-// PORT: -[PROBattleMonster prepareForReplacement]  @ 0x000ebfe8
+// PORT: -[PROBattleMonster prepareForReplacement]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleMonster::prepareForReplacement()
 {
-    TODO_PORT();
+  this->unloadCache();
+  return;
 }
 
 // PORT: -[PROBattleMonster battlePosition]  @ 0x000ebff8
@@ -106,10 +120,12 @@ ax::Vec2 PROBattleMonster::battlePosition()
     TODO_PORT(); return {};
 }
 
-// PORT: -[PROBattleMonster spawnAnimationWithDelay:]  @ 0x000ec1d8
+// PORT: -[PROBattleMonster spawnAnimationWithDelay:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleMonster::spawnAnimationWithDelay(float delay0)
 {
-    TODO_PORT();
+  this->spawnAnimationWithDelayAndWholeDelay(delay0, 0.0f);
+  return;
 }
 
 // PORT: -[PROBattleMonster spawnAnimationWithDelay:andWholeDelay:]  @ 0x000ec1f0
@@ -136,10 +152,12 @@ void PROBattleMonster::doSlamHitAnimation()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleMonster recallAnimationWithDelay:]  @ 0x000eca70
+// PORT: -[PROBattleMonster recallAnimationWithDelay:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleMonster::recallAnimationWithDelay(float delay0)
 {
-    TODO_PORT();
+  this->schedule([this](float dt) { (void)dt; doRecallAnimation(); }, delay0, "doRecallAnimation");
+  return;
 }
 
 // PORT: -[PROBattleMonster doRecallAnimation]  @ 0x000eca90
@@ -172,10 +190,11 @@ void PROBattleMonster::doBlueRecallAnimation()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleMonster getInstanceData]  @ 0x000edccc
+// PORT: -[PROBattleMonster getInstanceData]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::ValueMap PROBattleMonster::getInstanceData()
 {
-    TODO_PORT(); return {};
+  return _instance_Data;
 }
 
 // PORT: -[PROBattleMonster overwriteInstanceData:]  @ 0x000edcdc
@@ -184,10 +203,11 @@ void PROBattleMonster::overwriteInstanceData(const ax::ValueMap& data0)
     TODO_PORT();
 }
 
-// PORT: -[PROBattleMonster getCoreData]  @ 0x000edcfc
+// PORT: -[PROBattleMonster getCoreData]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::ValueMap PROBattleMonster::getCoreData()
 {
-    TODO_PORT(); return {};
+  return _core_Data;
 }
 
 // PORT: -[PROBattleMonster getActiveSkills]  @ 0x000edd0c
@@ -232,10 +252,12 @@ void PROBattleMonster::removeStatusEffectNamed(const std::string& named0)
     TODO_PORT();
 }
 
-// PORT: -[PROBattleMonster receiveStatusEffect:withDuration:]  @ 0x000ee2a4
+// PORT: -[PROBattleMonster receiveStatusEffect:withDuration:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleMonster::receiveStatusEffectWithDuration(const std::string& effect0, int duration1)
 {
-    TODO_PORT();
+  this->receiveStatusEffectWithDurationAndIgnoreIfMultiplayer(effect0, duration1, 1);
+  return;
 }
 
 // PORT: -[PROBattleMonster receiveStatusEffect:withDuration:andIgnoreIfMultiplayer:]  @ 0x000ee2c8
@@ -334,10 +356,12 @@ bool PROBattleMonster::isBack()
     TODO_PORT(); return {};
 }
 
-// PORT: -[PROBattleMonster isFront]  @ 0x000f04b8
+// PORT: -[PROBattleMonster isFront]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool PROBattleMonster::isFront()
 {
-    TODO_PORT(); return {};
+  auto IVar1 = this->isBack();
+  return IVar1 ^ 1;
 }
 
 // PORT: -[PROBattleMonster reposition]  @ 0x000f04d4
@@ -346,10 +370,12 @@ void PROBattleMonster::reposition()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleMonster getDirection]  @ 0x000f0524
+// PORT: -[PROBattleMonster getDirection]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 std::string PROBattleMonster::getDirection()
 {
-    TODO_PORT(); return {};
+  auto IVar1 = std::string(_direction);
+  return IVar1;
 }
 
 }  // namespace mm

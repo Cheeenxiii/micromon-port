@@ -1,5 +1,9 @@
 #include "game/EagleView.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -16,10 +20,11 @@ void EagleView::drawForIPad()
     TODO_PORT();
 }
 
-// PORT: -[EagleView getEvents]  @ 0x00127228
+// PORT: -[EagleView getEvents]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::ValueVector EagleView::getEvents()
 {
-    TODO_PORT(); return {};
+  return _events;
 }
 
 // PORT: -[EagleView fixRect:]  @ 0x00127238
@@ -28,10 +33,12 @@ ax::Rect EagleView::fixRect(const ax::Rect& rect0)
     TODO_PORT(); return {};
 }
 
-// PORT: -[EagleView disable]  @ 0x001272b0
+// PORT: -[EagleView disable]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void EagleView::disable()
 {
-    TODO_PORT();
+  _enabled = 0;
+  return;
 }
 
 // PORT: -[EagleView updateWithPlayerPosition:]  @ 0x001272c4
@@ -46,10 +53,12 @@ void EagleView::updateQuestSignals()
     TODO_PORT();
 }
 
-// PORT: -[EagleView checkForMapStatus]  @ 0x00127698
+// PORT: -[EagleView checkForMapStatus]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void EagleView::checkForMapStatus()
 {
-    TODO_PORT();
+  _hasMap = 1;
+  return;
 }
 
 }  // namespace mm

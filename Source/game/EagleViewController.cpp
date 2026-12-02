@@ -1,5 +1,9 @@
 #include "game/EagleViewController.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -59,16 +63,20 @@ void EagleViewController::removeButtonPressed()
     TODO_PORT();
 }
 
-// PORT: -[EagleViewController buttonFinishedExpanding]  @ 0x0012bd08
+// PORT: -[EagleViewController buttonFinishedExpanding]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void EagleViewController::buttonFinishedExpanding()
 {
-    TODO_PORT();
+  (_button)->setVisible(0);
+  return;
 }
 
-// PORT: -[EagleViewController recoverExpandedButton]  @ 0x0012bd28
+// PORT: -[EagleViewController recoverExpandedButton]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void EagleViewController::recoverExpandedButton()
 {
-    TODO_PORT();
+  (_button)->setVisible(1);
+  return;
 }
 
 // PORT: -[EagleViewController allowOpen]  @ 0x0012bd48
@@ -89,10 +97,13 @@ void EagleViewController::displayMap()
     TODO_PORT();
 }
 
-// PORT: -[EagleViewController hideMap]  @ 0x0012c114
+// PORT: -[EagleViewController hideMap]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void EagleViewController::hideMap()
 {
-    TODO_PORT();
+  (_map)->setVisible(0);
+  (_noDataSprite)->setVisible(0);
+  return;
 }
 
 // PORT: -[EagleViewController hideBorder]  @ 0x0012c158

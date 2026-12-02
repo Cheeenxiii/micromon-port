@@ -1,13 +1,25 @@
 #include "game/GameCharacter.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[GameCharacter initWithFile:andDirection:]  @ 0x000b97e8
+// PORT: -[GameCharacter initWithFile:andDirection:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool GameCharacter::initWithFileAndDirection(const std::string& file0, const std::string& direction1)
 {
-    TODO_PORT(); return {};
+  if (!ax::Node::init())
+    return false;
+  {
+    _file = file0;
+    _direction = direction1;
+    this->loadSprite();
+  }
+  return true;
 }
 
 // PORT: -[GameCharacter changeDirection:]  @ 0x000b984c

@@ -1,5 +1,9 @@
 #include "game/ColoredSquareSprite.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -36,11 +40,13 @@ void ColoredSquareSprite::setColor(const ax::Color3B& color)
     ax::Node::setColor(color);
 }
 
-// PORT: -[ColoredSquareSprite setOpacity:]  @ 0x000b1878
+// PORT: -[ColoredSquareSprite setOpacity:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void ColoredSquareSprite::setOpacity(uint8_t opacity)
 {
-    TODO_PORT();
-    ax::Node::setOpacity(opacity);
+  _opacity_ = opacity;
+  this->updateColor();
+  return;
 }
 
 // PORT: -[ColoredSquareSprite containsPoint:]  @ 0x000b1898

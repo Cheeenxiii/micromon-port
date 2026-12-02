@@ -1,14 +1,24 @@
 #include "game/PROBattleBuyLegendaryMissingDialog.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[PROBattleBuyLegendaryMissingDialog init]  @ 0x001bbce0
+// PORT: -[PROBattleBuyLegendaryMissingDialog init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool PROBattleBuyLegendaryMissingDialog::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+  if (!ax::Layer::init())
+    return false;
+  {
+    this->loadDialog();
+    this->loadMenu();
+  }
+  return true;
 }
 
 // PORT: -[PROBattleBuyLegendaryMissingDialog loadDialog]  @ 0x001bbd38
@@ -23,10 +33,13 @@ void PROBattleBuyLegendaryMissingDialog::loadMenu()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleBuyLegendaryMissingDialog yesPressed]  @ 0x001bc004
+// PORT: -[PROBattleBuyLegendaryMissingDialog yesPressed]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleBuyLegendaryMissingDialog::yesPressed()
 {
-    TODO_PORT();
+  auto IVar1 = (&mm::Audio::shared());
+  (IVar1)->playEffect(std::string("UI Select Option.wav"));
+  return;
 }
 
 // PORT: -[PROBattleBuyLegendaryMissingDialog noPressed]  @ 0x001bc044

@@ -1,5 +1,9 @@
 #include "game/MicroWheelRewarder.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -10,11 +14,12 @@ bool MicroWheelRewarder::initWithRewardAndData(const ax::ValueVector& reward0, c
     TODO_PORT(); return {};
 }
 
-// PORT: -[MicroWheelRewarder onEnter]  @ 0x001c5820
+// PORT: -[MicroWheelRewarder onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MicroWheelRewarder::onEnter()
 {
-    TODO_PORT();
-    ax::Layer::onEnter();
+  ax::Layer::onEnter();
+  return;
 }
 
 // PORT: -[MicroWheelRewarder loadPlatform]  @ 0x001c584c
@@ -29,10 +34,13 @@ void MicroWheelRewarder::loadEgg()
     TODO_PORT();
 }
 
-// PORT: -[MicroWheelRewarder sound]  @ 0x001c5bd0
+// PORT: -[MicroWheelRewarder sound]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MicroWheelRewarder::sound()
 {
-    TODO_PORT();
+  auto IVar1 = (&mm::Audio::shared());
+  (IVar1)->playEffect(std::string("CaptureJiggle.wav"));
+  return;
 }
 
 // PORT: -[MicroWheelRewarder show]  @ 0x001c5c10
@@ -59,10 +67,11 @@ void MicroWheelRewarder::loadMonster()
     TODO_PORT();
 }
 
-// PORT: -[MicroWheelRewarder getRewardName]  @ 0x001c6244
+// PORT: -[MicroWheelRewarder getRewardName]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 std::string MicroWheelRewarder::getRewardName()
 {
-    TODO_PORT(); return {};
+  return _reward;
 }
 
 }  // namespace mm

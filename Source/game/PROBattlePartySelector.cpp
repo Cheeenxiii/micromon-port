@@ -1,5 +1,9 @@
 #include "game/PROBattlePartySelector.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -83,16 +87,21 @@ void PROBattlePartySelector::showMessageWithText(const std::string& text0)
     TODO_PORT();
 }
 
-// PORT: -[PROBattlePartySelector battleMenu]  @ 0x0011ce48
+// PORT: -[PROBattlePartySelector battleMenu]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* PROBattlePartySelector::battleMenu()
 {
-    TODO_PORT(); return nullptr;
+  auto IVar1 = this->getParent();
+  return IVar1;
 }
 
-// PORT: -[PROBattlePartySelector battleScene]  @ 0x0011ce58
+// PORT: -[PROBattlePartySelector battleScene]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* PROBattlePartySelector::battleScene()
 {
-    TODO_PORT(); return nullptr;
+  auto IVar1 = this->getParent();
+  IVar1 = (IVar1)->getParent();
+  return IVar1;
 }
 
 // PORT: -[PROBattlePartySelector setItemName:]  @ 0x0011ce78
@@ -125,10 +134,11 @@ void PROBattlePartySelector::closeConfirmationBox()
     TODO_PORT();
 }
 
-// PORT: -[PROBattlePartySelector getMenu]  @ 0x0011dcdc
+// PORT: -[PROBattlePartySelector getMenu]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* PROBattlePartySelector::getMenu()
 {
-    TODO_PORT(); return nullptr;
+  return _menu;
 }
 
 // PORT: -[PROBattlePartySelector ccTouchesEnded:withEvent:]  @ 0x0011dcec

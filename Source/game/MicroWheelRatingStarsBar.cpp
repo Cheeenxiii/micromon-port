@@ -1,5 +1,9 @@
 #include "game/MicroWheelRatingStarsBar.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -10,10 +14,14 @@ bool MicroWheelRatingStarsBar::initWithStars(float stars0)
     TODO_PORT(); return {};
 }
 
-// PORT: -[MicroWheelRatingStarsBar reloadWithStars:]  @ 0x001c4264
+// PORT: -[MicroWheelRatingStarsBar reloadWithStars:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MicroWheelRatingStarsBar::reloadWithStars(float stars0)
 {
-    TODO_PORT();
+  _stars = stars0;
+  this->removeAllChildrenWithCleanup(1);
+  this->loadStars();
+  return;
 }
 
 // PORT: -[MicroWheelRatingStarsBar loadStars]  @ 0x001c42a4

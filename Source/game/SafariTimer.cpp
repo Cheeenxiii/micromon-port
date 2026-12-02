@@ -1,5 +1,9 @@
 #include "game/SafariTimer.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -29,10 +33,12 @@ void SafariTimer::pause()
     TODO_PORT();
 }
 
-// PORT: -[SafariTimer resume]  @ 0x001b19dc
+// PORT: -[SafariTimer resume]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void SafariTimer::resume()
 {
-    TODO_PORT();
+  _working = 1;
+  return;
 }
 
 }  // namespace mm

@@ -1,5 +1,9 @@
 #include "game/HatcheryList.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -244,10 +248,12 @@ int HatcheryList::numberOfScrollerSteps()
     TODO_PORT(); return {};
 }
 
-// PORT: -[HatcheryList hatcheryScene]  @ 0x001479d4
+// PORT: -[HatcheryList hatcheryScene]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* HatcheryList::hatcheryScene()
 {
-    TODO_PORT(); return nullptr;
+  auto IVar1 = this->getParent();
+  return IVar1;
 }
 
 // PORT: -[HatcheryList denStoredMicromon]  @ 0x001479e4

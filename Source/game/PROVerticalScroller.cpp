@@ -1,5 +1,9 @@
 #include "game/PROVerticalScroller.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -47,10 +51,11 @@ void PROVerticalScroller::buttonPressed(ax::Object* pressed0)
     TODO_PORT();
 }
 
-// PORT: -[PROVerticalScroller resizeCursor]  @ 0x00148504
+// PORT: -[PROVerticalScroller resizeCursor]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROVerticalScroller::resizeCursor()
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[PROVerticalScroller positionCursor]  @ 0x00148508
@@ -65,16 +70,22 @@ void PROVerticalScroller::cleanGraphics()
     TODO_PORT();
 }
 
-// PORT: -[PROVerticalScroller activate]  @ 0x00148690
+// PORT: -[PROVerticalScroller activate]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROVerticalScroller::activate()
 {
-    TODO_PORT();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->setMenuToEnabledValue(_menu, '\x01');
+  return;
 }
 
-// PORT: -[PROVerticalScroller deactivate]  @ 0x001486d8
+// PORT: -[PROVerticalScroller deactivate]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROVerticalScroller::deactivate()
 {
-    TODO_PORT();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->setMenuToEnabledValue(_menu, '\0');
+  return;
 }
 
 }  // namespace mm

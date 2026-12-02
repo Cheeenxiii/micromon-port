@@ -1,14 +1,23 @@
 #include "game/WalkSmokeEmitter.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[WalkSmokeEmitter init]  @ 0x000e3320
+// PORT: -[WalkSmokeEmitter init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool WalkSmokeEmitter::init()
 {
-    TODO_PORT();
-    return ax::Node::init();
+  if (!ax::Node::init())
+    return false;
+  {
+    this->loadCache();
+  }
+  return true;
 }
 
 // PORT: -[WalkSmokeEmitter loadCache]  @ 0x000e3364

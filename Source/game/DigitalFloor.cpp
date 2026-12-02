@@ -1,14 +1,26 @@
 #include "game/DigitalFloor.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[DigitalFloor init]  @ 0x001b05d8
+// PORT: -[DigitalFloor init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool DigitalFloor::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+  if (!ax::Layer::init())
+    return false;
+  {
+    auto IVar2 = GameData::sharedData();
+    auto cVar1 = (IVar2)->ipad();
+    _usingIPad = cVar1;
+    this->loadBackground();
+  }
+  return true;
 }
 
 // PORT: -[DigitalFloor flipStatic]  @ 0x001b0658
@@ -53,16 +65,22 @@ void DigitalFloor::refreshActionsForTriangle(ax::Object* triangle0)
     TODO_PORT();
 }
 
-// PORT: -[DigitalFloor loadCache]  @ 0x001b0d90
+// PORT: -[DigitalFloor loadCache]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void DigitalFloor::loadCache()
 {
-    TODO_PORT();
+  auto IVar1 = ax::SpriteFrameCache::getInstance();
+  (IVar1)->addSpriteFramesWithFile(std::string("DigitalTriangles.plist"));
+  return;
 }
 
-// PORT: -[DigitalFloor unloadCache]  @ 0x001b0dd0
+// PORT: -[DigitalFloor unloadCache]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void DigitalFloor::unloadCache()
 {
-    TODO_PORT();
+  auto IVar1 = ax::SpriteFrameCache::getInstance();
+  (IVar1)->removeSpriteFramesFromFile(std::string("DigitalTriangles.plist"));
+  return;
 }
 
 }  // namespace mm

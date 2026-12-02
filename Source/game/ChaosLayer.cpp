@@ -1,5 +1,9 @@
 #include "game/ChaosLayer.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -41,10 +45,12 @@ void ChaosLayer::fadingSpriteOut()
     TODO_PORT();
 }
 
-// PORT: -[ChaosLayer finish]  @ 0x001c7728
+// PORT: -[ChaosLayer finish]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void ChaosLayer::finish()
 {
-    TODO_PORT();
+  this->removeFromParentAndCleanup(1);
+  return;
 }
 
 }  // namespace mm

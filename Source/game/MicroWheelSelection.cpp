@@ -1,5 +1,9 @@
 #include "game/MicroWheelSelection.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -11,11 +15,14 @@ bool MicroWheelSelection::init()
     return ax::Layer::init();
 }
 
-// PORT: -[MicroWheelSelection onEnter]  @ 0x001c794c
+// PORT: -[MicroWheelSelection onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MicroWheelSelection::onEnter()
 {
-    TODO_PORT();
-    ax::Layer::onEnter();
+  ax::Layer::onEnter();
+  (_bars)->updateData();
+  this->loadSlots();
+  return;
 }
 
 // PORT: -[MicroWheelSelection loadBackground]  @ 0x001c79ac

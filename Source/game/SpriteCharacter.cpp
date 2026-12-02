@@ -1,5 +1,9 @@
 #include "game/SpriteCharacter.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -120,10 +124,12 @@ Action* SpriteCharacter::getActionsForAnimation(const std::string& animation0)
     return a;
 }
 
-// PORT: -[SpriteCharacter getAnimationName]  @ 0x000dd664
+// PORT: -[SpriteCharacter getAnimationName]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 std::string SpriteCharacter::getAnimationName()
 {
-    TODO_PORT(); return {};
+  auto IVar1 = std::string(_animation);
+  return IVar1;
 }
 
 }  // namespace mm

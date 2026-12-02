@@ -1,5 +1,9 @@
 #include "game/PROBattleCaptureAttempt.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -64,10 +68,13 @@ void PROBattleCaptureAttempt::segmentMade()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleCaptureAttempt sound]  @ 0x00173d84
+// PORT: -[PROBattleCaptureAttempt sound]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleCaptureAttempt::sound()
 {
-    TODO_PORT();
+  auto IVar1 = (&mm::Audio::shared());
+  (IVar1)->playEffect(std::string("CaptureJiggle.wav"));
+  return;
 }
 
 }  // namespace mm

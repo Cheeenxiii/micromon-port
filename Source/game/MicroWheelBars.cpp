@@ -1,14 +1,33 @@
 #include "game/MicroWheelBars.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[MicroWheelBars init]  @ 0x001c986c
+// PORT: -[MicroWheelBars init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool MicroWheelBars::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+  if (!ax::Layer::init())
+    return false;
+  {
+    auto IVar2 = GameData::sharedData();
+    auto cVar1 = (IVar2)->ipad();
+    _usingIPad = cVar1;
+    this->loadBars();
+    this->loadMenu();
+    this->loadCloseButton();
+    this->loadDiamonds();
+    this->loadSilverEggs();
+    this->loadGoldenEgg();
+    this->loadBottomLabel();
+    this->schedule([this](float dt) { (void)dt; updateDisplay(); }, 0.05f, "updateDisplay");
+  }
+  return true;
 }
 
 // PORT: -[MicroWheelBars loadBars]  @ 0x001c9980
@@ -23,10 +42,12 @@ void MicroWheelBars::loadMenu()
     TODO_PORT();
 }
 
-// PORT: -[MicroWheelBars instant]  @ 0x001c9b7c
+// PORT: -[MicroWheelBars instant]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MicroWheelBars::instant()
 {
-    TODO_PORT();
+  _decidedChange = 1000;
+  return;
 }
 
 // PORT: -[MicroWheelBars loadCloseButton]  @ 0x001c9b90
@@ -119,10 +140,11 @@ void MicroWheelBars::enable()
     TODO_PORT();
 }
 
-// PORT: -[MicroWheelBars getCloseButton]  @ 0x001caea0
+// PORT: -[MicroWheelBars getCloseButton]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* MicroWheelBars::getCloseButton()
 {
-    TODO_PORT(); return nullptr;
+  return _closeButton;
 }
 
 }  // namespace mm

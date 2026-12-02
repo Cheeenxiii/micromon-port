@@ -1,21 +1,34 @@
 #include "game/PROBattleSkillSelector.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[PROBattleSkillSelector init]  @ 0x00119310
+// PORT: -[PROBattleSkillSelector init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool PROBattleSkillSelector::init()
 {
-    TODO_PORT();
-    return ax::Node::init();
+  if (!ax::Node::init())
+    return false;
+  {
+    this->loadBackground();
+    this->loadBackMenu();
+  }
+  return true;
 }
 
-// PORT: -[PROBattleSkillSelector onEnter]  @ 0x00119368
+// PORT: -[PROBattleSkillSelector onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleSkillSelector::onEnter()
 {
-    TODO_PORT();
-    ax::Node::onEnter();
+  ax::Node::onEnter();
+  this->loadSkillsMenu();
+  this->loadStaminaLabel();
+  return;
 }
 
 // PORT: -[PROBattleSkillSelector loadBackground]  @ 0x001193bc
@@ -54,22 +67,28 @@ void PROBattleSkillSelector::loadBackMenu()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleSkillSelector backButtonPressed:]  @ 0x0011a198
+// PORT: -[PROBattleSkillSelector backButtonPressed:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleSkillSelector::backButtonPressed(ax::Object* pressed0)
 {
-    TODO_PORT();
+  return;
 }
 
-// PORT: -[PROBattleSkillSelector battleMenu]  @ 0x0011a19c
+// PORT: -[PROBattleSkillSelector battleMenu]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* PROBattleSkillSelector::battleMenu()
 {
-    TODO_PORT(); return nullptr;
+  auto IVar1 = this->getParent();
+  return IVar1;
 }
 
-// PORT: -[PROBattleSkillSelector battleScene]  @ 0x0011a1ac
+// PORT: -[PROBattleSkillSelector battleScene]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* PROBattleSkillSelector::battleScene()
 {
-    TODO_PORT(); return nullptr;
+  auto IVar1 = this->getParent();
+  IVar1 = (IVar1)->getParent();
+  return IVar1;
 }
 
 // PORT: -[PROBattleSkillSelector backMonsterSkills]  @ 0x0011a1cc
@@ -78,10 +97,11 @@ ax::ValueVector PROBattleSkillSelector::backMonsterSkills()
     TODO_PORT(); return {};
 }
 
-// PORT: -[PROBattleSkillSelector getMenu]  @ 0x0011a218
+// PORT: -[PROBattleSkillSelector getMenu]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* PROBattleSkillSelector::getMenu()
 {
-    TODO_PORT(); return nullptr;
+  return _skillsMenu;
 }
 
 }  // namespace mm

@@ -1,5 +1,9 @@
 #include "game/Aguja.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -40,10 +44,12 @@ void Aguja::setBelow()
     TODO_PORT();
 }
 
-// PORT: -[Aguja stopMoving]  @ 0x000dc3c0
+// PORT: -[Aguja stopMoving]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Aguja::stopMoving()
 {
-    TODO_PORT();
+  _moving = 0;
+  return;
 }
 
 // PORT: -[Aguja updateWithPlayerPosition:]  @ 0x000dc3d4

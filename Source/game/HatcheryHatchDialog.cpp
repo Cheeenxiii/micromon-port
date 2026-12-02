@@ -1,5 +1,9 @@
 #include "game/HatcheryHatchDialog.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -22,10 +26,11 @@ void HatcheryHatchDialog::loadButtons()
     TODO_PORT();
 }
 
-// PORT: -[HatcheryHatchDialog drawItemIcon]  @ 0x00194904
+// PORT: -[HatcheryHatchDialog drawItemIcon]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void HatcheryHatchDialog::drawItemIcon()
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[HatcheryHatchDialog drawTimeString]  @ 0x00194908

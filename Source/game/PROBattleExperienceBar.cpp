@@ -1,14 +1,24 @@
 #include "game/PROBattleExperienceBar.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[PROBattleExperienceBar init]  @ 0x00119040
+// PORT: -[PROBattleExperienceBar init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool PROBattleExperienceBar::init()
 {
-    TODO_PORT();
-    return ax::Node::init();
+  if (!ax::Node::init())
+    return false;
+  {
+    this->loadSprites();
+    this->loadBar();
+  }
+  return true;
 }
 
 // PORT: -[PROBattleExperienceBar loadSprites]  @ 0x00119098

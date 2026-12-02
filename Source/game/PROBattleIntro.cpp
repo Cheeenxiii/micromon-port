@@ -1,5 +1,9 @@
 #include "game/PROBattleIntro.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -16,10 +20,13 @@ void PROBattleIntro::start()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleIntro finish]  @ 0x001ddda4
+// PORT: -[PROBattleIntro finish]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleIntro::finish()
 {
-    TODO_PORT();
+  this->unschedule("finish");
+  this->removeFromParentAndCleanup(1);
+  return;
 }
 
 // PORT: -[PROBattleIntro blink]  @ 0x001ddde0

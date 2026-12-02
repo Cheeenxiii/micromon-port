@@ -1,5 +1,9 @@
 #include "game/Hatchery.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -11,11 +15,17 @@ bool Hatchery::init()
     return ax::Layer::init();
 }
 
-// PORT: -[Hatchery onEnter]  @ 0x0013d83c
+// PORT: -[Hatchery onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Hatchery::onEnter()
 {
-    TODO_PORT();
-    ax::Layer::onEnter();
+  ax::Layer::onEnter();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->setGameState(1);
+  IVar1 = GameData::sharedData();
+  (IVar1)->setComingFromShop('\x01');
+  (_bars)->updateData();
+  return;
 }
 
 // PORT: -[Hatchery loadBackground]  @ 0x0013d8d4
@@ -114,22 +124,29 @@ void Hatchery::removeConfirmationDialog()
     TODO_PORT();
 }
 
-// PORT: -[Hatchery updateHatchingEggs]  @ 0x0013f2e0
+// PORT: -[Hatchery updateHatchingEggs]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Hatchery::updateHatchingEggs()
 {
-    TODO_PORT();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->updateEggHatchingCounters();
+  return;
 }
 
-// PORT: -[Hatchery hideUIForPartySelection]  @ 0x0013f314
+// PORT: -[Hatchery hideUIForPartySelection]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Hatchery::hideUIForPartySelection()
 {
-    TODO_PORT();
+  (_bars)->setVisible(0);
+  return;
 }
 
-// PORT: -[Hatchery recoverUIFromPartySelection]  @ 0x0013f334
+// PORT: -[Hatchery recoverUIFromPartySelection]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Hatchery::recoverUIFromPartySelection()
 {
-    TODO_PORT();
+  (_bars)->setVisible(1);
+  return;
 }
 
 // PORT: -[Hatchery ccTouchesEnded:withEvent:]  @ 0x0013f354
@@ -138,10 +155,14 @@ void Hatchery::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector
     TODO_PORT();
 }
 
-// PORT: -[Hatchery barsCloseButtonPressed]  @ 0x0013f4a0
+// PORT: -[Hatchery barsCloseButtonPressed]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Hatchery::barsCloseButtonPressed()
 {
-    TODO_PORT();
+  auto IVar1 = ax::Node::create();
+  (IVar1)->setTag(99);
+  (_navigation)->buttonPressed(IVar1);
+  return;
 }
 
 // PORT: -[Hatchery barsWantToBuyDiamonds]  @ 0x0013f4fc

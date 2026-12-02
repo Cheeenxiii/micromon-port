@@ -1,14 +1,24 @@
 #include "game/HatcheryCurrencyView.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[HatcheryCurrencyView init]  @ 0x00149dc0
+// PORT: -[HatcheryCurrencyView init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool HatcheryCurrencyView::init()
 {
-    TODO_PORT();
-    return ax::Node::init();
+  if (!ax::Node::init())
+    return false;
+  {
+    this->loadLabels();
+    this->updateLabels();
+  }
+  return true;
 }
 
 // PORT: -[HatcheryCurrencyView loadLabels]  @ 0x00149e18
@@ -17,16 +27,18 @@ void HatcheryCurrencyView::loadLabels()
     TODO_PORT();
 }
 
-// PORT: -[HatcheryCurrencyView plusGold]  @ 0x0014a16c
+// PORT: -[HatcheryCurrencyView plusGold]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void HatcheryCurrencyView::plusGold()
 {
-    TODO_PORT();
+  return;
 }
 
-// PORT: -[HatcheryCurrencyView plusDiamond]  @ 0x0014a170
+// PORT: -[HatcheryCurrencyView plusDiamond]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void HatcheryCurrencyView::plusDiamond()
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[HatcheryCurrencyView deactivate]  @ 0x0014a174

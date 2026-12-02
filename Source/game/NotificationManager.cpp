@@ -1,5 +1,9 @@
 #include "game/NotificationManager.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -11,10 +15,12 @@ bool NotificationManager::init()
     return ax::Layer::init();
 }
 
-// PORT: -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:]  @ 0x0018d5a4
+// PORT: -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void NotificationManager::addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeader(const ax::ValueVector& lines0, ax::Object* icon1, const std::string& sound2, float duration3, ax::Object* background4, ax::Object* header5)
 {
-    TODO_PORT();
+  this->addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(lines0, icon1, sound2, duration3, background4, header5, 0.01f);
+  return;
 }
 
 // PORT: -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:withDelay:]  @ 0x0018d5ec
@@ -59,10 +65,14 @@ void NotificationManager::notificationDone(ax::Object* done0)
     TODO_PORT();
 }
 
-// PORT: -[NotificationManager clearAllNotifications]  @ 0x0018e878
+// PORT: -[NotificationManager clearAllNotifications]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void NotificationManager::clearAllNotifications()
 {
-    TODO_PORT();
+  _runningNotification = 0;
+  mm::objc::removeAllObjects(_notifications);
+  this->removeAllChildrenWithCleanup(1);
+  return;
 }
 
 }  // namespace mm

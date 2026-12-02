@@ -1,19 +1,31 @@
 #include "game/Bubble.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[Bubble initWithType:]  @ 0x000e4728
+// PORT: -[Bubble initWithType:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool Bubble::initWithType(const std::string& type0)
 {
-    TODO_PORT(); return {};
+  if (!ax::Node::init())
+    return false;
+  {
+    _type = type0;
+    this->loadSprite();
+  }
+  return true;
 }
 
-// PORT: -[Bubble getSprite]  @ 0x000e477c
+// PORT: -[Bubble getSprite]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* Bubble::getSprite()
 {
-    TODO_PORT(); return nullptr;
+  return _sprite;
 }
 
 // PORT: -[Bubble loadSprite]  @ 0x000e478c

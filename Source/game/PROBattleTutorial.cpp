@@ -1,5 +1,9 @@
 #include "game/PROBattleTutorial.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -35,10 +39,11 @@ void PROBattleTutorial::flipVerticallyLastSprite()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleTutorial attachInstructionToLastSprite]  @ 0x001a843c
+// PORT: -[PROBattleTutorial attachInstructionToLastSprite]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleTutorial::attachInstructionToLastSprite()
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[PROBattleTutorial killLastSprite]  @ 0x001a8440
@@ -47,10 +52,12 @@ void PROBattleTutorial::killLastSprite()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleTutorial battleScene]  @ 0x001a851c
+// PORT: -[PROBattleTutorial battleScene]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* PROBattleTutorial::battleScene()
 {
-    TODO_PORT(); return nullptr;
+  auto IVar1 = this->getParent();
+  return IVar1;
 }
 
 // PORT: -[PROBattleTutorial ccTouchesEnded:withEvent:]  @ 0x001a852c

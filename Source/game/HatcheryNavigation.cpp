@@ -1,14 +1,26 @@
 #include "game/HatcheryNavigation.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[HatcheryNavigation init]  @ 0x0013f998
+// PORT: -[HatcheryNavigation init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool HatcheryNavigation::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+  if (!ax::Layer::init())
+    return false;
+  {
+    auto IVar2 = GameData::sharedData();
+    auto cVar1 = (IVar2)->ipad();
+    _usingIPad = cVar1;
+    this->loadMainMenu();
+  }
+  return true;
 }
 
 // PORT: -[HatcheryNavigation loadMainMenu]  @ 0x0013fa18
@@ -35,10 +47,11 @@ void HatcheryNavigation::loadBuyingMenu()
     TODO_PORT();
 }
 
-// PORT: -[HatcheryNavigation loadBackMenu]  @ 0x0013fd34
+// PORT: -[HatcheryNavigation loadBackMenu]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void HatcheryNavigation::loadBackMenu()
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[HatcheryNavigation restoreButtons]  @ 0x0013fd38
@@ -65,10 +78,12 @@ void HatcheryNavigation::buttonPressed(ax::Object* pressed0)
     TODO_PORT();
 }
 
-// PORT: -[HatcheryNavigation hatcheryScene]  @ 0x00140f24
+// PORT: -[HatcheryNavigation hatcheryScene]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* HatcheryNavigation::hatcheryScene()
 {
-    TODO_PORT(); return nullptr;
+  auto IVar1 = this->getParent();
+  return IVar1;
 }
 
 // PORT: -[HatcheryNavigation baseButtonNameForTag:]  @ 0x00140f34

@@ -1,14 +1,30 @@
 #include "game/PROBattleItemSelector.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
 {
-// PORT: -[PROBattleItemSelector init]  @ 0x0014fd6c
+// PORT: -[PROBattleItemSelector init]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 bool PROBattleItemSelector::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+  if (!ax::Layer::init())
+    return false;
+  {
+    _chosenIndex = 0;
+    auto IVar2 = GameData::sharedData();
+    auto cVar1 = (IVar2)->ipad();
+    _usingIPad = cVar1;
+    this->loadItemsToDisplay();
+    this->loadBackground();
+    this->loadScroller();
+    this->loadSlots();
+  }
+  return true;
 }
 
 // PORT: -[PROBattleItemSelector loadItemsToDisplay]  @ 0x0014fe34
@@ -53,16 +69,20 @@ int PROBattleItemSelector::numberOfScrollerSteps()
     TODO_PORT(); return {};
 }
 
-// PORT: -[PROBattleItemSelector upButton]  @ 0x00150fac
+// PORT: -[PROBattleItemSelector upButton]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleItemSelector::upButton()
 {
-    TODO_PORT();
+  this->loadSlots();
+  return;
 }
 
-// PORT: -[PROBattleItemSelector downButton]  @ 0x00150fbc
+// PORT: -[PROBattleItemSelector downButton]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleItemSelector::downButton()
 {
-    TODO_PORT();
+  this->loadSlots();
+  return;
 }
 
 // PORT: -[PROBattleItemSelector tryToUseCurrentItem]  @ 0x00150fcc

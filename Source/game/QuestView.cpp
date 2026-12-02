@@ -1,5 +1,9 @@
 #include "game/QuestView.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -106,16 +110,25 @@ void QuestView::slotPressed(ax::Object* pressed0)
     TODO_PORT();
 }
 
-// PORT: -[QuestView setButtonsTo:]  @ 0x00139948
+// PORT: -[QuestView setButtonsTo:]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void QuestView::setButtonsTo(bool to0)
 {
-    TODO_PORT();
+  auto IVar1 = GameData::sharedData();
+  auto IVar2 = (_scroller)->getMenu();
+  (IVar1)->setMenuToEnabledValue(IVar2, to0);
+  IVar1 = GameData::sharedData();
+  (IVar1)->setMenuToEnabledValue(_menu, to0);
+  return;
 }
 
-// PORT: -[QuestView allowScroll]  @ 0x001399d8
+// PORT: -[QuestView allowScroll]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void QuestView::allowScroll()
 {
-    TODO_PORT();
+  this->unschedule("allowScroll");
+  _canScroll = 1;
+  return;
 }
 
 // PORT: -[QuestView goBack]  @ 0x00139a10

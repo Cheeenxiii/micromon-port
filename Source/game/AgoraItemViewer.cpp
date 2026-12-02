@@ -1,5 +1,9 @@
 #include "game/AgoraItemViewer.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -107,10 +111,14 @@ void AgoraItemViewer::itemBoughtOrSold()
     TODO_PORT();
 }
 
-// PORT: -[AgoraItemViewer messageDialogGone]  @ 0x0014cb04
+// PORT: -[AgoraItemViewer messageDialogGone]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void AgoraItemViewer::messageDialogGone()
 {
-    TODO_PORT();
+  this->modifyMenuWithEnabledValue(_slotsMenu, 1);
+  auto IVar1 = (_scroller)->menu();
+  this->modifyMenuWithEnabledValue(IVar1, 1);
+  return;
 }
 
 // PORT: -[AgoraItemViewer cancelButtonPressed]  @ 0x0014cb5c

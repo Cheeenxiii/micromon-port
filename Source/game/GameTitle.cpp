@@ -1,5 +1,9 @@
 #include "game/GameTitle.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -10,10 +14,14 @@ void GameTitle::requestFinishedWithData(ax::Object* request0, const ax::ValueMap
     TODO_PORT();
 }
 
-// PORT: -[GameTitle waited6Seconds]  @ 0x001512f4
+// PORT: -[GameTitle waited6Seconds]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void GameTitle::waited6Seconds()
 {
-    TODO_PORT();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->setWaited6SecondsInTitleScreen('\x01');
+  this->unschedule("waited6Seconds");
+  return;
 }
 
 // PORT: -[GameTitle request:failedWithError:]  @ 0x0015134c
@@ -71,16 +79,24 @@ void GameTitle::rateButtonPressed()
     TODO_PORT();
 }
 
-// PORT: -[GameTitle sound]  @ 0x00151e2c
+// PORT: -[GameTitle sound]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void GameTitle::sound()
 {
-    TODO_PORT();
+  this->unschedule("sound");
+  auto IVar1 = (&mm::Audio::shared());
+  (IVar1)->playEffect(std::string("AchievementSound.wav"));
+  return;
 }
 
-// PORT: -[GameTitle authenticate]  @ 0x00151e88
+// PORT: -[GameTitle authenticate]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void GameTitle::authenticate()
 {
-    TODO_PORT();
+  this->unschedule("authenticate");
+  auto IVar1 = GKNexus::sharedNexus();
+  (IVar1)->authenticateLocalPlayer();
+  return;
 }
 
 // PORT: -[GameTitle loadButtons]  @ 0x00151ed8
@@ -125,10 +141,11 @@ void GameTitle::killParticle(ax::Object* particle0)
     TODO_PORT();
 }
 
-// PORT: -[GameTitle loadDigiFlow]  @ 0x00152e70
+// PORT: -[GameTitle loadDigiFlow]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void GameTitle::loadDigiFlow()
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[GameTitle onEnter]  @ 0x00152e74

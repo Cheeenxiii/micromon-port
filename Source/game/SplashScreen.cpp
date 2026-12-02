@@ -1,5 +1,9 @@
 #include "game/SplashScreen.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -18,10 +22,13 @@ void SplashScreen::onEnter()
     ax::Layer::onEnter();
 }
 
-// PORT: -[SplashScreen sound]  @ 0x00044e88
+// PORT: -[SplashScreen sound]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void SplashScreen::sound()
 {
-    TODO_PORT();
+  auto IVar1 = (&mm::Audio::shared());
+  (IVar1)->playEffect(std::string("UI Open Menu.wav"));
+  return;
 }
 
 // PORT: -[SplashScreen two]  @ 0x00044ec8
@@ -36,10 +43,14 @@ void SplashScreen::three()
     TODO_PORT();
 }
 
-// PORT: -[SplashScreen four]  @ 0x000450bc
+// PORT: -[SplashScreen four]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void SplashScreen::four()
 {
-    TODO_PORT();
+  auto IVar1 = ax::Director::getInstance();
+  auto IVar2 = GameTitle::scene();
+  (IVar1)->replaceScene(IVar2);
+  return;
 }
 
 // PORT: +[SplashScreen scene]  @ 0x00044a34

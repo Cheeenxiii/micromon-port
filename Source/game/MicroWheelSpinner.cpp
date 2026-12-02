@@ -1,5 +1,9 @@
 #include "game/MicroWheelSpinner.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -10,11 +14,12 @@ bool MicroWheelSpinner::initWithRewards(const ax::ValueVector& rewards0)
     TODO_PORT(); return {};
 }
 
-// PORT: -[MicroWheelSpinner onEnter]  @ 0x001c510c
+// PORT: -[MicroWheelSpinner onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MicroWheelSpinner::onEnter()
 {
-    TODO_PORT();
-    ax::Layer::onEnter();
+  ax::Layer::onEnter();
+  return;
 }
 
 // PORT: -[MicroWheelSpinner loadTextures]  @ 0x001c5138

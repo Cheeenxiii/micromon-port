@@ -1,5 +1,9 @@
 #include "game/PremiumView.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -10,18 +14,34 @@ bool PremiumView::initWithCategoryIndexAtPage(int index0, int page1)
     TODO_PORT(); return {};
 }
 
-// PORT: -[PremiumView onEnter]  @ 0x001d2380
+// PORT: -[PremiumView onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PremiumView::onEnter()
 {
-    TODO_PORT();
-    ax::Layer::onEnter();
+  ax::Layer::onEnter();
+  if (_loadedOnce == '\0') {
+    this->loadTitle();
+    this->loadMenu();
+    this->loadItemData();
+    this->loadDots();
+    this->loadArrowsMenu();
+    this->showItemsFrom(_pageSize *
+                  _pageIndex);
+    this->updateArrowAvailability();
+    this->updateDots();
+  }
+  _loadedOnce = 1;
+  return;
 }
 
-// PORT: -[PremiumView onExit]  @ 0x001d2478
+// PORT: -[PremiumView onExit]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PremiumView::onExit()
 {
-    TODO_PORT();
-    ax::Layer::onExit();
+  ax::Layer::onExit();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->setToBuyGold('\0');
+  return;
 }
 
 // PORT: -[PremiumView loadTitle]  @ 0x001d24d4
@@ -120,16 +140,35 @@ void PremiumView::updateDots()
     TODO_PORT();
 }
 
-// PORT: -[PremiumView categoryName]  @ 0x001d4e30
+// PORT: -[PremiumView categoryName]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 std::string PremiumView::categoryName()
 {
-    TODO_PORT(); return {};
+  switch(_categoryIndex) {
+  case 0:
+    return std::string("Credits");
+  case 1:
+    return std::string("Eggs");
+  case 2:
+    return std::string("Chips");
+  case 3:
+    return std::string("Avatars");
+  case 4:
+    return std::string("Pets");
+  case 5:
+  case 6:
+    return std::string("Others");
+  default:
+    return std::string("");
+  }
 }
 
-// PORT: -[PremiumView scene]  @ 0x001d4ea4
+// PORT: -[PremiumView scene]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* PremiumView::scene()
 {
-    TODO_PORT(); return nullptr;
+  auto IVar1 = this->getParent();
+  return IVar1;
 }
 
 // PORT: -[PremiumView loadPromptWithText:andYesSelector:andNoSelector:]  @ 0x001d4eb4

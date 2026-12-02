@@ -1,5 +1,9 @@
 #include "game/KeyItems.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -29,40 +33,46 @@ void KeyItems::toggle()
     TODO_PORT();
 }
 
-// PORT: -[KeyItems useLamp]  @ 0x000e42d0
+// PORT: -[KeyItems useLamp]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void KeyItems::useLamp()
 {
-    TODO_PORT();
+  return;
 }
 
-// PORT: -[KeyItems useAxe]  @ 0x000e42d4
+// PORT: -[KeyItems useAxe]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void KeyItems::useAxe()
 {
-    TODO_PORT();
+  return;
 }
 
-// PORT: -[KeyItems usePickaxe]  @ 0x000e42d8
+// PORT: -[KeyItems usePickaxe]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void KeyItems::usePickaxe()
 {
-    TODO_PORT();
+  return;
 }
 
-// PORT: -[KeyItems useShovel]  @ 0x000e42dc
+// PORT: -[KeyItems useShovel]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void KeyItems::useShovel()
 {
-    TODO_PORT();
+  return;
 }
 
-// PORT: -[KeyItems useRod]  @ 0x000e42e0
+// PORT: -[KeyItems useRod]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void KeyItems::useRod()
 {
-    TODO_PORT();
+  return;
 }
 
-// PORT: -[KeyItems useBomb]  @ 0x000e42e4
+// PORT: -[KeyItems useBomb]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void KeyItems::useBomb()
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[KeyItems updateMovement]  @ 0x000e42e8

@@ -1,5 +1,9 @@
 #include "game/MicroWheelFever.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -11,11 +15,12 @@ bool MicroWheelFever::init()
     return ax::Layer::init();
 }
 
-// PORT: -[MicroWheelFever onEnter]  @ 0x001c27d4
+// PORT: -[MicroWheelFever onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MicroWheelFever::onEnter()
 {
-    TODO_PORT();
-    ax::Layer::onEnter();
+  ax::Layer::onEnter();
+  return;
 }
 
 // PORT: -[MicroWheelFever loadBase]  @ 0x001c2800
@@ -54,16 +59,35 @@ void MicroWheelFever::emptyFever()
     TODO_PORT();
 }
 
-// PORT: -[MicroWheelFever faceSpriteFile]  @ 0x001c34f8
+// PORT: -[MicroWheelFever faceSpriteFile]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 std::string MicroWheelFever::faceSpriteFile()
 {
-    TODO_PORT(); return {};
+  switch(_feverLevel) {
+  case 0:
+  case 1:
+    return std::string("MicroWheelFace1.png");
+  case 2:
+  case 3:
+    return std::string("MicroWheelFace2.png");
+  case 4:
+  case 5:
+    return std::string("MicroWheelFace3.png");
+  case 6:
+  case 7:
+    return std::string("MicroWheelFace4.png");
+  case 8:
+    return std::string("MicroWheelFace51.png");
+  default:
+    return 0;
+  }
 }
 
-// PORT: -[MicroWheelFever getFeverLevel]  @ 0x001c3558
+// PORT: -[MicroWheelFever getFeverLevel]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 int MicroWheelFever::getFeverLevel()
 {
-    TODO_PORT(); return {};
+  return _feverLevel;
 }
 
 }  // namespace mm

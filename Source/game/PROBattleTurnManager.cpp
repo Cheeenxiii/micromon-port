@@ -1,5 +1,9 @@
 #include "game/PROBattleTurnManager.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -82,10 +86,13 @@ void PROBattleTurnManager::removeSlot(const ax::ValueVector& slot0)
     TODO_PORT();
 }
 
-// PORT: -[PROBattleTurnManager animateFirstSlot]  @ 0x001123c4
+// PORT: -[PROBattleTurnManager animateFirstSlot]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleTurnManager::animateFirstSlot()
 {
-    TODO_PORT();
+  this->unschedule("animateFirstSlot");
+  this->animateSlotAtIndex(0);
+  return;
 }
 
 // PORT: -[PROBattleTurnManager animateSlotAtIndex:]  @ 0x00112400

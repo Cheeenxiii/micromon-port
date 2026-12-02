@@ -1,5 +1,9 @@
 #include "game/MatrixFragments.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -11,16 +15,22 @@ bool MatrixFragments::init()
     return ax::Layer::init();
 }
 
-// PORT: -[MatrixFragments loadCache]  @ 0x001b0fb4
+// PORT: -[MatrixFragments loadCache]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MatrixFragments::loadCache()
 {
-    TODO_PORT();
+  auto IVar1 = ax::SpriteFrameCache::getInstance();
+  (IVar1)->addSpriteFramesWithFile(std::string("MatrixFragments.plist"));
+  return;
 }
 
-// PORT: -[MatrixFragments unloadCache]  @ 0x001b0ff4
+// PORT: -[MatrixFragments unloadCache]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void MatrixFragments::unloadCache()
 {
-    TODO_PORT();
+  auto IVar1 = ax::SpriteFrameCache::getInstance();
+  (IVar1)->removeSpriteFramesFromFile(std::string("MatrixFragments.plist"));
+  return;
 }
 
 // PORT: -[MatrixFragments spawnRandomFragment]  @ 0x001b1034

@@ -1,5 +1,9 @@
 #include "game/CreditsScene.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -11,11 +15,14 @@ bool CreditsScene::init()
     return ax::Layer::init();
 }
 
-// PORT: -[CreditsScene onEnter]  @ 0x001afab0
+// PORT: -[CreditsScene onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void CreditsScene::onEnter()
 {
-    TODO_PORT();
-    ax::Layer::onEnter();
+  ax::Layer::onEnter();
+  auto IVar1 = GameData::sharedData();
+  (IVar1)->setGameState(1);
+  return;
 }
 
 // PORT: -[CreditsScene playMusic]  @ 0x001afb0c
@@ -36,10 +43,13 @@ void CreditsScene::thanks()
     TODO_PORT();
 }
 
-// PORT: -[CreditsScene allowSave]  @ 0x001afe0c
+// PORT: -[CreditsScene allowSave]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void CreditsScene::allowSave()
 {
-    TODO_PORT();
+  this->unschedule("allowSave");
+  _canSave = 1;
+  return;
 }
 
 // PORT: -[CreditsScene finish]  @ 0x001afe44

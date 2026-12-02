@@ -1,5 +1,9 @@
 #include "game/BackpackItemDialog.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -112,10 +116,11 @@ void BackpackItemDialog::discardDialogDiscarded()
     TODO_PORT();
 }
 
-// PORT: -[BackpackItemDialog partyDialogUsed]  @ 0x00134ba0
+// PORT: -[BackpackItemDialog partyDialogUsed]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void BackpackItemDialog::partyDialogUsed()
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[BackpackItemDialog partyDialogCancel]  @ 0x00134ba4
@@ -124,10 +129,12 @@ void BackpackItemDialog::partyDialogCancel()
     TODO_PORT();
 }
 
-// PORT: -[BackpackItemDialog backpackScene]  @ 0x00134c10
+// PORT: -[BackpackItemDialog backpackScene]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 ax::Object* BackpackItemDialog::backpackScene()
 {
-    TODO_PORT(); return nullptr;
+  auto IVar1 = this->getParent();
+  return IVar1;
 }
 
 // PORT: -[BackpackItemDialog canItemBeUsedOnParty]  @ 0x00134c20

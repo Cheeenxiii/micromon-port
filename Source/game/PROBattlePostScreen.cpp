@@ -1,5 +1,9 @@
 #include "game/PROBattlePostScreen.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -10,11 +14,13 @@ bool PROBattlePostScreen::initWithMode(const std::string& mode0)
     TODO_PORT(); return {};
 }
 
-// PORT: -[PROBattlePostScreen onEnter]  @ 0x00154924
+// PORT: -[PROBattlePostScreen onEnter]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattlePostScreen::onEnter()
 {
-    TODO_PORT();
-    ax::Layer::onEnter();
+  ax::Layer::onEnter();
+  this->checkMode();
+  return;
 }
 
 // PORT: -[PROBattlePostScreen spawnEvolutionBalls]  @ 0x00154968
@@ -35,10 +41,14 @@ void PROBattlePostScreen::checkMode()
     TODO_PORT();
 }
 
-// PORT: -[PROBattlePostScreen beginNormalMode]  @ 0x00155000
+// PORT: -[PROBattlePostScreen beginNormalMode]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattlePostScreen::beginNormalMode()
 {
-    TODO_PORT();
+  this->setAnimationMode(std::string("experience"));
+  this->checkForSkillsUnlocked();
+  this->loadMicromonSlots();
+  return;
 }
 
 // PORT: -[PROBattlePostScreen skipPressed]  @ 0x0015504c
@@ -59,10 +69,11 @@ void PROBattlePostScreen::loadShareButton()
     TODO_PORT();
 }
 
-// PORT: -[PROBattlePostScreen sharePressed]  @ 0x00156988
+// PORT: -[PROBattlePostScreen sharePressed]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattlePostScreen::sharePressed()
 {
-    TODO_PORT();
+  return;
 }
 
 // PORT: -[PROBattlePostScreen parseURLParams:]  @ 0x0015698c
@@ -77,28 +88,43 @@ void PROBattlePostScreen::spawnCyanLine()
     TODO_PORT();
 }
 
-// PORT: -[PROBattlePostScreen startPlayingSound]  @ 0x00156c64
+// PORT: -[PROBattlePostScreen startPlayingSound]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattlePostScreen::startPlayingSound()
 {
-    TODO_PORT();
+  this->schedule([this](float dt) { (void)dt; playSound(); }, 0.8f, "playSound");
+  return;
 }
 
-// PORT: -[PROBattlePostScreen playSound]  @ 0x00156c88
+// PORT: -[PROBattlePostScreen playSound]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattlePostScreen::playSound()
 {
-    TODO_PORT();
+  if (_skipPressedFlag == '\0') {
+    auto IVar1 = (&mm::Audio::shared());
+    (IVar1)->playEffect(std::string("Recover1.wav"));
+    return;
+  }
+  this->unschedule("playSound");
+  return;
 }
 
-// PORT: -[PROBattlePostScreen jumpSound]  @ 0x00156cf8
+// PORT: -[PROBattlePostScreen jumpSound]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattlePostScreen::jumpSound()
 {
-    TODO_PORT();
+  auto IVar1 = (&mm::Audio::shared());
+  (IVar1)->playEffect(std::string("JumpSound.wav"));
+  return;
 }
 
-// PORT: -[PROBattlePostScreen stopCyanLines]  @ 0x00156d38
+// PORT: -[PROBattlePostScreen stopCyanLines]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattlePostScreen::stopCyanLines()
 {
-    TODO_PORT();
+  this->unschedule("spawnCyanLine");
+  this->unschedule("playSound");
+  return;
 }
 
 // PORT: -[PROBattlePostScreen doTiles:]  @ 0x00156d78
@@ -113,10 +139,13 @@ void PROBattlePostScreen::loadMicromonSlots()
     TODO_PORT();
 }
 
-// PORT: -[PROBattlePostScreen finishExperienceMode]  @ 0x00157ecc
+// PORT: -[PROBattlePostScreen finishExperienceMode]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattlePostScreen::finishExperienceMode()
 {
-    TODO_PORT();
+  this->unschedule("finishExperienceMode");
+  this->setAnimationMode(std::string("experience_done"));
+  return;
 }
 
 // PORT: -[PROBattlePostScreen startLevelUpMode]  @ 0x00157f10
@@ -125,10 +154,14 @@ void PROBattlePostScreen::startLevelUpMode()
     TODO_PORT();
 }
 
-// PORT: -[PROBattlePostScreen finishLevelUpMode]  @ 0x00158c90
+// PORT: -[PROBattlePostScreen finishLevelUpMode]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattlePostScreen::finishLevelUpMode()
 {
-    TODO_PORT();
+  this->unschedule("finishLevelUpMode");
+  this->setAnimationMode(std::string("levels_done"));
+  mm::objc::removeAllObjects(_statLevelUpLabels);
+  return;
 }
 
 // PORT: -[PROBattlePostScreen startSkillsMode]  @ 0x00158cf4
@@ -173,16 +206,21 @@ bool PROBattlePostScreen::isSkillOfTypeActive(const std::string& active0)
     TODO_PORT(); return {};
 }
 
-// PORT: -[PROBattlePostScreen allowSkipSkills]  @ 0x00159ec0
+// PORT: -[PROBattlePostScreen allowSkipSkills]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattlePostScreen::allowSkipSkills()
 {
-    TODO_PORT();
+  this->unschedule("allowSkipSkills");
+  _allowSkipSkill = 1;
+  return;
 }
 
-// PORT: -[PROBattlePostScreen goToMap]  @ 0x00159ef8
+// PORT: -[PROBattlePostScreen goToMap]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattlePostScreen::goToMap()
 {
-    TODO_PORT();
+  this->popScene();
+  return;
 }
 
 // PORT: -[PROBattlePostScreen nextToEvolve]  @ 0x00159f08
@@ -365,10 +403,14 @@ void PROBattlePostScreen::fireWorkExplosionFor(ax::Object* for0)
     TODO_PORT();
 }
 
-// PORT: -[PROBattlePostScreen stopFireworks]  @ 0x0015ea80
+// PORT: -[PROBattlePostScreen stopFireworks]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattlePostScreen::stopFireworks()
 {
-    TODO_PORT();
+  this->unschedule("spawnFirework");
+  auto IVar1 = ax::SpriteFrameCache::getInstance();
+  (IVar1)->removeSpriteFramesFromFile(std::string("Fireworks.plist"));
+  return;
 }
 
 // PORT: -[PROBattlePostScreen killNode:]  @ 0x0015eadc

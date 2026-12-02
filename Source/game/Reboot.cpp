@@ -1,5 +1,9 @@
 #include "game/Reboot.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -29,22 +33,35 @@ void Reboot::finish()
     TODO_PORT();
 }
 
-// PORT: -[Reboot allowTap]  @ 0x0001993c
+// PORT: -[Reboot allowTap]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Reboot::allowTap()
 {
-    TODO_PORT();
+  this->unschedule("allowTap");
+  _tapAllowed = 1;
+  return;
 }
 
-// PORT: -[Reboot sound]  @ 0x00019974
+// PORT: -[Reboot sound]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Reboot::sound()
 {
-    TODO_PORT();
+  auto IVar1 = (&mm::Audio::shared());
+  (IVar1)->playEffect(std::string("AlarmSound.wav"));
+  return;
 }
 
-// PORT: -[Reboot change]  @ 0x000199b4
+// PORT: -[Reboot change]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Reboot::change()
 {
-    TODO_PORT();
+  auto IVar2 = _one;
+  auto IVar1 = (IVar2)->isVisible();
+  (IVar2)->setVisible((uint)((IVar1 & 0xff) == 0));
+  IVar2 = _zero;
+  IVar1 = (IVar2)->isVisible();
+  (IVar2)->setVisible((uint)((IVar1 & 0xff) == 0));
+  return;
 }
 
 // PORT: +[Reboot scene]  @ 0x00018fa4

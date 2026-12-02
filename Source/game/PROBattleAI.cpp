@@ -1,5 +1,9 @@
 #include "game/PROBattleAI.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -10,10 +14,24 @@ bool PROBattleAI::initWithTypeAndBattleInformationAndScene(int type0, ax::Object
     TODO_PORT(); return {};
 }
 
-// PORT: -[PROBattleAI checkForAIType]  @ 0x0010cd70
+// PORT: -[PROBattleAI checkForAIType]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void PROBattleAI::checkForAIType()
 {
-    TODO_PORT();
+  auto iVar1 = _type;
+  if (iVar1 == 2) {
+    this->loadEnemyData();
+    return;
+  }
+  if (iVar1 == 1) {
+    this->loadTrainerAI();
+    return;
+  }
+  if (iVar1 == 0) {
+    this->loadWildAI();
+    return;
+  }
+  return;
 }
 
 // PORT: -[PROBattleAI checkForShinyWildMonster]  @ 0x0010cdbc
@@ -154,10 +172,11 @@ void PROBattleAI::currentMicromonDied()
     TODO_PORT();
 }
 
-// PORT: -[PROBattleAI getCurrentMonsterPartyIndex]  @ 0x0010f6d0
+// PORT: -[PROBattleAI getCurrentMonsterPartyIndex]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 int PROBattleAI::getCurrentMonsterPartyIndex()
 {
-    TODO_PORT(); return {};
+  return _monsterPartyIndex;
 }
 
 // PORT: -[PROBattleAI itemsWithPriceBelow:from:]  @ 0x0010f6e0

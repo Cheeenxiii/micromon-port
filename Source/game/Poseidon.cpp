@@ -1,5 +1,9 @@
 #include "game/Poseidon.h"
 
+#include "core/Audio.h"
+#include "core/ObjC.h"
+#include "game/All.h"
+
 using namespace ax;
 
 namespace mm
@@ -10,16 +14,22 @@ bool Poseidon::initWithWidthAndHeight(float width0, float height1)
     TODO_PORT(); return {};
 }
 
-// PORT: -[Poseidon loadCache]  @ 0x001b5db8
+// PORT: -[Poseidon loadCache]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Poseidon::loadCache()
 {
-    TODO_PORT();
+  auto IVar1 = ax::SpriteFrameCache::getInstance();
+  (IVar1)->addSpriteFramesWithFile(std::string("PoseidonWaves.plist"));
+  return;
 }
 
-// PORT: -[Poseidon unloadCache]  @ 0x001b5df8
+// PORT: -[Poseidon unloadCache]
+// PORT-AUTO: tools/codegen/transpile.py (review)
 void Poseidon::unloadCache()
 {
-    TODO_PORT();
+  auto IVar1 = ax::SpriteFrameCache::getInstance();
+  (IVar1)->removeSpriteFramesFromFile(std::string("PoseidonWaves.plist"));
+  return;
 }
 
 // PORT: -[Poseidon loadBackground]  @ 0x001b5e38
