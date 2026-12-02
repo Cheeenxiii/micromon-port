@@ -41,6 +41,12 @@ stubs           ──► filled in class by class from the lifted code
 - `tools/codegen/`: generators that turn `classes.json` into the C++ skeleton, turn the inferred plist schemas into structs and loaders, and turn the event-action catalogue into handler stubs.
 - Manual step: translate each stub from its lifted code. Retain/release is dropped, UIKit/GameKit calls are replaced, and cocos2d 1.x calls are mapped to Axmol.
 - `tools/progress.py` counts the methods still stubbed, per class and overall.
+
+Status (2026-12-02): `ipa2apk.py extract` and `tools/re/run_re.sh` work end to end. The binary has 540 classes; 155 game classes (3,169 methods) are to be ported, and 10 more need review. The rest is cocos2d (234), dropped SDKs and debug code (87), online (36) and replaced helpers (16).
+
+Data findings:
+- The game's real data are the `*_SYSTEM.plist` files: `NSKeyedArchiver` archives wrapping a base64 nested archive. The converter decodes them.
+- `route_5.tmx` is referenced but missing from the IPA.
 - Caveat: close translation makes the C++ a derivative of the original code. That's fine for a personal port, but publishing the code would be a legal grey area.
 
 Two alternatives were considered and rejected:
@@ -94,7 +100,7 @@ The repo starts with P0+P1 and `ipa2apk` together, because the tool is needed to
 | **Android NDK** (the version Axmol pins, r23c–r27) | ❌ | C++ build |
 | **Axmol** source (git clone) | ❌ | Engine |
 | **PowerShell 7 (`pwsh`)** | ❌ | Axmol's `setup.ps1` / `axmol build` scripts. Plain CMake + Gradle can be used instead. |
-| **Ghidra 11.x** | ❌ | Disassembling the armv7 binary |
+| **Ghidra 12.2** + **JDK 25** (Temurin, in `~/tools`, used only by Ghidra) | ✅ installed | Disassembling the armv7 binary |
 | Disk | 54 GB free (88% used) | Enough: SDK+NDK+Axmol ≈ 10–15 GB, extracted assets ≈ 2 GB |
 | **Android test device** (arm64, USB debugging) or emulator image | ? | Running the port |
 | **A way to run the original as reference**: 32-bit iOS device (iOS ≤ 10), recordings, or touchHLE | ? | Checking that behaviour matches |
