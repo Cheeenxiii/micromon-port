@@ -416,6 +416,7 @@ public:
 
 protected:
     Collisions _collisions;            // port: built by createCollisions/loadRectCollisions
+    ax::Vector<Event*> _eventNodes;    // port: the original "events" array (Event objects)
     ax::DrawNode* _debugOverlay = nullptr;
     HitRock* _hitRockLayer{nullptr};  // @"HitRock" @+236
     CanisterTracker* _canisterTracker{nullptr};  // @"CanisterTracker" @+240

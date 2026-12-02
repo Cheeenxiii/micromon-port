@@ -23,7 +23,7 @@ protected:
     ax::Sprite* _phone{nullptr};  // @"CCSprite" @+240
     ax::Sprite* _box{nullptr};  // @"CCSprite" @+244
     ax::Sprite* _label{nullptr};  // @"CCSprite" @+248
-    ax::ValueVector _dots{};  // @"NSMutableArray" @+252
+    ax::Vector<ax::Sprite*> _dots{};  // @"NSMutableArray" @+252
     bool _usingIPad{};  // c @+256
 };
 }  // namespace mm

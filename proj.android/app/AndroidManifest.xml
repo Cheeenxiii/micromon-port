@@ -31,5 +31,7 @@
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- The original vibrates the phone (DialogCommunicator, events). -->
+    <uses-permission android:name="android.permission.VIBRATE"/>
 
 </manifest>

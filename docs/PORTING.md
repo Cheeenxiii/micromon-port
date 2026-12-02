@@ -123,6 +123,10 @@ python3 -c "import sys,struct;sys.path.insert(0,'tools/re');from objc_dump impor
 
 Always write `ax::Event` and `ax::Touch` in full: the game has its own class named `Event`.
 
+`[CCTexture2D setDefaultAlphaPixelFormat:n]` uses the cocos2d 1.x enum: 0 = Automatic, 1 = RGBA8888, 6 = RGBA4444, 7 = RGB5A1 (the original's low-quality default). In Axmol: `ax::Texture2D::setDefaultAlphaPixelFormat(ax::backend::PixelFormat::RGBA8 / RGBA4 / RGB5A1)`.
+
+Ambiguous strings: when a `/*one of: ...*/` comment lists candidates, check the game data to decide (e.g. map properties split on `","` even though the comment didn't list it). The candidate list is truncated, so the right value may not be in it.
+
 ## 6. Example
 
 Original (lifted):

@@ -14,13 +14,13 @@ public:
     MessageBox() = default;
     ~MessageBox() override = default;
 
-    bool initAtPosition(ax::Object* position0);  // -[MessageBox initAtPosition:]
+    bool initAtPosition(const std::string& position0);  // -[MessageBox initAtPosition:]
     void createButton();  // -[MessageBox createButton]
     void updateButton();  // -[MessageBox updateButton]
     void generateLabels();  // -[MessageBox generateLabels]
     void positionLabels();  // -[MessageBox positionLabels]
     void write();  // -[MessageBox write]
-    void setText(const std::string& text0);  // -[MessageBox setText:]
+    void setText(const ax::ValueVector& text0);  // -[MessageBox setText:]
     void toggleVisible();  // -[MessageBox toggleVisible]
     void show();  // -[MessageBox show]
     void hide();  // -[MessageBox hide]

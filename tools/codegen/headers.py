@@ -75,7 +75,7 @@ SKIP = {".cxx_destruct", "dealloc", "description", "draw", "visit"}
 
 STR_WORDS = ("string", "name", "text", "direction", "file", "type", "animation", "key", "suffix", "format", "title",
              "message", "path", "trigger", "sound", "music", "effect", "bgm", "portrait", "mode", "map", "label",
-             "category", "element", "operation", "condition", "target", "which", "id", "word")
+             "category", "element", "operation", "condition", "target", "which", "id", "word", "switch")
 DICT_WORDS = ("data", "info", "dict", "stats", "properties", "options", "settings", "attributes", "details")
 LIST_WORDS = ("array", "list", "items", "events", "frames", "lines", "values", "monsters", "party", "skills",
               "rewards", "quests", "slots", "objects", "entries")

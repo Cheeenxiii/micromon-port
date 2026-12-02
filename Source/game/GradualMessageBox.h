@@ -6,6 +6,9 @@
 #include "core/Compat.h"
 #include "game/Forward.h"
 
+#include <string>
+#include <vector>
+
 namespace mm
 {
 class GradualMessageBox : public ax::Layer
@@ -14,26 +17,31 @@ public:
     GradualMessageBox() = default;
     ~GradualMessageBox() override = default;
 
-    bool initAtPositionAndPortraitAndPortraitDirection(ax::Object* position0, const std::string& portrait1, const std::string& direction2);  // -[GradualMessageBox initAtPosition:andPortrait:andPortraitDirection:]
-    ax::Object* getBG();  // -[GradualMessageBox getBG]
+    // position0 is the dialog position name ("Bottom" / "Top" / "Center").
+    bool initAtPositionAndPortraitAndPortraitDirection(const std::string& position0, const std::string& portrait1, const std::string& direction2);  // -[GradualMessageBox initAtPosition:andPortrait:andPortraitDirection:]
+    ax::Sprite* getBG();  // -[GradualMessageBox getBG]
     void onEnter() override;  // -[GradualMessageBox onEnter]
     void loadNameLabel();  // -[GradualMessageBox loadNameLabel]
+    // Hides Node::setName(std::string_view) on purpose: this is the game's
+    // name-label setter, called as in the original.
     void setName(const std::string& name0);  // -[GradualMessageBox setName:]
-    void setPreloaded(ax::Object* preloaded0);  // -[GradualMessageBox setPreloaded:]
+    // The original takes an NSString and stores its length.
+    void setPreloaded(const std::string& preloaded0);  // -[GradualMessageBox setPreloaded:]
     void createButton();  // -[GradualMessageBox createButton]
     void updateButton();  // -[GradualMessageBox updateButton]
-    void setPaddingForLabelTo(const std::string& label0, float to1);  // -[GradualMessageBox setPaddingForLabel:to:]
+    void setPaddingForLabelTo(ax::Label* label0, float to1);  // -[GradualMessageBox setPaddingForLabel:to:]
     void generateLabels();  // -[GradualMessageBox generateLabels]
     void positionLabels();  // -[GradualMessageBox positionLabels]
     void autoComplete();  // -[GradualMessageBox autoComplete]
     void write();  // -[GradualMessageBox write]
-    void setText(const std::string& text0);  // -[GradualMessageBox setText:]
+    // The original takes the NSArray of lines (NSStrings) built by DialogManager.
+    void setText(const ax::ValueVector& text0);  // -[GradualMessageBox setText:]
     void clearLabels();  // -[GradualMessageBox clearLabels]
     void toggleVisible();  // -[GradualMessageBox toggleVisible]
     void show();  // -[GradualMessageBox show]
     void hide();  // -[GradualMessageBox hide]
-    void changePosition(ax::Object* position0);  // -[GradualMessageBox changePosition:]
-    void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[GradualMessageBox ccTouchesEnded:withEvent:]
+    void changePosition(const std::string& position0);  // -[GradualMessageBox changePosition:]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1);  // -[GradualMessageBox ccTouchesEnded:withEvent:]
     void loadButton();  // -[GradualMessageBox loadButton]
     void loadPortrait();  // -[GradualMessageBox loadPortrait]
     bool isPortraitValid(const std::string& valid0);  // -[GradualMessageBox isPortraitValid:]
@@ -41,12 +49,21 @@ public:
     void setActive(bool v) { _active = v; }  // PORT: -[GradualMessageBox setActive:] (generated)
 
 protected:
+    // Body of ccTouchesEnded after the touch location is known (shared with
+    // the desktop keyboard handler).
+    void handleTapAt(const ax::Vec2& location);
+    template <class T>
+    bool grandparentIs();
+    ax::Node* grandparent();
+
     ax::Sprite* _bg{nullptr};  // @"CCSprite" @+236
     ax::Sprite* _button{nullptr};  // @"CCSprite" @+240
     ax::Sprite* _portraitSprite{nullptr};  // @"CCSprite" @+244
     int _buttonIndex{};  // i @+248
-    ax::ValueVector _lines{};  // @"NSMutableArray" @+252
-    ax::ValueVector _written{};  // @"NSMutableArray" @+256
+    ax::ValueVector _lines{};  // @"NSMutableArray" @+252 (NSStrings, UTF-8)
+    // @"NSMutableArray" @+256 of NSMutableString. Kept as UTF-16 so lengths and
+    // character indices match NSString's length / characterAtIndex:.
+    std::vector<std::u16string> _written{};
     std::string _portrait{};  // @"NSString" @+260
     std::string _portraitDirection{};  // @"NSString" @+264
     bool _active{};  // B @+268

@@ -14,12 +14,12 @@ public:
     Bubblex() = default;
     ~Bubblex() override = default;
 
-    bool initWithTypeOnNode(const std::string& type0, ax::Object* node1);  // -[Bubblex initWithType:onNode:]
-    ax::Object* getNode();  // -[Bubblex getNode]
+    bool initWithTypeOnNode(const std::string& type0, ax::Node* node1);  // -[Bubblex initWithType:onNode:]
+    ax::Node* getNode();  // -[Bubblex getNode]
     void loadTextures();  // -[Bubblex loadTextures]
     void loadSprite();  // -[Bubblex loadSprite]
     void updateSprite();  // -[Bubblex updateSprite]
-    ax::Object* getSprite();  // -[Bubblex getSprite]
+    ax::Sprite* getSprite();  // -[Bubblex getSprite]
     float timer() const { return _timer; }  // PORT: -[Bubblex timer] (generated)
     void setTimer(float v) { _timer = v; }  // PORT: -[Bubblex setTimer:] (generated)
     std::string& type() { return _type; }  // PORT: -[Bubblex type] (generated)
@@ -32,10 +32,10 @@ public:
 protected:
     std::string _type{};  // @"NSString" @+236
     ax::Sprite* _sprite{nullptr};  // @"CCSprite" @+240
-    ax::ValueVector _textures{};  // @"NSMutableArray" @+244
+    ax::Vector<ax::Texture2D*> _textures{};  // @"NSMutableArray" @+244
     int _spriteIndex{};  // i @+248
     float _timer{};  // f @+252
-    ax::Node* _node{nullptr};  // @"CCNode" @+256
+    ax::Node* _node{nullptr};  // @"CCNode" @+256 (not retained, as in the original)
     float _spriteTimer{};  // f @+260
     std::string _eventName{};  // @"NSString" @+264
 };

@@ -14,7 +14,7 @@ public:
     Dialog() = default;
     ~Dialog() override = default;
 
-    bool initWithTextAndPositionAndPortrait(const std::string& text0, ax::Object* position1, const std::string& portrait2);  // -[Dialog initWithText:andPosition:andPortrait:]
+    bool initWithTextAndPositionAndPortrait(const std::string& text0, const std::string& position1, const std::string& portrait2);  // -[Dialog initWithText:andPosition:andPortrait:]
     void loadBG();  // -[Dialog loadBG]
     void positionBG();  // -[Dialog positionBG]
     void loadLines();  // -[Dialog loadLines]
@@ -24,6 +24,6 @@ protected:
     std::string _rawText{};  // @"NSString" @+236
     std::string _bgPosition{};  // @"NSString" @+240
     std::string _portrait{};  // @"NSString" @+244
-    ax::ValueVector _lines{};  // @"NSArray" @+248
+    std::vector<std::string> _lines{};  // @"NSArray" @+248
 };
 }  // namespace mm

@@ -14,8 +14,8 @@ public:
     Emotion() = default;
     ~Emotion() override = default;
 
-    bool initWithEmotion(ax::Object* emotion0);  // -[Emotion initWithEmotion:]
-    void loadSprite(ax::Object* sprite0);  // -[Emotion loadSprite:]
+    bool initWithEmotion(const std::string& emotion0);  // -[Emotion initWithEmotion:]
+    void loadSprite(const std::string& sprite0);  // -[Emotion loadSprite:]
     void finish();  // -[Emotion finish]
     ax::Sprite* sprite() const { return _sprite; }  // PORT: -[Emotion sprite] (generated)
     void setSprite(ax::Sprite* v) { _sprite = v; }  // PORT: -[Emotion setSprite:] (generated)

@@ -65,7 +65,7 @@ std::string Player::getOppositeDirection()
 }
 
 // PORT: -[Player displayEmotion:]  @ 0x000d4e78
-void Player::displayEmotion(ax::Object* emotion0)
+void Player::displayEmotion(const std::string& emotion0)
 {
     TODO_PORT();
 }

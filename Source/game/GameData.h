@@ -137,7 +137,7 @@ public:
     void addIncompleteQuest(int quest0);  // -[GameData addIncompleteQuest:]
     ax::ValueVector getOrderedCompletedQuests();  // -[GameData getOrderedCompletedQuests]
     ax::ValueVector getOrderedIncompleteQuests();  // -[GameData getOrderedIncompleteQuests]
-    bool boolForSwitch(ax::Object* switch0);  // -[GameData boolForSwitch:]
+    bool boolForSwitch(const std::string& switch0);  // -[GameData boolForSwitch:]
     void absoluteReleaseDesired(ax::Object* release0, int desired1);  // -[GameData absoluteRelease:desired:]
     void generateMicromonOrderList();  // -[GameData generateMicromonOrderList]
     ax::Object* preEvolutionForMicromonFromList(ax::Object* micromon0, const ax::ValueVector& list1);  // -[GameData preEvolutionForMicromon:fromList:]

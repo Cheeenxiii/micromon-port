@@ -12,7 +12,7 @@ class Event : public ax::Node
 {
 public:
     Event() = default;
-    ~Event() override = default;
+    ~Event() override;
 
     bool initWithInfo(const ax::ValueMap& info0);  // -[Event initWithInfo:]
     void loadGraphic();  // -[Event loadGraphic]
@@ -22,7 +22,7 @@ public:
     void setNPCDirection(const std::string& direction0);  // -[Event setNPCDirection:]
     ax::Rect getCollisionRect();  // -[Event getCollisionRect]
     void refreshQuestSignal();  // -[Event refreshQuestSignal]
-    void displayEmotion(ax::Object* emotion0);  // -[Event displayEmotion:]
+    void displayEmotion(const std::string& emotion0);  // -[Event displayEmotion:]
     void saveTempPosition();  // -[Event saveTempPosition]
     void returnToTempPosition();  // -[Event returnToTempPosition]
     void updateZPosition(int position0);  // -[Event updateZPosition:]

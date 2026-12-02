@@ -143,6 +143,7 @@ bool GameData::init()
     _elementsData       = unencryptFile("ElementsData_SYSTEM");
     _avatarsAndPetsInfo = unencryptFile("AvatarsAndPets_SYSTEM");
     _playerData         = unencryptFile("PlayerData_SYSTEM");
+    _switches           = unencryptFile("Switches_SYSTEM");
     _weatherData        = FileUtils::getInstance()->getValueMapFromFile("WeatherData.plist");
     _evolutionData      = FileUtils::getInstance()->getValueMapFromFile("EvolutionData.plist");
     _boxPuzzleData      = FileUtils::getInstance()->getValueMapFromFile("BoxPuzzleData.plist");
@@ -771,9 +772,9 @@ ax::ValueVector GameData::getOrderedIncompleteQuests()
 }
 
 // PORT: -[GameData boolForSwitch:]  @ 0x000ca898
-bool GameData::boolForSwitch(ax::Object* switch0)
+bool GameData::boolForSwitch(const std::string& switch0)
 {
-    TODO_PORT(); return {};
+    return at(_switches, switch0).asString() == "YES";
 }
 
 // PORT: -[GameData absoluteRelease:desired:]  @ 0x000ca8dc

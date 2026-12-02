@@ -19,7 +19,7 @@ public:
     void changeDirection(const std::string& direction0);  // -[Player changeDirection:]
     ax::Rect getFrontRect();  // -[Player getFrontRect]
     std::string getOppositeDirection();  // -[Player getOppositeDirection]
-    void displayEmotion(ax::Object* emotion0);  // -[Player displayEmotion:]
+    void displayEmotion(const std::string& emotion0);  // -[Player displayEmotion:]
     void vehicleExplosion();  // -[Player vehicleExplosion]
     void showGrassParticleWithIndex(int index0);  // -[Player showGrassParticleWithIndex:]
     void killSprite(ax::Object* sprite0);  // -[Player killSprite:]

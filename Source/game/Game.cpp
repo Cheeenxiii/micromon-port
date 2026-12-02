@@ -1,6 +1,7 @@
 #include "game/Game.h"
 
 #include "core/Input.h"
+#include "game/Event.h"
 #include "game/GameData.h"
 #include "game/OMap.h"
 #include "game/Player.h"
@@ -67,14 +68,19 @@ bool Game::init()
 
     // Player: iPhone branch of -[Game init]: tile positions are 1-based with Y
     // from the bottom; position = (X*32 - 16, Y*32 - 16 + 5), then the extra offset.
+    // interactiveLayer: holds the player and events, at the "Player" layer depth.
+    _interactiveLayer = Node::create();
+    _interactiveLayer->setTag(0x19);
+    _map->map()->addChild(_interactiveLayer, _map->playerZ());
     _player = mm::create<Player>();
     if (_player && _player->sprite())
         _player->sprite()->changeDirection(gd->playerDirection());
-    _map->map()->addChild(_player, _map->playerZ());
+    _interactiveLayer->addChild(_player, 2);
     const Size ts = OMap::tileSizeInPoints(_map->map());
     const Vec2 tp = gd->playerPosition();
     _player->setPosition(Vec2(tp.x * ts.width - ts.width * 0.5f, tp.y * ts.height - ts.height * 0.5f + 5.0f) +
                          gd->extraPostion());
+    createEvents();
 
     // Joystick (replaces SneakyJoystick; see -[Game createJoystick]).
     const Size vis = Director::getInstance()->getVisibleSize();
@@ -236,18 +242,6 @@ void Game::updateHypnos()
     TODO_PORT();
 }
 
-// PORT: -[Game enableActionButton]  @ 0x0006d6fc
-void Game::enableActionButton()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game disableActionButton]  @ 0x0006d744
-void Game::disableActionButton()
-{
-    TODO_PORT();
-}
-
 // PORT: -[Game checkSafariTimerFinished]  @ 0x0006d78c
 void Game::checkSafariTimerFinished()
 {
@@ -355,12 +349,6 @@ void Game::onEnter()
 {
     TODO_PORT();
     ax::Layer::onEnter();
-}
-
-// PORT: -[Game interpretAutomaticEvents]  @ 0x000710ec
-void Game::interpretAutomaticEvents()
-{
-    TODO_PORT();
 }
 
 // PORT: -[Game loadWaterGlows]  @ 0x00071230
@@ -559,42 +547,6 @@ void Game::recoverFromDayTransition()
 
 // PORT: -[Game executeDayChange]  @ 0x000780f8
 void Game::executeDayChange()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game createActionButton]  @ 0x000780fc
-void Game::createActionButton()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game buttonPressed:]  @ 0x000782c8
-void Game::buttonPressed(ax::Object* pressed0)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game actionButtonPressed]  @ 0x00078d88
-void Game::actionButtonPressed()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game interpretCondition:]  @ 0x000793bc
-bool Game::interpretCondition(const std::string& condition0)
-{
-    TODO_PORT(); return {};
-}
-
-// PORT: -[Game executeQuestSignalChange:]  @ 0x00079c1c
-void Game::executeQuestSignalChange(ax::Object* change0)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game interpretEvent:]  @ 0x00079ddc
-void Game::interpretEvent(const ax::ValueVector& event0)
 {
     TODO_PORT();
 }
@@ -818,22 +770,10 @@ void Game::allowGrassBattles()
     TODO_PORT();
 }
 
-// PORT: -[Game createEventIcon:at:]  @ 0x0008ffb8
-void Game::createEventIconAt(ax::Object* icon0, const ax::Vec2& at1)
-{
-    TODO_PORT();
-}
-
 // PORT: -[Game playerCollidesWithCollision]  @ 0x00090010
 bool Game::playerCollidesWithCollision()
 {
     TODO_PORT(); return {};
-}
-
-// PORT: -[Game interpretPushWithDirection:matrixPoint:]  @ 0x00090560
-void Game::interpretPushWithDirectionMatrixPoint(const std::string& direction0, int point1)
-{
-    TODO_PORT();
 }
 
 // PORT: -[Game getBodyRectForDirection:]  @ 0x00091594
@@ -884,20 +824,8 @@ void Game::sendPlayerBack(const ax::Vec2& back0)
     TODO_PORT();
 }
 
-// PORT: -[Game eventCollidesWith:]  @ 0x00092688
-ax::Object* Game::eventCollidesWith(const ax::Rect& with0)
-{
-    TODO_PORT(); return nullptr;
-}
-
 // PORT: -[Game signCollidesWith:]  @ 0x000927f4
 ax::Object* Game::signCollidesWith(const ax::Rect& with0)
-{
-    TODO_PORT(); return nullptr;
-}
-
-// PORT: -[Game eventOverlapsWith:]  @ 0x00092928
-ax::Object* Game::eventOverlapsWith(const ax::Rect& with0)
 {
     TODO_PORT(); return nullptr;
 }
@@ -917,13 +845,65 @@ bool Game::checkOutsideBounds(const ax::Vec2& bounds0)
 // PORT: -[Game createEvents]  @ 0x00092c9c
 void Game::createEvents()
 {
-    TODO_PORT();
+    auto* gd = GameData::sharedData();
+    // On "pixarahi", before ReVaithe, the Vaithe/chip-fragment events only appear
+    // 49% of the time (arc4random_uniform(100) < 51 hides them).
+    bool hideVaithe = lowercase(_mapName) == "pixarahi" && !gd->boolForSwitch("ReVaithe") && randomUniform(100) < 51;
+    _events.clear();
+    auto* group = _map->map()->getObjectGroup("EVENTS");
+    if (group)
+    {
+        for (const auto& obj : group->getObjects())
+        {
+            const auto& data = obj.asValueMap();
+            if (!canCreateEventWithData(data))
+                continue;
+            if (hideVaithe)
+            {
+                std::string a = lowercase(at(data, "_actions").asString());
+                if (a == "blockrevaithe" || a == "vaithe" || a == "whitevaithe" || a == "chipfragment1" ||
+                    a == "chipfragment2" || a == "chipfragment3" || a == "chipfragment4")
+                    continue;
+            }
+            auto* ev = mm::create<Event>([&](Event* e) { return e->initWithInfo(data); });
+            if (!ev)
+                continue;
+            _eventNodes.pushBack(ev);
+            int z = data.count("_z") ? at(data, "_z").asInt() : 5;
+            _interactiveLayer->addChild(ev, z);
+            ev->refreshQuestSignal();
+        }
+    }
+    schedule([this](float) { checkForEventZPosition(); }, 0.1f, "checkForEventZPosition");
 }
 
 // PORT: -[Game canCreateEventWithData:]  @ 0x00093080
 bool Game::canCreateEventWithData(const ax::ValueMap& data0)
 {
-    TODO_PORT(); return {};
+    auto* gd           = GameData::sharedData();
+    std::string action = lowercase(at(data0, "_actions").asString());
+    bool ok            = true;
+    for (const auto& killed : asList(at(gd->playerData(), "KilledEvents")))
+        if (killed.asString() == action)
+            ok = false;
+    auto switchIsNo = [&](const char* name) { return lowercase(at(gd->switches(), name).asString()) == "no"; };
+    if (action == "autobot")
+        ok = switchIsNo("IntroWithBot");
+    if (action == "auto1")
+        ok = switchIsNo("IntroWithMalk");
+    if (action == "malk")
+        ok = switchIsNo("IntroWithMalk");
+    if (action == "bot")
+        ok = switchIsNo("IntroWithMalk");
+    if (data0.count("_switches") && data0.count("_switchValues"))
+    {
+        auto names  = split(at(data0, "_switches").asString(), ",");
+        auto values = split(at(data0, "_switchValues").asString(), ",");
+        for (size_t i = 0; i < names.size(); ++i)
+            if (lowercase(at(gd->switches(), names[i]).asString()) != lowercase(i < values.size() ? values[i] : ""))
+                return false;
+    }
+    return ok;
 }
 
 // PORT: -[Game createMapSprites]  @ 0x00093448
@@ -948,24 +928,6 @@ void Game::checkForCostas()
 void Game::fixOla(ax::Object* ola0)
 {
     TODO_PORT();
-}
-
-// PORT: -[Game interpretEvents]  @ 0x000972d0
-void Game::interpretEvents()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game interpretAction:fromEvent:]  @ 0x000975dc
-void Game::interpretActionFromEvent(ax::Object* action0, const ax::ValueVector& event1)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game interpretDirection:]  @ 0x00097768
-int Game::interpretDirection(const std::string& direction0)
-{
-    TODO_PORT(); return {};
 }
 
 // PORT: -[Game updateCamera]  @ 0x000977ec
@@ -1412,26 +1374,8 @@ void Game::recoverStamina()
     TODO_PORT();
 }
 
-// PORT: -[Game checkForEventZPosition]  @ 0x000a3e1c
-void Game::checkForEventZPosition()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game changeActionButtonState:]  @ 0x000a40d8
-void Game::changeActionButtonState(ax::Object* state0)
-{
-    TODO_PORT();
-}
-
 // PORT: -[Game confirmationBoxReported]  @ 0x000a4498
 void Game::confirmationBoxReported()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game checkForPressedActionButton]  @ 0x000a45d4
-void Game::checkForPressedActionButton()
 {
     TODO_PORT();
 }
@@ -1478,20 +1422,8 @@ void Game::closeMessageBox()
     TODO_PORT();
 }
 
-// PORT: -[Game displayBubbleOfType:]  @ 0x000a50c4
-void Game::displayBubbleOfType(const std::string& type0)
-{
-    TODO_PORT();
-}
-
 // PORT: -[Game savePlayerPosition]  @ 0x000a541c
 void Game::savePlayerPosition()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game removeBubble]  @ 0x000a5488
-void Game::removeBubble()
 {
     TODO_PORT();
 }
@@ -1808,12 +1740,6 @@ void Game::updateMonsterYellBubble()
     TODO_PORT();
 }
 
-// PORT: -[Game removeBubble:]  @ 0x000a8b20
-void Game::removeBubble(ax::Object* bubble0)
-{
-    TODO_PORT();
-}
-
 // PORT: -[Game killBlackScreen]  @ 0x000a8b6c
 void Game::killBlackScreen()
 {
@@ -1898,26 +1824,8 @@ void Game::goToInitialMicromonSelection()
     TODO_PORT();
 }
 
-// PORT: -[Game resumeWaitingEvent]  @ 0x000aa2b8
-void Game::resumeWaitingEvent()
-{
-    TODO_PORT();
-}
-
 // PORT: -[Game dismissInterfaceTutorial]  @ 0x000aa304
 void Game::dismissInterfaceTutorial()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game createBubblexOnTarget:ofType:]  @ 0x000aa370
-void Game::createBubblexOnTargetOfType(const std::string& target0, const std::string& type1)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game updateBubblexes]  @ 0x000aa9d8
-void Game::updateBubblexes()
 {
     TODO_PORT();
 }
