@@ -204,6 +204,11 @@ def is_msgsend_name(name: str) -> bool:
             or (name.startswith("__") and name.endswith("_")) or ("::" in name and name.endswith("_")))
 
 
+# Selectors the compiler cached in locals within the current method
+# (e.g. local_ec0 = "isEqualToString:"; ... _objc_msgSend(x, local_ec0, @"Dialog")).
+SEL_VARS: dict[str, str] = {}
+
+
 def rewrite_calls(s: str) -> str:
     out, i = [], 0
     while True:
@@ -217,6 +222,8 @@ def rewrite_calls(s: str) -> str:
         args, end = parsed
         args = [rewrite_calls(a) for a in args]
         repl = None
+        if len(args) >= 2 and args[1] in SEL_VARS:
+            args[1] = f'"{SEL_VARS[args[1]]}"'
         if len(args) >= 2 and re.fullmatch(r'"[A-Za-z_][\w:]*"', args[1]):
             sel = args[1][1:-1]
             recv = args[0]
@@ -277,6 +284,13 @@ def cfstring(label: str) -> str:
 
 
 def lift_method(body: str) -> str:
+    # Locals holding a selector, assigned exactly once in this method.
+    assigns = re.findall(r"\b(\w+) = \"([A-Za-z_][\w:]*)\";", body)
+    counts: dict[str, int] = {}
+    for var, _ in assigns:
+        counts[var] = counts.get(var, 0) + 1
+    SEL_VARS.clear()
+    SEL_VARS.update({v: s for v, s in assigns if counts[v] == 1})
     body = re.sub(r"\b__stdcall_softfp\s+", "", body)
     had_self_param = re.search(r"\bparam_1\b", body) is not None
     body = re.sub(r"\bparam_1\b", "self", body)

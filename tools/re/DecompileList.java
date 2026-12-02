@@ -4,6 +4,7 @@
 //   analyzeHeadless <projdir> <proj> -process Mobimon -noanalysis -readOnly \
 //     -scriptPath tools/re -postScript DecompileList.java <list.tsv> <outdir>
 //
+// Optional third argument: per-function timeout in seconds (default 120).
 // list.tsv lines: <hex address>\t<class>\t<+|->\t<selector>
 // Output: <outdir>/<class>.c with each method's decompiled C, in list order.
 //@category Micromon
@@ -27,10 +28,11 @@ public class DecompileList extends GhidraScript {
     @Override
     protected void run() throws Exception {
         String[] args = getScriptArgs();
-        if (args.length != 2) {
-            printerr("usage: DecompileList.java <list.tsv> <outdir>");
+        if (args.length < 2) {
+            printerr("usage: DecompileList.java <list.tsv> <outdir> [timeout seconds]");
             return;
         }
+        int timeout = args.length > 2 ? Integer.parseInt(args[2]) : 120;
         File outDir = new File(args[1]);
         outDir.mkdirs();
 
@@ -68,7 +70,7 @@ public class DecompileList extends GhidraScript {
                     failed++;
                     continue;
                 }
-                DecompileResults res = ifc.decompileFunction(fn, 120, monitor);
+                DecompileResults res = ifc.decompileFunction(fn, timeout, monitor);
                 if (res == null || !res.decompileCompleted()) {
                     sb.append("// !! decompile failed: ").append(res == null ? "null" : res.getErrorMessage()).append("\n\n");
                     failed++;
