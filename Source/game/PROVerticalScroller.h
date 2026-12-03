@@ -13,9 +13,9 @@ public:
 
     bool init() override;  // -[PROVerticalScroller init]
     void loadGraphicsWithBarAndButtonAndCursor(
-        ax::Object* bar0,
-        ax::Object* button1,
-        ax::Object* cursor2);  // -[PROVerticalScroller loadGraphicsWithBar:andButton:andCursor:]
+        const std::string& bar0,
+        const std::string& button1,
+        const std::string& cursor2);  // -[PROVerticalScroller loadGraphicsWithBar:andButton:andCursor:]
     void loadDataWithHeightAndElementsAndIndex(
         float height0,
         int elements1,

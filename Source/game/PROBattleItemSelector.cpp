@@ -142,9 +142,8 @@ void PROBattleItemSelector::loadScroller()
         _scroller = nullptr;
     }
     _scroller = mm::create<PROVerticalScroller>();
-    // TODO_PORT: -[PROVerticalScroller loadGraphicsWithBar:andButton:andCursor:] with "General_ScrollerBG.png",
-    // "General_ScrollerArrowUp" and "General_ScrollerCursor.png" once its signature takes strings.
-    TODO_PORT();
+    _scroller->loadGraphicsWithBarAndButtonAndCursor("General_ScrollerBG.png", "General_ScrollerArrowUp",
+                                                     "General_ScrollerCursor.png");
     _scroller->loadDataWithHeightAndElementsAndIndex(_usingIPad ? 216.0f : 108.0f, numberOfScrollerSteps(), 0);
     _background->addChild(_scroller, 10);
     const Size size = _background->getContentSize();
