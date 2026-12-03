@@ -28,7 +28,7 @@ bool SystemPrompt::initWithTextAndDarkScreen(const std::string& text0, bool scre
 // PORT: -[SystemPrompt loadDarkness]  @ 0x001cb00c
 void SystemPrompt::loadDarkness()
 {
-    auto dark = ax::Sprite::create("General_BlackScreen.png");
+    auto dark = fullScreenSprite("General_BlackScreen.png");
     dark->setAnchorPoint(Vec2::ZERO);
     dark->setPosition(Vec2::ZERO);
     dark->setScale(2.0f);

@@ -186,4 +186,18 @@ Size winSize()
 {
     return Director::getInstance()->getVisibleSize();
 }
+ax::Sprite* fullScreenSprite(const std::string& file)
+{
+    auto* sprite = ax::Sprite::create(file);
+    if (!sprite)
+        return nullptr;
+    const ax::Size cs  = sprite->getContentSize();
+    const ax::Size win = winSize();
+    // Generous on every side, so any anchor, position or scale the caller picks stays covered.
+    auto* fill = ax::LayerColor::create(ax::Color4B::BLACK, cs.width + win.width * 4.0f, cs.height + win.height * 4.0f);
+    fill->setPosition(ax::Vec2(-win.width * 2.0f, -win.height * 2.0f));
+    sprite->addChild(fill, -1);
+    sprite->setCascadeOpacityEnabled(true);
+    return sprite;
+}
 }  // namespace mm

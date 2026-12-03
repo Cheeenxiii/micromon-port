@@ -23,7 +23,7 @@ bool ChaosLayer::init()
 // PORT: -[ChaosLayer loadBlack]  @ 0x001c6f70
 void ChaosLayer::loadBlack()
 {
-    _black = Sprite::create("BlackScreen.png");
+    _black = fullScreenSprite("BlackScreen.png");
     _black->setAnchorPoint(Vec2::ZERO);
     _black->setPosition(Vec2::ZERO);
     _black->setOpacity(0);

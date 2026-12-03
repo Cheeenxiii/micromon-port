@@ -304,7 +304,7 @@ void InitialMicromonSelection::loadInfo()
 void InitialMicromonSelection::loadConfirmation()
 {
     const Size ws = winSize();
-    _blackScreen  = Sprite::create("BlackScreen.png");
+    _blackScreen  = fullScreenSprite("BlackScreen.png");
     _blackScreen->setPosition(Vec2(ws.width * 0.5f, ws.height * 0.5f));
     addChild(_blackScreen, 100);
     _blackScreen->setOpacity(0xbe);

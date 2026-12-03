@@ -596,7 +596,7 @@ void Game::exitMapBlackTransition()
     }
     const bool green = gd->greenTransferAnimation() && !gd->ultraLowQualityMode();
     gd->setGreenTransferAnimation(false);
-    auto* loading = Sprite::create("General_Loading.png");
+    auto* loading = fullScreenSprite("General_Loading.png");
     loading->setAnchorPoint(Vec2(1.0f, 0.0f));
     loading->setPosition(Vec2(winSize().width, 0.0f));
     addChild(loading, 999999999);
@@ -662,7 +662,7 @@ void Game::transitionToBattle()
         _vehicleMenu->setVisible(false);
     runAction(Sequence::create(DelayTime::create(0.01f), RotateBy::create(0.7f, 800.0f), nullptr));
     runAction(Sequence::create(DelayTime::create(0.01f), ScaleTo::create(0.7f, 12.0f), nullptr));
-    _blackScreen = Sprite::create("BlackScreen.png");
+    _blackScreen = fullScreenSprite("BlackScreen.png");
     _blackScreen->setPosition(Vec2(winSize().width * 0.5f, 160.0f));
     addChild(_blackScreen, 99999998);
     _blackScreen->setOpacity(0);
@@ -679,18 +679,10 @@ void Game::battleLoading()
         return;
     }
     stopAllActions();
-    _loading = Sprite::create("General_Loading.png");
+    _loading = fullScreenSprite("General_Loading.png");
     _loading->setPosition(Vec2(winSize().width, 0.0f));
     _loading->setAnchorPoint(Vec2(1.0f, 0.0f));
     addChild(_loading, 999999999);
-    // port: the image is 568 pt wide (iPhone 5); on wider screens fill the rest with black, as
-    // the letterbox would. A child of the image, so it goes away with it.
-    if (const float uncovered = winSize().width - _loading->getContentSize().width; uncovered > 0.0f)
-    {
-        auto* fill = LayerColor::create(Color4B::BLACK, uncovered + 2.0f, _loading->getContentSize().height);
-        fill->setPosition(Vec2(-uncovered - 2.0f, 0.0f));
-        _loading->addChild(fill, -1);
-    }
     setScale(1.0f);
     setRotation(0.0f);
     _loading->setScale(1.0f);

@@ -95,4 +95,9 @@ float randomMinus1To1();
 // [[CCDirector sharedDirector] winSize]. The original was 480x320; wider
 // screens report a larger width (see AppDelegate).
 ax::Size winSize();
+
+// Sprite::create(file) for a full-screen loading or black image. The game's images are sized
+// for 4-inch iPhones (568 pt) or a bit wider (681 pt); a black fill behind the image, as a child
+// that follows its opacity, covers the rest of wider screens like a letterbox would.
+ax::Sprite* fullScreenSprite(const std::string& file);
 }  // namespace mm
