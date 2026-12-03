@@ -17,13 +17,13 @@ public:
     void leftButtonPressed();   // -[CapturePositioner leftButtonPressed]
     void loadMonster();         // -[CapturePositioner loadMonster]
     void updateMainLabel();     // -[CapturePositioner updateMainLabel]
-    void ccTouchesBeganWithEvent(ax::Object* began0,
-                                 const ax::ValueVector& event1);  // -[CapturePositioner ccTouchesBegan:withEvent:]
-    void ccTouchesMovedWithEvent(ax::Object* moved0,
-                                 const ax::ValueVector& event1);  // -[CapturePositioner ccTouchesMoved:withEvent:]
-    void ccTouchesEndedWithEvent(ax::Object* ended0,
-                                 const ax::ValueVector& event1);  // -[CapturePositioner ccTouchesEnded:withEvent:]
-    static ax::Scene* scene();                                    // +[CapturePositioner scene]
+    void ccTouchesBeganWithEvent(const std::vector<ax::Touch*>& began0,
+                                 ax::Event* event1);  // -[CapturePositioner ccTouchesBegan:withEvent:]
+    void ccTouchesMovedWithEvent(const std::vector<ax::Touch*>& moved0,
+                                 ax::Event* event1);  // -[CapturePositioner ccTouchesMoved:withEvent:]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
+                                 ax::Event* event1);  // -[CapturePositioner ccTouchesEnded:withEvent:]
+    static ax::Scene* scene();                        // +[CapturePositioner scene]
 
 protected:
     ax::Sprite* _dexSprite{nullptr};      // 0xec

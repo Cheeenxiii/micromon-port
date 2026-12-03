@@ -23,27 +23,32 @@ public:
     void loadAllButton();      // -[LootLayer loadAllButton]
     void nextButtonPressed();  // -[LootLayer nextButtonPressed]
     void allButtonPressed();   // -[LootLayer allButtonPressed]
-    void removeLootFromWithPriceHigherThan(ax::Object* from0,
+    void removeLootFromWithPriceHigherThan(ax::ValueVector& from0,
                                            int than1);  // -[LootLayer removeLootFrom:withPriceHigherThan:]
-    ax::Object* getCheapestItemsFrom(int cheapest0, ax::Object* from1);  // -[LootLayer getCheapest:itemsFrom:]
-    int cheapestItemIndexFrom(ax::Object* from0);                        // -[LootLayer cheapestItemIndexFrom:]
-    ax::Object* mostExpensiveLootWithPriceLowerThan(int than0);  // -[LootLayer mostExpensiveLootWithPriceLowerThan:]
-    void ccTouchesBeganWithEvent(ax::Object* began0,
-                                 const ax::ValueVector& event1);  // -[LootLayer ccTouchesBegan:withEvent:]
-    void ccTouchesMovedWithEvent(ax::Object* moved0,
-                                 const ax::ValueVector& event1);  // -[LootLayer ccTouchesMoved:withEvent:]
-    void consumeSprite(ax::Object* sprite0);                      // -[LootLayer consumeSprite:]
-    void updateGoldBar();                                         // -[LootLayer updateGoldBar]
-    void coinSplashAt(const ax::Vec2& at0);                       // -[LootLayer coinSplashAt:]
-    void wantToBuyDiamonds();                                     // -[LootLayer wantToBuyDiamonds]
-    void wantToBuyGold();                                         // -[LootLayer wantToBuyGold]
-    void killSprite(ax::Object* sprite0);                         // -[LootLayer killSprite:]
+    ax::ValueVector getCheapestItemsFrom(int cheapest0,
+                                         const ax::ValueVector& from1);  // -[LootLayer getCheapest:itemsFrom:]
+    int cheapestItemIndexFrom(const ax::ValueVector& from0);             // -[LootLayer cheapestItemIndexFrom:]
+    std::string mostExpensiveLootWithPriceLowerThan(int than0);  // -[LootLayer mostExpensiveLootWithPriceLowerThan:]
+    void ccTouchesBeganWithEvent(const std::vector<ax::Touch*>& began0,
+                                 ax::Event* event1);  // -[LootLayer ccTouchesBegan:withEvent:]
+    void ccTouchesMovedWithEvent(const std::vector<ax::Touch*>& moved0,
+                                 ax::Event* event1);  // -[LootLayer ccTouchesMoved:withEvent:]
+    void consumeSprite(ax::Node* sprite0);            // -[LootLayer consumeSprite:]
+    void updateGoldBar();                             // -[LootLayer updateGoldBar]
+    void coinSplashAt(const ax::Vec2& at0);           // -[LootLayer coinSplashAt:]
+    void wantToBuyDiamonds();                         // -[LootLayer wantToBuyDiamonds]
+    void wantToBuyGold();                             // -[LootLayer wantToBuyGold]
+    void killSprite(ax::Node* sprite0);               // -[LootLayer killSprite:]
 
 protected:
+    // Sends a loot sprite to where it is collected: items to the top of the screen, orbs to the party bar.
+    void flyToCollector(ax::Sprite* sprite);
+    void collectSpriteAt(const ax::Vec2& location);
+
     int _targetReward{};                      // 0xec
     ax::ValueVector _lootItems{};             // 0xf0
     ax::ValueVector _itemsToThrow{};          // 0xf4
-    ax::ValueVector _sprites{};               // 0xf8
+    ax::Vector<ax::Sprite*> _sprites{};       // 0xf8
     ax::Label* _goldLabel{nullptr};           // 0xfc
     ax::Label* _diamondLabel{nullptr};        // 0x100
     ax::MenuItemImage* _nextButton{nullptr};  // 0x104
