@@ -53,8 +53,11 @@ void PROBattleTutorial::nextStep()
     GameData* data     = GameData::sharedData();
     PROBattleScene* bs = battleScene();
 
+    // The first step runs before the scene has built its battle menu; the original's messages to the
+    // missing menu did nothing, and the scene disables the menu itself once it exists.
     auto disableMenu = [&](bool enabled) {
-        data->setMenuToEnabledValue(bs->getBattleMenu()->getPrimaryMenu(), enabled);
+        if (bs->getBattleMenu())
+            data->setMenuToEnabledValue(bs->getBattleMenu()->getPrimaryMenu(), enabled);
     };
     auto cursor = [] { Audio::shared().playEffect("UI Cursor.wav"); };
 
@@ -62,7 +65,8 @@ void PROBattleTutorial::nextStep()
     {
     case 0:
         // Battle start: lock the whole battle menu while the first pages are shown.
-        bs->getBattleMenu()->disableAllButtonsExceptFor("");
+        if (bs->getBattleMenu())
+            bs->getBattleMenu()->disableAllButtonsExceptFor("");
         disableMenu(false);
         createSpriteWithFileAtWithMovementAndTag("Tutorial1.png", center, kMoveNone, 1);
         attachInstructionToLastSprite();
