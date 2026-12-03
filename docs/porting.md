@@ -47,6 +47,12 @@ python3 tools/re/disasm.py work/bin/Mobimon "-[PROBattleAI healParty]"
 
 A strange behaviour that the ARM code confirms is the original's: keep it.
 
+After translating a class, compare the strings each method loads in the original with the literals of the port. A key, file name or category that only one side has usually means a dropped branch, a list cut short by the decompiler, or an invented key:
+
+```bash
+python3 tools/re/cmpstrings.py work/bin/Mobimon Source/game/PROBattleAI.cpp
+```
+
 ## 2. Rules
 
 1. **Faithful translation.** Same logic, same constants, same order of operations, same strings and file names. Don't simplify, "improve", rebalance or invent behaviour. If the original has a quirk or bug, keep it, with a comment.
