@@ -956,12 +956,12 @@ void PROBattleScene::saveBattleData()
 
     if (_captuedAMicromon)
     {
-        const ax::ValueVector& list =
-            asList(at(gd->playerData(), _capturedMicromonIsInParty ? "PlayerMobimon" : "Storage"));
-        if (list.empty())
-            _capturedMonsterData.clear();
-        else
-            _capturedMonsterData = asMap(list.back());
+        // The save's own entry for the new monster, so that naming it later renames it in the save.
+        ax::Value& list      = gd->playerData()[_capturedMicromonIsInParty ? "PlayerMobimon" : "Storage"];
+        _capturedMonsterData = nullptr;
+        if (list.getType() == ax::Value::Type::VECTOR && !list.asValueVector().empty() &&
+            list.asValueVector().back().getType() == ax::Value::Type::MAP)
+            _capturedMonsterData = &list.asValueVector().back().asValueMap();
     }
 }
 

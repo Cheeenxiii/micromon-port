@@ -8,32 +8,32 @@ namespace mm
 class PROBattlePostScreen : public ax::Layer
 {
 public:
-    PROBattlePostScreen()           = default;
-    ~PROBattlePostScreen() override = default;
+    PROBattlePostScreen() = default;
+    ~PROBattlePostScreen() override;
 
-    bool initWithMode(const std::string& mode0);      // -[PROBattlePostScreen initWithMode:]
-    void onEnter() override;                          // -[PROBattlePostScreen onEnter]
-    void spawnEvolutionBalls();                       // -[PROBattlePostScreen spawnEvolutionBalls]
-    void loadBlackScreen();                           // -[PROBattlePostScreen loadBlackScreen]
-    void checkMode();                                 // -[PROBattlePostScreen checkMode]
-    void beginNormalMode();                           // -[PROBattlePostScreen beginNormalMode]
-    void skipPressed();                               // -[PROBattlePostScreen skipPressed]
-    void beginCapturedMode();                         // -[PROBattlePostScreen beginCapturedMode]
-    void loadShareButton();                           // -[PROBattlePostScreen loadShareButton]
-    void sharePressed();                              // -[PROBattlePostScreen sharePressed]
-    ax::Object* parseURLParams(ax::Object* params0);  // -[PROBattlePostScreen parseURLParams:]
-    void spawnCyanLine();                             // -[PROBattlePostScreen spawnCyanLine]
-    void startPlayingSound();                         // -[PROBattlePostScreen startPlayingSound]
-    void playSound();                                 // -[PROBattlePostScreen playSound]
-    void jumpSound();                                 // -[PROBattlePostScreen jumpSound]
-    void stopCyanLines();                             // -[PROBattlePostScreen stopCyanLines]
-    void doTiles(ax::Object* tiles0);                 // -[PROBattlePostScreen doTiles:]
-    void loadMicromonSlots();                         // -[PROBattlePostScreen loadMicromonSlots]
-    void finishExperienceMode();                      // -[PROBattlePostScreen finishExperienceMode]
-    void startLevelUpMode();                          // -[PROBattlePostScreen startLevelUpMode]
-    void finishLevelUpMode();                         // -[PROBattlePostScreen finishLevelUpMode]
-    void startSkillsMode();                           // -[PROBattlePostScreen startSkillsMode]
-    void displaySkillDialogs();                       // -[PROBattlePostScreen displaySkillDialogs]
+    bool initWithMode(const std::string& mode0);              // -[PROBattlePostScreen initWithMode:]
+    void onEnter() override;                                  // -[PROBattlePostScreen onEnter]
+    void spawnEvolutionBalls();                               // -[PROBattlePostScreen spawnEvolutionBalls]
+    void loadBlackScreen();                                   // -[PROBattlePostScreen loadBlackScreen]
+    void checkMode();                                         // -[PROBattlePostScreen checkMode]
+    void beginNormalMode();                                   // -[PROBattlePostScreen beginNormalMode]
+    void skipPressed();                                       // -[PROBattlePostScreen skipPressed]
+    void beginCapturedMode();                                 // -[PROBattlePostScreen beginCapturedMode]
+    void loadShareButton();                                   // -[PROBattlePostScreen loadShareButton]
+    void sharePressed();                                      // -[PROBattlePostScreen sharePressed]
+    ax::ValueMap parseURLParams(const std::string& params0);  // -[PROBattlePostScreen parseURLParams:]
+    void spawnCyanLine();                                     // -[PROBattlePostScreen spawnCyanLine]
+    void startPlayingSound();                                 // -[PROBattlePostScreen startPlayingSound]
+    void playSound();                                         // -[PROBattlePostScreen playSound]
+    void jumpSound();                                         // -[PROBattlePostScreen jumpSound]
+    void stopCyanLines();                                     // -[PROBattlePostScreen stopCyanLines]
+    void doTiles(ax::Object* tiles0);                         // -[PROBattlePostScreen doTiles:]
+    void loadMicromonSlots();                                 // -[PROBattlePostScreen loadMicromonSlots]
+    void finishExperienceMode();                              // -[PROBattlePostScreen finishExperienceMode]
+    void startLevelUpMode();                                  // -[PROBattlePostScreen startLevelUpMode]
+    void finishLevelUpMode();                                 // -[PROBattlePostScreen finishLevelUpMode]
+    void startSkillsMode();                                   // -[PROBattlePostScreen startSkillsMode]
+    void displaySkillDialogs();                               // -[PROBattlePostScreen displaySkillDialogs]
     ax::Label* labelWithTextAtAndSizeAndColorAndAnchor(
         const std::string& text0,
         const ax::Vec2& at1,
@@ -99,45 +99,47 @@ public:
     }  // PORT: -[PROBattlePostScreen setAnimationMode:] (generated)
 
 protected:
-    std::string _mode{};                              // 0xec
-    std::string _animationMode{};                     // 0xf0
-    ax::ValueVector _slots{};                         // 0xf4
-    ax::ValueVector _statLevelUpLabels{};             // 0xf8
-    ax::ValueVector _skillsUnlocked{};                // 0xfc
-    ax::ValueVector _itemSlots{};                     // 0x100
-    bool _allowSkipSkill{};                           // 0x104
-    ax::Sprite* _evolutionBackground{nullptr};        // 0x108
-    PROBattleMonster* _oldMonster{nullptr};           // 0x10c
-    PROBattleMonster* _newMonster{nullptr};           // 0x110
-    bool _someoneIsEvolving{};                        // 0x114
-    ax::Sprite* _evolutionDialog{nullptr};            // 0x118
-    ax::Sprite* _upArrow{nullptr};                    // 0x11c
-    ax::Sprite* _downArrow{nullptr};                  // 0x120
-    ax::Sprite* _lootBox{nullptr};                    // 0x124
-    int _amountOfLoot{};                              // 0x128
-    PROVerticalScroller* _scroller{nullptr};          // 0x12c
-    ax::Sprite* _reportTopBar{nullptr};               // 0x130
-    ax::Sprite* _lootTopBar{nullptr};                 // 0x134
-    NameSelection* _nameSelector{nullptr};            // 0x138
-    bool _nicknameChosen{};                           // 0x13c
-    ax::Sprite* _scrollingTexture{nullptr};           // 0x140
-    ax::Sprite* _platform{nullptr};                   // 0x144
-    ax::Sprite* _dialogBox{nullptr};                  // 0x148
-    ax::SpriteBatchNode* _fireworksBatch{nullptr};    // 0x14c
-    std::string _tempOldName{};                       // 0x150
-    std::string _tempNewName{};                       // 0x154
-    bool _usingIPad{};                                // 0x158
-    ax::Sprite* _pixel{nullptr};                      // 0x15c
-    ax::Sprite* _stream{nullptr};                     // 0x160
-    bool _theContinueButtonWasPressed{};              // 0x164
-    ax::MenuItemImage* _captureShareButton{nullptr};  // 0x168
-    std::string _pictureURLForSharing{};              // 0x16c
-    int _capturedLevel{};                             // 0x170
-    bool _evolved{};                                  // 0x174
-    std::string _preevolutionName{};                  // 0x178
-    ax::Sprite* _tapScreen{nullptr};                  // 0x17c
-    ax::Menu* _skipMenu{nullptr};                     // 0x180
-    bool _skipPressedFlag{};                          // 0x184
-    PROBattleMonster* _captureMonster{nullptr};       // 0x188
+    std::string _mode{};                                    // 0xec
+    std::string _animationMode{};                           // 0xf0
+    ax::Vector<ax::Sprite*> _slots;                         // 0xf4, one panel per party member
+    ax::Vector<ax::Node*> _statLevelUpLabels;               // 0xf8, the "+n" labels floating up on the level-up panels
+    std::vector<int> _statLevelUpTargets;                   // where each of those labels ends up (y)
+    std::vector<std::vector<std::string>> _skillsUnlocked;  // 0xfc, per party member: skills learnt at the new levels
+    ax::Vector<ax::Sprite*> _itemSlots;                     // 0x100
+    bool _allowSkipSkill{};                                 // 0x104
+    ax::Sprite* _evolutionBackground{nullptr};              // 0x108
+    PROBattleMonster* _oldMonster{nullptr};                 // 0x10c
+    PROBattleMonster* _newMonster{nullptr};                 // 0x110
+    ax::ValueMap _evolvedData{};                            // the evolved monster's data, which _newMonster points to
+    bool _someoneIsEvolving{};                              // 0x114
+    ax::Sprite* _evolutionDialog{nullptr};                  // 0x118
+    ax::Sprite* _upArrow{nullptr};                          // 0x11c
+    ax::Sprite* _downArrow{nullptr};                        // 0x120
+    ax::Sprite* _lootBox{nullptr};                          // 0x124
+    int _amountOfLoot{};                                    // 0x128
+    PROVerticalScroller* _scroller{nullptr};                // 0x12c
+    ax::Sprite* _reportTopBar{nullptr};                     // 0x130
+    ax::Sprite* _lootTopBar{nullptr};                       // 0x134
+    NameSelection* _nameSelector{nullptr};                  // 0x138
+    bool _nicknameChosen{};                                 // 0x13c
+    ax::Sprite* _scrollingTexture{nullptr};                 // 0x140
+    ax::Sprite* _platform{nullptr};                         // 0x144
+    ax::Sprite* _dialogBox{nullptr};                        // 0x148
+    ax::SpriteBatchNode* _fireworksBatch{nullptr};          // 0x14c
+    std::string _tempOldName{};                             // 0x150
+    std::string _tempNewName{};                             // 0x154
+    bool _usingIPad{};                                      // 0x158
+    ax::Sprite* _pixel{nullptr};                            // 0x15c
+    ax::Sprite* _stream{nullptr};                           // 0x160
+    bool _theContinueButtonWasPressed{};                    // 0x164
+    ax::MenuItemImage* _captureShareButton{nullptr};        // 0x168
+    std::string _pictureURLForSharing{};                    // 0x16c
+    int _capturedLevel{};                                   // 0x170
+    bool _evolved{};                                        // 0x174
+    std::string _preevolutionName{};                        // 0x178
+    ax::Sprite* _tapScreen{nullptr};                        // 0x17c
+    ax::Menu* _skipMenu{nullptr};                           // 0x180
+    bool _skipPressedFlag{};                                // 0x184
+    PROBattleMonster* _captureMonster{nullptr};             // 0x188
 };
 }  // namespace mm

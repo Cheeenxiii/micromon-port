@@ -1055,8 +1055,7 @@ void PROBattleScene::updateHatchingEggs()
 }
 
 // PORT: -[PROBattleScene getCapturedMonsterData]
-// PORT-AUTO
-ax::ValueMap& PROBattleScene::getCapturedMonsterData()
+ax::ValueMap* PROBattleScene::getCapturedMonsterData()
 {
     return _capturedMonsterData;
 }

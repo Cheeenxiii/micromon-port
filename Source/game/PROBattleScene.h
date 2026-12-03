@@ -183,7 +183,7 @@ public:
     void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
                                  ax::Event* event1);   // -[PROBattleScene ccTouchesEnded:withEvent:]
     void updateHatchingEggs();                         // -[PROBattleScene updateHatchingEggs]
-    ax::ValueMap& getCapturedMonsterData();            // -[PROBattleScene getCapturedMonsterData]
+    ax::ValueMap* getCapturedMonsterData();            // -[PROBattleScene getCapturedMonsterData]
     int backMaxStamina();                              // -[PROBattleScene backMaxStamina]
     int backStamina();                                 // -[PROBattleScene backStamina]
     bool backHasRetributionBuffer();                   // -[PROBattleScene backHasRetributionBuffer]
@@ -333,7 +333,7 @@ protected:
     ax::Sprite* _commentary{nullptr};                               // 0x180
     PROBattlePostScreen* _postScreen{nullptr};                      // 0x184
     ax::ValueVector _partyIndexesUsed{};                            // 0x188
-    ax::ValueMap _capturedMonsterData{};                            // 0x18c
+    ax::ValueMap* _capturedMonsterData = nullptr;                   // 0x18c
     bool _capturedMicromonIsInParty{};                              // 0x190
     bool _captuedAMicromon{};                                       // 0x191
     PROBattleBuffers* _buffers{nullptr};                            // 0x194
