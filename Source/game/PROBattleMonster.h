@@ -8,8 +8,8 @@ namespace mm
 class PROBattleMonster : public ax::Node
 {
 public:
-    PROBattleMonster()           = default;
-    ~PROBattleMonster() override = default;
+    PROBattleMonster() = default;
+    ~PROBattleMonster() override;
 
     bool initWithDataAndDirection(ax::ValueMap& data0,
                                   const std::string& direction1);  // -[PROBattleMonster initWithData:andDirection:]
@@ -111,6 +111,9 @@ public:
     }  // PORT: -[PROBattleMonster setInitialMicromonSelectionScreen:] (generated)
 
 protected:
+    ax::Sprite* spawnGhostSprite();
+    ax::Vec2 ringPositionModifier();
+
     ax::Sprite* _sprite{nullptr};            // 0xe8
     std::string _coreName{};                 // 0xec
     std::string _direction{};                // 0xf0
@@ -124,5 +127,7 @@ protected:
     bool _usingIPad{};                       // 0x10c
     ax::Node* _spriteBase{nullptr};          // 0x110
     bool _diedOnce{};                        // 0x114
+    // Backs _instance_Data when the monster is built from a temporary (starter selection screen).
+    ax::ValueMap _ownedData{};
 };
 }  // namespace mm
