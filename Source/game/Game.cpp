@@ -111,44 +111,8 @@ void Game::checkForQueuedSupportData()
     TODO_PORT();
 }
 
-// PORT: -[Game startCheckingForPlayerStuck]  @ 0x0006b088
-void Game::startCheckingForPlayerStuck()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game checkForPlayerStuck]  @ 0x0006b0dc
-void Game::checkForPlayerStuck()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game isPlayerStuck]  @ 0x0006b36c
-bool Game::isPlayerStuck()
-{
-    TODO_PORT(); return {};
-}
-
-// PORT: -[Game isPointWalkable:]  @ 0x0006b5a0
-bool Game::isPointWalkable(const ax::Vec2& walkable0)
-{
-    TODO_PORT(); return {};
-}
-
 // PORT: -[Game gah]  @ 0x0006b758
 void Game::gah()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game disableButtonTouches]  @ 0x0006b9e8
-void Game::disableButtonTouches()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game enableButtonTouches]  @ 0x0006bad4
-void Game::enableButtonTouches()
 {
     TODO_PORT();
 }
@@ -183,12 +147,6 @@ void Game::onExit()
 {
     TODO_PORT();
     ax::Layer::onExit();
-}
-
-// PORT: -[Game playRunningSound]  @ 0x000716fc
-void Game::playRunningSound()
-{
-    TODO_PORT();
 }
 
 // PORT: -[Game checkAutoBGM]  @ 0x00072550
@@ -234,73 +192,10 @@ void Game::registerWithTouchDispatcher()
     TODO_PORT();
 }
 
-// PORT: -[Game setViewpointCenter:]  @ 0x0008b4cc
-void Game::setViewpointCenter(const ax::Vec2& center0)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game allowMovement]  @ 0x0008be5c
-void Game::allowMovement()
-{
-    TODO_PORT();
-}
-
 // PORT: -[Game badgeExplosionSound]  @ 0x0008be94
 void Game::badgeExplosionSound()
 {
     TODO_PORT();
-}
-
-// PORT: -[Game checkJoystick:]  @ 0x0008c948
-void Game::checkJoystick(float joystick0)
-{
-    // TODO_PORT: movement only. Events, grass encounters, stamina, vehicles,
-    // floor cracks and the corner "push" logic are not ported yet.
-    const float dt = joystick0;
-    auto& in       = Input::shared();
-    if (!_movementAllowed || !_player || !_player->sprite())
-        return;
-    if (!in.joystickActive())
-    {
-        _player->sprite()->playAnimationAndForced("Idle", false);
-        _usingJoystick = false;
-        return;
-    }
-    _usingJoystick = true;
-    // Degrees -> facing and per-axis step, as the original's table.
-    const float step = kStepWalk;
-    float sx = 0, sy = 0;
-    std::string facing;
-    switch (in.joystickDegrees())
-    {
-    case 0: facing = "Right"; sx = step; break;
-    case 90: facing = "Up"; sy = step; break;
-    case 180: facing = "Left"; sx = -step; break;
-    case 270: facing = "Down"; sy = -step; break;
-    case 45: facing = "Right"; sx = step; sy = step; break;
-    case 135: facing = "Left"; sx = -step; sy = step; break;
-    case 225: facing = "Left"; sx = -step; sy = -step; break;
-    case 315: facing = "Right"; sx = step; sy = -step; break;
-    default: return;
-    }
-    _player->changeDirection(facing);
-    // Running: action button held (or Shift on desktop). TODO_PORT: HaveRunningShoes switch.
-    const bool running = in.runHeld() || (_actionButton && _actionButton->isSelected());
-    const float factor = running ? kRunFactor : kWalkFactor;
-    _player->sprite()->playAnimationAndForced(running ? "Run" : "Walk", false);
-
-    // PROVISIONAL collision response: each axis separately (slide along walls).
-    Vec2 pos = _player->getPosition();
-    Vec2 tryX(pos.x + sx * factor * dt, pos.y);
-    if (sx != 0 && !_collisions.blocks(playerCollisionRect(tryX)))
-        pos = tryX;
-    Vec2 tryY(pos.x, pos.y + sy * factor * dt);
-    if (sy != 0 && !_collisions.blocks(playerCollisionRect(tryY)))
-        pos = tryY;
-    _player->setPosition(pos);
-    if (_debugOverlay)
-        drawDebugOverlay();
 }
 
 ax::Rect Game::playerCollisionRect(const Vec2& pos) const
@@ -344,54 +239,6 @@ void Game::drawDebugOverlay()
 void Game::killNode(ax::Object* node0)
 {
     TODO_PORT();
-}
-
-// PORT: -[Game playerCollidesWithCollision]  @ 0x00090010
-bool Game::playerCollidesWithCollision()
-{
-    TODO_PORT(); return {};
-}
-
-// PORT: -[Game getBodyRectForDirection:]  @ 0x00091594
-ax::Rect Game::getBodyRectForDirection(const std::string& direction0)
-{
-    TODO_PORT(); return {};
-}
-
-// PORT: -[Game rectCollidesWithCollision:]  @ 0x00091864
-bool Game::rectCollidesWithCollision(const ax::Rect& collision0)
-{
-    TODO_PORT(); return {};
-}
-
-// PORT: -[Game playerViewRect]  @ 0x00091a68
-ax::Rect Game::playerViewRect()
-{
-    TODO_PORT(); return {};
-}
-
-// PORT: -[Game sendPlayerBack:]  @ 0x00092534
-void Game::sendPlayerBack(const ax::Vec2& back0)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game signCollidesWith:]  @ 0x000927f4
-ax::Object* Game::signCollidesWith(const ax::Rect& with0)
-{
-    TODO_PORT(); return nullptr;
-}
-
-// PORT: -[Game getFrontOfPlayer]  @ 0x00092a94
-ax::Rect Game::getFrontOfPlayer()
-{
-    TODO_PORT(); return {};
-}
-
-// PORT: -[Game checkOutsideBounds:]  @ 0x00092ac4
-bool Game::checkOutsideBounds(const ax::Vec2& bounds0)
-{
-    TODO_PORT(); return {};
 }
 
 // PORT: -[Game createEvents]  @ 0x00092c9c
@@ -464,71 +311,11 @@ void Game::createIcons()
     TODO_PORT();
 }
 
-// PORT: -[Game checkForCostas]  @ 0x00097118
-void Game::checkForCostas()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game fixOla:]  @ 0x00097120
-void Game::fixOla(ax::Object* ola0)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game tileCoordForPosition:]  @ 0x00097944
-ax::Vec2 Game::tileCoordForPosition(const ax::Vec2& position0)
-{
-    TODO_PORT(); return {};
-}
-
 // PORT: -[Game killSprite:]  @ 0x00097aac
 void Game::killSprite(ax::Object* sprite0)
 {
     if (auto* n = dynamic_cast<ax::Node*>(sprite0))
         n->removeFromParentAndCleanup(true);
-}
-
-// PORT: -[Game spawnJoystickSplash:]  @ 0x00097ac0
-void Game::spawnJoystickSplash(const ax::Vec2& splash0)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game joystick]  @ 0x00097ac4
-void Game::joystick()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game ccTouchesBegan:withEvent:]  @ 0x00097cb0
-void Game::ccTouchesBeganWithEvent(ax::Object* began0, const ax::ValueVector& event1)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game ccTouchesMoved:withEvent:]  @ 0x0009819c
-void Game::ccTouchesMovedWithEvent(ax::Object* moved0, const ax::ValueVector& event1)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game ccTouchesEnded:withEvent:]  @ 0x000988c8
-void Game::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game checkForFootprints]  @ 0x0009db0c
-void Game::checkForFootprints()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game spawnFootprintAt:withDirection:]  @ 0x0009df9c
-void Game::spawnFootprintAtWithDirection(const ax::Vec2& at0, const std::string& direction1)
-{
-    TODO_PORT();
 }
 
 // PORT: -[Game removeSpriteFromParent:]  @ 0x0009e31c
@@ -537,76 +324,10 @@ void Game::removeSpriteFromParent(ax::Object* parent0)
     TODO_PORT();
 }
 
-// PORT: -[Game insideFootprintAera:]  @ 0x0009e330
-bool Game::insideFootprintAera(const ax::Vec2& aera0)
-{
-    TODO_PORT(); return {};
-}
-
 // PORT: -[Game isPointInsideScreen:]  @ 0x0009ef18
 bool Game::isPointInsideScreen(const ax::Vec2& screen0)
 {
     TODO_PORT(); return {};
-}
-
-// PORT: -[Game checkForCustoms]  @ 0x0009f39c
-void Game::checkForCustoms()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game checkForWind]  @ 0x0009f7c8
-void Game::checkForWind()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game relocateWind:]  @ 0x0009fba0
-void Game::relocateWind(ax::Object* wind0)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game checkForIcebergs]  @ 0x000a0420
-void Game::checkForIcebergs()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game checkForSeagulls]  @ 0x000a0918
-void Game::checkForSeagulls()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game spawnSeagull]  @ 0x000a0b18
-void Game::spawnSeagull()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game checkForMagmaSparks]  @ 0x000a151c
-void Game::checkForMagmaSparks()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game spawnMagmaSparkAtRandom:]  @ 0x000a16c0
-void Game::spawnMagmaSparkAtRandom(bool random0)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game killMagmaSpark:]  @ 0x000a1ad0
-void Game::killMagmaSpark(ax::Object* spark0)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game killSeagull:]  @ 0x000a1b20
-void Game::killSeagull(ax::Object* seagull0)
-{
-    TODO_PORT();
 }
 
 // PORT: -[Game checkForPlayerBehindHUD]  @ 0x000a2930
@@ -621,50 +342,8 @@ void Game::teleportInterface()
     TODO_PORT();
 }
 
-// PORT: -[Game followStaminaBar]  @ 0x000a3984
-void Game::followStaminaBar()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game displayStaminaBar]  @ 0x000a3ab0
-void Game::displayStaminaBar()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game hideStaminaBar]  @ 0x000a3ba0
-void Game::hideStaminaBar()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game recoverFromWeakStamina]  @ 0x000a3bc0
-void Game::recoverFromWeakStamina()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game recoverStamina]  @ 0x000a3c70
-void Game::recoverStamina()
-{
-    TODO_PORT();
-}
-
 // PORT: -[Game cleanCache]  @ 0x000a5af8
 void Game::cleanCache()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game accelerometer:didAccelerate:]  @ 0x000a5b24
-void Game::accelerometerDidAccelerate(ax::Object* accelerometer0, ax::Object* accelerate1)
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game changeWindDirection]  @ 0x000a5b30
-void Game::changeWindDirection()
 {
     TODO_PORT();
 }
@@ -705,12 +384,6 @@ ax::Object* Game::cocos2DScreenShot()
     TODO_PORT(); return nullptr;
 }
 
-// PORT: -[Game checkForOverburden]  @ 0x000a8748
-void Game::checkForOverburden()
-{
-    TODO_PORT();
-}
-
 // PORT: -[Game killBlackScreen]  @ 0x000a8b6c
 void Game::killBlackScreen()
 {
@@ -721,108 +394,6 @@ void Game::killBlackScreen()
 void Game::goToInitialMicromonSelection()
 {
     TODO_PORT();
-}
-
-// PORT: -[Game startFrenzyRun]  @ 0x000abbf8
-void Game::startFrenzyRun()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game stopFrenzyRun]  @ 0x000abea4
-void Game::stopFrenzyRun()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game pFaceUp]  @ 0x000abed4
-void Game::pFaceUp()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game pFaceDown]  @ 0x000abf14
-void Game::pFaceDown()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game pFaceRight]  @ 0x000abf54
-void Game::pFaceRight()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game pFaceLeft]  @ 0x000abf94
-void Game::pFaceLeft()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game reduceSandstorm]  @ 0x000ac1d4
-void Game::reduceSandstorm()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game startEmergencyRedLight]  @ 0x000ac1fc
-void Game::startEmergencyRedLight()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game stopEmergencyRedLight]  @ 0x000ac220
-void Game::stopEmergencyRedLight()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game mightNotDash]  @ 0x000ac5a4
-void Game::mightNotDash()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game allowDash]  @ 0x000ac5d4
-void Game::allowDash()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game dash]  @ 0x000ac60c
-void Game::dash()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game dashFinished]  @ 0x000aca24
-void Game::dashFinished()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game spawnPlayerShadow]  @ 0x000acc48
-void Game::spawnPlayerShadow()
-{
-    TODO_PORT();
-}
-
-// PORT: -[Game walkablePixelsFromPlayerTowards:andLimit:]  @ 0x000acea4
-int Game::walkablePixelsFromPlayerTowardsAndLimit(int towards0, int limit1)
-{
-    TODO_PORT(); return {};
-}
-
-// PORT: -[Game walkablePixelsAheadOfPlayerUpTo:]  @ 0x000ad00c
-int Game::walkablePixelsAheadOfPlayerUpTo(int to0)
-{
-    TODO_PORT(); return {};
-}
-
-// PORT: -[Game isRectWalkable:]  @ 0x000ad25c
-bool Game::isRectWalkable(const ax::Rect& walkable0)
-{
-    TODO_PORT(); return {};
 }
 
 // PORT: -[Game applicationEnteredForeground]  @ 0x000aef84
