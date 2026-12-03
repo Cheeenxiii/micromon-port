@@ -329,11 +329,12 @@ std::string PROBattleAI::randomUsableSkillName()
     const ax::ValueVector& all  = asList(at(current, "Skills"));
     ax::ValueVector usable      = possibleSkillsForMonster(current);
 
-    // After a healing skill the AI doesn't heal twice in a row.
+    // After a skill that deals no damage, the AI doesn't use another one right away.
+    const ax::ValueVector nonDamaging{ax::Value("HEAL"), ax::Value("STATUS"), ax::Value("BUFF"), ax::Value("DEBUFF")};
     if (_PCUsedNonDamagingSkill)
     {
-        ax::ValueVector healing = gd->skillsOfCategoriesInArray(ax::ValueVector{ax::Value("HEAL")}, usable);
-        for (const ax::Value& skill : healing)
+        ax::ValueVector skipped = gd->skillsOfCategoriesInArray(nonDamaging, usable);
+        for (const ax::Value& skill : skipped)
         {
             auto it = std::find(usable.begin(), usable.end(), skill);
             if (it != usable.end())
@@ -346,7 +347,7 @@ std::string PROBattleAI::randomUsableSkillName()
     if (usable.empty())
         return {};
     std::string name = objc::str(usable[randomUniform(static_cast<uint32_t>(usable.size()))]);
-    if (gd->isSkillOfACategoryIn(name, ax::ValueVector{ax::Value("HEAL")}))
+    if (gd->isSkillOfACategoryIn(name, nonDamaging))
         _PCUsedNonDamagingSkill = true;
     return name;
 }
