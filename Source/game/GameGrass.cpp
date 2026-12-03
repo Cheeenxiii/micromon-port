@@ -1162,11 +1162,11 @@ void Game::checkPlayerCollisionWithGrass()
                         if (!items.empty())
                         {
                             std::string item = items[randomUniform(static_cast<uint32_t>(items.size()))].asString();
-                            // Sound string is ambiguous in the lifted code; same chime as the other found-item popup.
+                            // No sound given: the notification manager falls back to the achievement chime.
                             _notificationManager
                                 ->addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeader(
                                     ValueVector{Value(nsformat("Found %@!", item))},
-                                    at(asMap(at(gd->itemsData(), item)), "Icon").asString(), "ItemFound.wav", 1.5f,
+                                    at(asMap(at(gd->itemsData(), item)), "Icon").asString(), "", 1.5f,
                                     "Notification.png", "NotificationHeader_Normal.png");
                             ValueMap& itemData = gd->itemsData()[item].asValueMap();
                             itemData["Amount"] = Value(objc::intValue(at(itemData, "Amount")) + 1);

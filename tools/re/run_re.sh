@@ -44,6 +44,10 @@ if [ ! -f "$WORK/ghidra/Micromon.gpr" ]; then
 else
   echo "== 3/6 Ghidra project exists, skipping import"
 fi
+echo "== 3c   unique labels for CFStrings that print alike (no-op once done)"
+"$HEADLESS" "$WORK/ghidra" Micromon -process "$(basename "$BIN")" -noanalysis \
+  -scriptPath "$HERE" -postScript RenameCFStrings.java > "$RE/rename.log" 2>&1
+grep -h 'RenameCFStrings:' "$RE/rename.log" || true
 
 echo "== 4/6 decompile all methods"
 rm -rf "$RE/decomp"

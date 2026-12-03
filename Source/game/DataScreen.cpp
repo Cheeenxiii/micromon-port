@@ -156,8 +156,7 @@ void DataScreen::loadButtons()
             addChild(support, 10);
         }
 
-        // Captured / total. PORT: the format was ambiguous in the lifted code ("%d,%d" | "%d / %d" | "%d:%d");
-        // "%d / %d" with (captured, total) chosen.
+        // Captured / total.
         int total    = static_cast<int>(gd->mobimon().size());
         int captured = static_cast<int>(asList(at(player, "CapturedMicromon")).size());
         _dialog->addChild(

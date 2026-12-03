@@ -56,7 +56,6 @@ The lifted code is Ghidra's decompiler output with the ObjC runtime resolved. It
 - `[recv sel:arg]` is a message send. `/*?*/` means the argument was set outside the visible code; recover it from context (often it's the method's own parameter, e.g. `param_3`).
 - `self->ivar` is an ivar; `*(ID *)(self + iVar5)` is the same ivar through a variable set earlier as `iVar5 = Class::ivar`.
 - Floats: values returned by `floatValue`, `position`, etc. are often typed `ID`/`int` by mistake. `FloatVectorMult(a, b, 2, 0x20)` / `FloatVectorAdd` are 2-lane float multiply/add (CGPoint math); `0x4200000042000000` is the float pair (32.0, 32.0). `CONCAT44(hi, lo)` packs two 32-bit values. `(int)uVar` on such a value usually reinterprets float bits rather than converting. Hex constants with a `/*12.5f*/` comment are floats.
-- `@"text" /*one of: ...*/` marks an ambiguous string label: pick the candidate that fits the context.
 - `uVar = 0` / `local_xx = 0` blocks after a nil check are just ObjC's "messaging nil returns zero".
 - `countByEnumeratingWithState:objects:count:` loops are `for (x in collection)`.
 - `_objc_msgSend(self, op)` with a variable selector is `performSelector:`. Find what `op` holds.
@@ -142,8 +141,6 @@ Always write `ax::Event` and `ax::Touch` in full: the game has its own class nam
 
 `[CCTexture2D setDefaultAlphaPixelFormat:n]` uses the cocos2d 1.x enum: 0 = Automatic, 1 = RGBA8888, 6 = RGBA4444, 7 = RGB5A1 (the original's low-quality default). In Axmol: `ax::Texture2D::setDefaultAlphaPixelFormat(ax::backend::PixelFormat::RGBA8 / RGBA4 / RGB5A1)`.
 
-Ambiguous strings: when a `/*one of: ...*/` comment lists candidates, check the game data to decide (e.g. map properties split on `","` even though the comment didn't list it). The candidate list is truncated, so the right value may not be in it.
-
 ## 6. Example
 
 Original (lifted):
@@ -190,5 +187,4 @@ bool Player::init()
 - **Engine hooks:** overrides of `onEnter` and the like must chain to the base class.
 - **Scheduler keys** must match between `schedule` and `unschedule` calls.
 - **Decompiler pitfalls:** Ghidra drops variadic arguments (`CCSequence actions:`, `menuWithItems:`) and values held in reused registers. Constants shown as `DAT_...` are read from the binary (see section 1).
-- **One-character strings:** `@"." /*one of: ...*/` is ambiguous (see [known-issues.md](known-issues.md)); check separators against the data they parse.
 - **Quirks:** a "quirk kept" comment deserves suspicion when the behaviour is visibly wrong; the camera clamp was one.

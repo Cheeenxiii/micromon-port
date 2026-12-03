@@ -63,7 +63,6 @@ void SafariTimer::updateTimer()
     gd->playerData()["SafariSeconds"] = Value(_seconds);
     if (_minutes >= 0)
     {
-        // Format string is ambiguous in the lifted code; the "0:0" fallback below shows it is "%d:%d".
         _label->setString(nsformat("%d:%d", _minutes, _seconds));
         return;
     }
