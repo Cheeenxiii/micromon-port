@@ -19,14 +19,14 @@ public:
     void loadBackground();  // -[PROBattleSkillSelector loadBackground]
     void loadSkillsMenu();  // -[PROBattleSkillSelector loadSkillsMenu]
     void loadStaminaLabel();  // -[PROBattleSkillSelector loadStaminaLabel]
-    std::string skillSlotForSkillName(const std::string& name0);  // -[PROBattleSkillSelector skillSlotForSkillName:]
+    ax::MenuItemImage* skillSlotForSkillName(const std::string& name0);  // -[PROBattleSkillSelector skillSlotForSkillName:]
     void skillSlotChosen(ax::Object* chosen0);  // -[PROBattleSkillSelector skillSlotChosen:]
     void loadBackMenu();  // -[PROBattleSkillSelector loadBackMenu]
     void backButtonPressed(ax::Object* pressed0);  // -[PROBattleSkillSelector backButtonPressed:]
-    ax::Object* battleMenu();  // -[PROBattleSkillSelector battleMenu]
-    ax::Object* battleScene();  // -[PROBattleSkillSelector battleScene]
+    PROBattleMenu* battleMenu();  // -[PROBattleSkillSelector battleMenu]
+    PROBattleScene* battleScene();  // -[PROBattleSkillSelector battleScene]
     ax::ValueVector backMonsterSkills();  // -[PROBattleSkillSelector backMonsterSkills]
-    ax::Object* getMenu();  // -[PROBattleSkillSelector getMenu]
+    ax::Menu* getMenu();  // -[PROBattleSkillSelector getMenu]
 
 protected:
     ax::Sprite* _background{nullptr};  // @"CCSprite" @+232

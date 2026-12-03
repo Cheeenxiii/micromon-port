@@ -50,7 +50,7 @@ void PROBattleSkillSelector::loadStaminaLabel()
 }
 
 // PORT: -[PROBattleSkillSelector skillSlotForSkillName:]  @ 0x00119880
-std::string PROBattleSkillSelector::skillSlotForSkillName(const std::string& name0)
+ax::MenuItemImage* PROBattleSkillSelector::skillSlotForSkillName(const std::string& name0)
 {
     TODO_PORT(); return {};
 }
@@ -76,19 +76,19 @@ void PROBattleSkillSelector::backButtonPressed(ax::Object* pressed0)
 
 // PORT: -[PROBattleSkillSelector battleMenu]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleSkillSelector::battleMenu()
+PROBattleMenu* PROBattleSkillSelector::battleMenu()
 {
   auto IVar1 = this->getParent();
-  return IVar1;
+  return dynamic_cast<PROBattleMenu*>(IVar1);
 }
 
 // PORT: -[PROBattleSkillSelector battleScene]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleSkillSelector::battleScene()
+PROBattleScene* PROBattleSkillSelector::battleScene()
 {
   auto IVar1 = this->getParent();
   IVar1 = (IVar1)->getParent();
-  return IVar1;
+  return dynamic_cast<PROBattleScene*>(IVar1);
 }
 
 // PORT: -[PROBattleSkillSelector backMonsterSkills]  @ 0x0011a1cc
@@ -99,7 +99,7 @@ ax::ValueVector PROBattleSkillSelector::backMonsterSkills()
 
 // PORT: -[PROBattleSkillSelector getMenu]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleSkillSelector::getMenu()
+ax::Menu* PROBattleSkillSelector::getMenu()
 {
   return _skillsMenu;
 }

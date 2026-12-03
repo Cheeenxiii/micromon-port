@@ -16,7 +16,7 @@ public:
 
     bool initWithFileAndMaxAndCurrent(const std::string& file0, float max1, float current2);  // -[PROBar initWithFile:andMax:andCurrent:]
     void echo();  // -[PROBar echo]
-    void killNode(ax::Object* node0);  // -[PROBar killNode:]
+    void killNode(ax::Node* node0);  // -[PROBar killNode:]
     void loadSpriteWithFile(const std::string& file0);  // -[PROBar loadSpriteWithFile:]
     void instantBarRefresh();  // -[PROBar instantBarRefresh]
     void updateBar();  // -[PROBar updateBar]

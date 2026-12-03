@@ -20,8 +20,8 @@ public:
     void loadBackground();  // -[PROBattleLoot loadBackground]
     void loadBox();  // -[PROBattleLoot loadBox]
     void loadItems(const ax::ValueVector& items0);  // -[PROBattleLoot loadItems:]
-    ax::ValueVector lootSlotForItem(const ax::ValueVector& item0);  // -[PROBattleLoot lootSlotForItem:]
-    void giveItemsToPlayer(ax::Object* player0);  // -[PROBattleLoot giveItemsToPlayer:]
+    ax::Sprite* lootSlotForItem(const ax::ValueVector& item0);  // -[PROBattleLoot lootSlotForItem:]
+    void giveItemsToPlayer(const ax::ValueVector& player0);  // -[PROBattleLoot giveItemsToPlayer:]
 
 protected:
     ax::Sprite* _box{nullptr};  // @"CCSprite" @+232

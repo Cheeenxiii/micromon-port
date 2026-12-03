@@ -24,14 +24,14 @@ public:
     void executeLogic();  // -[PROBattleTurnManager executeLogic]
     void spendTurn();  // -[PROBattleTurnManager spendTurn]
     void stunMonsterForDirection(const std::string& direction0);  // -[PROBattleTurnManager stunMonsterForDirection:]
-    void addSlotAndIndex(const ax::ValueVector& slot0, int index1);  // -[PROBattleTurnManager addSlot:andIndex:]
+    void addSlotAndIndex(const std::string& slot0, int index1);  // -[PROBattleTurnManager addSlot:andIndex:]
     void removeAllSlots();  // -[PROBattleTurnManager removeAllSlots]
-    void removeSlot(const ax::ValueVector& slot0);  // -[PROBattleTurnManager removeSlot:]
+    void removeSlot(ax::Node* slot0);  // -[PROBattleTurnManager removeSlot:]
     void animateFirstSlot();  // -[PROBattleTurnManager animateFirstSlot]
     void animateSlotAtIndex(int index0);  // -[PROBattleTurnManager animateSlotAtIndex:]
-    ax::Object* currentTurn();  // -[PROBattleTurnManager currentTurn]
+    std::string currentTurn();  // -[PROBattleTurnManager currentTurn]
     void normalizeSpeeds();  // -[PROBattleTurnManager normalizeSpeeds]
-    void normalizeSpeed(void* speed0);  // -[PROBattleTurnManager normalizeSpeed:]
+    void normalizeSpeed(float* speed0);  // -[PROBattleTurnManager normalizeSpeed:]
     float backExtra() const { return _backExtra; }  // PORT: -[PROBattleTurnManager backExtra] (generated)
     void setBackExtra(float v) { _backExtra = v; }  // PORT: -[PROBattleTurnManager setBackExtra:] (generated)
     float frontExtra() const { return _frontExtra; }  // PORT: -[PROBattleTurnManager frontExtra] (generated)
@@ -46,7 +46,7 @@ public:
     void setGiveFirstTurnToEnemy(bool v) { _giveFirstTurnToEnemy = v; }  // PORT: -[PROBattleTurnManager setGiveFirstTurnToEnemy:] (generated)
 
 protected:
-    ax::ValueVector _slots{};  // @"NSMutableArray" @+232
+    ax::Vector<ax::Sprite*> _slots;  // @"NSMutableArray" @+232
     ax::Sprite* _background{nullptr};  // @"CCSprite" @+236
     ax::Sprite* _arrow{nullptr};  // @"CCSprite" @+240
     ax::Texture2D* _backTexture{nullptr};  // @"CCTexture2D" @+244

@@ -36,7 +36,7 @@ void PROBattleIntro::blink()
 }
 
 // PORT: -[PROBattleIntro killSprite:]  @ 0x001ddf3c
-void PROBattleIntro::killSprite(ax::Object* sprite0)
+void PROBattleIntro::killSprite(ax::Node* sprite0)
 {
     TODO_PORT();
 }

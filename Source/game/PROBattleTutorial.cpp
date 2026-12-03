@@ -54,14 +54,14 @@ void PROBattleTutorial::killLastSprite()
 
 // PORT: -[PROBattleTutorial battleScene]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleTutorial::battleScene()
+PROBattleScene* PROBattleTutorial::battleScene()
 {
   auto IVar1 = this->getParent();
-  return IVar1;
+  return dynamic_cast<PROBattleScene*>(IVar1);
 }
 
 // PORT: -[PROBattleTutorial ccTouchesEnded:withEvent:]  @ 0x001a852c
-void PROBattleTutorial::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
+void PROBattleTutorial::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1)
 {
     TODO_PORT();
 }

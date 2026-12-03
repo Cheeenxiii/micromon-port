@@ -52,7 +52,7 @@ void PROBattleItemSelector::loadScroller()
 }
 
 // PORT: -[PROBattleItemSelector loadSelectionBoxOnSlot:]  @ 0x00150a60
-void PROBattleItemSelector::loadSelectionBoxOnSlot(const ax::ValueVector& slot0)
+void PROBattleItemSelector::loadSelectionBoxOnSlot(ax::Node* slot0)
 {
     TODO_PORT();
 }

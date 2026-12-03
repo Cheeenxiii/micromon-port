@@ -95,13 +95,13 @@ void PROBattleMonster::playReviveAnimation()
 }
 
 // PORT: -[PROBattleMonster animationForName:]  @ 0x000ebc58
-std::string PROBattleMonster::animationForName(const std::string& name0)
+ax::Animate* PROBattleMonster::animationForName(const std::string& name0)
 {
     TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleMonster animationFramesForName:]  @ 0x000ebd8c
-std::string PROBattleMonster::animationFramesForName(const std::string& name0)
+ax::Vector<ax::SpriteFrame*> PROBattleMonster::animationFramesForName(const std::string& name0)
 {
     TODO_PORT(); return {};
 }
@@ -192,7 +192,7 @@ void PROBattleMonster::doBlueRecallAnimation()
 
 // PORT: -[PROBattleMonster getInstanceData]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::ValueMap PROBattleMonster::getInstanceData()
+ax::ValueMap& PROBattleMonster::getInstanceData()
 {
   return _instance_Data;
 }
@@ -205,7 +205,7 @@ void PROBattleMonster::overwriteInstanceData(const ax::ValueMap& data0)
 
 // PORT: -[PROBattleMonster getCoreData]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::ValueMap PROBattleMonster::getCoreData()
+ax::ValueMap& PROBattleMonster::getCoreData()
 {
   return _core_Data;
 }
@@ -217,7 +217,7 @@ ax::ValueVector PROBattleMonster::getActiveSkills()
 }
 
 // PORT: -[PROBattleMonster getPassiveSkill]  @ 0x000edd34
-ax::ValueVector PROBattleMonster::getPassiveSkill()
+std::string PROBattleMonster::getPassiveSkill()
 {
     TODO_PORT(); return {};
 }
@@ -303,7 +303,7 @@ void PROBattleMonster::participatedAgainstEnemyMicromonWithID(int id0)
 }
 
 // PORT: -[PROBattleMonster killSprite:]  @ 0x000eef8c
-void PROBattleMonster::killSprite(ax::Object* sprite0)
+void PROBattleMonster::killSprite(ax::Node* sprite0)
 {
     TODO_PORT();
 }

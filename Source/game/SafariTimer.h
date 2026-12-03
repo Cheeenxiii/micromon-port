@@ -17,8 +17,8 @@ public:
     bool init() override;  // -[SafariTimer init]
     void loadTimer();  // -[SafariTimer loadTimer]
     void updateTimer();  // -[SafariTimer updateTimer]
-    void pause();  // -[SafariTimer pause]
-    void resume();  // -[SafariTimer resume]
+    void pause() override;  // -[SafariTimer pause]
+    void resume() override;  // -[SafariTimer resume]
     bool finished() const { return _finished; }  // PORT: -[SafariTimer finished] (generated)
 
 protected:

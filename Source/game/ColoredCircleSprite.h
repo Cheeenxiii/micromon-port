@@ -17,7 +17,7 @@ public:
     bool initWithColorRadius(const ax::Color4B& color0, float radius1);  // -[ColoredCircleSprite initWithColor:radius:]
     bool init() override;  // -[ColoredCircleSprite init]
     void setRadius(float v) { _radius_ = v; }  // PORT: -[ColoredCircleSprite setRadius:] (generated)
-    void setContentSize(const ax::Size& size0);  // -[ColoredCircleSprite setContentSize:]
+    void setContentSize(const ax::Size& size0) override;  // -[ColoredCircleSprite setContentSize:]
     void updateContentSize();  // -[ColoredCircleSprite updateContentSize]
     void setColor(const ax::Color3B& color) override;  // -[ColoredCircleSprite setColor:]
     void setOpacity(uint8_t opacity) override;  // -[ColoredCircleSprite setOpacity:]
@@ -27,7 +27,7 @@ public:
     ax::Color3B color() const { return _color_; }  // PORT: -[ColoredCircleSprite color] (generated)
     ax::Value /*struct*/ blendFunc() const { return _blendFunc_; }  // PORT: -[ColoredCircleSprite blendFunc] (generated)
     void setBlendFunc(ax::Value /*struct*/ v) { _blendFunc_ = v; }  // PORT: -[ColoredCircleSprite setBlendFunc:] (generated)
-    static ax::Object* circleWithColorRadius(const ax::Color4B& color0, float radius1);  // +[ColoredCircleSprite circleWithColor:radius:]
+    static ColoredCircleSprite* circleWithColorRadius(const ax::Color4B& color0, float radius1);  // +[ColoredCircleSprite circleWithColor:radius:]
 
 protected:
     float _radius_{};  // f @+232

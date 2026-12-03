@@ -17,7 +17,7 @@ void PROBar::echo()
 }
 
 // PORT: -[PROBar killNode:]  @ 0x00115338
-void PROBar::killNode(ax::Object* node0)
+void PROBar::killNode(ax::Node* node0)
 {
     TODO_PORT();
 }

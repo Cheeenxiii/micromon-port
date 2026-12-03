@@ -57,13 +57,13 @@ void PROBattleLoot::loadItems(const ax::ValueVector& items0)
 }
 
 // PORT: -[PROBattleLoot lootSlotForItem:]  @ 0x00125204
-ax::ValueVector PROBattleLoot::lootSlotForItem(const ax::ValueVector& item0)
+ax::Sprite* PROBattleLoot::lootSlotForItem(const ax::ValueVector& item0)
 {
     TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleLoot giveItemsToPlayer:]  @ 0x0012549c
-void PROBattleLoot::giveItemsToPlayer(ax::Object* player0)
+void PROBattleLoot::giveItemsToPlayer(const ax::ValueVector& player0)
 {
     TODO_PORT();
 }

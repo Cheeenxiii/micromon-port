@@ -37,13 +37,13 @@ void AnimationEngine::finish()
 }
 
 // PORT: -[AnimationEngine frameByFrameAnimationWithName:andFrames:andDelay:at:]  @ 0x0015f650
-std::string AnimationEngine::frameByFrameAnimationWithNameAndFramesAndDelayAt(const std::string& name0, int frames1, float delay2, const ax::Vec2& at3)
+ax::Sprite* AnimationEngine::frameByFrameAnimationWithNameAndFramesAndDelayAt(const std::string& name0, int frames1, float delay2, const ax::Vec2& at3)
 {
     TODO_PORT(); return {};
 }
 
 // PORT: -[AnimationEngine animateActionWithName:andFrames:andDelay:]  @ 0x0015f864
-std::string AnimationEngine::animateActionWithNameAndFramesAndDelay(const std::string& name0, int frames1, float delay2)
+ax::Animate* AnimationEngine::animateActionWithNameAndFramesAndDelay(const std::string& name0, int frames1, float delay2)
 {
     TODO_PORT(); return {};
 }
@@ -91,7 +91,7 @@ void AnimationEngine::animation_lullaby()
 }
 
 // PORT: -[AnimationEngine helper_lullaby:]  @ 0x00161f48
-void AnimationEngine::helper_lullaby(ax::Object* lullaby0)
+void AnimationEngine::helper_lullaby(ax::Node* lullaby0)
 {
     TODO_PORT();
 }
@@ -115,7 +115,7 @@ void AnimationEngine::animation_intimidate()
 }
 
 // PORT: -[AnimationEngine helper_intimidate:]  @ 0x00163190
-void AnimationEngine::helper_intimidate(ax::Object* intimidate0)
+void AnimationEngine::helper_intimidate(ax::Node* intimidate0)
 {
     TODO_PORT();
 }
@@ -145,7 +145,7 @@ void AnimationEngine::animation_iceicle()
 }
 
 // PORT: -[AnimationEngine helper_iceicle:]  @ 0x00165658
-void AnimationEngine::helper_iceicle(ax::Object* iceicle0)
+void AnimationEngine::helper_iceicle(ax::Sprite* iceicle0)
 {
     TODO_PORT();
 }
@@ -157,7 +157,7 @@ void AnimationEngine::animation_fissure()
 }
 
 // PORT: -[AnimationEngine helper_snakeeyes:]  @ 0x00166728
-void AnimationEngine::helper_snakeeyes(ax::Object* snakeeyes0)
+void AnimationEngine::helper_snakeeyes(ax::Node* snakeeyes0)
 {
     TODO_PORT();
 }
@@ -175,7 +175,7 @@ void AnimationEngine::animation_battleroar()
 }
 
 // PORT: -[AnimationEngine helper_battleroar:]  @ 0x00167f3c
-void AnimationEngine::helper_battleroar(ax::Object* battleroar0)
+void AnimationEngine::helper_battleroar(ax::Node* battleroar0)
 {
     TODO_PORT();
 }

@@ -22,7 +22,7 @@ void PROBattleMenu::updateSkillButtonPress()
 }
 
 // PORT: -[PROBattleMenu disableAllButtonsExceptFor:]  @ 0x00115b84
-void PROBattleMenu::disableAllButtonsExceptFor(ax::Object* for0)
+void PROBattleMenu::disableAllButtonsExceptFor(const std::string& for0)
 {
     TODO_PORT();
 }
@@ -46,7 +46,7 @@ void PROBattleMenu::loadItemSelector()
 }
 
 // PORT: -[PROBattleMenu loadSkillsMenuWithSkills:andPassive:]  @ 0x00116948
-void PROBattleMenu::loadSkillsMenuWithSkillsAndPassive(const ax::ValueVector& skills0, ax::Object* passive1)
+void PROBattleMenu::loadSkillsMenuWithSkillsAndPassive(const ax::ValueVector& skills0, const std::string& passive1)
 {
     TODO_PORT();
 }
@@ -76,7 +76,7 @@ void PROBattleMenu::hidePrimaryMenu()
 }
 
 // PORT: -[PROBattleMenu modifyMenu:withEnabledValue:]  @ 0x00118194
-void PROBattleMenu::modifyMenuWithEnabledValue(ax::Object* menu0, bool value1)
+void PROBattleMenu::modifyMenuWithEnabledValue(ax::Menu* menu0, bool value1)
 {
     TODO_PORT();
 }
@@ -88,7 +88,7 @@ void PROBattleMenu::runFailed()
 }
 
 // PORT: -[PROBattleMenu glowOnButton:]  @ 0x00118364
-void PROBattleMenu::glowOnButton(ax::Object* button0)
+void PROBattleMenu::glowOnButton(ax::Node* button0)
 {
     TODO_PORT();
 }
@@ -118,7 +118,7 @@ void PROBattleMenu::skillSlotChosen(ax::Object* chosen0)
 }
 
 // PORT: -[PROBattleMenu skillChosen:]  @ 0x001189f0
-void PROBattleMenu::skillChosen(ax::Object* chosen0)
+void PROBattleMenu::skillChosen(const std::string& chosen0)
 {
     TODO_PORT();
 }
@@ -142,7 +142,7 @@ void PROBattleMenu::monsterChosenForItem(int item0)
 }
 
 // PORT: -[PROBattleMenu itemChosen:]  @ 0x00118d64
-void PROBattleMenu::itemChosen(ax::Object* chosen0)
+void PROBattleMenu::itemChosen(const std::string& chosen0)
 {
     TODO_PORT();
 }
@@ -168,17 +168,17 @@ void PROBattleMenu::itemSelectorBackButtonPressed()
 }
 
 // PORT: -[PROBattleMenu removeSender:]  @ 0x00118e74
-void PROBattleMenu::removeSender(ax::Object* sender0)
+void PROBattleMenu::removeSender(ax::Node* sender0)
 {
     TODO_PORT();
 }
 
 // PORT: -[PROBattleMenu battleScene]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleMenu::battleScene()
+PROBattleScene* PROBattleMenu::battleScene()
 {
   auto IVar1 = this->getParent();
-  return IVar1;
+  return dynamic_cast<PROBattleScene*>(IVar1);
 }
 
 // PORT: -[PROBattleMenu closePartySelector]  @ 0x00118e98
@@ -195,28 +195,28 @@ void PROBattleMenu::closeItemSelector()
 
 // PORT: -[PROBattleMenu getPrimaryMenu]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleMenu::getPrimaryMenu()
+ax::Menu* PROBattleMenu::getPrimaryMenu()
 {
   return _primaryMenu;
 }
 
 // PORT: -[PROBattleMenu getSkillsMenu]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleMenu::getSkillsMenu()
+ax::Menu* PROBattleMenu::getSkillsMenu()
 {
   return _skillsMenu;
 }
 
 // PORT: -[PROBattleMenu getPartySelector]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleMenu::getPartySelector()
+PROBattlePartySelector* PROBattleMenu::getPartySelector()
 {
   return _partySelector;
 }
 
 // PORT: -[PROBattleMenu getItemSelector]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleMenu::getItemSelector()
+PROBattleItemSelector* PROBattleMenu::getItemSelector()
 {
   return _itemSelector;
 }

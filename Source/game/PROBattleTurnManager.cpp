@@ -69,7 +69,7 @@ void PROBattleTurnManager::stunMonsterForDirection(const std::string& direction0
 }
 
 // PORT: -[PROBattleTurnManager addSlot:andIndex:]  @ 0x00111918
-void PROBattleTurnManager::addSlotAndIndex(const ax::ValueVector& slot0, int index1)
+void PROBattleTurnManager::addSlotAndIndex(const std::string& slot0, int index1)
 {
     TODO_PORT();
 }
@@ -81,7 +81,7 @@ void PROBattleTurnManager::removeAllSlots()
 }
 
 // PORT: -[PROBattleTurnManager removeSlot:]  @ 0x001123b0
-void PROBattleTurnManager::removeSlot(const ax::ValueVector& slot0)
+void PROBattleTurnManager::removeSlot(ax::Node* slot0)
 {
     TODO_PORT();
 }
@@ -102,7 +102,7 @@ void PROBattleTurnManager::animateSlotAtIndex(int index0)
 }
 
 // PORT: -[PROBattleTurnManager currentTurn]  @ 0x00112604
-ax::Object* PROBattleTurnManager::currentTurn()
+std::string PROBattleTurnManager::currentTurn()
 {
     TODO_PORT(); return nullptr;
 }
@@ -114,7 +114,7 @@ void PROBattleTurnManager::normalizeSpeeds()
 }
 
 // PORT: -[PROBattleTurnManager normalizeSpeed:]  @ 0x001126c0
-void PROBattleTurnManager::normalizeSpeed(void* speed0)
+void PROBattleTurnManager::normalizeSpeed(float* speed0)
 {
     TODO_PORT();
 }

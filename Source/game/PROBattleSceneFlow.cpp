@@ -101,13 +101,13 @@ void PROBattleScene::executeEvolutionLogic()
 }
 
 // PORT: -[PROBattleScene evolutionMonsterDataForMonster:]  @ 0x0010580c
-ax::ValueVector PROBattleScene::evolutionMonsterDataForMonster(const ax::ValueVector& monster0)
+ax::ValueMap PROBattleScene::evolutionMonsterDataForMonster(const ax::ValueMap& monster0)
 {
     TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleScene performEvolutionAnimationFromMonster:toTarget:]  @ 0x001058f0
-void PROBattleScene::performEvolutionAnimationFromMonsterToTarget(const ax::ValueVector& monster0, const std::string& target1)
+void PROBattleScene::performEvolutionAnimationFromMonsterToTarget(ax::ValueMap& monster0, const ax::ValueMap& target1)
 {
     TODO_PORT();
 }
@@ -119,9 +119,9 @@ void PROBattleScene::removeFrontMicromon()
 }
 
 // PORT: -[PROBattleScene getMonsterInstanceDataForDirection:]  @ 0x00105e18
-std::string PROBattleScene::getMonsterInstanceDataForDirection(const std::string& direction0)
+ax::ValueMap& PROBattleScene::getMonsterInstanceDataForDirection(const std::string& direction0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT(); static ax::ValueMap dummy; return dummy;
 }
 
 // PORT: -[PROBattleScene getBasePositionForDirection:]  @ 0x00106f28
@@ -137,7 +137,7 @@ bool PROBattleScene::bothMonstersStillAlive()
 }
 
 // PORT: -[PROBattleScene deadMonster]  @ 0x001072c4
-ax::ValueVector PROBattleScene::deadMonster()
+PROBattleMonster* PROBattleScene::deadMonster()
 {
     TODO_PORT(); return {};
 }
@@ -185,25 +185,25 @@ void PROBattleScene::createRunDialogWithText(const std::string& text0)
 }
 
 // PORT: -[PROBattleScene killSprite:]  @ 0x0010898c
-void PROBattleScene::killSprite(ax::Object* sprite0)
+void PROBattleScene::killSprite(ax::Node* sprite0)
 {
     TODO_PORT();
 }
 
 // PORT: -[PROBattleScene monsterForDirection:]  @ 0x001089c0
-std::string PROBattleScene::monsterForDirection(const std::string& direction0)
+PROBattleMonster* PROBattleScene::monsterForDirection(const std::string& direction0)
 {
     TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleScene getLocalPlayerPartyData]  @ 0x00108a24
-ax::ValueMap PROBattleScene::getLocalPlayerPartyData()
+ax::ValueVector& PROBattleScene::getLocalPlayerPartyData()
 {
-    TODO_PORT(); return {};
+    TODO_PORT(); static ax::ValueVector dummy; return dummy;
 }
 
 // PORT: -[PROBattleScene removeSender:]  @ 0x00108a54
-void PROBattleScene::removeSender(ax::Object* sender0)
+void PROBattleScene::removeSender(ax::Node* sender0)
 {
     TODO_PORT();
 }
@@ -221,13 +221,13 @@ void PROBattleScene::saveBattleData()
 }
 
 // PORT: -[PROBattleScene getBattleInformation]  @ 0x00108df4
-ax::Object* PROBattleScene::getBattleInformation()
+ax::ValueMap& PROBattleScene::getBattleInformation()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT(); static ax::ValueMap dummy; return dummy;
 }
 
 // PORT: -[PROBattleScene firstAliveMicromonInPlayerParty]  @ 0x00108e04
-ax::ValueVector PROBattleScene::firstAliveMicromonInPlayerParty()
+ax::ValueMap PROBattleScene::firstAliveMicromonInPlayerParty()
 {
     TODO_PORT(); return {};
 }

@@ -56,7 +56,7 @@ bool ColoredCircleSprite::containsPoint(const ax::Vec2& point0)
 }
 
 // PORT: +[ColoredCircleSprite circleWithColor:radius:]  @ 0x000b0e64
-ax::Object* ColoredCircleSprite::circleWithColorRadius(const ax::Color4B& color0, float radius1)
+ColoredCircleSprite* ColoredCircleSprite::circleWithColorRadius(const ax::Color4B& color0, float radius1)
 {
     TODO_PORT(); return nullptr;
 }

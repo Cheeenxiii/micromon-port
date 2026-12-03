@@ -177,7 +177,7 @@ void PROBattlePostScreen::displaySkillDialogs()
 }
 
 // PORT: -[PROBattlePostScreen labelWithText:at:andSize:andColor:andAnchor:]  @ 0x0015975c
-std::string PROBattlePostScreen::labelWithTextAtAndSizeAndColorAndAnchor(const std::string& text0, const ax::Vec2& at1, float size2, const ax::Color3B& color3, const ax::Vec2& anchor4)
+ax::Label* PROBattlePostScreen::labelWithTextAtAndSizeAndColorAndAnchor(const std::string& text0, const ax::Vec2& at1, float size2, const ax::Color3B& color3, const ax::Vec2& anchor4)
 {
     TODO_PORT(); return {};
 }
@@ -254,7 +254,7 @@ void PROBattlePostScreen::loadEvolutionBackground()
 }
 
 // PORT: -[PROBattlePostScreen evolutionMonsterDataForMonster:]  @ 0x0015b780
-ax::ValueVector PROBattlePostScreen::evolutionMonsterDataForMonster(const ax::ValueVector& monster0)
+ax::ValueMap PROBattlePostScreen::evolutionMonsterDataForMonster(const ax::ValueMap& monster0)
 {
     TODO_PORT(); return {};
 }
@@ -278,7 +278,7 @@ void PROBattlePostScreen::continueButtonPressed()
 }
 
 // PORT: -[PROBattlePostScreen itemSlotForItem:withAmount:]  @ 0x0015bb24
-ax::ValueVector PROBattlePostScreen::itemSlotForItemWithAmount(const ax::ValueVector& item0, int amount1)
+ax::Sprite* PROBattlePostScreen::itemSlotForItemWithAmount(const std::string& item0, int amount1)
 {
     TODO_PORT(); return {};
 }
@@ -314,7 +314,7 @@ void PROBattlePostScreen::refresLootSlots()
 }
 
 // PORT: -[PROBattlePostScreen ccTouchesEnded:withEvent:]  @ 0x0015c570
-void PROBattlePostScreen::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
+void PROBattlePostScreen::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1)
 {
     TODO_PORT();
 }
@@ -350,7 +350,7 @@ void PROBattlePostScreen::flash()
 }
 
 // PORT: -[PROBattlePostScreen killSprite:]  @ 0x0015dbf0
-void PROBattlePostScreen::killSprite(ax::Object* sprite0)
+void PROBattlePostScreen::killSprite(ax::Node* sprite0)
 {
     TODO_PORT();
 }
@@ -380,7 +380,7 @@ void PROBattlePostScreen::dialogBoxWithTextWithColorizedString(const std::string
 }
 
 // PORT: -[PROBattlePostScreen dialogBoxWithText:withColorizedStrings:to:]  @ 0x0015e2b0
-void PROBattlePostScreen::dialogBoxWithTextWithColorizedStringsTo(const std::string& text0, ax::Object* strings1, const ax::Color3B& to2)
+void PROBattlePostScreen::dialogBoxWithTextWithColorizedStringsTo(const std::string& text0, const ax::ValueVector& strings1, const ax::Color3B& to2)
 {
     TODO_PORT();
 }
@@ -398,7 +398,7 @@ void PROBattlePostScreen::spawnFirework()
 }
 
 // PORT: -[PROBattlePostScreen fireWorkExplosionFor:]  @ 0x0015e958
-void PROBattlePostScreen::fireWorkExplosionFor(ax::Object* for0)
+void PROBattlePostScreen::fireWorkExplosionFor(ax::Node* for0)
 {
     TODO_PORT();
 }
@@ -414,7 +414,7 @@ void PROBattlePostScreen::stopFireworks()
 }
 
 // PORT: -[PROBattlePostScreen killNode:]  @ 0x0015eadc
-void PROBattlePostScreen::killNode(ax::Object* node0)
+void PROBattlePostScreen::killNode(ax::Node* node0)
 {
     TODO_PORT();
 }

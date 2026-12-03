@@ -31,11 +31,11 @@ public:
     void yesGetMoreDiamonds();  // -[PROBattleChips yesGetMoreDiamonds]
     void noGetMoreDiamonds();  // -[PROBattleChips noGetMoreDiamonds]
     void dismissNotEnoughDiamondsDialog();  // -[PROBattleChips dismissNotEnoughDiamondsDialog]
-    ax::Object* battleScene();  // -[PROBattleChips battleScene]
+    PROBattleScene* battleScene();  // -[PROBattleChips battleScene]
     void showErrorSprite();  // -[PROBattleChips showErrorSprite]
     void killErrorSprite();  // -[PROBattleChips killErrorSprite]
     void randomizeChanceLabels();  // -[PROBattleChips randomizeChanceLabels]
-    void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[PROBattleChips ccTouchesEnded:withEvent:]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1);  // -[PROBattleChips ccTouchesEnded:withEvent:]
 
 protected:
     float _basic_chance{};  // f @+236
@@ -48,7 +48,7 @@ protected:
     ax::Sprite* _errorSprite{nullptr};  // @"CCSprite" @+264
     ax::Menu* _menu{nullptr};  // @"CCMenu" @+268
     ax::Menu* _backMenu{nullptr};  // @"CCMenu" @+272
-    ax::ValueVector _chanceLabels{};  // @"NSMutableArray" @+276
+    ax::Vector<ax::Label*> _chanceLabels;  // @"NSMutableArray" @+276
     float _timeCalculated{};  // f @+280
     bool _usingIPad{};  // c @+284
     std::string _category{};  // @"NSString" @+288

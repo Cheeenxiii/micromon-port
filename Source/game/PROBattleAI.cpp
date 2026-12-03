@@ -9,7 +9,7 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[PROBattleAI initWithType:andBattleInformation:andScene:]  @ 0x0010cc88
-bool PROBattleAI::initWithTypeAndBattleInformationAndScene(int type0, ax::Object* information1, ax::Object* scene2)
+bool PROBattleAI::initWithTypeAndBattleInformationAndScene(int type0, const ax::ValueMap& information1, PROBattleScene* scene2)
 {
     TODO_PORT(); return {};
 }
@@ -77,25 +77,25 @@ void PROBattleAI::thinkNextMove()
 }
 
 // PORT: -[PROBattleAI executeMove:]  @ 0x0010d968
-void PROBattleAI::executeMove(ax::Object* move0)
+void PROBattleAI::executeMove(const std::string& move0)
 {
     TODO_PORT();
 }
 
 // PORT: -[PROBattleAI currentMicromon]  @ 0x0010db34
-ax::Object* PROBattleAI::currentMicromon()
+ax::ValueMap& PROBattleAI::currentMicromon()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT(); static ax::ValueMap dummy; return dummy;
 }
 
 // PORT: -[PROBattleAI lowHPForMonster:]  @ 0x0010dbc0
-bool PROBattleAI::lowHPForMonster(const ax::ValueVector& monster0)
+bool PROBattleAI::lowHPForMonster(const ax::ValueMap& monster0)
 {
     TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleAI lowStaminaForMonster:]  @ 0x0010dc70
-bool PROBattleAI::lowStaminaForMonster(const ax::ValueVector& monster0)
+bool PROBattleAI::lowStaminaForMonster(const ax::ValueMap& monster0)
 {
     TODO_PORT(); return {};
 }
@@ -119,7 +119,7 @@ int PROBattleAI::trainerPartyAliveMonsters()
 }
 
 // PORT: -[PROBattleAI possibleSkillsForMonster:]  @ 0x0010e26c
-ax::ValueVector PROBattleAI::possibleSkillsForMonster(const ax::ValueVector& monster0)
+ax::ValueVector PROBattleAI::possibleSkillsForMonster(const ax::ValueMap& monster0)
 {
     TODO_PORT(); return {};
 }
@@ -131,13 +131,13 @@ std::string PROBattleAI::randomUsableSkillName()
 }
 
 // PORT: -[PROBattleAI randomHealingItem]  @ 0x0010e764
-ax::ValueVector PROBattleAI::randomHealingItem()
+std::string PROBattleAI::randomHealingItem()
 {
     TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleAI randomStaminaItem]  @ 0x0010eae0
-ax::ValueVector PROBattleAI::randomStaminaItem()
+std::string PROBattleAI::randomStaminaItem()
 {
     TODO_PORT(); return {};
 }
@@ -161,9 +161,9 @@ int PROBattleAI::livingPartySize()
 }
 
 // PORT: -[PROBattleAI partyMicromonWithMoreHPThanCurrentOne]  @ 0x0010f35c
-ax::Object* PROBattleAI::partyMicromonWithMoreHPThanCurrentOne()
+ax::ValueVector PROBattleAI::partyMicromonWithMoreHPThanCurrentOne()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleAI currentMicromonDied]  @ 0x0010f4fc
@@ -180,15 +180,15 @@ int PROBattleAI::getCurrentMonsterPartyIndex()
 }
 
 // PORT: -[PROBattleAI itemsWithPriceBelow:from:]  @ 0x0010f6e0
-ax::Object* PROBattleAI::itemsWithPriceBelowFrom(int below0, ax::Object* from1)
+ax::ValueVector PROBattleAI::itemsWithPriceBelowFrom(int below0, const ax::ValueVector& from1)
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleAI getBattleLoot]  @ 0x0010f830
-ax::Object* PROBattleAI::getBattleLoot()
+ax::ValueVector PROBattleAI::getBattleLoot()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleAI getParty]  @ 0x0010fd64

@@ -23,33 +23,33 @@ void PROBattleBuffers::loadBuffersForFrontMonsters(const ax::ValueVector& monste
 }
 
 // PORT: -[PROBattleBuffers setBuffer:forMicromon:withValue:]  @ 0x001a47dc
-void PROBattleBuffers::setBufferForMicromonWithValue(ax::Object* buffer0, ax::Object* micromon1, int value2)
+void PROBattleBuffers::setBufferForMicromonWithValue(const std::string& buffer0, const ax::ValueMap& micromon1, int value2)
 {
     TODO_PORT();
 }
 
 // PORT: -[PROBattleBuffers isBuffer:ofType:]  @ 0x001a4948
-bool PROBattleBuffers::isBufferOfType(ax::Object* buffer0, const std::string& type1)
+bool PROBattleBuffers::isBufferOfType(const std::string& buffer0, const std::string& type1)
 {
     TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleBuffers bufferExists:forMicromon:]  @ 0x001a49bc
-bool PROBattleBuffers::bufferExistsForMicromon(ax::Object* exists0, ax::Object* micromon1)
+bool PROBattleBuffers::bufferExistsForMicromon(const std::string& exists0, const ax::ValueMap& micromon1)
 {
     TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleBuffers numberForBuffer:forMicromon:]  @ 0x001a4a88
-int PROBattleBuffers::numberForBufferForMicromon(ax::Object* buffer0, ax::Object* micromon1)
+int PROBattleBuffers::numberForBufferForMicromon(const std::string& buffer0, const ax::ValueMap& micromon1)
 {
     TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleBuffers bufferNamesForMicromon:]  @ 0x001a4b9c
-ax::Object* PROBattleBuffers::bufferNamesForMicromon(ax::Object* micromon0)
+ax::ValueVector PROBattleBuffers::bufferNamesForMicromon(const ax::ValueMap& micromon0)
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleBuffers decreaseBuffers]  @ 0x001a4c6c

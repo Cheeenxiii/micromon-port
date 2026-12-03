@@ -113,10 +113,10 @@ void PROBattleChips::dismissNotEnoughDiamondsDialog()
 
 // PORT: -[PROBattleChips battleScene]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleChips::battleScene()
+PROBattleScene* PROBattleChips::battleScene()
 {
   auto IVar1 = this->getParent();
-  return IVar1;
+  return dynamic_cast<PROBattleScene*>(IVar1);
 }
 
 // PORT: -[PROBattleChips showErrorSprite]  @ 0x001ba6b4
@@ -139,7 +139,7 @@ void PROBattleChips::randomizeChanceLabels()
 
 // PORT: -[PROBattleChips ccTouchesEnded:withEvent:]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-void PROBattleChips::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
+void PROBattleChips::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1)
 {
   if (_errorSprite == 0) {
     return;

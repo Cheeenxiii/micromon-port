@@ -17,7 +17,7 @@ public:
     bool initWithColorSize(const ax::Color4B& color0, const ax::Size& size1);  // -[ColoredSquareSprite initWithColor:size:]
     bool init() override;  // -[ColoredSquareSprite init]
     void setSize(const ax::Size& v) { _size_ = v; }  // PORT: -[ColoredSquareSprite setSize:] (generated)
-    void setContentSize(const ax::Size& size0);  // -[ColoredSquareSprite setContentSize:]
+    void setContentSize(const ax::Size& size0) override;  // -[ColoredSquareSprite setContentSize:]
     void updateContentSize();  // -[ColoredSquareSprite updateContentSize]
     void setColor(const ax::Color3B& color) override;  // -[ColoredSquareSprite setColor:]
     void setOpacity(uint8_t opacity) override;  // -[ColoredSquareSprite setOpacity:]

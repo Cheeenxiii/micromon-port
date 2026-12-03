@@ -18,7 +18,7 @@ public:
     void start();  // -[PROBattleIntro start]
     void finish();  // -[PROBattleIntro finish]
     void blink();  // -[PROBattleIntro blink]
-    void killSprite(ax::Object* sprite0);  // -[PROBattleIntro killSprite:]
+    void killSprite(ax::Node* sprite0);  // -[PROBattleIntro killSprite:]
 
 protected:
     int _introType{};  // i @+236

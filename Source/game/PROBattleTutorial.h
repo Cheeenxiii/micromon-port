@@ -21,14 +21,14 @@ public:
     void flipVerticallyLastSprite();  // -[PROBattleTutorial flipVerticallyLastSprite]
     void attachInstructionToLastSprite();  // -[PROBattleTutorial attachInstructionToLastSprite]
     void killLastSprite();  // -[PROBattleTutorial killLastSprite]
-    ax::Object* battleScene();  // -[PROBattleTutorial battleScene]
-    void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[PROBattleTutorial ccTouchesEnded:withEvent:]
+    PROBattleScene* battleScene();  // -[PROBattleTutorial battleScene]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1);  // -[PROBattleTutorial ccTouchesEnded:withEvent:]
     int step() const { return _step; }  // PORT: -[PROBattleTutorial step] (generated)
     void setStep(int v) { _step = v; }  // PORT: -[PROBattleTutorial setStep:] (generated)
 
 protected:
     int _step{};  // i @+236
-    ax::ValueVector _sprites{};  // @"NSMutableArray" @+240
+    ax::Vector<ax::Sprite*> _sprites;  // @"NSMutableArray" @+240
     bool _usingIPad{};  // c @+244
 };
 }  // namespace mm

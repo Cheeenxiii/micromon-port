@@ -20,8 +20,8 @@ public:
     void setCurrentExperiences();  // -[PROBattleScore setCurrentExperiences]
     void displayStarSlots();  // -[PROBattleScore displayStarSlots]
     void displayStars();  // -[PROBattleScore displayStars]
-    void setStarAnimationForStar(const std::string& star0);  // -[PROBattleScore setStarAnimationForStar:]
-    void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[PROBattleScore ccTouchesEnded:withEvent:]
+    void setStarAnimationForStar(ax::Node* star0);  // -[PROBattleScore setStarAnimationForStar:]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1);  // -[PROBattleScore ccTouchesEnded:withEvent:]
 
 protected:
     ax::Sprite* _blackScreen{nullptr};  // @"CCSprite" @+236

@@ -42,13 +42,13 @@ void PROBattleScore::displayStars()
 }
 
 // PORT: -[PROBattleScore setStarAnimationForStar:]  @ 0x001236d8
-void PROBattleScore::setStarAnimationForStar(const std::string& star0)
+void PROBattleScore::setStarAnimationForStar(ax::Node* star0)
 {
     TODO_PORT();
 }
 
 // PORT: -[PROBattleScore ccTouchesEnded:withEvent:]  @ 0x001237a0
-void PROBattleScore::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
+void PROBattleScore::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1)
 {
     TODO_PORT();
 }

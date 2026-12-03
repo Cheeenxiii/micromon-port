@@ -223,7 +223,7 @@ void PROBattleScene::updateDebugWindow()
 }
 
 // PORT: -[PROBattleScene killTimer:]  @ 0x000f53b8
-void PROBattleScene::killTimer(ax::Object* timer0)
+void PROBattleScene::killTimer(ax::Node* timer0)
 {
     TODO_PORT();
 }
@@ -322,7 +322,7 @@ void PROBattleScene::allowExitFromLootScene()
 
 // PORT: -[PROBattleScene getBattleLoot]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleScene::getBattleLoot()
+ax::ValueVector PROBattleScene::getBattleLoot()
 {
   auto IVar1 = (_enemyAI)->getBattleLoot();
   return IVar1;
@@ -345,7 +345,7 @@ void PROBattleScene::setPartyMonsterIndex(int index0)
 
 // PORT: -[PROBattleScene ccTouchesEnded:withEvent:]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-void PROBattleScene::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
+void PROBattleScene::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1)
 {
   return;
 }
@@ -361,7 +361,7 @@ void PROBattleScene::updateHatchingEggs()
 
 // PORT: -[PROBattleScene getCapturedMonsterData]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::ValueMap PROBattleScene::getCapturedMonsterData()
+ax::ValueMap& PROBattleScene::getCapturedMonsterData()
 {
   return _capturedMonsterData;
 }
@@ -387,14 +387,14 @@ void PROBattleScene::enableAllInteractions()
 
 // PORT: -[PROBattleScene getBattleMenu]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleScene::getBattleMenu()
+PROBattleMenu* PROBattleScene::getBattleMenu()
 {
   return _battleMenu;
 }
 
 // PORT: -[PROBattleScene getBattleBuffers]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleScene::getBattleBuffers()
+PROBattleBuffers* PROBattleScene::getBattleBuffers()
 {
   return _buffers;
 }
@@ -449,7 +449,7 @@ void PROBattleScene::updateChanceToReboot(int reboot0)
 
 // PORT: -[PROBattleScene getTurnManager]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattleScene::getTurnManager()
+PROBattleTurnManager* PROBattleScene::getTurnManager()
 {
   return _turnManager;
 }

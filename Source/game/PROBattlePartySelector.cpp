@@ -40,7 +40,7 @@ void PROBattlePartySelector::refreshBars()
 }
 
 // PORT: -[PROBattlePartySelector killSprite:]  @ 0x0011a960
-void PROBattlePartySelector::killSprite(ax::Object* sprite0)
+void PROBattlePartySelector::killSprite(ax::Node* sprite0)
 {
     TODO_PORT();
 }
@@ -64,7 +64,7 @@ void PROBattlePartySelector::loadMenu()
 }
 
 // PORT: -[PROBattlePartySelector slotForMonsterData:]  @ 0x0011af70
-ax::ValueMap PROBattlePartySelector::slotForMonsterData(const ax::ValueMap& data0)
+ax::MenuItemImage* PROBattlePartySelector::slotForMonsterData(const ax::ValueMap& data0)
 {
     TODO_PORT(); return {};
 }
@@ -89,19 +89,19 @@ void PROBattlePartySelector::showMessageWithText(const std::string& text0)
 
 // PORT: -[PROBattlePartySelector battleMenu]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattlePartySelector::battleMenu()
+PROBattleMenu* PROBattlePartySelector::battleMenu()
 {
   auto IVar1 = this->getParent();
-  return IVar1;
+  return dynamic_cast<PROBattleMenu*>(IVar1);
 }
 
 // PORT: -[PROBattlePartySelector battleScene]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattlePartySelector::battleScene()
+PROBattleScene* PROBattlePartySelector::battleScene()
 {
   auto IVar1 = this->getParent();
   IVar1 = (IVar1)->getParent();
-  return IVar1;
+  return dynamic_cast<PROBattleScene*>(IVar1);
 }
 
 // PORT: -[PROBattlePartySelector setItemName:]  @ 0x0011ce78
@@ -111,7 +111,7 @@ void PROBattlePartySelector::setItemName(const std::string& name0)
 }
 
 // PORT: -[PROBattlePartySelector showConfirmationWithText:]  @ 0x0011d08c
-void PROBattlePartySelector::showConfirmationWithText(const std::string& text0)
+void PROBattlePartySelector::showConfirmationWithText(const ax::ValueVector& text0)
 {
     TODO_PORT();
 }
@@ -136,19 +136,19 @@ void PROBattlePartySelector::closeConfirmationBox()
 
 // PORT: -[PROBattlePartySelector getMenu]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* PROBattlePartySelector::getMenu()
+ax::Menu* PROBattlePartySelector::getMenu()
 {
   return _menu;
 }
 
 // PORT: -[PROBattlePartySelector ccTouchesEnded:withEvent:]  @ 0x0011dcec
-void PROBattlePartySelector::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
+void PROBattlePartySelector::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1)
 {
     TODO_PORT();
 }
 
 // PORT: -[PROBattlePartySelector modifyMenu:withEnabledValue:]  @ 0x0011de80
-void PROBattlePartySelector::modifyMenuWithEnabledValue(ax::Object* menu0, bool value1)
+void PROBattlePartySelector::modifyMenuWithEnabledValue(ax::Menu* menu0, bool value1)
 {
     TODO_PORT();
 }

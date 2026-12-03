@@ -29,13 +29,13 @@ void PROBattleScene::cancelChipsSelector()
 }
 
 // PORT: -[PROBattleScene executeItemNamed:from:]  @ 0x000f8b80
-void PROBattleScene::executeItemNamedFrom(ax::Object* named0, ax::Object* from1)
+void PROBattleScene::executeItemNamedFrom(const std::string& named0, const std::string& from1)
 {
     TODO_PORT();
 }
 
 // PORT: -[PROBattleScene reviveMonsterWithData:]  @ 0x000f9468
-void PROBattleScene::reviveMonsterWithData(const ax::ValueMap& data0)
+void PROBattleScene::reviveMonsterWithData(ax::ValueMap& data0)
 {
     TODO_PORT();
 }
@@ -47,13 +47,13 @@ void PROBattleScene::resumeAfterRevivingMonster()
 }
 
 // PORT: -[PROBattleScene interpretItemOnMonsterData:called:]  @ 0x000fe710
-void PROBattleScene::interpretItemOnMonsterDataCalled(const ax::ValueMap& data0, ax::Object* called1)
+void PROBattleScene::interpretItemOnMonsterDataCalled(ax::ValueMap& data0, const std::string& called1)
 {
     TODO_PORT();
 }
 
 // PORT: -[PROBattleScene attemptToUseItemFrom:called:]  @ 0x000fed70
-void PROBattleScene::attemptToUseItemFromCalled(ax::Object* from0, ax::Object* called1)
+void PROBattleScene::attemptToUseItemFromCalled(const std::string& from0, const std::string& called1)
 {
     TODO_PORT();
 }
@@ -65,19 +65,19 @@ void PROBattleScene::attemptToUseItem()
 }
 
 // PORT: -[PROBattleScene monsterChosenForItem:]  @ 0x000ff280
-void PROBattleScene::monsterChosenForItem(const ax::ValueVector& item0)
+void PROBattleScene::monsterChosenForItem(ax::ValueMap& item0)
 {
     TODO_PORT();
 }
 
 // PORT: -[PROBattleScene confirmedPartyWideItemUse:]  @ 0x000ff5a8
-void PROBattleScene::confirmedPartyWideItemUse(ax::Object* use0)
+void PROBattleScene::confirmedPartyWideItemUse(const std::string& use0)
 {
     TODO_PORT();
 }
 
 // PORT: -[PROBattleScene attemptToCaptureMicromonWithChances:andChipNamed:]  @ 0x0010177c
-void PROBattleScene::attemptToCaptureMicromonWithChancesAndChipNamed(float chances0, ax::Object* named1)
+void PROBattleScene::attemptToCaptureMicromonWithChancesAndChipNamed(float chances0, const std::string& named1)
 {
     TODO_PORT();
 }
@@ -95,13 +95,13 @@ void PROBattleScene::failToCaptureMonster()
 }
 
 // PORT: -[PROBattleScene storeRevivalItemTempDataWithItem:]  @ 0x00102ab8
-void PROBattleScene::storeRevivalItemTempDataWithItem(const ax::ValueVector& item0)
+void PROBattleScene::storeRevivalItemTempDataWithItem(const std::string& item0)
 {
     TODO_PORT();
 }
 
 // PORT: -[PROBattleScene getCaptureChancesUsingChipNamed:andElement:]  @ 0x0010748c
-float PROBattleScene::getCaptureChancesUsingChipNamedAndElement(ax::Object* named0, const std::string& element1)
+float PROBattleScene::getCaptureChancesUsingChipNamedAndElement(const std::string& named0, const std::string& element1)
 {
     TODO_PORT(); return {};
 }
@@ -119,19 +119,19 @@ void PROBattleScene::itemCancelled()
 }
 
 // PORT: -[PROBattleScene isRevivalItem:]  @ 0x00107620
-bool PROBattleScene::isRevivalItem(const ax::ValueVector& item0)
+bool PROBattleScene::isRevivalItem(const std::string& item0)
 {
     TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleScene isCaptureItem:]  @ 0x00107750
-bool PROBattleScene::isCaptureItem(const ax::ValueVector& item0)
+bool PROBattleScene::isCaptureItem(const std::string& item0)
 {
     TODO_PORT(); return {};
 }
 
 // PORT: -[PROBattleScene chipElementForItem:]  @ 0x00107880
-ax::ValueVector PROBattleScene::chipElementForItem(const ax::ValueVector& item0)
+std::string PROBattleScene::chipElementForItem(const std::string& item0)
 {
     TODO_PORT(); return {};
 }

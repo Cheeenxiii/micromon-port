@@ -19,7 +19,7 @@ public:
     void loadBackground();  // -[PROBattleItemSelector loadBackground]
     void loadSlots();  // -[PROBattleItemSelector loadSlots]
     void loadScroller();  // -[PROBattleItemSelector loadScroller]
-    void loadSelectionBoxOnSlot(const ax::ValueVector& slot0);  // -[PROBattleItemSelector loadSelectionBoxOnSlot:]
+    void loadSelectionBoxOnSlot(ax::Node* slot0);  // -[PROBattleItemSelector loadSelectionBoxOnSlot:]
     void slotPressed(ax::Object* pressed0);  // -[PROBattleItemSelector slotPressed:]
     int numberOfScrollerSteps();  // -[PROBattleItemSelector numberOfScrollerSteps]
     void upButton();  // -[PROBattleItemSelector upButton]
