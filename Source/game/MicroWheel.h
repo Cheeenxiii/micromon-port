@@ -59,7 +59,7 @@ public:
     void showDialogForCurrentShoppingTutorialStage();  // -[MicroWheel showDialogForCurrentShoppingTutorialStage]
     void showShoppingArrowAt(const ax::Vec2& at0);  // -[MicroWheel showShoppingArrowAt:]
     void killShoppingArrow();  // -[MicroWheel killShoppingArrow]
-    static std::string sceneWithEggType(int type0);  // +[MicroWheel sceneWithEggType:]
+    static ax::Scene* sceneWithEggType(int type0);  // +[MicroWheel sceneWithEggType:]
 
 protected:
     int _type{};  // i @+236

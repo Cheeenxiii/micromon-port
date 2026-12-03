@@ -35,7 +35,7 @@ void SpawnAnimation::loadBody()
 
 // PORT: -[SpawnAnimation getBody]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* SpawnAnimation::getBody()
+ax::Sprite* SpawnAnimation::getBody()
 {
   return _body;
 }

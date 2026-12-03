@@ -22,7 +22,7 @@ void EagleView::drawForIPad()
 
 // PORT: -[EagleView getEvents]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::ValueVector EagleView::getEvents()
+ax::Vector<Event*>& EagleView::getEvents()
 {
   return _events;
 }

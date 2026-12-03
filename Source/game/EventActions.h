@@ -60,9 +60,7 @@ struct EventActions
     static void createEventIcon(Game& game, const std::string& icon, const ax::Vec2& at);  // -[Game createEventIcon:at:]
     static void interpretAction(Game& game, const ax::ValueVector& action, const ax::ValueMap& event);  // -[Game interpretAction:fromEvent:]
 
-    // ---- State kept outside Game (Game.h can't hold it) ----
     // Game::bubblexes (NSMutableDictionary of Bubblex keyed by "%p" of the target node).
-    // Game::_bubblexes is a ValueMap and can't hold nodes; this lives in a child node of Game.
     static ax::Map<std::string, mm::Bubblex*>& bubblexes(Game& game);
 
     // ---- Helpers ----

@@ -114,11 +114,15 @@ void Game::actionButtonPressed()
     const int tag = _actionButton ? _actionButton->getTag() : 0;
     if (tag == 3 && (_canInteract || !_playerRunning) && _canTalkToEvent)
     {
-        // for (Aguja* a in agujas) if (a.number == tempAguja && !a.moving && !a.lifted)
-        //     { [a rise]; [actionButton setTag:1]; [self changeActionButtonState:@"Run"]; }
-        // Not translated: Game::_agujas is a ValueVector in Game.h and can't hold Aguja nodes
-        // (should be ax::Vector<Aguja*>).
-        TODO_PORT();
+        for (Aguja* a : _agujas)
+        {
+            if (a->number() == _tempAguja && !a->moving() && !a->lifted())
+            {
+                a->rise();
+                _actionButton->setTag(1);
+                changeActionButtonState("Run");
+            }
+        }
         return;
     }
     if (_puzzleModeActive || _dayTransitionActive || _questSceneActive || _shopSceneActive || _usingConfirmationBox)
@@ -193,7 +197,7 @@ void Game::resumeWaitingEvent()
 }
 
 // PORT: -[Game eventCollidesWith:]  @ 0x00092688
-ax::Object* Game::eventCollidesWith(const ax::Rect& with0)
+Event* Game::eventCollidesWith(const ax::Rect& with0)
 {
     // Returns the first event with "_collision?" = YES whose collision rect intersects.
     for (Event* ev : _eventNodes)
@@ -205,7 +209,7 @@ ax::Object* Game::eventCollidesWith(const ax::Rect& with0)
 }
 
 // PORT: -[Game eventOverlapsWith:]  @ 0x00092928
-ax::Object* Game::eventOverlapsWith(const ax::Rect& with0)
+Event* Game::eventOverlapsWith(const ax::Rect& with0)
 {
     for (Event* ev : _eventNodes)
     {

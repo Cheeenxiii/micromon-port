@@ -23,7 +23,7 @@ bool Bubble::initWithType(const std::string& type0)
 
 // PORT: -[Bubble getSprite]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* Bubble::getSprite()
+ax::Sprite* Bubble::getSprite()
 {
   return _sprite;
 }

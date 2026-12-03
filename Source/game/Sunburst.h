@@ -17,7 +17,7 @@ public:
     bool init() override;  // -[Sunburst init]
     bool initWithScaling(float scaling0);  // -[Sunburst initWithScaling:]
     void loadSprite();  // -[Sunburst loadSprite]
-    ax::Object* getBase();  // -[Sunburst getBase]
+    ax::Node* getBase();  // -[Sunburst getBase]
 
 protected:
     ax::Sprite* _back{nullptr};  // @"CCSprite" @+236

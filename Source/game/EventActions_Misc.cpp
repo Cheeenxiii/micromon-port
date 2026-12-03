@@ -60,15 +60,6 @@ void setEnabledIf(ax::MenuItem* item, bool enabled)
         item->setEnabled(enabled);
 }
 
-// Port of +[MicroWheel sceneWithEggType:] (MicroWheel.h declares it with a wrong return type).
-ax::Scene* microWheelScene(int eggType)
-{
-    ax::Scene* scene = ax::Scene::create();
-    auto* wheel      = mm::create<MicroWheel>([&](MicroWheel* o) { return o->initWithEggType(eggType); });
-    if (scene && wheel)
-        scene->addChild(wheel);
-    return scene;
-}
 }  // namespace
 
 // PORT-ACTION: ForceCurrencyView
@@ -166,7 +157,7 @@ EventActions::Flow EventActions::OpenSilverMicroWheel(Game& game, Event* event, 
     (void)game;
     (void)event;
     (void)action;
-    pushSceneIfAny(microWheelScene(0));
+    pushSceneIfAny(MicroWheel::sceneWithEggType(0));
     return Flow::Stop;  // LAB_00087d0c
 }
 
@@ -274,10 +265,8 @@ EventActions::Flow EventActions::Custom(Game& game, Event* event, const ax::Valu
     }
     else if (value == "StopAllGrasses")
     {
-        // for (Grass* g in game.grasses) [g still];
-        // PORT: Game::_grasses is an ax::ValueVector and can't hold Grass nodes. Needs
-        // Game::_grasses as ax::Vector<Grass*> (Grass::still() exists).
-        TODO_PORT();
+        for (Grass* g : game._grasses)
+            g->still();
     }
     else if (value == "Reboot")
     {

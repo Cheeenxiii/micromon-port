@@ -35,7 +35,7 @@ void Sunburst::loadSprite()
 
 // PORT: -[Sunburst getBase]
 // PORT-AUTO: tools/codegen/transpile.py (review)
-ax::Object* Sunburst::getBase()
+ax::Node* Sunburst::getBase()
 {
   return _base;
 }

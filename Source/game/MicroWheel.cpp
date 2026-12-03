@@ -291,9 +291,13 @@ void MicroWheel::killShoppingArrow()
 }
 
 // PORT: +[MicroWheel sceneWithEggType:]  @ 0x001bdaa4
-std::string MicroWheel::sceneWithEggType(int type0)
+ax::Scene* MicroWheel::sceneWithEggType(int type0)
 {
-    TODO_PORT(); return {};
+    ax::Scene* scene = ax::Scene::create();
+    auto* wheel      = mm::create<MicroWheel>([&](MicroWheel* o) { return o->initWithEggType(type0); });
+    if (scene && wheel)
+        scene->addChild(wheel);
+    return scene;
 }
 
 }  // namespace mm

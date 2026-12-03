@@ -18,7 +18,7 @@ public:
     bool initForPowerRay();  // -[SpawnAnimation initForPowerRay]
     void loadTextures();  // -[SpawnAnimation loadTextures]
     void loadBody();  // -[SpawnAnimation loadBody]
-    ax::Object* getBody();  // -[SpawnAnimation getBody]
+    ax::Sprite* getBody();  // -[SpawnAnimation getBody]
     void start();  // -[SpawnAnimation start]
     void step();  // -[SpawnAnimation step]
     bool isFinished();  // -[SpawnAnimation isFinished]

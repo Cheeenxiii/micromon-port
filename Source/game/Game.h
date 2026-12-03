@@ -6,6 +6,9 @@
 #include "core/Compat.h"
 #include "game/Forward.h"
 #include "world/Collisions.h"
+#include "game/Aguja.h"
+#include "game/Bubblex.h"
+#include "game/Grass.h"
 
 namespace mm
 {
@@ -140,9 +143,9 @@ public:
     void updateAgujaZ();  // -[Game updateAgujaZ]
     void transferToMapWithPositionAndDirection(const std::string& map0, const ax::Vec2& position1, const std::string& direction2);  // -[Game transferToMap:withPosition:andDirection:]
     void sendPlayerBack(const ax::Vec2& back0);  // -[Game sendPlayerBack:]
-    ax::Object* eventCollidesWith(const ax::Rect& with0);  // -[Game eventCollidesWith:]
+    Event* eventCollidesWith(const ax::Rect& with0);  // -[Game eventCollidesWith:]
     ax::Object* signCollidesWith(const ax::Rect& with0);  // -[Game signCollidesWith:]
-    ax::Object* eventOverlapsWith(const ax::Rect& with0);  // -[Game eventOverlapsWith:]
+    Event* eventOverlapsWith(const ax::Rect& with0);  // -[Game eventOverlapsWith:]
     ax::Rect getFrontOfPlayer();  // -[Game getFrontOfPlayer]
     bool checkOutsideBounds(const ax::Vec2& bounds0);  // -[Game checkOutsideBounds:]
     void createEvents();  // -[Game createEvents]
@@ -438,7 +441,7 @@ protected:
     ax::ValueVector _events{};  // @"NSMutableArray" @+292
     GradualMessageBox* _msg{nullptr};  // @"GradualMessageBox" @+296
     WeatherLayer* _weatherLayer{nullptr};  // @"WeatherLayer" @+300
-    ax::ValueVector _particles{};  // @"NSMutableArray" @+304
+    ax::Vector<ax::Node*> _particles;  // @"NSMutableArray" @+304
     bool _questSceneActive{};  // B @+308
     DialogManager* _dialogManager{nullptr};  // @"DialogManager" @+312
     bool _dayTransitionActive{};  // B @+316
@@ -459,7 +462,7 @@ protected:
     int _steps{};  // i @+372
     ax::Node* _interactiveLayer{nullptr};  // @"CCNode" @+376
     ax::ValueMap _encounterPatches{};  // @"NSMutableDictionary" @+380
-    ax::ValueVector _grasses{};  // @"NSMutableArray" @+384
+    ax::Vector<Grass*> _grasses;  // @"NSMutableArray" @+384
     bool _enteringBattle{};  // B @+388
     std::string _footprints{};  // @"NSString" @+392
     int _footprintsSteps{};  // i @+396
@@ -475,7 +478,7 @@ protected:
     bool _usingJoystick{};  // B @+433
     ax::ValueVector _rectCollisions{};  // @"NSMutableArray" @+436
     ax::ValueVector _regionRects{};  // @"NSMutableArray" @+440
-    ax::ValueVector _agujas{};  // @"NSMutableArray" @+444
+    ax::Vector<Aguja*> _agujas;  // @"NSMutableArray" @+444
     ax::ValueVector _agujaCollisions{};  // @"NSMutableArray" @+448
     int _tempAguja{};  // i @+452
     ax::ValueVector _icebergs{};  // @"NSMutableArray" @+456
@@ -580,7 +583,7 @@ protected:
     Event* _eventAfterConfirmation{nullptr};  // @"Event" @+800
     ax::Sprite* _blackOverlay{nullptr};  // @"CCSprite" @+804
     bool _keepInterfaceOnDialog{};  // c @+808
-    ax::ValueMap _bubblexes{};  // @"NSMutableDictionary" @+812
+    ax::Map<std::string, Bubblex*> _bubblexes;  // keyed by "%p" of the target node  // @"NSMutableDictionary" @+812
     bool _screenShaking{};  // c @+816
     FogScreen* _fogScreen{nullptr};  // @"FogScreen" @+820
     ax::Menu* _vehicleMenu{nullptr};  // @"CCMenu" @+824

@@ -15,7 +15,7 @@ public:
     ~Bubble() override = default;
 
     bool initWithType(const std::string& type0);  // -[Bubble initWithType:]
-    ax::Object* getSprite();  // -[Bubble getSprite]
+    ax::Sprite* getSprite();  // -[Bubble getSprite]
     void loadSprite();  // -[Bubble loadSprite]
     void kill();  // -[Bubble kill]
 

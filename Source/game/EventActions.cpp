@@ -27,15 +27,6 @@ namespace mm
 {
 namespace
 {
-// Holder for state the original kept in Game ivars that Game.h can't hold (see bubblexes()).
-// Added as a child of Game so it lives and dies with it.
-class EventActionsState : public ax::Node
-{
-public:
-    ax::Map<std::string, mm::Bubblex*> bubblexes;
-};
-constexpr std::string_view kStateName = "mm.EventActionsState";
-
 // Port: keeps the running event alive while its script runs (KillMeForever / KillEventsNamed
 // remove it from its parent and from Game's event list; the original returned right after).
 struct RetainGuard
@@ -54,16 +45,7 @@ struct RetainGuard
 
 ax::Map<std::string, mm::Bubblex*>& EventActions::bubblexes(Game& game)
 {
-    auto* state = static_cast<EventActionsState*>(game.getChildByName(kStateName));
-    if (!state)
-    {
-        state = new EventActionsState();
-        state->init();
-        state->autorelease();
-        state->setName(kStateName);
-        game.addChild(state);
-    }
-    return state->bubblexes;
+    return game._bubblexes;
 }
 
 std::string EventActions::lowerActionsName(Event* event)
@@ -733,8 +715,8 @@ EventActions::Flow EventActions::KillEventsNamed(Game& game, Event* event, const
     bool killedSelf = false;
     for (Event* e : toKill)
     {
-        // PORT: [[[eagleMap map] getEvents] removeObject:e] skipped: EagleView::getEvents()
-        // returns a ValueVector copy and can't hold events.
+        if (game._eagleMap && game._eagleMap->map())
+            game._eagleMap->map()->getEvents().eraseObject(e);
         e->removeFromParentAndCleanup(true);
         game._eventNodes.eraseObject(e, true);
         killedSelf = killedSelf || e == event;
@@ -848,8 +830,8 @@ EventActions::Flow EventActions::KillMeForever(Game& game, Event* event, const a
 {
     (void)action;
     const std::string name = lowerActionsName(event);
-    // PORT: [[[eagleMap map] getEvents] removeObject:event] skipped: EagleView::getEvents()
-    // returns a ValueVector copy and can't hold events.
+    if (game._eagleMap && game._eagleMap->map())
+        game._eagleMap->map()->getEvents().eraseObject(event);
     event->removeFromParentAndCleanup(true);
     game._eventNodes.eraseObject(event, true);
     auto& pd = GameData::sharedData()->playerData();

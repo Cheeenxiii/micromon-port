@@ -111,8 +111,6 @@ EventActions::Flow EventActions::DestroyParticle(Game& game, Event* event, const
     const int tag = intAt(action, "Tag");
     // The original removes every child with this tag from the TMX map (bounded at 50 iterations through
     // a counter shared with the second loop), then from the interactive layer.
-    // Port: the "particles" array (Game::_particles, a ValueVector) cannot hold nodes, so the
-    // [particles removeObject:] calls are left out; the nodes are removed from their parent as in the original.
     int counter = 0;  // iVar39 (its initial value was lost by the decompiler; 0 assumed)
     int bound   = 0;  // iVar19
     for (;;)
@@ -121,6 +119,7 @@ EventActions::Flow EventActions::DestroyParticle(Game& game, Event* event, const
         bound           = counter;
         if (!child)
             break;
+        game._particles.eraseObject(child);
         child->removeFromParentAndCleanup(true);
         bound          = counter + 1;
         const bool more = counter < 0x31;
@@ -134,6 +133,7 @@ EventActions::Flow EventActions::DestroyParticle(Game& game, Event* event, const
         ax::Node* child = game._interactiveLayer ? game._interactiveLayer->getChildByTag(tag) : nullptr;
         if (!child)
             break;
+        game._particles.eraseObject(child);
         child->removeFromParentAndCleanup(true);
         bound += 1;
     } while (bound < 0x31);

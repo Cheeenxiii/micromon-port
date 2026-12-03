@@ -5,6 +5,7 @@
 
 #include "core/Compat.h"
 #include "game/Forward.h"
+#include "game/Event.h"
 
 namespace mm
 {
@@ -16,7 +17,7 @@ public:
 
     bool initWithRectanglesAndMapWidthAndMapHeightAndMapNameAndEventsAndEntradas(ax::Object* rectangles0, int width1, int height2, const std::string& name3, const ax::ValueVector& events4, ax::Object* entradas5);  // -[EagleView initWithRectangles:andMapWidth:andMapHeight:andMapName:andEvents:andEntradas:]
     void drawForIPad();  // -[EagleView drawForIPad]
-    ax::ValueVector getEvents();  // -[EagleView getEvents]
+    ax::Vector<Event*>& getEvents();  // -[EagleView getEvents]
     ax::Rect fixRect(const ax::Rect& rect0);  // -[EagleView fixRect:]
     void disable();  // -[EagleView disable]
     void updateWithPlayerPosition(const ax::Vec2& position0);  // -[EagleView updateWithPlayerPosition:]
@@ -28,7 +29,7 @@ public:
 protected:
     OMap* _omap{nullptr};  // @"OMap" @+232
     ax::ValueVector _rectangles{};  // @"NSMutableArray" @+236
-    ax::ValueVector _events{};  // @"NSMutableArray" @+240
+    ax::Vector<Event*> _events;  // @"NSMutableArray" @+240
     ax::ValueVector _entradas{};  // @"NSMutableArray" @+244
     ax::ValueMap _signals{};  // @"NSMutableDictionary" @+248
     std::string _mapName{};  // @"NSString" @+252
