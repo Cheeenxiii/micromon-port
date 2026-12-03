@@ -240,8 +240,7 @@ void IntroToGame::dismissDialog()
     {
         _dialog->clearExistingDialogs();
         auto* loading = fullScreenSprite("General_Loading.png");
-        loading->setAnchorPoint(Vec2(1.0f, 0.0f));
-        loading->setPosition(Vec2(winSize().width, 0.0f));
+        loading->setPosition(screenCenter());
         addChild(loading, 10);
         // [CCDirector drawScene]: no equivalent.
         goToGame();

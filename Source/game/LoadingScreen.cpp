@@ -48,8 +48,7 @@ void LoadingScreen::startLoading()
 void LoadingScreen::loadBackground()
 {
     auto* sprite = fullScreenSprite("General_Loading.png");
-    sprite->setAnchorPoint(Vec2(1.0f, 0.0f));
-    sprite->setPosition(Vec2(winSize().width, 0.0f));
+    sprite->setPosition(screenCenter());
     addChild(sprite, 0);
 }
 

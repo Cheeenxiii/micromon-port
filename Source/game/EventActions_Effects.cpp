@@ -29,9 +29,8 @@ EventActions::Flow EventActions::EnterBlack(Game& game, Event* event, const ax::
     float duration = 0.25f;  // 0x3e800000
     if (!at(action, "Duration").isNull())
         duration = at(action, "Duration").asFloat();
-    Sprite* overlay    = fullScreenSprite("BlackScreen.png");
+    Sprite* overlay    = fullScreenSprite("BlackScreen.png", Vec2::ZERO);
     game._blackOverlay = overlay;  // kept alive by addChild below
-    overlay->setAnchorPoint(Vec2(0.0f, 0.0f));
     overlay->setPosition(Vec2(0.0f, 0.0f));
     overlay->setOpacity(0);
     overlay->runAction(FadeTo::create(duration, 255));

@@ -968,8 +968,7 @@ void Game::onEnter()
         if (lowercase(_mapName) == "world_mineralia_1" && gd->boolForSwitch("BeatDiggers") &&
             !gd->boolForSwitch("RescuedJade"))
         {
-            _blackOverlay = fullScreenSprite("BlackScreen.png");
-            _blackOverlay->setAnchorPoint(Vec2::ZERO);
+            _blackOverlay = fullScreenSprite("BlackScreen.png", Vec2::ZERO);
             _blackOverlay->setPosition(Vec2(0.0f, 0.0f));
             addChild(_blackOverlay, 1000);
         }

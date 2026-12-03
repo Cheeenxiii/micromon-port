@@ -597,8 +597,7 @@ void Game::exitMapBlackTransition()
     const bool green = gd->greenTransferAnimation() && !gd->ultraLowQualityMode();
     gd->setGreenTransferAnimation(false);
     auto* loading = fullScreenSprite("General_Loading.png");
-    loading->setAnchorPoint(Vec2(1.0f, 0.0f));
-    loading->setPosition(Vec2(winSize().width, 0.0f));
+    loading->setPosition(screenCenter());
     addChild(loading, 999999999);
     loading->setOpacity(0);
     float interval;
@@ -680,8 +679,7 @@ void Game::battleLoading()
     }
     stopAllActions();
     _loading = fullScreenSprite("General_Loading.png");
-    _loading->setPosition(Vec2(winSize().width, 0.0f));
-    _loading->setAnchorPoint(Vec2(1.0f, 0.0f));
+    _loading->setPosition(screenCenter());
     addChild(_loading, 999999999);
     setScale(1.0f);
     setRotation(0.0f);

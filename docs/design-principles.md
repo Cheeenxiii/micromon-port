@@ -24,4 +24,4 @@ Android is the target. The Linux desktop build is used for development, and desk
 
 - Game code never calls Android or JNI directly.
 - Asset access and save paths go through one interface.
-- The layout is the original's iPhone layout: 480×320 design resolution, fixed height, the `-hd` assets at scale 2, with the sides filled on wider screens.
+- The layout is the original's iPhone layout: 480×320 design resolution, fixed height, the `-hd` assets at scale 2. On wider screens the sides are filled with black, and full-screen pictures are centred in the visible area.

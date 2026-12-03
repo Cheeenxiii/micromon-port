@@ -95,9 +95,14 @@ float randomMinus1To1();
 // [[CCDirector sharedDirector] winSize]. The original was 480x320; wider
 // screens report a larger width (see AppDelegate).
 ax::Size winSize();
+// Middle of the visible area. Full-screen pictures that the original pinned to a screen edge are
+// centred with it, so they sit evenly between the side fills on wide screens.
+ax::Vec2 screenCenter();
 
-// Sprite::create(file) for a full-screen loading or black image. The game's images are sized
-// for 4-inch iPhones (568 pt) or a bit wider (681 pt); a black fill behind the image, as a child
-// that follows its opacity, covers the rest of wider screens like a letterbox would.
-ax::Sprite* fullScreenSprite(const std::string& file);
+// Sprite::create(file) for a full-screen loading or black image, with the given anchor point (set
+// here, so don't change it afterwards). The game's images are sized for 4-inch iPhones (568 pt) or
+// a bit wider (681 pt); black rectangles beside the picture, as children that follow its opacity,
+// cover the rest of wider screens like a letterbox would. They never sit under the picture, so a
+// fade darkens the whole screen at one rate.
+ax::Sprite* fullScreenSprite(const std::string& file, const ax::Vec2& anchor = ax::Vec2(0.5f, 0.5f));
 }  // namespace mm

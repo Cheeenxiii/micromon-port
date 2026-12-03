@@ -196,17 +196,41 @@ Size winSize()
 {
     return Director::getInstance()->getVisibleSize();
 }
-ax::Sprite* fullScreenSprite(const std::string& file)
+Vec2 screenCenter()
+{
+    const Size win = winSize();
+    return Vec2(win.width * 0.5f, win.height * 0.5f);
+}
+namespace
+{
+// One black rectangle with its bottom-left corner at (x, y).
+LayerColor* blackRect(float x, float y, float width, float height)
+{
+    auto* fill = LayerColor::create(Color4B::BLACK, width, height);
+    fill->setPosition(Vec2(x, y));
+    return fill;
+}
+}  // namespace
+
+ax::Sprite* fullScreenSprite(const std::string& file, const ax::Vec2& anchor)
 {
     auto* sprite = ax::Sprite::create(file);
     if (!sprite)
         return nullptr;
+    sprite->setAnchorPoint(anchor);
     const ax::Size cs  = sprite->getContentSize();
     const ax::Size win = winSize();
-    // Generous on every side, so any anchor, position or scale the caller picks stays covered.
-    auto* fill = ax::LayerColor::create(ax::Color4B::BLACK, cs.width + win.width * 4.0f, cs.height + win.height * 4.0f);
-    fill->setPosition(ax::Vec2(-win.width * 2.0f, -win.height * 2.0f));
-    sprite->addChild(fill, -1);
+    // Generous on every side, so any position or scale the caller picks stays covered.
+    const float marginX = win.width * 2.0f;
+    const float marginY = win.height * 2.0f;
+    // Edges of the picture in the sprite's own space.
+    const float left = -anchor.x * cs.width, bottom = -anchor.y * cs.height;
+    const float right = left + cs.width, top = bottom + cs.height;
+    const float fullHeight = cs.height + marginY * 2.0f;
+    sprite->addChild(blackRect(left - marginX, bottom - marginY, marginX, fullHeight), -1);  // left
+    sprite->addChild(blackRect(right, bottom - marginY, marginX, fullHeight), -1);           // right
+    sprite->addChild(blackRect(left, bottom - marginY, cs.width, marginY), -1);              // below
+    sprite->addChild(blackRect(left, top, cs.width, marginY), -1);                           // above
     sprite->setCascadeOpacityEnabled(true);
     return sprite;
 }
