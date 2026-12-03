@@ -5,7 +5,9 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[Dialog initWithText:andPosition:andPortrait:]  @ 0x000bb9a4
-bool Dialog::initWithTextAndPositionAndPortrait(const std::string& text0, const std::string& position1, const std::string& portrait2)
+bool Dialog::initWithTextAndPositionAndPortrait(const std::string& text0,
+                                                const std::string& position1,
+                                                const std::string& portrait2)
 {
     if (!Node::init())
         return false;
@@ -60,8 +62,8 @@ void Dialog::loadLines()
         auto* label    = Label::createWithSystemFont(_lines[i], "Arial", 13.5f);
         const Size ls  = label->getContentSize();
         const Size bgs = _bg ? _bg->getContentSize() : Size::ZERO;
-        label->setPosition(Vec2(ls.width * 0.5f + 5.0f,
-                                bgs.height - ls.height * 0.5f + -5.0f - static_cast<float>(i) * ls.height));
+        label->setPosition(
+            Vec2(ls.width * 0.5f + 5.0f, bgs.height - ls.height * 0.5f + -5.0f - static_cast<float>(i) * ls.height));
         label->setColor(Color3B(0, 0, 0));
         if (_bg)
             _bg->addChild(label, 0);

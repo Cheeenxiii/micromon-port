@@ -28,18 +28,19 @@ void CapturePositioner::rightButtonPressed()
 }
 
 // PORT: -[CapturePositioner leftButtonPressed]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void CapturePositioner::leftButtonPressed()
 {
-  auto iVar2 = _monsterIndex;
-  auto iVar3 = iVar2 + -1;
-  _monsterIndex = iVar3;
-  if (iVar3 == 0 || iVar2 < 1) {
-    auto IVar1 = mm::objc::count(_monsterNames);
-    _monsterIndex = IVar1 - 1;
-  }
-  this->loadMonster();
-  return;
+    auto iVar2    = _monsterIndex;
+    auto iVar3    = iVar2 + -1;
+    _monsterIndex = iVar3;
+    if (iVar3 == 0 || iVar2 < 1)
+    {
+        auto IVar1    = mm::objc::count(_monsterNames);
+        _monsterIndex = IVar1 - 1;
+    }
+    this->loadMonster();
+    return;
 }
 
 // PORT: -[CapturePositioner loadMonster]  @ 0x001dcdb8
@@ -67,18 +68,19 @@ void CapturePositioner::ccTouchesMovedWithEvent(ax::Object* moved0, const ax::Va
 }
 
 // PORT: -[CapturePositioner ccTouchesEnded:withEvent:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void CapturePositioner::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
 {
-  _touching = 0;
-  this->updateMainLabel();
-  return;
+    _touching = 0;
+    this->updateMainLabel();
+    return;
 }
 
 // PORT: +[CapturePositioner scene]  @ 0x001dc7b8
 ax::Scene* CapturePositioner::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

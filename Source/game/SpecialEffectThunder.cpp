@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[SpecialEffectThunder initWithFile:withInterval:andSpeed:]  @ 0x000d9658
 bool SpecialEffectThunder::initWithFileWithIntervalAndSpeed(const std::string& file0, float interval1, float speed2)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[SpecialEffectThunder createSprite]  @ 0x000d96f0

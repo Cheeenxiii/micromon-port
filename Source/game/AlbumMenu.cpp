@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[AlbumMenu initWithAlbum:]  @ 0x00019d38
 bool AlbumMenu::initWithAlbum(ax::Object* album0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[AlbumMenu loadWithMonsters:]  @ 0x0001a5dc
@@ -47,7 +48,8 @@ void AlbumMenu::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVecto
 // PORT: -[AlbumMenu minIndexToDisplay]  @ 0x0001bf60
 int AlbumMenu::minIndexToDisplay()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[AlbumMenu updateAcceleration]  @ 0x0001bff8
@@ -75,10 +77,10 @@ void AlbumMenu::queryXPosition()
 }
 
 // PORT: -[AlbumMenu buyButtonPressed:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void AlbumMenu::buyButtonPressed(ax::Object* pressed0)
 {
-  return;
+    return;
 }
 
 // PORT: -[AlbumMenu purchasedMicromonNamed:]  @ 0x0001dfc4
@@ -88,21 +90,21 @@ void AlbumMenu::purchasedMicromonNamed(ax::Object* named0)
 }
 
 // PORT: -[AlbumMenu enable]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void AlbumMenu::enable()
 {
-  _enabled = 1;
-  _mayTriggerButton = 0;
-  return;
+    _enabled          = 1;
+    _mayTriggerButton = 0;
+    return;
 }
 
 // PORT: -[AlbumMenu disable]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void AlbumMenu::disable()
 {
-  _enabled = 0;
-  _mayTriggerButton = 0;
-  return;
+    _enabled          = 0;
+    _mayTriggerButton = 0;
+    return;
 }
 
 }  // namespace mm

@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[BackpackItemDialog initWithItem:]  @ 0x001337d0
 bool BackpackItemDialog::initWithItem(const ax::ValueVector& item0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[BackpackItemDialog determineUsability]  @ 0x001338f4
@@ -117,10 +118,10 @@ void BackpackItemDialog::discardDialogDiscarded()
 }
 
 // PORT: -[BackpackItemDialog partyDialogUsed]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void BackpackItemDialog::partyDialogUsed()
 {
-  return;
+    return;
 }
 
 // PORT: -[BackpackItemDialog partyDialogCancel]  @ 0x00134ba4
@@ -130,17 +131,18 @@ void BackpackItemDialog::partyDialogCancel()
 }
 
 // PORT: -[BackpackItemDialog backpackScene]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* BackpackItemDialog::backpackScene()
 {
-  auto IVar1 = this->getParent();
-  return IVar1;
+    auto IVar1 = this->getParent();
+    return IVar1;
 }
 
 // PORT: -[BackpackItemDialog canItemBeUsedOnParty]  @ 0x00134c20
 bool BackpackItemDialog::canItemBeUsedOnParty()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[BackpackItemDialog openPartyDialog]  @ 0x00134d54
@@ -188,25 +190,29 @@ void BackpackItemDialog::interpretItemOnMonsterDataCalled(const ax::ValueMap& da
 // PORT: -[BackpackItemDialog isRevivalItem:]  @ 0x00135c90
 bool BackpackItemDialog::isRevivalItem(const ax::ValueVector& item0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[BackpackItemDialog isHealingItem:]  @ 0x00135dd4
 bool BackpackItemDialog::isHealingItem(const ax::ValueVector& item0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[BackpackItemDialog isStaminaItem:]  @ 0x00135f18
 bool BackpackItemDialog::isStaminaItem(const ax::ValueVector& item0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[BackpackItemDialog isHealingStaminaItem:]  @ 0x0013605c
 bool BackpackItemDialog::isHealingStaminaItem(const ax::ValueVector& item0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[BackpackItemDialog messageDismissed]  @ 0x001360a0

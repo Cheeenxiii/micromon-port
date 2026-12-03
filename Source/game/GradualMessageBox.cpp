@@ -54,7 +54,9 @@ bool GradualMessageBox::grandparentIs()
 }
 
 // PORT: -[GradualMessageBox initAtPosition:andPortrait:andPortraitDirection:]  @ 0x000b6940
-bool GradualMessageBox::initAtPositionAndPortraitAndPortraitDirection(const std::string& position0, const std::string& portrait1, const std::string& direction2)
+bool GradualMessageBox::initAtPositionAndPortraitAndPortraitDirection(const std::string& position0,
+                                                                      const std::string& portrait1,
+                                                                      const std::string& direction2)
 {
     if (!Layer::init())
         return false;
@@ -154,8 +156,9 @@ void GradualMessageBox::onEnter()
 // PORT: -[GradualMessageBox loadNameLabel]  @ 0x000b71e8
 void GradualMessageBox::loadNameLabel()
 {
-    const char* font = GameData::sharedData()->currentLanguage() == 1 ? "AmericanCaptain30.fnt" : "KarnivoreBlack22.fnt";
-    _nameLabel       = Label::createWithBMFont(font, "");
+    const char* font =
+        GameData::sharedData()->currentLanguage() == 1 ? "AmericanCaptain30.fnt" : "KarnivoreBlack22.fnt";
+    _nameLabel = Label::createWithBMFont(font, "");
     _nameLabel->setAnchorPoint(Vec2::ZERO);
     // iPhone: (17, 105); iPad was (25, 212).
     _nameLabel->setPosition(Vec2(17.0f, 105.0f));
@@ -238,8 +241,8 @@ void GradualMessageBox::setPaddingForLabelTo(ax::Label* label0, float to1)
     const int count = label0->getStringLength();
     for (int i = 1; i < count; ++i)
     {
-        Sprite* cur        = label0->getLetter(i);
-        const float prevX  = prev ? prev->getPositionX() : 0.0f;
+        Sprite* cur       = label0->getLetter(i);
+        const float prevX = prev ? prev->getPositionX() : 0.0f;
         if (cur)
             cur->setPosition(Vec2(prevX + to1, cur->getPositionY()));
         prev = cur;
@@ -250,7 +253,8 @@ void GradualMessageBox::setPaddingForLabelTo(ax::Label* label0, float to1)
 void GradualMessageBox::generateLabels()
 {
     // iPhone values only (iPad: ProfileCreation x 145, offsets 35 / 90, line gap 14).
-    const char* font = GameData::sharedData()->currentLanguage() == 1 ? "AmericanCaptain30.fnt" : "KarnivoreBlack22.fnt";
+    const char* font =
+        GameData::sharedData()->currentLanguage() == 1 ? "AmericanCaptain30.fnt" : "KarnivoreBlack22.fnt";
     for (int i = 0; i != 6; ++i)
     {
         Label* label = Label::createWithBMFont(font, kSpaces38);
@@ -310,9 +314,9 @@ void GradualMessageBox::autoComplete()
     unschedule("write");
     for (int i = 0; i != 6; ++i)
     {
-        Label* label = lineLabel(_bg, i);
-        const std::string text =
-            static_cast<size_t>(i) < _lines.size() ? at(_lines, static_cast<size_t>(i)).asString() : std::string(kSpaces38);
+        Label* label           = lineLabel(_bg, i);
+        const std::string text = static_cast<size_t>(i) < _lines.size() ? at(_lines, static_cast<size_t>(i)).asString()
+                                                                        : std::string(kSpaces38);
         if (label)
             label->setString(text);
     }
@@ -417,7 +421,8 @@ void GradualMessageBox::hide()
     if (!_bg)
         return;
     _bg->setScale(1.0f);
-    _bg->runAction(Sequence::create(ScaleTo::create(0.2f, 0.01f), CallFunc::create([this] { toggleVisible(); }), nullptr));
+    _bg->runAction(
+        Sequence::create(ScaleTo::create(0.2f, 0.01f), CallFunc::create([this] { toggleVisible(); }), nullptr));
 }
 
 // PORT: -[GradualMessageBox changePosition:]  @ 0x000b85b4
@@ -488,8 +493,8 @@ void GradualMessageBox::loadPortrait()
     _portraitSprite = Sprite::create(_portrait);
     if (!_portraitSprite)
         return;  // port guard: missing file (the original would add nil)
-    const Size cs = _portraitSprite->getContentSize();
-    const float y = cs.height * 0.5f;
+    const Size cs         = _portraitSprite->getContentSize();
+    const float y         = cs.height * 0.5f;
     const std::string dir = lowercase(_portraitDirection);
     if (dir == "left")
     {

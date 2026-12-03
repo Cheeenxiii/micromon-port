@@ -18,7 +18,10 @@ bool SpawnAnimation::init()
     _finished   = true;
     _powerRay   = false;
     loadBody();
-    schedule([this](float dt) { (void)dt; start(); }, 0.4f, "start");
+    schedule([this](float dt) {
+        (void)dt;
+        start();
+    }, 0.4f, "start");
     return true;
 }
 
@@ -54,10 +57,10 @@ void SpawnAnimation::loadBody()
 }
 
 // PORT: -[SpawnAnimation getBody]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Sprite* SpawnAnimation::getBody()
 {
-  return _body;
+    return _body;
 }
 
 // PORT: -[SpawnAnimation start]  @ 0x001b5b78
@@ -65,7 +68,10 @@ void SpawnAnimation::start()
 {
     _finished = false;
     unschedule("start");
-    schedule([this](float dt) { (void)dt; step(); }, _powerRay ? 0.02f : 0.04f, "step");
+    schedule([this](float dt) {
+        (void)dt;
+        step();
+    }, _powerRay ? 0.02f : 0.04f, "step");
 }
 
 // PORT: -[SpawnAnimation step]  @ 0x001b5bf0
@@ -84,10 +90,10 @@ void SpawnAnimation::step()
 }
 
 // PORT: -[SpawnAnimation isFinished]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool SpawnAnimation::isFinished()
 {
-  return _finished;
+    return _finished;
 }
 
 }  // namespace mm

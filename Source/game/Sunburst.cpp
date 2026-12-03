@@ -9,16 +9,16 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[Sunburst init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool Sunburst::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    _spriteScaling = 0.75f;
-    this->loadSprite();
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        _spriteScaling = 0.75f;
+        this->loadSprite();
+    }
+    return true;
 }
 
 // PORT: -[Sunburst initWithScaling:]  @ 0x001c1d48
@@ -51,10 +51,10 @@ void Sunburst::loadSprite()
 }
 
 // PORT: -[Sunburst getBase]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Node* Sunburst::getBase()
 {
-  return _base;
+    return _base;
 }
 
 }  // namespace mm

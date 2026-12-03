@@ -64,7 +64,6 @@ void setEnabledIf(ax::MenuItem* item, bool enabled)
 }  // namespace
 
 // PORT-ACTION: ForceCurrencyView
-// Original branch: ie.m Type check at line 850 (negated if); branch body lines 6553-6573.
 EventActions::Flow EventActions::ForceCurrencyView(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -90,7 +89,6 @@ EventActions::Flow EventActions::CheckForCPAd(Game& game, Event* event, const ax
 }
 
 // PORT-ACTION: UnforceCurrencyView
-// Original branch: ie.m lines 866-878.
 EventActions::Flow EventActions::UnforceCurrencyView(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -116,7 +114,6 @@ EventActions::Flow EventActions::RequestReview(Game& game, Event* event, const a
 }
 
 // PORT-ACTION: RewardBoard
-// Original branch: ie.m lines 1154-1173.
 EventActions::Flow EventActions::RewardBoard(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -130,7 +127,6 @@ EventActions::Flow EventActions::RewardBoard(Game& game, Event* event, const ax:
 }
 
 // PORT-ACTION: Popup
-// Original branch: ie.m lines 1372-1383.
 EventActions::Flow EventActions::Popup(Game& game, Event* event, const ax::ValueMap& action)
 {
     game.popupWithText(at(action, "Text").asString());
@@ -139,7 +135,6 @@ EventActions::Flow EventActions::Popup(Game& game, Event* event, const ax::Value
 }
 
 // PORT-ACTION: OpenManual
-// Original branch: ie.m lines 1387-1400.
 EventActions::Flow EventActions::OpenManual(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -152,7 +147,6 @@ EventActions::Flow EventActions::OpenManual(Game& game, Event* event, const ax::
 }
 
 // PORT-ACTION: OpenSilverMicroWheel
-// Original branch: ie.m lines 1774-1781.
 EventActions::Flow EventActions::OpenSilverMicroWheel(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -163,7 +157,6 @@ EventActions::Flow EventActions::OpenSilverMicroWheel(Game& game, Event* event, 
 }
 
 // PORT-ACTION: Hatchery
-// Original branch: ie.m lines 2387-2424.
 EventActions::Flow EventActions::Hatchery(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -179,7 +172,6 @@ EventActions::Flow EventActions::Hatchery(Game& game, Event* event, const ax::Va
 }
 
 // PORT-ACTION: Credits
-// Original branch: ie.m lines 2511-2520.
 EventActions::Flow EventActions::Credits(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -190,7 +182,6 @@ EventActions::Flow EventActions::Credits(Game& game, Event* event, const ax::Val
 }
 
 // PORT-ACTION: KeepInterfaceOnDialog
-// Original branch: ie.m lines 2587-2591.
 EventActions::Flow EventActions::KeepInterfaceOnDialog(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -200,7 +191,6 @@ EventActions::Flow EventActions::KeepInterfaceOnDialog(Game& game, Event* event,
 }
 
 // PORT-ACTION: RemoveInterfaceOnDialog
-// Original branch: ie.m lines 2595-2601.
 EventActions::Flow EventActions::RemoveInterfaceOnDialog(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -212,7 +202,6 @@ EventActions::Flow EventActions::RemoveInterfaceOnDialog(Game& game, Event* even
 }
 
 // PORT-ACTION: SaveGame
-// Original branch: ie.m lines 3093-3131.
 EventActions::Flow EventActions::SaveGame(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -230,7 +219,6 @@ EventActions::Flow EventActions::SaveGame(Game& game, Event* event, const ax::Va
 }
 
 // PORT-ACTION: Custom
-// Original branch: ie.m Type check at line 3296 (negated if); branch body lines 6168-6521.
 EventActions::Flow EventActions::Custom(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -378,7 +366,7 @@ EventActions::Flow EventActions::Custom(Game& game, Event* event, const ax::Valu
         ax::Vector<ax::SpriteFrame*> frames;
         for (int i = 1; i != 16; ++i)
             frames.pushBack(ax::SpriteFrameCache::getInstance()->getSpriteFrameByName(nsformat("Boom%d.png", i)));
-        ax::Animation* anim = ax::Animation::createWithSpriteFrames(frames, 0.03f);
+        ax::Animation* anim  = ax::Animation::createWithSpriteFrames(frames, 0.03f);
         ax::Animate* animate = ax::Animate::create(anim);
         animate->getAnimation()->setRestoreOriginalFrame(false);
         ax::Sprite* boom = ax::Sprite::createWithSpriteFrameName("Boom1.png");
@@ -392,7 +380,7 @@ EventActions::Flow EventActions::Custom(Game& game, Event* event, const ax::Valu
     }
     else if (value == "HitRock")
     {
-        Game* g = &game;
+        Game* g            = &game;
         game._hitRockLayer = mm::create<HitRock>([&](HitRock* o) { return o->initWithGameScene(g); });
         if (game._hitRockLayer)
         {
@@ -416,7 +404,6 @@ EventActions::Flow EventActions::FlurryEvent(Game& game, Event* event, const ax:
 }
 
 // PORT-ACTION: YesDialogBackground
-// Original branch: ie.m lines 3720-3726.
 EventActions::Flow EventActions::YesDialogBackground(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -427,7 +414,6 @@ EventActions::Flow EventActions::YesDialogBackground(Game& game, Event* event, c
 }
 
 // PORT-ACTION: NoDialogBackground
-// Original branch: ie.m lines 3730-3738.
 EventActions::Flow EventActions::NoDialogBackground(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -438,12 +424,11 @@ EventActions::Flow EventActions::NoDialogBackground(Game& game, Event* event, co
 }
 
 // PORT-ACTION: UITutorial
-// Original branch: ie.m lines 3742-3765.
 EventActions::Flow EventActions::UITutorial(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
     const std::string mode = at(action, "Value").asString();
-    auto* tutorial = mm::create<mm::UITutorial>([&](mm::UITutorial* o) { return o->initWithMode(mode); });
+    auto* tutorial         = mm::create<mm::UITutorial>([&](mm::UITutorial* o) { return o->initWithMode(mode); });
     game.setInterfaceTutorial(tutorial);  // (not retained here: addChild below keeps it alive)
     if (tutorial)
     {
@@ -457,7 +442,7 @@ EventActions::Flow EventActions::UITutorial(Game& game, Event* event, const ax::
 }
 
 // PORT-ACTION: ForceToPressShop
-// Original branch: ie.m lines 3873-3878 ([currencyView setVisible:YES]).
+// [currencyView setVisible:YES].
 EventActions::Flow EventActions::ForceToPressShop(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -468,7 +453,6 @@ EventActions::Flow EventActions::ForceToPressShop(Game& game, Event* event, cons
 }
 
 // PORT-ACTION: ShoppingTutorial
-// Original branch: ie.m lines 3882-3976.
 EventActions::Flow EventActions::ShoppingTutorial(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -539,7 +523,6 @@ EventActions::Flow EventActions::ShoppingTutorial(Game& game, Event* event, cons
 }
 
 // PORT-ACTION: Shop
-// Original branch: ie.m lines 5207-5258.
 EventActions::Flow EventActions::Shop(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -554,7 +537,7 @@ EventActions::Flow EventActions::Shop(Game& game, Event* event, const ax::ValueM
     pushSceneIfAny(Agora::scene());
     if (game._actionButton)
         game._actionButton->setEnabled(false);  // [actionButton setIsEnabled:NO]
-    return Flow::Stop;  // LAB_00087d06 then return
+    return Flow::Stop;                          // LAB_00087d06 then return
 }
 
 }  // namespace mm

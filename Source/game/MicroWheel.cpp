@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[MicroWheel initWithEggType:]  @ 0x001bdb24
 bool MicroWheel::initWithEggType(int type0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[MicroWheel updateTrainerTimers]  @ 0x001bdf74
@@ -28,12 +29,12 @@ void MicroWheel::onEnter()
 }
 
 // PORT: -[MicroWheel onExit]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MicroWheel::onExit()
 {
-  ax::Layer::onExit();
-  this->unschedule("updateTrainerTimers");
-  return;
+    ax::Layer::onExit();
+    this->unschedule("updateTrainerTimers");
+    return;
 }
 
 // PORT: -[MicroWheel loadBackground]  @ 0x001be200
@@ -49,10 +50,10 @@ void MicroWheel::loadBackIcons()
 }
 
 // PORT: -[MicroWheel loadHeaderAndBottom]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MicroWheel::loadHeaderAndBottom()
 {
-  return;
+    return;
 }
 
 // PORT: -[MicroWheel loadPhone]  @ 0x001be67c
@@ -134,12 +135,12 @@ void MicroWheel::prepareForReSpin()
 }
 
 // PORT: -[MicroWheel reSpinReady]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MicroWheel::reSpinReady()
 {
-  this->unschedule("reSpinReady");
-  this->startSpin();
-  return;
+    this->unschedule("reSpinReady");
+    this->startSpin();
+    return;
 }
 
 // PORT: -[MicroWheel chargeEgg]  @ 0x001bfa78
@@ -185,17 +186,18 @@ void MicroWheel::generateSpinRewards()
 }
 
 // PORT: -[MicroWheel chooseReward]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::ValueVector MicroWheel::chooseReward()
 {
-  auto IVar1 = (_rewardTable)->getReward();
-  return IVar1;
+    auto IVar1 = (_rewardTable)->getReward();
+    return IVar1;
 }
 
 // PORT: -[MicroWheel highestQualityRewardIndexFrom:]  @ 0x001c08e4
 int MicroWheel::highestQualityRewardIndexFrom(ax::Object* from0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[MicroWheel removeSpinner]  @ 0x001c0a10
@@ -241,23 +243,25 @@ void MicroWheel::repositionScrollingTexture()
 }
 
 // PORT: -[MicroWheel loadPromptWithText:andYesSelector:andNoSelector:]  @ 0x001c0e7c
-void MicroWheel::loadPromptWithTextAndYesSelectorAndNoSelector(const std::string& text0, SEL_NAME selector1, SEL_NAME selector2)
+void MicroWheel::loadPromptWithTextAndYesSelectorAndNoSelector(const std::string& text0,
+                                                               SEL_NAME selector1,
+                                                               SEL_NAME selector2)
 {
     TODO_PORT();
 }
 
 // PORT: -[MicroWheel levelForMonster:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 int MicroWheel::levelForMonster(const ax::ValueVector& monster0)
 {
-  return _levelToUse;
+    return _levelToUse;
 }
 
 // PORT: -[MicroWheel growthForMonster:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 int MicroWheel::growthForMonster(const ax::ValueVector& monster0)
 {
-  return _growthRateToUse;
+    return _growthRateToUse;
 }
 
 // PORT: -[MicroWheel exitScene]  @ 0x001c0fa4

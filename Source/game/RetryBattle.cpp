@@ -38,7 +38,8 @@ void RetryBattle::noTitle()
 // PORT: +[RetryBattle scene]  @ 0x001b6e3c
 ax::Scene* RetryBattle::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

@@ -9,33 +9,33 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[QuestViewScroller initWithNumberQuests:andIndex:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool QuestViewScroller::initWithNumberQuestsAndIndex(int quests0, int index1)
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    _quests = quests0;
-    _selectedIndex = index1;
-    auto IVar2 = GameData::sharedData();
-    auto cVar1 = (IVar2)->ipad();
-    _usingIPad = cVar1;
-    this->calculateStep();
-    this->loadBackground();
-    this->loadCursor();
-    this->loadMenu();
-    this->repositionCursor();
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        _quests        = quests0;
+        _selectedIndex = index1;
+        auto IVar2     = GameData::sharedData();
+        auto cVar1     = (IVar2)->ipad();
+        _usingIPad     = cVar1;
+        this->calculateStep();
+        this->loadBackground();
+        this->loadCursor();
+        this->loadMenu();
+        this->repositionCursor();
+    }
+    return true;
 }
 
 // PORT: -[QuestViewScroller setIndex:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void QuestViewScroller::setIndex(int index0)
 {
-  _selectedIndex = index0;
-  this->repositionCursor();
-  return;
+    _selectedIndex = index0;
+    this->repositionCursor();
+    return;
 }
 
 // PORT: -[QuestViewScroller loadBackground]  @ 0x00139e70
@@ -81,24 +81,25 @@ void QuestViewScroller::downButton()
 }
 
 // PORT: -[QuestViewScroller getQuestView]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* QuestViewScroller::getQuestView()
 {
-  auto IVar1 = this->getParent();
-  return IVar1;
+    auto IVar1 = this->getParent();
+    return IVar1;
 }
 
 // PORT: -[QuestViewScroller getHatcheryList]  @ 0x0013a4fc
 ax::ValueVector QuestViewScroller::getHatcheryList()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[QuestViewScroller getMenu]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Menu* QuestViewScroller::getMenu()
 {
-  return _menu;
+    return _menu;
 }
 
 }  // namespace mm

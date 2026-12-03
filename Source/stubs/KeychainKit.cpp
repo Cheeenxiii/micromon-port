@@ -3,5 +3,4 @@
 using namespace ax;
 
 namespace mm
-{
-}  // namespace mm
+{}  // namespace mm

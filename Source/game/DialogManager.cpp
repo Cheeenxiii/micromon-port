@@ -79,7 +79,12 @@ void DialogManager::clearCommunicator()
 }
 
 // PORT: -[DialogManager displayDialogWithText:andPosition:andPortrait:andName:andPortraitDirection:]  @ 0x000bbf94
-void DialogManager::displayDialogWithTextAndPositionAndPortraitAndNameAndPortraitDirection(const std::string& text0, const std::string& position1, const std::string& portrait2, const std::string& name3, const std::string& direction4)
+void DialogManager::displayDialogWithTextAndPositionAndPortraitAndNameAndPortraitDirection(
+    const std::string& text0,
+    const std::string& position1,
+    const std::string& portrait2,
+    const std::string& name3,
+    const std::string& direction4)
 {
     clearExistingDialogs();
     _communicator->setPortrait(portrait2);
@@ -134,7 +139,11 @@ void DialogManager::displayDialogWithTextAndPositionAndPortraitAndNameAndPortrai
 }
 
 // PORT: -[DialogManager displayDialogWithText:andPosition:andPortrait:andName:andPreloaded:]  @ 0x000bc72c
-void DialogManager::displayDialogWithTextAndPositionAndPortraitAndNameAndPreloaded(const std::string& text0, const std::string& position1, const std::string& portrait2, const std::string& name3, const std::string& preloaded4)
+void DialogManager::displayDialogWithTextAndPositionAndPortraitAndNameAndPreloaded(const std::string& text0,
+                                                                                   const std::string& position1,
+                                                                                   const std::string& portrait2,
+                                                                                   const std::string& name3,
+                                                                                   const std::string& preloaded4)
 {
     // Never called in the game. The original sends -initAtPosition:andPortrait:,
     // which GradualMessageBox doesn't implement (it would raise). The 3-argument

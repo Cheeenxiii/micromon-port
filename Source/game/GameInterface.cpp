@@ -397,7 +397,7 @@ void Game::goToQuests()
 // PORT: -[Game createMenuButton]  @ 0x0008a5ac
 void Game::createMenuButton()
 {
-    auto* item = MenuItemImage::create("MenuButton1.png", "MenuButton2.png", [this](ax::Object*) { goToMenu(); });
+    auto* item    = MenuItemImage::create("MenuButton1.png", "MenuButton2.png", [this](ax::Object*) { goToMenu(); });
     const Size cs = item->getContentSize();
     // Quirk kept: 480 is a literal in the original, not the window width.
     item->setPosition(Vec2(480.0f - cs.width * 0.5f, cs.height * 0.5f));
@@ -409,7 +409,7 @@ void Game::createMenuButton()
 // PORT: -[Game createQuestButton]  @ 0x0008a6cc
 void Game::createQuestButton()
 {
-    auto* item = MenuItemImage::create("61.png", "62.png", [this](ax::Object*) { goToQuests(); });
+    auto* item    = MenuItemImage::create("61.png", "62.png", [this](ax::Object*) { goToQuests(); });
     const Size cs = item->getContentSize();
     item->setPosition(Vec2(480.0f - cs.width * 0.5f, 144.0f));
     item->setTag(10);
@@ -449,8 +449,8 @@ void Game::triggerRareBattle()
     AXLOGD("REGION ID: {}", regionID);
     ValueVector rareMonsters;
     ValueVector items;
-    auto* gd = GameData::sharedData();
-    int baseLevel = 0;  // PORT: uninitialised in the original on the error paths; 0 is the intended value.
+    auto* gd              = GameData::sharedData();
+    int baseLevel         = 0;  // PORT: uninitialised in the original on the error paths; 0 is the intended value.
     const Value& regionsV = at(asMap(at(gd->mapPropertyData(), _mapName)), "Regions");
     if (regionsV.getType() == Value::Type::NONE)
     {
@@ -501,17 +501,17 @@ void Game::triggerRareBattle()
         baseLevel = 2;
     const std::string mobName = objc::str(at(rareMonsters, randomUniform(static_cast<uint32_t>(rareMonsters.size()))));
     const uint32_t levelBonus = randomUniform(3);
-    auto& battleInfo = gd->tempBattleInformation();
-    battleInfo["BattleType"] = Value(0);
-    battleInfo["Shiny"]      = Value("NO");
-    battleInfo["Sleeping"]   = Value("NO");
-    battleInfo["Bumped"]     = Value("NO");
-    int level = baseLevel + static_cast<int>(levelBonus);
+    auto& battleInfo          = gd->tempBattleInformation();
+    battleInfo["BattleType"]  = Value(0);
+    battleInfo["Shiny"]       = Value("NO");
+    battleInfo["Sleeping"]    = Value("NO");
+    battleInfo["Bumped"]      = Value("NO");
+    int level                 = baseLevel + static_cast<int>(levelBonus);
     if (level < 1)
         level = 2;
     if (level > 99)
         level = 99;
-    const Value& terrain = at(asMap(at(gd->mapPropertyData(), _mapName)), "TerrainElement");
+    const Value& terrain    = at(asMap(at(gd->mapPropertyData(), _mapName)), "TerrainElement");
     std::string terrainName = "Normal";
     if (terrain.getType() != Value::Type::NONE)
     {
@@ -539,7 +539,7 @@ void Game::triggerRareBattle()
     if (lowercase(objc::str(at(mob, "Name"))) == "b002")
         _foughtWithB002 = true;
     gd->setTemp_mob_data(mob);
-    battleInfo["BGM"] = Value("BattleBGM_Grass.mp3");
+    battleInfo["BGM"]        = Value("BattleBGM_Grass.mp3");
     battleInfo["Background"] = at(asMap(at(gd->mapPropertyData(), _mapName)), "BattleBG");
     Audio::shared().playEffect("SpotBattle.wav");
     createBubblexOnTargetOfType("Player", "battle");

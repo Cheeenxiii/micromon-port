@@ -38,8 +38,10 @@ bool isNumber(const Value& v)
     case Value::Type::INT_UI64:
     case Value::Type::FLOAT:
     case Value::Type::DOUBLE:
-    case Value::Type::BOOLEAN: return true;
-    default: return false;
+    case Value::Type::BOOLEAN:
+        return true;
+    default:
+        return false;
     }
 }
 // [x intValue]
@@ -63,7 +65,7 @@ bool bv(const Value& v)
     if (v.getType() == Value::Type::STRING)
     {
         const std::string s = v.asString();
-        size_t i = 0;
+        size_t i            = 0;
         while (i < s.size() && (std::isspace((unsigned char)s[i]) || s[i] == '+' || s[i] == '-' || s[i] == '0'))
             ++i;
         if (i >= s.size())
@@ -189,9 +191,14 @@ void makePlistSafe(Value& v)
         v        = (d >= INT32_MIN && d <= INT32_MAX) ? Value((int)v.asInt64()) : Value(d);
         break;
     }
-    case Value::Type::MAP: makePlistSafe(v.asValueMap()); break;
-    case Value::Type::VECTOR: makePlistSafe(v.asValueVector()); break;
-    default: break;
+    case Value::Type::MAP:
+        makePlistSafe(v.asValueMap());
+        break;
+    case Value::Type::VECTOR:
+        makePlistSafe(v.asValueVector());
+        break;
+    default:
+        break;
     }
 }
 
@@ -285,7 +292,7 @@ ax::ValueVector GameData::partyForMultiplayerWithLevel(const ax::ValueVector& pa
         ValueVector skills       = asList(at(micromon, "Skills"));
         if (growth > 9)
             growth = 10;
-        ValueMap data = GameData::sharedData()->generateDataForMicromonWithLevelAndGrowthRate(name, level1, growth);
+        ValueMap data  = GameData::sharedData()->generateDataForMicromonWithLevelAndGrowthRate(name, level1, growth);
         data["Skills"] = Value(skills);
         healMicromon(data);
         result.push_back(Value(std::move(data)));
@@ -303,7 +310,7 @@ void GameData::appBecameActive()
 
 // PORT: -[GameData downloadPromoData]  @ 0x000c00a4
 // Online (CPDownload of the cross-promotion news plist): not implemented
-// (PORTING.md §2.6). No download is ever started, so cpDownloadFinished never runs.
+// (see docs/design-principles.md). No download is ever started, so cpDownloadFinished never runs.
 void GameData::downloadPromoData() {}
 
 // PORT: -[GameData loadIAPProducts]  @ 0x000c0198
@@ -442,8 +449,10 @@ void GameData::restorePartyBackup()
 }
 
 // PORT: -[GameData leagueWithName:andScore:andLevel:andGraphic:]  @ 0x000c189c
-ax::ValueMap GameData::leagueWithNameAndScoreAndLevelAndGraphic(const std::string& name0, int score1, int level2,
-                                                                 const std::string& graphic3)
+ax::ValueMap GameData::leagueWithNameAndScoreAndLevelAndGraphic(const std::string& name0,
+                                                                int score1,
+                                                                int level2,
+                                                                const std::string& graphic3)
 {
     ValueMap league;
     league["Name"]    = Value(name0);
@@ -470,8 +479,8 @@ ax::ValueMap GameData::leagueForScore(int score0)
 // PORT: -[GameData init]  @ 0x000c1a5c
 bool GameData::init()
 {
-    auto* fu           = FileUtils::getInstance();
-    _requestedSupport  = false;
+    auto* fu               = FileUtils::getInstance();
+    _requestedSupport      = false;
     _requestingIAPProducts = false;
     setIapProducts(ValueVector());
     setWaited6SecondsInTitleScreen(false);
@@ -530,16 +539,16 @@ bool GameData::init()
     _leaguesTable.push_back(Value(leagueWithNameAndScoreAndLevelAndGraphic("Master", 7500, 90, "LMaster.png")));
 
     _tempBattleInformation.clear();
-    _tempBattleInformation["BGM"]            = Value("BattleBGM_Grass.mp3");
-    _tempBattleInformation["Background"]     = Value("BattleBackground_Aera.png");
-    _tempBattleInformation["TerrainElement"] = Value("Normal");
-    _tempBattleInformation["BattleType"]     = Value(0);
+    _tempBattleInformation["BGM"]             = Value("BattleBGM_Grass.mp3");
+    _tempBattleInformation["Background"]      = Value("BattleBackground_Aera.png");
+    _tempBattleInformation["TerrainElement"]  = Value("Normal");
+    _tempBattleInformation["BattleType"]      = Value(0);
     _tempBattleInformation["WildBattleMobID"] = Value(0);
-    _tempBattleInformation["TrainerName"]    = Value("Freddy");
-    _tempBattleInformation["Shiny"]          = Value("NO");
-    _tempBattleInformation["Sleeping"]       = Value("NO");
-    _tempBattleInformation["Bumped"]         = Value("NO");
-    _tempBattleEnemies = 2;
+    _tempBattleInformation["TrainerName"]     = Value("Freddy");
+    _tempBattleInformation["Shiny"]           = Value("NO");
+    _tempBattleInformation["Sleeping"]        = Value("NO");
+    _tempBattleInformation["Bumped"]          = Value("NO");
+    _tempBattleEnemies                        = 2;
     setWeather(true);
     _tempBattleTurns = 0;
     _tempPartyLevelUpInfo.clear();
@@ -572,14 +581,14 @@ bool GameData::init()
     _specialItemUsage["elementnull"]    = Value(0);
     _specialItemUsage["backgroundnull"] = Value(0);
     _specialItemUsage["hastestone"]     = Value(0);
-    _tempScreenshot    = nullptr;
-    _tempShopName      = "ERROR";
-    _partyMenuSource   = "INVENTORY";
-    _tempItemToUse     = "ERROR";
-    _inventoryCapacity = 50;
-    _tempBattleBGM     = "";
-    _tempMobToFight    = 0;
-    _lookingForDeadMicromon = false;
+    _tempScreenshot                     = nullptr;
+    _tempShopName                       = "ERROR";
+    _partyMenuSource                    = "INVENTORY";
+    _tempItemToUse                      = "ERROR";
+    _inventoryCapacity                  = 50;
+    _tempBattleBGM                      = "";
+    _tempMobToFight                     = 0;
+    _lookingForDeadMicromon             = false;
     _questAnnouncementQueue.clear();
     _tempCapturedMicromonData.clear();
     _tempExpMap.clear();
@@ -600,19 +609,19 @@ bool GameData::init()
     _playerDirection    = "Down";
     setPlayerPosition(Vec2(22.0f, 4.0f));
     setExtraPostion(Vec2(-16.0f, 0.0f));
-    _mapPropertyData   = unencryptFile("MapPropertyData_SYSTEM");
-    _actionsData       = unencryptFile("EventActionsData_SYSTEM");
-    _evolutionData     = fu->getValueMapFromFile("EvolutionData.plist");
-    _shopsData         = unencryptFile("ShopsData_SYSTEM");
-    _wheelData         = unencryptFile("MicroWheelSettings_SYSTEM");
-    _supportData       = unencryptFile("SupportData_SYSTEM");
-    _boxPuzzleData     = fu->getValueMapFromFile("BoxPuzzleData.plist");
+    _mapPropertyData     = unencryptFile("MapPropertyData_SYSTEM");
+    _actionsData         = unencryptFile("EventActionsData_SYSTEM");
+    _evolutionData       = fu->getValueMapFromFile("EvolutionData.plist");
+    _shopsData           = unencryptFile("ShopsData_SYSTEM");
+    _wheelData           = unencryptFile("MicroWheelSettings_SYSTEM");
+    _supportData         = unencryptFile("SupportData_SYSTEM");
+    _boxPuzzleData       = fu->getValueMapFromFile("BoxPuzzleData.plist");
     _needTransferRefresh = false;
-    _mobimon           = unencryptFile("Mobimon_SYSTEM");
-    _skillsData        = unencryptFile("SkillsData_SYSTEM");
-    _elementsData      = unencryptFile("ElementsData_SYSTEM");
-    _mobsData          = fu->getValueMapFromFile("MobsData.plist");
-    _statusEffectsData = fu->getValueMapFromFile("StatusEffectsData.plist");
+    _mobimon             = unencryptFile("Mobimon_SYSTEM");
+    _skillsData          = unencryptFile("SkillsData_SYSTEM");
+    _elementsData        = unencryptFile("ElementsData_SYSTEM");
+    _mobsData            = fu->getValueMapFromFile("MobsData.plist");
+    _statusEffectsData   = fu->getValueMapFromFile("StatusEffectsData.plist");
     _allMapsGrassTimers.clear();
     _temp_lastParticipationList.clear();
     _temp_lastExperienceReward = 0;
@@ -762,16 +771,16 @@ void GameData::saveGame()
     GameData::sharedData()->setPartyBackup(ValueVector());
     uint32_t roll = randomUniform(5);
     ValueMap save;
-    save["SWITCHES"]        = Value(_switches);
-    save["VARIABLES"]       = Value(_variables);
-    save["QUESTDATA"]       = Value(_questData);
-    save["QUESTSIGNALDATA"] = Value(_eventQuestSignalData);
-    save["MAPNAME"]         = Value(_mapName);
-    save["PlayerX"]         = Value(_playerPosition.x);
-    save["PlayerY"]         = Value(_playerPosition.y);
-    int taintingLevel       = (int)roll + 1;
+    save["SWITCHES"]              = Value(_switches);
+    save["VARIABLES"]             = Value(_variables);
+    save["QUESTDATA"]             = Value(_questData);
+    save["QUESTSIGNALDATA"]       = Value(_eventQuestSignalData);
+    save["MAPNAME"]               = Value(_mapName);
+    save["PlayerX"]               = Value(_playerPosition.x);
+    save["PlayerY"]               = Value(_playerPosition.y);
+    int taintingLevel             = (int)roll + 1;
     playerData()["TaintingLevel"] = Value(taintingLevel);
-    ValueMap savedPlayerData = _playerData;  // mutableDeepCopy
+    ValueMap savedPlayerData      = _playerData;  // mutableDeepCopy
     taintPlayerDataWithTaintingLevel(savedPlayerData, taintingLevel);
     save["PLAYERDATA"]      = Value(std::move(savedPlayerData));
     save["ITEMSDATA"]       = Value(_itemsData);
@@ -792,15 +801,15 @@ void GameData::performAutoSave()
     Guardian::sharedGuardian()->update();
     uint32_t roll = randomUniform(5);
     ValueMap save;
-    save["SWITCHES"]        = Value(_switches);
-    save["VARIABLES"]       = Value(_variables);
-    save["QUESTDATA"]       = Value(_questData);
-    save["QUESTSIGNALDATA"] = Value(_eventQuestSignalData);
-    save["MAPNAME"]         = Value(sv(at(_autoSaveInfo, "Map")));
-    save["PlayerX"]         = Value(fv(at(_autoSaveInfo, "PlayerX")));
-    save["PlayerY"]         = Value(fv(at(_autoSaveInfo, "PlayerY")));
+    save["SWITCHES"]              = Value(_switches);
+    save["VARIABLES"]             = Value(_variables);
+    save["QUESTDATA"]             = Value(_questData);
+    save["QUESTSIGNALDATA"]       = Value(_eventQuestSignalData);
+    save["MAPNAME"]               = Value(sv(at(_autoSaveInfo, "Map")));
+    save["PlayerX"]               = Value(fv(at(_autoSaveInfo, "PlayerX")));
+    save["PlayerY"]               = Value(fv(at(_autoSaveInfo, "PlayerY")));
     playerData()["TaintingLevel"] = Value((int)roll + 1);
-    ValueMap savedPlayerData = _playerData;
+    ValueMap savedPlayerData      = _playerData;
     taintPlayerDataWithTaintingLevel(savedPlayerData, (int)roll + 1);
     save["PLAYERDATA"]      = Value(std::move(savedPlayerData));
     save["ITEMSDATA"]       = Value(_itemsData);
@@ -848,7 +857,7 @@ void GameData::loadGame()
     queuedSupportData().clear();
     setLoadedOnce(true);
     _saveDataWasLoaded = true;
-    ValueMap save = FileUtils::getInstance()->getValueMapFromFile(dataFilePath());
+    ValueMap save      = FileUtils::getInstance()->getValueMapFromFile(dataFilePath());
     setSwitches(asMap(at(save, "SWITCHES")));
     setVariables(asMap(at(save, "VARIABLES")));
     setQuestData(asMap(at(save, "QUESTDATA")));
@@ -883,8 +892,8 @@ void GameData::loadGame()
         _playerData["SupportCode"] = Value(randomSupportCode());
     if (iv(at(_playerData, "GameVersion")) < 3)
     {
-        ValueMap original           = unencryptFile("QuestData2_SYSTEM");
-        const ValueVector& oQuests  = asList(at(original, "Quests"));
+        ValueMap original          = unencryptFile("QuestData2_SYSTEM");
+        const ValueVector& oQuests = asList(at(original, "Quests"));
         if (auto* quests = pvec(_questData, "Quests"))
         {
             if (oQuests.size() == quests->size() && !oQuests.empty())
@@ -912,8 +921,8 @@ void GameData::loadGame()
         for (const auto& [key, value] : originalItems)
             if (!hasKey(_itemsData, key))
                 _itemsData[key] = value;
-        ValueMap originalQuests        = unencryptFile("QuestData2_SYSTEM");
-        const ValueVector& oQuests     = asList(at(originalQuests, "Quests"));
+        ValueMap originalQuests    = unencryptFile("QuestData2_SYSTEM");
+        const ValueVector& oQuests = asList(at(originalQuests, "Quests"));
         for (size_t i = 0; i < oQuests.size(); ++i)
         {
             auto* quests = pvec(_questData, "Quests");
@@ -922,9 +931,9 @@ void GameData::loadGame()
         }
     }
     _playerData["GameVersion"] = Value(4);
-    int taintingLevel = iv(at(_playerData, "TaintingLevel"));
-    int goldValue     = sumOfDecodedPieces(this, asList(at(_playerData, "gg")), taintingLevel);
-    int diamondValue  = sumOfDecodedPieces(this, asList(at(_playerData, "dd")), taintingLevel);
+    int taintingLevel          = iv(at(_playerData, "TaintingLevel"));
+    int goldValue              = sumOfDecodedPieces(this, asList(at(_playerData, "gg")), taintingLevel);
+    int diamondValue           = sumOfDecodedPieces(this, asList(at(_playerData, "dd")), taintingLevel);
     Treasure::sharedTreasure()->startWithGold(goldValue);
     Treasure::sharedTreasure()->startWithDiamonds(diamondValue);
     Guardian::sharedGuardian()->setGold(gold());
@@ -960,7 +969,7 @@ std::string GameData::reverseString(const std::string& string0)
     std::vector<std::string> chars;
     for (size_t i = 0; i < string0.size();)
     {
-        size_t len = 1;
+        size_t len      = 1;
         unsigned char c = (unsigned char)string0[i];
         if (c >= 0xF0)
             len = 4;
@@ -1157,8 +1166,8 @@ int GameData::totalItems()
 int GameData::amountForCategory(int category0)
 {
     static const ValueVector categories = {Value("Key"), Value("Consumable"), Value("Chip"), Value("Loot")};
-    std::string category = sv(at(categories, (size_t)category0));
-    int amount           = 0;
+    std::string category                = sv(at(categories, (size_t)category0));
+    int amount                          = 0;
     for (const auto& [key, value] : GameData::sharedData()->itemsData())
     {
         const ValueMap& item = asMap(value);
@@ -1346,7 +1355,8 @@ bool GameData::loadGraphicContext()
 }
 
 // PORT: -[GameData increaseStatForLevelUpNamed:onMicromon:withGrowthRate:]  @ 0x000c7744
-float GameData::increaseStatForLevelUpNamedOnMicromonWithGrowthRate(const std::string& named0, ax::ValueMap& micromon1,
+float GameData::increaseStatForLevelUpNamedOnMicromonWithGrowthRate(const std::string& named0,
+                                                                    ax::ValueMap& micromon1,
                                                                     float rate2)
 {
     int oldValue     = iv(at(statsOf(micromon1), named0));
@@ -1416,7 +1426,7 @@ int GameData::usageForMicromon(const std::string& micromon0)
 // PORT: -[GameData micromonUsed:]  @ 0x000c7e20
 void GameData::micromonUsed(const std::string& used0)
 {
-    int uses = usageForMicromon(used0);
+    int uses   = usageForMicromon(used0);
     auto* list = pvec(_playerData, "UsedMicromon");
     if (uses < 1)
     {
@@ -1459,7 +1469,7 @@ void GameData::updateFavoriteMicromon()
     }
     if (bestIndex >= 0)
     {
-        auto parts = split(sv(used[bestIndex]), ",");
+        auto parts                      = split(sv(used[bestIndex]), ",");
         _playerData["FavoriteMicromon"] = Value(parts.empty() ? std::string() : parts[0]);
     }
 }
@@ -1480,22 +1490,25 @@ void GameData::analyzeParty(const ax::ValueVector& party0)
         int atk               = iv(at(stats, "ATK"));
         int def               = iv(at(stats, "DEF"));
         int agi               = iv(at(stats, "AGI"));
-        if (agi > 6 || def > 160 || atk > 280 || growth > 10 || ep > 800 || maxep > 800 || hp > 350 ||
-            maxhp > 350 || level >= 100)
+        if (agi > 6 || def > 160 || atk > 280 || growth > 10 || ep > 800 || maxep > 800 || hp > 350 || maxhp > 350 ||
+            level >= 100)
             std::exit(0);
     }
 }
 
 // PORT: -[GameData generateDataForMicromon:withLevel:andGrowthRate:]  @ 0x000c83f4
-ax::ValueMap GameData::generateDataForMicromonWithLevelAndGrowthRate(const std::string& micromon0, int level1, int rate2)
+ax::ValueMap GameData::generateDataForMicromonWithLevelAndGrowthRate(const std::string& micromon0,
+                                                                     int level1,
+                                                                     int rate2)
 {
     return generateDataForMicromonWithLevelAndGrowthRateWithLimitedSkillset(micromon0, level1, rate2, true);
 }
 
 // PORT: -[GameData generateDataForMicromon:withLevel:andGrowthRate:withLimitedSkillset:]  @ 0x000c8418
 ax::ValueMap GameData::generateDataForMicromonWithLevelAndGrowthRateWithLimitedSkillset(const std::string& micromon0,
-                                                                                         int level1, int rate2,
-                                                                                         bool skillset3)
+                                                                                        int level1,
+                                                                                        int rate2,
+                                                                                        bool skillset3)
 {
     const ValueMap& monster = asMap(at(_mobimon, micromon0));
     ValueMap data           = asMap(at(_mobimon, "CORE_DATA"));  // mutableDeepCopy
@@ -1552,11 +1565,11 @@ ax::ValueMap GameData::generateDataForMicromonWithLevelAndGrowthRateWithLimitedS
     }
 
     removeValue(learned, Value("Greed"));
-    ValueVector damage = skillsOfCategoryInArray("DAMAGE", learned);
-    ValueVector heal   = skillsOfCategoryInArray("HEAL", learned);
-    ValueVector status = skillsOfCategoryInArray("STATUS", learned);
-    ValueVector buff   = skillsOfCategoryInArray("BUFF", learned);
-    ValueVector debuff = skillsOfCategoryInArray("DEBUFF", learned);
+    ValueVector damage  = skillsOfCategoryInArray("DAMAGE", learned);
+    ValueVector heal    = skillsOfCategoryInArray("HEAL", learned);
+    ValueVector status  = skillsOfCategoryInArray("STATUS", learned);
+    ValueVector buff    = skillsOfCategoryInArray("BUFF", learned);
+    ValueVector debuff  = skillsOfCategoryInArray("DEBUFF", learned);
     ValueVector* chosen = pvec(data, "Skills");
     ValueVector chosenScratch;
     if (!chosen)
@@ -1974,7 +1987,8 @@ void GameData::absoluteReleaseDesired(ax::Object* release0, int desired1)
 // Development tool: writes "MICROMON LIST.plist" to the documents folder.
 void GameData::generateMicromonOrderList()
 {
-    ValueVector all = allMicromonNamesExcluding(stringsToValues({"Agita", "Anima", "Fulmina", "Gurgita", "Vaithe", "B002", "B003"}));
+    ValueVector all =
+        allMicromonNamesExcluding(stringsToValues({"Agita", "Anima", "Fulmina", "Gurgita", "Vaithe", "B002", "B003"}));
     ValueVector firstStages;
     for (const auto& name : all)
         if (preEvolutionForMicromonFromList(sv(name), all).empty())
@@ -2123,9 +2137,9 @@ int GameData::apparitionRateForMicromon(const std::string& micromon0)
 // PORT: -[GameData receiveItemsFromPurchaseWithData:]  @ 0x000cb504
 void GameData::receiveItemsFromPurchaseWithData(const ax::ValueMap& data0)
 {
-    int goldAmount    = iv(at(data0, "Gold"));
-    int diamondAmount = iv(at(data0, "Diamonds"));
-    bool vehicle      = bv(at(data0, "Vehicle"));
+    int goldAmount              = iv(at(data0, "Gold"));
+    int diamondAmount           = iv(at(data0, "Diamonds"));
+    bool vehicle                = bv(at(data0, "Vehicle"));
     const ValueVector& avatars  = asList(at(data0, "Avatars"));
     const ValueVector& pets     = asList(at(data0, "Pets"));
     const ValueVector& items    = asList(at(data0, "Items"));
@@ -2174,8 +2188,8 @@ int GameData::averageLevelOfThreeStrongestMicromon()
     for (const auto& m : asList(at(_playerData, "Storage")))
     {
         const ValueMap& slot = asMap(m);
-        bool eggOK   = at(slot, "EGG").isNull() || sv(at(slot, "EGG")) == "NO";
-        bool emptyOK = at(slot, "EMPTY").isNull() || sv(at(slot, "EMPTY")) == "NO";
+        bool eggOK           = at(slot, "EGG").isNull() || sv(at(slot, "EGG")) == "NO";
+        bool emptyOK         = at(slot, "EMPTY").isNull() || sv(at(slot, "EMPTY")) == "NO";
         if (eggOK && emptyOK)
             all.push_back(m);
     }
@@ -2222,8 +2236,8 @@ int GameData::wheelGrowthForMicromonNamed(const std::string& named0)
     for (const auto& m : asList(at(_playerData, "Storage")))
     {
         const ValueMap& slot = asMap(m);
-        bool eggOK   = at(slot, "EGG").isNull() || sv(at(slot, "EGG")) == "NO";
-        bool emptyOK = at(slot, "EMPTY").isNull() || sv(at(slot, "EMPTY")) == "NO";
+        bool eggOK           = at(slot, "EGG").isNull() || sv(at(slot, "EGG")) == "NO";
+        bool emptyOK         = at(slot, "EMPTY").isNull() || sv(at(slot, "EMPTY")) == "NO";
         if (eggOK && emptyOK)
             all.push_back(m);
     }
@@ -2266,8 +2280,11 @@ int GameData::wheelGrowthForMicromonNamed(const std::string& named0)
         addNumbersWithValueInto(5, 10, pool);
         break;
     case 9:
-    case 10: addNumbersWithValueInto(100, 10, pool); break;
-    default: break;  // original: modulo by an empty pool (undefined); returns 0 here
+    case 10:
+        addNumbersWithValueInto(100, 10, pool);
+        break;
+    default:
+        break;  // original: modulo by an empty pool (undefined); returns 0 here
     }
     if (pool.empty())
         return 0;
@@ -2388,7 +2405,7 @@ void GameData::validateSkillTreeConsistency()
             continue;
         const ValueMap& tree        = asMap(at(monster, "SkillTree"));
         const ValueMap& passiveTree = asMap(at(monster, "PassiveSkillTree"));
-        std::string evolution = GameData::sharedData()->evolutionForMicromonFromList(
+        std::string evolution       = GameData::sharedData()->evolutionForMicromonFromList(
             name, GameData::sharedData()->allMicromonNamesExcluding(ValueVector()));
         const ValueMap& evolved            = asMap(at(_mobimon, evolution));
         const ValueMap& evolvedTree        = asMap(at(evolved, "SkillTree"));
@@ -2632,9 +2649,9 @@ ax::ValueVector GameData::partyForTrainerNamed(const std::string& named0)
         int newLevel  = defeated * 2 + 2 + level;
         if (newLevel > 99)
             newLevel = 99;
-        ValueMap data          = generateDataForMicromonWithLevelAndGrowthRate(name, newLevel, growth);
-        data["Skills"]         = skills;
-        data["PassiveSkill"]   = passive;
+        ValueMap data        = generateDataForMicromonWithLevelAndGrowthRate(name, newLevel, growth);
+        data["Skills"]       = skills;
+        data["PassiveSkill"] = passive;
         result.push_back(Value(std::move(data)));
     }
     return result;
@@ -2849,13 +2866,13 @@ int GameData::getMemoryUsage()
 bool GameData::shouldUseAnotherFormatForLowQualityMapFile(const std::string& file0)
 {
     static const ValueVector maps = stringsToValues({
-        "interior_navia_6.tmx",    "interior_navia_5.tmx",    "interior_navia_4.tmx",    "interior_navia_3.tmx",
-        "interior_navia_2.tmx",    "interior_navia_1.tmx",    "shop_navia_1.tmx",        "interior_navia_1.tmx",
-        "interior_magma_2.tmx",    "interior_magma_4.tmx",    "town_mineralia_2.tmx",    "interior_aera_2.tmx",
-        "interior_aera_1.tmx",     "shop_aera_1.tmx",         "interior_mineralia_4.tmx", "interior_mineralia_3.tmx",
-        "interior_mineralia_2.tmx", "interior_mineralia_1.tmx", "town_mineralia_1.tmx",  "town_mineralia_2.tmx",
-        "town_mineralia_3.tmx",    "minisite_growtown.tmx",   "world_mineralia_4.tmx",   "safari_mineralia.tmx",
-        "town_navia_2.tmx",        "shop_magma_1.tmx",        "shop_mineralia_1.tmx",    "route_6_3.tmx",
+        "interior_navia_6.tmx",     "interior_navia_5.tmx",     "interior_navia_4.tmx",     "interior_navia_3.tmx",
+        "interior_navia_2.tmx",     "interior_navia_1.tmx",     "shop_navia_1.tmx",         "interior_navia_1.tmx",
+        "interior_magma_2.tmx",     "interior_magma_4.tmx",     "town_mineralia_2.tmx",     "interior_aera_2.tmx",
+        "interior_aera_1.tmx",      "shop_aera_1.tmx",          "interior_mineralia_4.tmx", "interior_mineralia_3.tmx",
+        "interior_mineralia_2.tmx", "interior_mineralia_1.tmx", "town_mineralia_1.tmx",     "town_mineralia_2.tmx",
+        "town_mineralia_3.tmx",     "minisite_growtown.tmx",    "world_mineralia_4.tmx",    "safari_mineralia.tmx",
+        "town_navia_2.tmx",         "shop_magma_1.tmx",         "shop_mineralia_1.tmx",     "route_6_3.tmx",
     });
     return containsString(maps, lowercase(file0));
 }
@@ -3144,11 +3161,11 @@ std::string GameData::base64forData(const std::string& data0)
             if (j < length)
                 value |= (uint8_t)data0[j];
         }
-        int index          = (i / 3) * 4;
-        out[index + 0]     = table[(value >> 18) & 0x3F];
-        out[index + 1]     = table[(value >> 12) & 0x3F];
-        out[index + 2]     = (i + 1 < length) ? table[(value >> 6) & 0x3F] : '=';
-        out[index + 3]     = (i + 2 < length) ? table[value & 0x3F] : '=';
+        int index      = (i / 3) * 4;
+        out[index + 0] = table[(value >> 18) & 0x3F];
+        out[index + 1] = table[(value >> 12) & 0x3F];
+        out[index + 2] = (i + 1 < length) ? table[(value >> 6) & 0x3F] : '=';
+        out[index + 3] = (i + 2 < length) ? table[value & 0x3F] : '=';
     }
     return out;
 }

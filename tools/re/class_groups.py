@@ -1,9 +1,9 @@
 """Which original classes the port translates, replaces, stubs or drops.
 
-  game      - game code: translated to C++ (src/...)
+  game      - game code: translated to C++ (Source/...)
   engine    - cocos2d-iphone / CocosDenshion: replaced by the Axmol equivalent
   platform  - iOS app glue: replaced by Axmol/Android glue
-  online    - online / Game Center / IAP / web: stubbed (see PLAN.md decisions)
+  online    - online / Game Center / IAP / web: stubbed (see docs/design-principles.md)
   replace   - third-party UI/helper libs: replaced by our own small code or Axmol
   drop      - analytics, ads, crash reporting, debug/test tools: not ported
   review    - not decided yet; settle after reading the decompiled code

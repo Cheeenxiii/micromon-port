@@ -46,7 +46,8 @@ bool StoryTeller::init()
 // PORT: -[StoryTeller loadSkipButton]  @ 0x0019adc0
 void StoryTeller::loadSkipButton()
 {
-    auto* item = MenuItemImage::create("StorySkip1.png", "StorySkip2.png", [this](ax::Object* s) { skip(static_cast<Node*>(s)); });
+    auto* item = MenuItemImage::create("StorySkip1.png", "StorySkip2.png",
+                                       [this](ax::Object* s) { skip(static_cast<Node*>(s)); });
     item->setAnchorPoint(Vec2(0.0f, 1.0f));
     auto* menu = Menu::create(item, nullptr);
     menu->setPosition(Vec2::ZERO);
@@ -140,7 +141,8 @@ void StoryTeller::dismissDialog()
         s->runAction(FadeIn::create(3.0f));
         s->setTag(0x14);
         addChild(s, 0);
-        showText(_dialog, "<br><br>The screen lit up the room, gripped The Player and dragged him into the phone.", "Bottom");
+        showText(_dialog, "<br><br>The screen lit up the room, gripped The Player and dragged him into the phone.",
+                 "Bottom");
         _step = 4;
         s->setScale(retinaScale(1.0f, 2.0f));
         s->setAnchorPoint(Vec2(0.7f, 0.4f));
@@ -205,7 +207,8 @@ void StoryTeller::dismissDialog()
             n->stopAllActions();
             n->runAction(FadeTo::create(0.7f, 0));
         }
-        showText(_dialog, "The World of Pixekai is not as peaceful as it seems. There are more mysteries yet to be revealed...",
+        showText(_dialog,
+                 "The World of Pixekai is not as peaceful as it seems. There are more mysteries yet to be revealed...",
                  "Center");
         _step = 0xb;
         break;
@@ -225,10 +228,10 @@ void StoryTeller::dismissDialog()
 }
 
 // PORT: -[StoryTeller doLogic]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void StoryTeller::doLogic()
 {
-  return;
+    return;
 }
 
 // PORT: -[StoryTeller finalSlide]  @ 0x0019bed0
@@ -272,14 +275,14 @@ void StoryTeller::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
 }
 
 // PORT: -[StoryTeller goToProfileCreation]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void StoryTeller::goToProfileCreation()
 {
-  this->unschedule("goToProfileCreation");
-  auto IVar1 = ax::Director::getInstance();
-  auto IVar2 = ProfileCreation::scene();
-  (IVar1)->replaceScene(IVar2);
-  return;
+    this->unschedule("goToProfileCreation");
+    auto IVar1 = ax::Director::getInstance();
+    auto IVar2 = ProfileCreation::scene();
+    (IVar1)->replaceScene(IVar2);
+    return;
 }
 
 // PORT: -[StoryTeller tiledAnimation]  @ 0x0019c19c

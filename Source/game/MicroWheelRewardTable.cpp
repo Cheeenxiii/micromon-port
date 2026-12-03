@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[MicroWheelRewardTable initWithEggType:]  @ 0x001dbb64
 bool MicroWheelRewardTable::initWithEggType(int type0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[MicroWheelRewardTable loadNamesWithFeverMode:]  @ 0x001dbc40
@@ -43,19 +44,22 @@ void MicroWheelRewardTable::addJackpotNamesOfQualityWithFever(int names0, int qu
 // PORT: -[MicroWheelRewardTable getJackpotNames]  @ 0x001dc38c
 ax::Object* MicroWheelRewardTable::getJackpotNames()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 // PORT: -[MicroWheelRewardTable getReward]  @ 0x001dc39c
 ax::ValueVector MicroWheelRewardTable::getReward()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[MicroWheelRewardTable getUniqueNames]  @ 0x001dc3e8
 ax::Object* MicroWheelRewardTable::getUniqueNames()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

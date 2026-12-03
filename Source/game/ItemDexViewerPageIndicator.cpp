@@ -9,17 +9,17 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[ItemDexViewerPageIndicator initWithNumberOfSlots:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool ItemDexViewerPageIndicator::initWithNumberOfSlots(int slots0)
 {
-  if (!ax::Node::init())
-    return false;
-  {
-    _numberOfSlots = slots0;
-    this->loadSlots();
-    this->setSlotWhiteAtIndex(0);
-  }
-  return true;
+    if (!ax::Node::init())
+        return false;
+    {
+        _numberOfSlots = slots0;
+        this->loadSlots();
+        this->setSlotWhiteAtIndex(0);
+    }
+    return true;
 }
 
 // PORT: -[ItemDexViewerPageIndicator loadSlots]  @ 0x001256ac

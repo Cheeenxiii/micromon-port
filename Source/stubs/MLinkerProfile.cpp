@@ -19,46 +19,25 @@ void MLinkerProfile::onEnter()
 }
 
 // STUB (online feature): -[MLinkerProfile loadBackground]
-void MLinkerProfile::loadBackground()
-{
-    
-}
+void MLinkerProfile::loadBackground() {}
 
 // STUB (online feature): -[MLinkerProfile loadCharacters]
-void MLinkerProfile::loadCharacters()
-{
-    
-}
+void MLinkerProfile::loadCharacters() {}
 
 // STUB (online feature): -[MLinkerProfile loadBadges]
-void MLinkerProfile::loadBadges()
-{
-    
-}
+void MLinkerProfile::loadBadges() {}
 
 // STUB (online feature): -[MLinkerProfile loadInfo]
-void MLinkerProfile::loadInfo()
-{
-    
-}
+void MLinkerProfile::loadInfo() {}
 
 // STUB (online feature): -[MLinkerProfile loadChangerMenu]
-void MLinkerProfile::loadChangerMenu()
-{
-    
-}
+void MLinkerProfile::loadChangerMenu() {}
 
 // STUB (online feature): -[MLinkerProfile badgePressed:]
-void MLinkerProfile::badgePressed(ax::Object* pressed0)
-{
-    
-}
+void MLinkerProfile::badgePressed(ax::Object* pressed0) {}
 
 // STUB (online feature): -[MLinkerProfile changeMenuButtonPressed:]
-void MLinkerProfile::changeMenuButtonPressed(ax::Object* pressed0)
-{
-    
-}
+void MLinkerProfile::changeMenuButtonPressed(ax::Object* pressed0) {}
 
 // STUB (online feature): -[MLinkerProfile mlinker]
 ax::Object* MLinkerProfile::mlinker()
@@ -67,7 +46,11 @@ ax::Object* MLinkerProfile::mlinker()
 }
 
 // STUB (online feature): -[MLinkerProfile labelWithText:at:andSize:andColor:andAnchor:]
-std::string MLinkerProfile::labelWithTextAtAndSizeAndColorAndAnchor(const std::string& text0, const ax::Vec2& at1, float size2, const ax::Color3B& color3, const ax::Vec2& anchor4)
+std::string MLinkerProfile::labelWithTextAtAndSizeAndColorAndAnchor(const std::string& text0,
+                                                                    const ax::Vec2& at1,
+                                                                    float size2,
+                                                                    const ax::Color3B& color3,
+                                                                    const ax::Vec2& anchor4)
 {
     return {};
 }
@@ -79,10 +62,7 @@ bool MLinkerProfile::changerIsActive()
 }
 
 // STUB (online feature): -[MLinkerProfile closeChanger]
-void MLinkerProfile::closeChanger()
-{
-    
-}
+void MLinkerProfile::closeChanger() {}
 
 // STUB (online feature): -[MLinkerProfile getErrorDialog]
 ax::Object* MLinkerProfile::getErrorDialog()
@@ -91,21 +71,12 @@ ax::Object* MLinkerProfile::getErrorDialog()
 }
 
 // STUB (online feature): -[MLinkerProfile showErrorDialogWithText:]
-void MLinkerProfile::showErrorDialogWithText(const std::string& text0)
-{
-    
-}
+void MLinkerProfile::showErrorDialogWithText(const std::string& text0) {}
 
 // STUB (online feature): -[MLinkerProfile dismissErrorDialog]
-void MLinkerProfile::dismissErrorDialog()
-{
-    
-}
+void MLinkerProfile::dismissErrorDialog() {}
 
 // STUB (online feature): -[MLinkerProfile ccTouchesEnded:withEvent:]
-void MLinkerProfile::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
-{
-    
-}
+void MLinkerProfile::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1) {}
 
 }  // namespace mm

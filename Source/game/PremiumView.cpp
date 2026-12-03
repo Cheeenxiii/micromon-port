@@ -11,37 +11,38 @@ namespace mm
 // PORT: -[PremiumView initWithCategoryIndex:atPage:]  @ 0x001d22a0
 bool PremiumView::initWithCategoryIndexAtPage(int index0, int page1)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PremiumView onEnter]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PremiumView::onEnter()
 {
-  ax::Layer::onEnter();
-  if (_loadedOnce == '\0') {
-    this->loadTitle();
-    this->loadMenu();
-    this->loadItemData();
-    this->loadDots();
-    this->loadArrowsMenu();
-    this->showItemsFrom(_pageSize *
-                  _pageIndex);
-    this->updateArrowAvailability();
-    this->updateDots();
-  }
-  _loadedOnce = 1;
-  return;
+    ax::Layer::onEnter();
+    if (_loadedOnce == '\0')
+    {
+        this->loadTitle();
+        this->loadMenu();
+        this->loadItemData();
+        this->loadDots();
+        this->loadArrowsMenu();
+        this->showItemsFrom(_pageSize * _pageIndex);
+        this->updateArrowAvailability();
+        this->updateDots();
+    }
+    _loadedOnce = 1;
+    return;
 }
 
 // PORT: -[PremiumView onExit]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PremiumView::onExit()
 {
-  ax::Layer::onExit();
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setToBuyGold('\0');
-  return;
+    ax::Layer::onExit();
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setToBuyGold('\0');
+    return;
 }
 
 // PORT: -[PremiumView loadTitle]  @ 0x001d24d4
@@ -141,38 +142,41 @@ void PremiumView::updateDots()
 }
 
 // PORT: -[PremiumView categoryName]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 std::string PremiumView::categoryName()
 {
-  switch(_categoryIndex) {
-  case 0:
-    return std::string("Credits");
-  case 1:
-    return std::string("Eggs");
-  case 2:
-    return std::string("Chips");
-  case 3:
-    return std::string("Avatars");
-  case 4:
-    return std::string("Pets");
-  case 5:
-  case 6:
-    return std::string("Others");
-  default:
-    return std::string("");
-  }
+    switch (_categoryIndex)
+    {
+    case 0:
+        return std::string("Credits");
+    case 1:
+        return std::string("Eggs");
+    case 2:
+        return std::string("Chips");
+    case 3:
+        return std::string("Avatars");
+    case 4:
+        return std::string("Pets");
+    case 5:
+    case 6:
+        return std::string("Others");
+    default:
+        return std::string("");
+    }
 }
 
 // PORT: -[PremiumView scene]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* PremiumView::scene()
 {
-  auto IVar1 = this->getParent();
-  return IVar1;
+    auto IVar1 = this->getParent();
+    return IVar1;
 }
 
 // PORT: -[PremiumView loadPromptWithText:andYesSelector:andNoSelector:]  @ 0x001d4eb4
-void PremiumView::loadPromptWithTextAndYesSelectorAndNoSelector(const std::string& text0, SEL_NAME selector1, SEL_NAME selector2)
+void PremiumView::loadPromptWithTextAndYesSelectorAndNoSelector(const std::string& text0,
+                                                                SEL_NAME selector1,
+                                                                SEL_NAME selector2)
 {
     TODO_PORT();
 }

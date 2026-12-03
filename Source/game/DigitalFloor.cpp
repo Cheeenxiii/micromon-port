@@ -9,18 +9,18 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[DigitalFloor init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool DigitalFloor::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    auto IVar2 = GameData::sharedData();
-    auto cVar1 = (IVar2)->ipad();
-    _usingIPad = cVar1;
-    this->loadBackground();
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        auto IVar2 = GameData::sharedData();
+        auto cVar1 = (IVar2)->ipad();
+        _usingIPad = cVar1;
+        this->loadBackground();
+    }
+    return true;
 }
 
 // PORT: -[DigitalFloor flipStatic]  @ 0x001b0658
@@ -62,13 +62,13 @@ void DigitalFloor::loadBackground()
 // PORT: -[DigitalFloor spawnTriangles]  @ 0x001b08ac
 void DigitalFloor::spawnTriangles()
 {
-    Size ws = winSize();
+    Size ws  = winSize();
     int rows = (int)(ws.height + 25.0f);
-    int y = 0;
+    int y    = 0;
     for (; rows > 0; rows -= 25, y += 25)
     {
         int cols = (int)ws.width;
-        int x = 0;  // lifted code does not visibly reset x per row; assumed
+        int x    = 0;  // lifted code does not visibly reset x per row; assumed
         for (; cols > 0; cols -= 25, x += 25)
             spawnTriangleAt(Vec2((float)x, (float)y));
     }
@@ -96,30 +96,29 @@ void DigitalFloor::refreshActionsForTriangle(ax::Node* triangle0)
     triangle0->stopAllActions();
     uint32_t r2 = randomUniform(0x50);
     uint32_t r3 = randomUniform(0x50);
-    float dur = (float)((double)r1 * 0.05 + 0.7);
+    float dur   = (float)((double)r1 * 0.05 + 0.7);
     triangle0->runAction(ScaleTo::create(dur, (float)((double)r2 * 0.05 + -2.0), (float)((double)r3 * 0.05 + -2.0)));
     triangle0->runAction(RotateTo::create(dur, (float)randomUniform(0x168)));
-    triangle0->runAction(Sequence::create(DelayTime::create(dur),
-                                          CallFuncN::create([this](Node* n) { refreshActionsForTriangle(n); }),
-                                          nullptr));
+    triangle0->runAction(Sequence::create(
+        DelayTime::create(dur), CallFuncN::create([this](Node* n) { refreshActionsForTriangle(n); }), nullptr));
 }
 
 // PORT: -[DigitalFloor loadCache]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void DigitalFloor::loadCache()
 {
-  auto IVar1 = ax::SpriteFrameCache::getInstance();
-  (IVar1)->addSpriteFramesWithFile(std::string("DigitalTriangles.plist"));
-  return;
+    auto IVar1 = ax::SpriteFrameCache::getInstance();
+    (IVar1)->addSpriteFramesWithFile(std::string("DigitalTriangles.plist"));
+    return;
 }
 
 // PORT: -[DigitalFloor unloadCache]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void DigitalFloor::unloadCache()
 {
-  auto IVar1 = ax::SpriteFrameCache::getInstance();
-  (IVar1)->removeSpriteFramesFromFile(std::string("DigitalTriangles.plist"));
-  return;
+    auto IVar1 = ax::SpriteFrameCache::getInstance();
+    (IVar1)->removeSpriteFramesFromFile(std::string("DigitalTriangles.plist"));
+    return;
 }
 
 }  // namespace mm

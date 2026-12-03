@@ -148,23 +148,23 @@ void PROBattleMenu::itemChosen(const std::string& chosen0)
 }
 
 // PORT: -[PROBattleMenu partySelectorBackButtonPressed]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleMenu::partySelectorBackButtonPressed()
 {
-  this->closePartySelector();
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setMenuToEnabledValue(_primaryMenu, '\x01');
-  return;
+    this->closePartySelector();
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setMenuToEnabledValue(_primaryMenu, '\x01');
+    return;
 }
 
 // PORT: -[PROBattleMenu itemSelectorBackButtonPressed]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleMenu::itemSelectorBackButtonPressed()
 {
-  this->closeItemSelector();
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setMenuToEnabledValue(_primaryMenu, '\x01');
-  return;
+    this->closeItemSelector();
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setMenuToEnabledValue(_primaryMenu, '\x01');
+    return;
 }
 
 // PORT: -[PROBattleMenu removeSender:]  @ 0x00118e74
@@ -174,11 +174,11 @@ void PROBattleMenu::removeSender(ax::Node* sender0)
 }
 
 // PORT: -[PROBattleMenu battleScene]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 PROBattleScene* PROBattleMenu::battleScene()
 {
-  auto IVar1 = this->getParent();
-  return dynamic_cast<PROBattleScene*>(IVar1);
+    auto IVar1 = this->getParent();
+    return dynamic_cast<PROBattleScene*>(IVar1);
 }
 
 // PORT: -[PROBattleMenu closePartySelector]  @ 0x00118e98
@@ -194,31 +194,31 @@ void PROBattleMenu::closeItemSelector()
 }
 
 // PORT: -[PROBattleMenu getPrimaryMenu]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Menu* PROBattleMenu::getPrimaryMenu()
 {
-  return _primaryMenu;
+    return _primaryMenu;
 }
 
 // PORT: -[PROBattleMenu getSkillsMenu]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Menu* PROBattleMenu::getSkillsMenu()
 {
-  return _skillsMenu;
+    return _skillsMenu;
 }
 
 // PORT: -[PROBattleMenu getPartySelector]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 PROBattlePartySelector* PROBattleMenu::getPartySelector()
 {
-  return _partySelector;
+    return _partySelector;
 }
 
 // PORT: -[PROBattleMenu getItemSelector]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 PROBattleItemSelector* PROBattleMenu::getItemSelector()
 {
-  return _itemSelector;
+    return _itemSelector;
 }
 
 }  // namespace mm

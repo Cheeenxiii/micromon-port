@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[AgoraItemViewer initWithMode:]  @ 0x0014a438
 bool AgoraItemViewer::initWithMode(const std::string& mode0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[AgoraItemViewer onEnter]  @ 0x0014a57c
@@ -60,7 +61,8 @@ void AgoraItemViewer::loadSellDialog()
 // PORT: -[AgoraItemViewer categoryTabWithName:andTag:]  @ 0x0014beec
 std::string AgoraItemViewer::categoryTabWithNameAndTag(const std::string& name0, int tag1)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[AgoraItemViewer categoryButtonPressed:]  @ 0x0014bfd4
@@ -84,7 +86,8 @@ void AgoraItemViewer::attachInfoToSlotFromItem(const ax::ValueVector& slot0, con
 // PORT: -[AgoraItemViewer numberOfScrollerSteps]  @ 0x0014c788
 int AgoraItemViewer::numberOfScrollerSteps()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[AgoraItemViewer upButton]  @ 0x0014c7d4
@@ -102,7 +105,8 @@ void AgoraItemViewer::downButton()
 // PORT: -[AgoraItemViewer currentItemData]  @ 0x0014c948
 ax::ValueMap AgoraItemViewer::currentItemData()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[AgoraItemViewer itemBoughtOrSold]  @ 0x0014c9c0
@@ -112,13 +116,13 @@ void AgoraItemViewer::itemBoughtOrSold()
 }
 
 // PORT: -[AgoraItemViewer messageDialogGone]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void AgoraItemViewer::messageDialogGone()
 {
-  this->modifyMenuWithEnabledValue(_slotsMenu, 1);
-  auto IVar1 = (_scroller)->menu();
-  this->modifyMenuWithEnabledValue(IVar1, 1);
-  return;
+    this->modifyMenuWithEnabledValue(_slotsMenu, 1);
+    auto IVar1 = (_scroller)->menu();
+    this->modifyMenuWithEnabledValue(IVar1, 1);
+    return;
 }
 
 // PORT: -[AgoraItemViewer cancelButtonPressed]  @ 0x0014cb5c

@@ -18,10 +18,7 @@ bool OnlineArena::initWithAcceptedInviteOrPlayersToInvite(ax::Object* invite0, a
 }
 
 // STUB (online feature): -[OnlineArena applicationEnteredForeground]
-void OnlineArena::applicationEnteredForeground()
-{
-    
-}
+void OnlineArena::applicationEnteredForeground() {}
 
 // STUB (online feature): -[OnlineArena onEnter]
 void OnlineArena::onEnter()
@@ -38,166 +35,86 @@ void OnlineArena::onExit()
 }
 
 // STUB (online feature): -[OnlineArena loadBackground]
-void OnlineArena::loadBackground()
-{
-    
-}
+void OnlineArena::loadBackground() {}
 
 // STUB (online feature): -[OnlineArena loadBackIcons]
-void OnlineArena::loadBackIcons()
-{
-    
-}
+void OnlineArena::loadBackIcons() {}
 
 // STUB (online feature): -[OnlineArena loadBars]
-void OnlineArena::loadBars()
-{
-    
-}
+void OnlineArena::loadBars() {}
 
 // STUB (online feature): -[OnlineArena repositionScrollingTexture]
-void OnlineArena::repositionScrollingTexture()
-{
-    
-}
+void OnlineArena::repositionScrollingTexture() {}
 
 // STUB (online feature): -[OnlineArena loadMainMenu]
-void OnlineArena::loadMainMenu()
-{
-    
-}
+void OnlineArena::loadMainMenu() {}
 
 // STUB (online feature): -[OnlineArena loadParty]
-void OnlineArena::loadParty()
-{
-    
-}
+void OnlineArena::loadParty() {}
 
 // STUB (online feature): -[OnlineArena loadGameCenterMenu]
-void OnlineArena::loadGameCenterMenu()
-{
-    
-}
+void OnlineArena::loadGameCenterMenu() {}
 
 // STUB (online feature): -[OnlineArena loadBackMenu]
-void OnlineArena::loadBackMenu()
-{
-    
-}
+void OnlineArena::loadBackMenu() {}
 
 // STUB (online feature): -[OnlineArena loadAuthenticationLabel]
-void OnlineArena::loadAuthenticationLabel()
-{
-    
-}
+void OnlineArena::loadAuthenticationLabel() {}
 
 // STUB (online feature): -[OnlineArena loadFriendlyLabel]
-void OnlineArena::loadFriendlyLabel()
-{
-    
-}
+void OnlineArena::loadFriendlyLabel() {}
 
 // STUB (online feature): -[OnlineArena rankedButtonPressed]
-void OnlineArena::rankedButtonPressed()
-{
-    
-}
+void OnlineArena::rankedButtonPressed() {}
 
 // STUB (online feature): -[OnlineArena alertView:clickedButtonAtIndex:]
-void OnlineArena::alertViewClickedButtonAtIndex(ax::Object* view0, int index1)
-{
-    
-}
+void OnlineArena::alertViewClickedButtonAtIndex(ax::Object* view0, int index1) {}
 
 // STUB (online feature): -[OnlineArena casualButtonPressed]
-void OnlineArena::casualButtonPressed()
-{
-    
-}
+void OnlineArena::casualButtonPressed() {}
 
 // STUB (online feature): -[OnlineArena boardsButtonPressed]
-void OnlineArena::boardsButtonPressed()
-{
-    
-}
+void OnlineArena::boardsButtonPressed() {}
 
 // STUB (online feature): -[OnlineArena gameCenterButtonPressed]
-void OnlineArena::gameCenterButtonPressed()
-{
-    
-}
+void OnlineArena::gameCenterButtonPressed() {}
 
 // STUB (online feature): -[OnlineArena backButtonPressed]
-void OnlineArena::backButtonPressed()
-{
-    
-}
+void OnlineArena::backButtonPressed() {}
 
 // STUB (online feature): -[OnlineArena barsCloseButtonPressed]
-void OnlineArena::barsCloseButtonPressed()
-{
-    
-}
+void OnlineArena::barsCloseButtonPressed() {}
 
 // STUB (online feature): -[OnlineArena checkForAuthentication]
-void OnlineArena::checkForAuthentication()
-{
-    
-}
+void OnlineArena::checkForAuthentication() {}
 
 // STUB (online feature): -[OnlineArena spawnDot]
-void OnlineArena::spawnDot()
-{
-    
-}
+void OnlineArena::spawnDot() {}
 
 // STUB (online feature): -[OnlineArena killNode:]
-void OnlineArena::killNode(ax::Object* node0)
-{
-    
-}
+void OnlineArena::killNode(ax::Object* node0) {}
 
 // STUB (online feature): -[OnlineArena gameCenterViewControllerDidFinish:]
-void OnlineArena::gameCenterViewControllerDidFinish(ax::Object* finish0)
-{
-    
-}
+void OnlineArena::gameCenterViewControllerDidFinish(ax::Object* finish0) {}
 
 // STUB (online feature): -[OnlineArena matchmakerViewController:didFindMatch:]
-void OnlineArena::matchmakerViewControllerDidFindMatch(ax::Object* controller0, ax::Object* match1)
-{
-    
-}
+void OnlineArena::matchmakerViewControllerDidFindMatch(ax::Object* controller0, ax::Object* match1) {}
 
 // STUB (online feature): -[OnlineArena matchmakerViewController:didFindPlayers:]
-void OnlineArena::matchmakerViewControllerDidFindPlayers(ax::Object* controller0, ax::Object* players1)
-{
-    
-}
+void OnlineArena::matchmakerViewControllerDidFindPlayers(ax::Object* controller0, ax::Object* players1) {}
 
 // STUB (online feature): -[OnlineArena matchmakerViewController:didReceiveAcceptFromHostedPlayer:]
 void OnlineArena::matchmakerViewControllerDidReceiveAcceptFromHostedPlayer(ax::Object* controller0, ax::Object* player1)
-{
-    
-}
+{}
 
 // STUB (online feature): -[OnlineArena matchmakerViewController:didFailWithError:]
-void OnlineArena::matchmakerViewControllerDidFailWithError(ax::Object* controller0, ax::Object* error1)
-{
-    
-}
+void OnlineArena::matchmakerViewControllerDidFailWithError(ax::Object* controller0, ax::Object* error1) {}
 
 // STUB (online feature): -[OnlineArena matchmakerViewControllerWasCancelled:]
-void OnlineArena::matchmakerViewControllerWasCancelled(ax::Object* cancelled0)
-{
-    
-}
+void OnlineArena::matchmakerViewControllerWasCancelled(ax::Object* cancelled0) {}
 
 // STUB (online feature): -[OnlineArena leaderboardViewControllerDidFinish:]
-void OnlineArena::leaderboardViewControllerDidFinish(ax::Object* finish0)
-{
-    
-}
+void OnlineArena::leaderboardViewControllerDidFinish(ax::Object* finish0) {}
 
 // STUB (online feature): +[OnlineArena scene]
 ax::Scene* OnlineArena::scene()

@@ -67,10 +67,10 @@ void Game::interpretEvents()
         if (at(ev, "_trigger").asString() != "OVERLAP")
             continue;
         // Axmol gives object coordinates in points; the original read 64 px tile pixels (x2).
-        const float ex      = at(ev, "x").asFloat() * AX_CONTENT_SCALE_FACTOR() * 0.015625f;
-        const float ey      = at(ev, "y").asFloat() * AX_CONTENT_SCALE_FACTOR() * 0.015625f;
-        const Size mapSize  = (_map && _map->map()) ? _map->map()->getMapSize() : Size::ZERO;
-        const float row     = (mapSize.height - ey) + -2.0f;
+        const float ex     = at(ev, "x").asFloat() * AX_CONTENT_SCALE_FACTOR() * 0.015625f;
+        const float ey     = at(ev, "y").asFloat() * AX_CONTENT_SCALE_FACTOR() * 0.015625f;
+        const Size mapSize = (_map && _map->map()) ? _map->map()->getMapSize() : Size::ZERO;
+        const float row    = (mapSize.height - ey) + -2.0f;
         // Quirk kept: compares the row with tile.x unless tile.x matches the column.
         float compared = tile.x;
         if (tile.x == ex)
@@ -282,10 +282,10 @@ void Game::createBubblexOnTargetOfType(const std::string& target0, const std::st
         const float a = _usingIPad ? 8.0f : 4.0f;
         const float b = _usingIPad ? -16.0f : -8.0f;
         const float c = _usingIPad ? 8.0f : 4.0f;
-        auto* shake   = Repeat::create(Sequence::create(MoveBy::create(0.03f, Vec2(a, 0.0f)),
-                                                        MoveBy::create(0.06f, Vec2(b, 0.0f)),
-                                                        MoveBy::create(0.03f, Vec2(c, 0.0f)), nullptr),
-                                       5);
+        auto* shake =
+            Repeat::create(Sequence::create(MoveBy::create(0.03f, Vec2(a, 0.0f)), MoveBy::create(0.06f, Vec2(b, 0.0f)),
+                                            MoveBy::create(0.03f, Vec2(c, 0.0f)), nullptr),
+                           5);
         shake->setTag(2000);
         bubblex->runAction(shake);
     }
@@ -343,8 +343,8 @@ void Game::updateBubblexes()
                 }
                 const Vec2 p = node->getPosition();
                 if (!GameData::sharedData()->ipad())
-                    b->setPosition(Vec2(static_cast<float>(xOff) + (p.x + -20.0f),
-                                        static_cast<float>(yOff) + (p.y + 55.0f)));
+                    b->setPosition(
+                        Vec2(static_cast<float>(xOff) + (p.x + -20.0f), static_cast<float>(yOff) + (p.y + 55.0f)));
                 else
                     b->setPosition(Vec2(static_cast<float>(xOff) * 2.0f + (p.x + -40.0f),
                                         static_cast<float>(yOff) * 2.0f + (p.y + 110.0f)));
@@ -455,7 +455,7 @@ void EventActions::changeActionButtonState(Game& game, const std::string& state)
 void Game::buttonPressed(ax::Object* pressed0)
 {
     // Debug teleport / test-battle menu.
-    auto* sender = dynamic_cast<Node*>(pressed0);
+    auto* sender  = dynamic_cast<Node*>(pressed0);
     const int tag = sender ? sender->getTag() : 0;
     std::string map;
     std::string dir;
@@ -463,35 +463,146 @@ void Game::buttonPressed(ax::Object* pressed0)
     float y = 0.0f;
     switch (tag)
     {
-    case 1: map = "town_navia_1"; dir = "DOWN"; x = 12.0f; y = 9.0f; break;
-    case 2: map = "town_magma_1"; dir = "DOWN"; x = 10.0f; y = 8.0f; break;
-    case 3: map = "thundara_seccion_1"; dir = "DOWN"; x = 10.0f; y = 2.0f; break;
-    case 4: map = "town_aera_1"; dir = "DOWN"; x = 15.0f; y = 3.0f; break;
-    case 5: map = "militia_seccion_1"; dir = "DOWN"; x = 11.0f; y = 13.0f; break;
-    case 6: map = "town_mineralia_1"; dir = "DOWN"; x = 11.0f; y = 11.0f; break;
-    case 7: map = "navia_wm_1"; dir = "DOWN"; x = 23.0f; y = 1.0f; break;
-    case 9: map = "minisite_research"; dir = "DOWN"; x = 18.0f; y = 5.0f; break;
-    case 10: map = "route_3"; dir = "DOWN"; x = 3.0f; y = 3.0f; break;
-    case 11: map = "route_5"; dir = "RIGHT"; x = 18.0f; y = 3.0f; break;
-    case 12: map = "Clone World"; dir = "RIGHT"; x = 18.0f; y = 3.0f; break;
-    case 13: map = "minisite_hallway"; dir = "UP"; x = 10.0f; y = 3.0f; break;
-    case 14: map = "safari_navia"; dir = "DOWN"; x = 12.0f; y = 5.0f; break;
-    case 15: map = "safari_magma"; dir = "DOWN"; x = 13.0f; y = 8.0f; break;
-    case 16: map = "safari_aera"; dir = "DOWN"; x = 8.0f; y = 3.0f; break;
-    case 17: map = "safari_mineralia"; dir = "DOWN"; x = 2.0f; y = 5.0f; break;
-    case 18: map = "Clone"; dir = "DOWN"; x = 7.0f; y = 7.0f; break;
-    case 19: map = "wtf"; dir = "DOWN"; x = 12.0f; y = 12.0f; break;
-    case 20: map = "temp"; dir = "DOWN"; x = 5.0f; y = 2.0f; break;
-    case 21: map = "route_6_1"; dir = "DOWN"; x = 5.0f; y = 5.0f; break;
+    case 1:
+        map = "town_navia_1";
+        dir = "DOWN";
+        x   = 12.0f;
+        y   = 9.0f;
+        break;
+    case 2:
+        map = "town_magma_1";
+        dir = "DOWN";
+        x   = 10.0f;
+        y   = 8.0f;
+        break;
+    case 3:
+        map = "thundara_seccion_1";
+        dir = "DOWN";
+        x   = 10.0f;
+        y   = 2.0f;
+        break;
+    case 4:
+        map = "town_aera_1";
+        dir = "DOWN";
+        x   = 15.0f;
+        y   = 3.0f;
+        break;
+    case 5:
+        map = "militia_seccion_1";
+        dir = "DOWN";
+        x   = 11.0f;
+        y   = 13.0f;
+        break;
+    case 6:
+        map = "town_mineralia_1";
+        dir = "DOWN";
+        x   = 11.0f;
+        y   = 11.0f;
+        break;
+    case 7:
+        map = "navia_wm_1";
+        dir = "DOWN";
+        x   = 23.0f;
+        y   = 1.0f;
+        break;
+    case 9:
+        map = "minisite_research";
+        dir = "DOWN";
+        x   = 18.0f;
+        y   = 5.0f;
+        break;
+    case 10:
+        map = "route_3";
+        dir = "DOWN";
+        x   = 3.0f;
+        y   = 3.0f;
+        break;
+    case 11:
+        map = "route_5";
+        dir = "RIGHT";
+        x   = 18.0f;
+        y   = 3.0f;
+        break;
+    case 12:
+        map = "Clone World";
+        dir = "RIGHT";
+        x   = 18.0f;
+        y   = 3.0f;
+        break;
+    case 13:
+        map = "minisite_hallway";
+        dir = "UP";
+        x   = 10.0f;
+        y   = 3.0f;
+        break;
+    case 14:
+        map = "safari_navia";
+        dir = "DOWN";
+        x   = 12.0f;
+        y   = 5.0f;
+        break;
+    case 15:
+        map = "safari_magma";
+        dir = "DOWN";
+        x   = 13.0f;
+        y   = 8.0f;
+        break;
+    case 16:
+        map = "safari_aera";
+        dir = "DOWN";
+        x   = 8.0f;
+        y   = 3.0f;
+        break;
+    case 17:
+        map = "safari_mineralia";
+        dir = "DOWN";
+        x   = 2.0f;
+        y   = 5.0f;
+        break;
+    case 18:
+        map = "Clone";
+        dir = "DOWN";
+        x   = 7.0f;
+        y   = 7.0f;
+        break;
+    case 19:
+        map = "wtf";
+        dir = "DOWN";
+        x   = 12.0f;
+        y   = 12.0f;
+        break;
+    case 20:
+        map = "temp";
+        dir = "DOWN";
+        x   = 5.0f;
+        y   = 2.0f;
+        break;
+    case 21:
+        map = "route_6_1";
+        dir = "DOWN";
+        x   = 5.0f;
+        y   = 5.0f;
+        break;
     case 23:
         GameData::sharedData()->setExtraPostion(Vec2(16.0f, 0.0f));
-        map = "minisite_growtown"; dir = "Up"; x = 10.0f; y = 2.0f;
+        map = "minisite_growtown";
+        dir = "Up";
+        x   = 10.0f;
+        y   = 2.0f;
         break;
     case 24:
         GameData::sharedData()->setExtraPostion(Vec2(0.0f, 16.0f));
-        map = "minisite_root"; dir = "Up"; x = 8.0f; y = 4.0f;
+        map = "minisite_root";
+        dir = "Up";
+        x   = 8.0f;
+        y   = 4.0f;
         break;
-    case 25: map = "minisite_ending"; dir = "Down"; x = 6.0f; y = 6.0f; break;
+    case 25:
+        map = "minisite_ending";
+        dir = "Down";
+        x   = 6.0f;
+        y   = 6.0f;
+        break;
     case 22:
     case 30:
     case 31:
@@ -579,8 +690,8 @@ void EventActions::executeQuestSignalChange(Game& game, const ax::ValueVector& c
     auto& signals = GameData::sharedData()->eventQuestSignalData();
     for (size_t i = 0; i < change.size(); ++i)
     {
-        const ax::ValueMap& c                    = asMap(change[i]);
-        signals[at(c, "Target").asString()]      = at(c, "Value");
+        const ax::ValueMap& c               = asMap(change[i]);
+        signals[at(c, "Target").asString()] = at(c, "Value");
     }
     for (Event* ev : game._eventNodes)
         ev->refreshQuestSignal();
@@ -612,28 +723,64 @@ void Game::interpretPushWithDirectionMatrixPoint(const std::string& direction0, 
     float dy = 0.0f;
     if (direction0 == "up")
     {
-        if (point1 == 9) { body = "right"; dx = step; }
-        else if (point1 == 7) { body = "left"; dx = -step; }
-        else return;
+        if (point1 == 9)
+        {
+            body = "right";
+            dx   = step;
+        }
+        else if (point1 == 7)
+        {
+            body = "left";
+            dx   = -step;
+        }
+        else
+            return;
     }
     else if (direction0 == "down")
     {
-        if (point1 == 3) { body = "right"; dx = step; }
-        else if (point1 == 1) { body = "left"; dx = -step; }
-        else return;
+        if (point1 == 3)
+        {
+            body = "right";
+            dx   = step;
+        }
+        else if (point1 == 1)
+        {
+            body = "left";
+            dx   = -step;
+        }
+        else
+            return;
     }
     else if (direction0 == "right")
     {
         // Quirk kept: "up" moves y by -step and "down" by +step.
-        if (point1 == 7) { body = "down"; dy = step; }
-        else if (point1 == 1) { body = "up"; dy = -step; }
-        else return;
+        if (point1 == 7)
+        {
+            body = "down";
+            dy   = step;
+        }
+        else if (point1 == 1)
+        {
+            body = "up";
+            dy   = -step;
+        }
+        else
+            return;
     }
     else if (direction0 == "left")
     {
-        if (point1 == 9) { body = "down"; dy = step; }
-        else if (point1 == 3) { body = "up"; dy = -step; }
-        else return;
+        if (point1 == 9)
+        {
+            body = "down";
+            dy   = step;
+        }
+        else if (point1 == 3)
+        {
+            body = "up";
+            dy   = -step;
+        }
+        else
+            return;
     }
     else
     {

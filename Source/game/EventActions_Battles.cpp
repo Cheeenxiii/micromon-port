@@ -47,7 +47,7 @@ bool containsString(const ax::ValueVector& list, const std::string& s)
 // -[NSString capitalizedString]: first letter of each word upper case, the rest lower case.
 std::string capitalized(const std::string& s)
 {
-    std::string r = s;
+    std::string r    = s;
     bool startOfWord = true;
     for (char& c : r)
     {
@@ -72,15 +72,14 @@ bool inList(const std::string& s, std::initializer_list<const char*> names)
 
 // Shared by TrainerBattle (the "Name" of the trainer is already lower-cased).
 // The statics of -[Game interpretEvent:]: superMinions, evilChampions, subBosses.
-const char* const kSuperMinions[] = {"yellowminion", "pinkminion", "blueminion", "greenminion", "redminion"};
+const char* const kSuperMinions[]  = {"yellowminion", "pinkminion", "blueminion", "greenminion", "redminion"};
 const char* const kEvilChampions[] = {"evilslider", "evillethar", "evilmoonborn", "eviljade"};
-const char* const kSubBosses[]     = {"zethmiddleway", "cyborgaera", "aaron",   "firax",  "tornadoes", "isaac",
-                                      "evan",          "diggers",    "aiden",   "lincoln", "aaron",     "leahminions"};
+const char* const kSubBosses[]     = {"zethmiddleway", "cyborgaera", "aaron", "firax",   "tornadoes", "isaac",
+                                      "evan",          "diggers",    "aiden", "lincoln", "aaron",     "leahminions"};
 }  // namespace
 
 // PORT-ACTION: SetEventAfterBattle
-// Original branch: ie.m lines 1693-1728.
-// Catalogue: not used by EventActionsData_SYSTEM.plist.
+// Not used by EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::SetEventAfterBattle(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -98,8 +97,7 @@ EventActions::Flow EventActions::SetEventAfterBattle(Game& game, Event* event, c
 }
 
 // PORT-ACTION: ExecuteMeAfterBattle
-// Original branch: ie.m lines 2774-2781.
-// Catalogue: 86 uses; keys: Conditions (35).
+// Used 86 times in EventActionsData_SYSTEM.plist. Keys: Conditions.
 EventActions::Flow EventActions::ExecuteMeAfterBattle(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)action;
@@ -108,9 +106,7 @@ EventActions::Flow EventActions::ExecuteMeAfterBattle(Game& game, Event* event, 
 }
 
 // PORT-ACTION: IgnoreMeAfterBattle
-// Original branch: ie.m lines 2876-2882.
-// Shared tails jumped to: LAB_00085684 (line 2778).
-// Catalogue: 87 uses; keys: Conditions (14), Value (1).
+// Used 87 times in EventActionsData_SYSTEM.plist. Keys: Conditions, Value.
 EventActions::Flow EventActions::IgnoreMeAfterBattle(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -120,9 +116,7 @@ EventActions::Flow EventActions::IgnoreMeAfterBattle(Game& game, Event* event, c
 }
 
 // PORT-ACTION: HealParty
-// Original branch: ie.m lines 2785-2820.
-// Shared tails jumped to: LAB_00087666 (line 6561).
-// Catalogue: 34 uses; keys: Conditions (33).
+// Used 34 times in EventActionsData_SYSTEM.plist. Keys: Conditions.
 EventActions::Flow EventActions::HealParty(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -141,9 +135,7 @@ EventActions::Flow EventActions::HealParty(Game& game, Event* event, const ax::V
 }
 
 // PORT-ACTION: TrainerBattle
-// Original branch: ie.m lines 4017-4256.
-// Shared tails jumped to: LAB_000888b2 (line 4124), LAB_00089494 (line 4160).
-// Catalogue: 77 uses; keys: Name (77), Conditions (34).
+// Used 77 times in EventActionsData_SYSTEM.plist. Keys: Name, Conditions.
 EventActions::Flow EventActions::TrainerBattle(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -163,7 +155,6 @@ EventActions::Flow EventActions::TrainerBattle(Game& game, Event* event, const a
         inList(name, {"lethar", "moonborn", "jade", "evilslider", "evillethar", "evilmoonborn", "eviljade", "leah",
                       "zethmiddleway", "cyborgaera", "aaron", "vaithe", "revaithe"}))
     {
-        // LAB_000888b2
         if (name == "leah")
             bgm = "BattleLeah.mp3";
         else if (name == "vaithe" || name == "revaithe" || name == "b003")
@@ -175,7 +166,6 @@ EventActions::Flow EventActions::TrainerBattle(Game& game, Event* event, const a
     {
         bgm = "BattleBGM_Trainer.mp3";
     }
-    // LAB_00089494
     info["BGM"] = ax::Value(bgm);
     if (name == "b003")
         info["BGM"] = ax::Value("BattleVaithe.mp3");
@@ -203,9 +193,7 @@ EventActions::Flow EventActions::TrainerBattle(Game& game, Event* event, const a
 }
 
 // PORT-ACTION: ReVaitheBattle
-// Original branch: ie.m lines 4260-4320.
-// Shared tails jumped to: LAB_00088b8c (line 3857).
-// Catalogue: 1 uses; keys: none.
+// Used once in EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::ReVaitheBattle(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -228,8 +216,7 @@ EventActions::Flow EventActions::ReVaitheBattle(Game& game, Event* event, const 
 }
 
 // PORT-ACTION: Battle
-// Original branch: ie.m lines 3833-3861.
-// Catalogue: not used by EventActionsData_SYSTEM.plist.
+// Not used by EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::Battle(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -243,9 +230,7 @@ EventActions::Flow EventActions::Battle(Game& game, Event* event, const ax::Valu
 }
 
 // PORT-ACTION: WildCheckpoint
-// Original branch: ie.m lines 2462-2507.
-// Shared tails jumped to: LAB_0007b8c0 (line 2336).
-// Catalogue: not used by EventActionsData_SYSTEM.plist.
+// Not used by EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::WildCheckpoint(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -267,15 +252,13 @@ EventActions::Flow EventActions::WildCheckpoint(Game& game, Event* event, const 
 }
 
 // PORT-ACTION: CaptureVaithe
-// Original branch: ie.m lines 1551-1598.
-// Shared tails jumped to: LAB_0007cd22 (line 1542).
-// Catalogue: 1 uses; keys: none.
+// Used once in EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::CaptureVaithe(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
     (void)event;
     (void)action;
-    GameData* gd           = GameData::sharedData();
+    GameData* gd            = GameData::sharedData();
     ax::ValueVector* caught = mutableList(gd->playerData(), "CapturedMicromon");
     if (caught && !containsString(*caught, "Vaithe"))
         caught->push_back(ax::Value("Vaithe"));
@@ -289,9 +272,7 @@ EventActions::Flow EventActions::CaptureVaithe(Game& game, Event* event, const a
 }
 
 // PORT-ACTION: FoughtVaithe
-// Original branch: ie.m lines 4009-4013.
-// Shared tails jumped to: LAB_00083b62 (line 3983).
-// Catalogue: 1 uses; keys: none.
+// Used once in EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::FoughtVaithe(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -301,8 +282,7 @@ EventActions::Flow EventActions::FoughtVaithe(Game& game, Event* event, const ax
 }
 
 // PORT-ACTION: InitialMicromonSelection
-// Original branch: ie.m lines 3769-3829.
-// Catalogue: 1 uses; keys: none.
+// Used once in EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::InitialMicromonSelection(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -325,9 +305,7 @@ EventActions::Flow EventActions::InitialMicromonSelection(Game& game, Event* eve
 }
 
 // PORT-ACTION: GetMicromon
-// Original branch: ie.m lines 4741-4812.
-// Shared tails jumped to: LAB_00087666 (line 6561).
-// Catalogue: not used by EventActionsData_SYSTEM.plist.
+// Not used by EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::GetMicromon(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -355,8 +333,7 @@ EventActions::Flow EventActions::GetMicromon(Game& game, Event* event, const ax:
 }
 
 // PORT-ACTION: RemoveMicromonWithNameFromParty
-// Original branch: ie.m lines 1502-1547.
-// Catalogue: 1 uses; keys: Conditions (1), Name (1).
+// Used once in EventActionsData_SYSTEM.plist. Keys: Conditions, Name.
 EventActions::Flow EventActions::RemoveMicromonWithNameFromParty(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -377,9 +354,7 @@ EventActions::Flow EventActions::RemoveMicromonWithNameFromParty(Game& game, Eve
 }
 
 // PORT-ACTION: Kill
-// Original branch: ie.m lines 4871-4880.
-// Shared tails jumped to: LAB_00089178 (line 3819).
-// Catalogue: not used by EventActionsData_SYSTEM.plist.
+// Not used by EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::Kill(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)action;

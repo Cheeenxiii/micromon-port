@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[HatcheryList initWithMode:]  @ 0x0014143c
 bool HatcheryList::initWithMode(const std::string& mode0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[HatcheryList loadDialog]  @ 0x0014161c
@@ -149,7 +150,8 @@ void HatcheryList::loadBlackScreen()
 // PORT: -[HatcheryList denSlotForMonster:]  @ 0x00144abc
 ax::ValueVector HatcheryList::denSlotForMonster(const ax::ValueVector& monster0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[HatcheryList buttonPressed:]  @ 0x0014557c
@@ -179,13 +181,15 @@ void HatcheryList::attachBoxToSlotWithData(const ax::ValueVector& slot0, const a
 // PORT: -[HatcheryList amountOfEmptyStorageSpace]  @ 0x00146620
 int HatcheryList::amountOfEmptyStorageSpace()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[HatcheryList indexOfLastEmptyStorageSlot]  @ 0x0014675c
 int HatcheryList::indexOfLastEmptyStorageSlot()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[HatcheryList updateHatchingEggs]  @ 0x00146898
@@ -197,13 +201,15 @@ void HatcheryList::updateHatchingEggs()
 // PORT: -[HatcheryList convertSecondsToCounterString:]  @ 0x00146b40
 std::string HatcheryList::convertSecondsToCounterString(int string0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[HatcheryList slotImagebaseNameForSlotIndex:]  @ 0x00146bb0
 std::string HatcheryList::slotImagebaseNameForSlotIndex(int index0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[HatcheryList attachMiniBoxToSlot:withData:]  @ 0x00146d8c
@@ -245,21 +251,23 @@ void HatcheryList::fixCursorPosition()
 // PORT: -[HatcheryList numberOfScrollerSteps]  @ 0x00147978
 int HatcheryList::numberOfScrollerSteps()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[HatcheryList hatcheryScene]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* HatcheryList::hatcheryScene()
 {
-  auto IVar1 = this->getParent();
-  return IVar1;
+    auto IVar1 = this->getParent();
+    return IVar1;
 }
 
 // PORT: -[HatcheryList denStoredMicromon]  @ 0x001479e4
 int HatcheryList::denStoredMicromon()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 }  // namespace mm

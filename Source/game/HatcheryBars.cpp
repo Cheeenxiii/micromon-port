@@ -9,16 +9,16 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[HatcheryBars init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool HatcheryBars::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    this->loadBars();
-    this->loadLabels();
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        this->loadBars();
+        this->loadLabels();
+    }
+    return true;
 }
 
 // PORT: -[HatcheryBars loadBars]  @ 0x0013f770

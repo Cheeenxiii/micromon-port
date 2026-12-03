@@ -147,8 +147,8 @@ void Game::activatePuzzleMode()
     if (_actionButton)
         _actionButton->setVisible(false);
 
-    auto* cancel = MenuItemImage::create("CancelPuzzleMode1.png", "CancelPuzzleMode2.png",
-                                         [this](ax::Object*) { cancelPuzzleMode(); });
+    auto* cancel  = MenuItemImage::create("CancelPuzzleMode1.png", "CancelPuzzleMode2.png",
+                                          [this](ax::Object*) { cancelPuzzleMode(); });
     const Size cs = cancel->getContentSize();
     // Top-left corner of the 480x320 screen.
     cancel->setPosition(Vec2(cs.width * 0.5f, 320.0f - cs.height * 0.5f));
@@ -285,14 +285,15 @@ void Game::checkForAgujas()
         return;
     for (const auto& obj : group->getObjects())
     {
-        const auto& o     = obj.asValueMap();
-        const float x     = at(o, "x").asFloat();
-        const float y     = at(o, "y").asFloat();
+        const auto& o          = obj.asValueMap();
+        const float x          = at(o, "x").asFloat();
+        const float y          = at(o, "y").asFloat();
         const std::string type = at(o, "_type").asString();
         if (type == "SPRITE")
         {
             auto* aguja = mm::create<Aguja>([&](Aguja* a) {
-                return a->initWithSpriteAndAxisAndID(at(o, "_file").asString(), at(o, "_axis").asString(), at(o, "_id").asInt());
+                return a->initWithSpriteAndAxisAndID(at(o, "_file").asString(), at(o, "_axis").asString(),
+                                                     at(o, "_id").asInt());
             });
             if (!aguja)
                 continue;
@@ -355,8 +356,8 @@ void Game::checkLavaBubbles()
         const float px = at(o, "x").asFloat() + 16.0f;
         const float py = at(o, "y").asFloat() + 16.0f;
 
-        auto* first = cache->getSpriteFrameByName("LavaBubble1.png");
-        Rect rect   = first ? first->getRect() : Rect::ZERO;
+        auto* first  = cache->getSpriteFrameByName("LavaBubble1.png");
+        Rect rect    = first ? first->getRect() : Rect::ZERO;
         auto* bubble = Sprite::createWithTexture(batch->getTexture(), rect);
         bubble->setPosition(Vec2(px, py));
         batch->addChild(bubble, 0);
@@ -367,12 +368,12 @@ void Game::checkLavaBubbles()
         randomUniform(0xffffffffu);  // a fourth arc4random() whose result is unused
         bubble->setOpacity(0);
 
-        auto* animate = Animate::create(Animation::createWithSpriteFrames(frames, 0.08f));
-        auto* fadeIn  = FadeIn::create(0.001f);
-        auto* fadeOut = FadeOut::create(0.001f);
+        auto* animate    = Animate::create(Animation::createWithSpriteFrames(frames, 0.08f));
+        auto* fadeIn     = FadeIn::create(0.001f);
+        auto* fadeOut    = FadeOut::create(0.001f);
         const float wait = static_cast<float>(static_cast<double>(r1 % 6) * 0.05 + 0.7 +
                                               static_cast<double>(r2 % 6) * 0.06 + static_cast<double>(r3 % 6) * 0.06);
-        auto* delay = DelayTime::create(wait);
+        auto* delay      = DelayTime::create(wait);
         // The lifted code drops the Sequence arguments; fade in, animate, fade out, wait.
         bubble->runAction(RepeatForever::create(Sequence::create(fadeIn, animate, fadeOut, delay, nullptr)));
     }
@@ -383,9 +384,9 @@ void Game::confirmationBoxReported()
 {
     if (_actionButton)
         _actionButton->setVisible(true);
-    _usingConfirmationBox     = false;
+    _usingConfirmationBox      = false;
     _lastConfirmationBoxAnswer = GameData::sharedData()->lastConfirmationBoxAnswer();
-    _thereWasAConfirmationBox = true;
+    _thereWasAConfirmationBox  = true;
     schedule([this](float) { thereWasNoConfirmationBox(); }, 1.5f, "thereWasNoConfirmationBox");
 
     if (_dialogManager && _dialogManager->isActive())
@@ -551,11 +552,11 @@ void Game::repositionPlayerAtBalanceCheckPoint()
 void Game::recoverFromBalanceSequence()
 {
     unschedule("recoverFromBalanceSequence");
-    _balanceMode            = false;
+    _balanceMode              = false;
     _choosingBalanceDirection = false;
-    _balanceLost            = false;
-    _balanceWind            = 0.0f;
-    _balanceCheckPoint      = Vec2::ZERO;
+    _balanceLost              = false;
+    _balanceWind              = 0.0f;
+    _balanceCheckPoint        = Vec2::ZERO;
     showInterface();
 }
 
@@ -607,7 +608,8 @@ void Game::createFloorCracks()
             const float y = at(o, "y").asFloat();
             // Object x/y are the bottom-left corner; the sprite is centred (Axmol already
             // gives points, the original scaled the TMX pixels by 0.5).
-            crack->setPosition(Vec2(x + crack->getContentSize().width * 0.5f, y + crack->getContentSize().height * 0.5f));
+            crack->setPosition(
+                Vec2(x + crack->getContentSize().width * 0.5f, y + crack->getContentSize().height * 0.5f));
             crack->setTag(10 + index);
             batch->addChild(crack, 0);
             _floorCracks.pushBack(crack);
@@ -760,7 +762,7 @@ void Game::recoverFromFloorCrackFall()
 void Game::resetAllFloorCracks()
 {
     unschedule("resetAllFloorCracks");
-    auto* proto = Sprite::createWithSpriteFrameName("FloorCrack1.png");
+    auto* proto     = Sprite::createWithSpriteFrameName("FloorCrack1.png");
     const Rect rect = proto ? proto->getTextureRect() : Rect::ZERO;
     for (ax::Sprite* crack : _floorCracks)
         crack->setTextureRect(rect);
@@ -870,7 +872,7 @@ bool Game::shouldShowCanisterTracker()
 // PORT: -[Game hitRockSplashAt:]  @ 0x000af32c
 void Game::hitRockSplashAt(const ax::Vec2& at0)
 {
-    auto kill = [this] { return CallFuncN::create([this](Node* n) { killSprite(n); }); };
+    auto kill    = [this] { return CallFuncN::create([this](Node* n) { killSprite(n); }); };
     auto* splash = Sprite::create("HitRockSplash.png");
     splash->setPosition(at0);
     _interactiveLayer->addChild(splash, 1);

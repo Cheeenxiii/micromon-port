@@ -9,18 +9,18 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[PROBattleBackground initWithFile:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool PROBattleBackground::initWithFile(const std::string& file0)
 {
-  if (!ax::Node::init())
-    return false;
-  {
-    auto IVar2 = GameData::sharedData();
-    auto cVar1 = (IVar2)->ipad();
-    _usingIPad = cVar1;
-    this->loadSpriteWithFile(file0);
-  }
-  return true;
+    if (!ax::Node::init())
+        return false;
+    {
+        auto IVar2 = GameData::sharedData();
+        auto cVar1 = (IVar2)->ipad();
+        _usingIPad = cVar1;
+        this->loadSpriteWithFile(file0);
+    }
+    return true;
 }
 
 // PORT: -[PROBattleBackground loadSpriteWithFile:]  @ 0x0010c984

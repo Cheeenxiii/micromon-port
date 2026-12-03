@@ -16,16 +16,16 @@ bool Hatchery::init()
 }
 
 // PORT: -[Hatchery onEnter]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Hatchery::onEnter()
 {
-  ax::Layer::onEnter();
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setGameState(1);
-  IVar1 = GameData::sharedData();
-  (IVar1)->setComingFromShop('\x01');
-  (_bars)->updateData();
-  return;
+    ax::Layer::onEnter();
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setGameState(1);
+    IVar1 = GameData::sharedData();
+    (IVar1)->setComingFromShop('\x01');
+    (_bars)->updateData();
+    return;
 }
 
 // PORT: -[Hatchery loadBackground]  @ 0x0013d8d4
@@ -125,28 +125,28 @@ void Hatchery::removeConfirmationDialog()
 }
 
 // PORT: -[Hatchery updateHatchingEggs]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Hatchery::updateHatchingEggs()
 {
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->updateEggHatchingCounters();
-  return;
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->updateEggHatchingCounters();
+    return;
 }
 
 // PORT: -[Hatchery hideUIForPartySelection]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Hatchery::hideUIForPartySelection()
 {
-  (_bars)->setVisible(0);
-  return;
+    (_bars)->setVisible(0);
+    return;
 }
 
 // PORT: -[Hatchery recoverUIFromPartySelection]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Hatchery::recoverUIFromPartySelection()
 {
-  (_bars)->setVisible(1);
-  return;
+    (_bars)->setVisible(1);
+    return;
 }
 
 // PORT: -[Hatchery ccTouchesEnded:withEvent:]  @ 0x0013f354
@@ -156,13 +156,13 @@ void Hatchery::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector
 }
 
 // PORT: -[Hatchery barsCloseButtonPressed]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Hatchery::barsCloseButtonPressed()
 {
-  auto IVar1 = ax::Node::create();
-  (IVar1)->setTag(99);
-  (_navigation)->buttonPressed(IVar1);
-  return;
+    auto IVar1 = ax::Node::create();
+    (IVar1)->setTag(99);
+    (_navigation)->buttonPressed(IVar1);
+    return;
 }
 
 // PORT: -[Hatchery barsWantToBuyDiamonds]  @ 0x0013f4fc
@@ -180,7 +180,8 @@ void Hatchery::barsWantToBuyGold()
 // PORT: +[Hatchery scene]  @ 0x0013d630
 ax::Scene* Hatchery::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

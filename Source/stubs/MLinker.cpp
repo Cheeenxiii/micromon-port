@@ -5,16 +5,10 @@ using namespace ax;
 namespace mm
 {
 // STUB (online feature): -[MLinker updateTrainerTimers]
-void MLinker::updateTrainerTimers()
-{
-    
-}
+void MLinker::updateTrainerTimers() {}
 
 // STUB (online feature): -[MLinker checkForSupport]
-void MLinker::checkForSupport()
-{
-    
-}
+void MLinker::checkForSupport() {}
 
 // STUB (online feature): -[MLinker init]
 bool MLinker::init()
@@ -56,136 +50,70 @@ void MLinker::onExit()
 }
 
 // STUB (online feature): -[MLinker loadBars]
-void MLinker::loadBars()
-{
-    
-}
+void MLinker::loadBars() {}
 
 // STUB (online feature): -[MLinker loadBackground]
-void MLinker::loadBackground()
-{
-    
-}
+void MLinker::loadBackground() {}
 
 // STUB (online feature): -[MLinker loadMenu]
-void MLinker::loadMenu()
-{
-    
-}
+void MLinker::loadMenu() {}
 
 // STUB (online feature): -[MLinker loadBackButton]
-void MLinker::loadBackButton()
-{
-    
-}
+void MLinker::loadBackButton() {}
 
 // STUB (online feature): -[MLinker loadProfileDialog]
-void MLinker::loadProfileDialog()
-{
-    
-}
+void MLinker::loadProfileDialog() {}
 
 // STUB (online feature): -[MLinker loadDatabaseDialog]
-void MLinker::loadDatabaseDialog()
-{
-    
-}
+void MLinker::loadDatabaseDialog() {}
 
 // STUB (online feature): -[MLinker loadSettingsDialog]
-void MLinker::loadSettingsDialog()
-{
-    
-}
+void MLinker::loadSettingsDialog() {}
 
 // STUB (online feature): -[MLinker loadArenaDialog]
-void MLinker::loadArenaDialog()
-{
-    
-}
+void MLinker::loadArenaDialog() {}
 
 // STUB (online feature): -[MLinker loadDataDialog]
-void MLinker::loadDataDialog()
-{
-    
-}
+void MLinker::loadDataDialog() {}
 
 // STUB (online feature): -[MLinker loadPartyDialogWithMode:andItem:]
-void MLinker::loadPartyDialogWithModeAndItem(const std::string& mode0, const ax::ValueVector& item1)
-{
-    
-}
+void MLinker::loadPartyDialogWithModeAndItem(const std::string& mode0, const ax::ValueVector& item1) {}
 
 // STUB (online feature): -[MLinker menuButtonPressed:]
-void MLinker::menuButtonPressed(ax::Object* pressed0)
-{
-    
-}
+void MLinker::menuButtonPressed(ax::Object* pressed0) {}
 
 // STUB (online feature): -[MLinker loadButtonOverlayOnButton:]
-void MLinker::loadButtonOverlayOnButton(ax::Object* button0)
-{
-    
-}
+void MLinker::loadButtonOverlayOnButton(ax::Object* button0) {}
 
 // STUB (online feature): -[MLinker backButtonPressed]
-void MLinker::backButtonPressed()
-{
-    
-}
+void MLinker::backButtonPressed() {}
 
 // STUB (online feature): -[MLinker modifyMenu:withEnabledValue:]
-void MLinker::modifyMenuWithEnabledValue(ax::Object* menu0, bool value1)
-{
-    
-}
+void MLinker::modifyMenuWithEnabledValue(ax::Object* menu0, bool value1) {}
 
 // STUB (online feature): -[MLinker setComment:]
-void MLinker::setComment(ax::Object* comment0)
-{
-    
-}
+void MLinker::setComment(ax::Object* comment0) {}
 
 // STUB (online feature): -[MLinker activateMenu]
-void MLinker::activateMenu()
-{
-    
-}
+void MLinker::activateMenu() {}
 
 // STUB (online feature): -[MLinker deactivateMenu]
-void MLinker::deactivateMenu()
-{
-    
-}
+void MLinker::deactivateMenu() {}
 
 // STUB (online feature): -[MLinker activateBackMenu]
-void MLinker::activateBackMenu()
-{
-    
-}
+void MLinker::activateBackMenu() {}
 
 // STUB (online feature): -[MLinker deactivateBackMenu]
-void MLinker::deactivateBackMenu()
-{
-    
-}
+void MLinker::deactivateBackMenu() {}
 
 // STUB (online feature): -[MLinker closePartyInfoDialog]
-void MLinker::closePartyInfoDialog()
-{
-    
-}
+void MLinker::closePartyInfoDialog() {}
 
 // STUB (online feature): -[MLinker loadMessageWithText:]
-void MLinker::loadMessageWithText(const std::string& text0)
-{
-    
-}
+void MLinker::loadMessageWithText(const std::string& text0) {}
 
 // STUB (online feature): -[MLinker closeMessageDialog]
-void MLinker::closeMessageDialog()
-{
-    
-}
+void MLinker::closeMessageDialog() {}
 
 // STUB (online feature): -[MLinker getBackButton]
 ax::Object* MLinker::getBackButton()
@@ -200,16 +128,10 @@ ax::Object* MLinker::getMenu()
 }
 
 // STUB (online feature): -[MLinker showSavedConfirmationDialog]
-void MLinker::showSavedConfirmationDialog()
-{
-    
-}
+void MLinker::showSavedConfirmationDialog() {}
 
 // STUB (online feature): -[MLinker closeSaveConfirmationDialog]
-void MLinker::closeSaveConfirmationDialog()
-{
-    
-}
+void MLinker::closeSaveConfirmationDialog() {}
 
 // STUB (online feature): -[MLinker getBars]
 ax::Object* MLinker::getBars()
@@ -218,10 +140,7 @@ ax::Object* MLinker::getBars()
 }
 
 // STUB (online feature): -[MLinker ccTouchesEnded:withEvent:]
-void MLinker::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
-{
-    
-}
+void MLinker::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1) {}
 
 // STUB (online feature): +[MLinker scene]
 ax::Scene* MLinker::scene()

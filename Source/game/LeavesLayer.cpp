@@ -24,7 +24,7 @@ bool LeavesLayer::init()
 // PORT: -[LeavesLayer spawnLeaves]  @ 0x001b63d8
 void LeavesLayer::spawnLeaves()
 {
-    const int k = _usingIPad ? 2 : 1;
+    const int k    = _usingIPad ? 2 : 1;
     uint32_t count = 0;
     do
     {
@@ -58,21 +58,21 @@ void LeavesLayer::loadBatch()
 }
 
 // PORT: -[LeavesLayer loadCache]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void LeavesLayer::loadCache()
 {
-  auto IVar1 = ax::SpriteFrameCache::getInstance();
-  (IVar1)->addSpriteFramesWithFile(std::string("Leaves.plist"));
-  return;
+    auto IVar1 = ax::SpriteFrameCache::getInstance();
+    (IVar1)->addSpriteFramesWithFile(std::string("Leaves.plist"));
+    return;
 }
 
 // PORT: -[LeavesLayer unloadCache]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void LeavesLayer::unloadCache()
 {
-  auto IVar1 = ax::SpriteFrameCache::getInstance();
-  (IVar1)->removeSpriteFramesFromFile(std::string("Leaves.plist"));
-  return;
+    auto IVar1 = ax::SpriteFrameCache::getInstance();
+    (IVar1)->removeSpriteFramesFromFile(std::string("Leaves.plist"));
+    return;
 }
 
 // PORT: -[LeavesLayer killSprite:]  @ 0x001b6928

@@ -9,30 +9,33 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[CurrencyView init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool CurrencyView::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    auto IVar1 = GameData::sharedData();
-    auto iVar2 = (IVar1)->diamonds();
-    _displayingDiamonds = iVar2;
-    _displayedTotalEggs = 0;
-    _pressAble = 1;
-    this->loadMenu();
-    this->updateCurrencyLabels();
-    this->schedule([this](float dt) { (void)dt; updateCurrencyLabels(); }, 0.09f, "updateCurrencyLabels");
-    this->loadEggsIndicator();
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        auto IVar1          = GameData::sharedData();
+        auto iVar2          = (IVar1)->diamonds();
+        _displayingDiamonds = iVar2;
+        _displayedTotalEggs = 0;
+        _pressAble          = 1;
+        this->loadMenu();
+        this->updateCurrencyLabels();
+        this->schedule([this](float dt) {
+            (void)dt;
+            updateCurrencyLabels();
+        }, 0.09f, "updateCurrencyLabels");
+        this->loadEggsIndicator();
+    }
+    return true;
 }
 
 // PORT: -[CurrencyView onEnter]  @ 0x00127d64
 void CurrencyView::onEnter()
 {
     ax::Layer::onEnter();
-    _pressAble = true;
+    _pressAble          = true;
     _displayingDiamonds = GameData::sharedData()->diamonds();
     if (_specialCurrencyLabel)
         _specialCurrencyLabel->setString(nsformat("%d", _displayingDiamonds));
@@ -45,7 +48,7 @@ void CurrencyView::loadMenu()
     _menu = ax::Menu::create();
     _menu->setPosition(Vec2::ZERO);
     addChild(_menu, 2);
-    auto gd = GameData::sharedData();
+    auto gd      = GameData::sharedData();
     bool iphone5 = gd->iphone5();
     if (gd->lowQualityMode())
         ax::Texture2D::setDefaultAlphaPixelFormat(ax::backend::PixelFormat::RGBA8);
@@ -237,7 +240,8 @@ void CurrencyView::shopButtonPressed()
     int stage = GameData::sharedData()->shoppingTutorialStage();
     if (stage > 0 && stage != 3)
         return;
-    if (dynamic_cast<Game*>(getParent()) && dynamic_cast<Game*>(getParent())->movieMode() && GameData::sharedData()->shoppingTutorialStage() < 1)
+    if (dynamic_cast<Game*>(getParent()) && dynamic_cast<Game*>(getParent())->movieMode() &&
+        GameData::sharedData()->shoppingTutorialStage() < 1)
         return;
     _pressAble = false;
     Audio::shared().playEffect("UI Select Option.wav");
@@ -254,24 +258,25 @@ void CurrencyView::wheelButtonPressed()
     int stage = GameData::sharedData()->shoppingTutorialStage();
     if (stage > 0 && stage != 0x14)
         return;
-    if (dynamic_cast<Game*>(getParent()) && dynamic_cast<Game*>(getParent())->movieMode() && GameData::sharedData()->shoppingTutorialStage() < 1)
+    if (dynamic_cast<Game*>(getParent()) && dynamic_cast<Game*>(getParent())->movieMode() &&
+        GameData::sharedData()->shoppingTutorialStage() < 1)
         return;
     _pressAble = false;
     Audio::shared().playEffect("UI Select Option.wav");
     if (auto game = dynamic_cast<Game*>(getParent()))
         game->savePlayerPosition();
-    ax::Director::getInstance()->pushScene(
-        stage == 0x14 ? MicroWheel::sceneWithEggType(1) : MicroWheelSelection::scene());
+    ax::Director::getInstance()->pushScene(stage == 0x14 ? MicroWheel::sceneWithEggType(1)
+                                                         : MicroWheelSelection::scene());
 }
 
 // PORT: -[CurrencyView onlineButtonPressed]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void CurrencyView::onlineButtonPressed()
 {
-  auto IVar1 = ax::Director::getInstance();
-  auto IVar2 = OnlineArena::scene();
-  (IVar1)->pushScene(IVar2);
-  return;
+    auto IVar1 = ax::Director::getInstance();
+    auto IVar2 = OnlineArena::scene();
+    (IVar1)->pushScene(IVar2);
+    return;
 }
 
 }  // namespace mm

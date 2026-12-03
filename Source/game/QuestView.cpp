@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[QuestView initWithQuests:]  @ 0x001378e0
 bool QuestView::initWithQuests(const ax::ValueVector& quests0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[QuestView sortQuests:]  @ 0x00137a24
@@ -111,24 +112,24 @@ void QuestView::slotPressed(ax::Object* pressed0)
 }
 
 // PORT: -[QuestView setButtonsTo:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void QuestView::setButtonsTo(bool to0)
 {
-  auto IVar1 = GameData::sharedData();
-  auto IVar2 = (_scroller)->getMenu();
-  (IVar1)->setMenuToEnabledValue(IVar2, to0);
-  IVar1 = GameData::sharedData();
-  (IVar1)->setMenuToEnabledValue(_menu, to0);
-  return;
+    auto IVar1 = GameData::sharedData();
+    auto IVar2 = (_scroller)->getMenu();
+    (IVar1)->setMenuToEnabledValue(IVar2, to0);
+    IVar1 = GameData::sharedData();
+    (IVar1)->setMenuToEnabledValue(_menu, to0);
+    return;
 }
 
 // PORT: -[QuestView allowScroll]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void QuestView::allowScroll()
 {
-  this->unschedule("allowScroll");
-  _canScroll = 1;
-  return;
+    this->unschedule("allowScroll");
+    _canScroll = 1;
+    return;
 }
 
 // PORT: -[QuestView goBack]  @ 0x00139a10
@@ -140,13 +141,15 @@ void QuestView::goBack()
 // PORT: -[QuestView firstVisibleQuestButton]  @ 0x00139af0
 ax::Object* QuestView::firstVisibleQuestButton()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 // PORT: -[QuestView lastInvisibleQuestButton]  @ 0x00139bd8
 ax::Object* QuestView::lastInvisibleQuestButton()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 // PORT: -[QuestView makeVisible:]  @ 0x00139cc4

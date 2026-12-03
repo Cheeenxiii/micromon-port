@@ -16,18 +16,19 @@ bool ErrorScene::init()
 }
 
 // PORT: -[ErrorScene finish]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void ErrorScene::finish()
 {
-  this->unschedule("finish");
-                    /* WARNING: Subroutine does not return */
-  _exit(0);
+    this->unschedule("finish");
+    /* WARNING: Subroutine does not return */
+    _exit(0);
 }
 
 // PORT: +[ErrorScene scene]  @ 0x001d20bc
 ax::Scene* ErrorScene::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

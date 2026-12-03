@@ -39,10 +39,10 @@ bool CircleBar::init()
 }
 
 // PORT: -[CircleBar updateDisplay]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void CircleBar::updateDisplay()
 {
-  return;
+    return;
 }
 
 // PORT: -[CircleBar maskedTextureWithSprite:maskSprite:]  @ 0x000e267c

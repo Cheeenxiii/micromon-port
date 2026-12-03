@@ -12,27 +12,15 @@ bool AuthenticationBox::init()
 }
 
 // STUB (online feature): -[AuthenticationBox reset]
-void AuthenticationBox::reset()
-{
-    
-}
+void AuthenticationBox::reset() {}
 
 // STUB (online feature): -[AuthenticationBox check]
-void AuthenticationBox::check()
-{
-    
-}
+void AuthenticationBox::check() {}
 
 // STUB (online feature): -[AuthenticationBox request:finishedWithData:]
-void AuthenticationBox::requestFinishedWithData(ax::Object* request0, const ax::ValueMap& data1)
-{
-    
-}
+void AuthenticationBox::requestFinishedWithData(ax::Object* request0, const ax::ValueMap& data1) {}
 
 // STUB (online feature): -[AuthenticationBox request:failedWithError:]
-void AuthenticationBox::requestFailedWithError(ax::Object* request0, ax::Object* error1)
-{
-    
-}
+void AuthenticationBox::requestFailedWithError(ax::Object* request0, ax::Object* error1) {}
 
 }  // namespace mm

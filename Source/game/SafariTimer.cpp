@@ -14,9 +14,9 @@ bool SafariTimer::init()
 {
     if (!ax::Layer::init())
         return false;
-    auto* gd = GameData::sharedData();
-    _minutes = at(gd->playerData(), "SafariMinutes").asInt();
-    _seconds = at(gd->playerData(), "SafariSeconds").asInt();
+    auto* gd   = GameData::sharedData();
+    _minutes   = at(gd->playerData(), "SafariMinutes").asInt();
+    _seconds   = at(gd->playerData(), "SafariSeconds").asInt();
     _usingIPad = gd->ipad();
     loadTimer();
     _finished = false;
@@ -37,7 +37,7 @@ void SafariTimer::loadTimer()
     _sprite->setPosition(Vec2(winSize().width * 0.5f, _usingIPad ? 650.0f : 250.0f));
     addChild(_sprite, 0);
     // Arial is an iOS system font (not shipped with the game): use the platform font of that name.
-    _label = Label::createWithSystemFont("-", "Arial", _usingIPad ? 30.0f : 15.0f);
+    _label        = Label::createWithSystemFont("-", "Arial", _usingIPad ? 30.0f : 15.0f);
     const Size cs = _sprite->getContentSize();
     _label->setPosition(Vec2(cs.width * 0.5f + (_usingIPad ? 20.0f : 10.0f), cs.height * 0.5f));
     _sprite->addChild(_label, 0);
@@ -51,14 +51,14 @@ void SafariTimer::updateTimer()
 {
     if (!_working)
         return;
-    int s = _seconds;
+    int s    = _seconds;
     _seconds = s - 1;
     if (_seconds == 0 || s < 1)
     {
         _seconds = 0x3b;
         _minutes -= 1;
     }
-    auto* gd = GameData::sharedData();
+    auto* gd                          = GameData::sharedData();
     gd->playerData()["SafariMinutes"] = Value(_minutes);
     gd->playerData()["SafariSeconds"] = Value(_seconds);
     if (_minutes >= 0)
@@ -79,11 +79,11 @@ void SafariTimer::pause()
 }
 
 // PORT: -[SafariTimer resume]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void SafariTimer::resume()
 {
-  _working = 1;
-  return;
+    _working = 1;
+    return;
 }
 
 }  // namespace mm

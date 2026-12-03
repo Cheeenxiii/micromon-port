@@ -9,19 +9,19 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[BackpackItemDescription init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool BackpackItemDescription::init()
 {
-  if (!ax::Node::init())
-    return false;
-  {
-    auto IVar2 = GameData::sharedData();
-    auto cVar1 = (IVar2)->ipad();
-    _usingIPad = cVar1;
-    this->loadBackground();
-    this->loadLabel();
-  }
-  return true;
+    if (!ax::Node::init())
+        return false;
+    {
+        auto IVar2 = GameData::sharedData();
+        auto cVar1 = (IVar2)->ipad();
+        _usingIPad = cVar1;
+        this->loadBackground();
+        this->loadLabel();
+    }
+    return true;
 }
 
 // PORT: -[BackpackItemDescription loadBackground]  @ 0x0012feb8
@@ -51,7 +51,8 @@ void BackpackItemDescription::setText(const std::string& text0)
 // PORT: -[BackpackItemDescription descriptionForItem:]  @ 0x00130124
 ax::ValueVector BackpackItemDescription::descriptionForItem(const ax::ValueVector& item0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 }  // namespace mm

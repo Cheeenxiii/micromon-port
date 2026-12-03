@@ -16,13 +16,13 @@ bool MicroWheelSelection::init()
 }
 
 // PORT: -[MicroWheelSelection onEnter]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MicroWheelSelection::onEnter()
 {
-  ax::Layer::onEnter();
-  (_bars)->updateData();
-  this->loadSlots();
-  return;
+    ax::Layer::onEnter();
+    (_bars)->updateData();
+    this->loadSlots();
+    return;
 }
 
 // PORT: -[MicroWheelSelection loadBackground]  @ 0x001c79ac
@@ -56,7 +56,9 @@ void MicroWheelSelection::loadSlots()
 }
 
 // PORT: -[MicroWheelSelection loadPromptWithText:andYesSelector:andNoSelector:]  @ 0x001c862c
-void MicroWheelSelection::loadPromptWithTextAndYesSelectorAndNoSelector(const std::string& text0, SEL_NAME selector1, SEL_NAME selector2)
+void MicroWheelSelection::loadPromptWithTextAndYesSelectorAndNoSelector(const std::string& text0,
+                                                                        SEL_NAME selector1,
+                                                                        SEL_NAME selector2)
 {
     TODO_PORT();
 }
@@ -178,7 +180,8 @@ void MicroWheelSelection::disableMenu()
 // PORT: +[MicroWheelSelection scene]  @ 0x001c77a0
 ax::Scene* MicroWheelSelection::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

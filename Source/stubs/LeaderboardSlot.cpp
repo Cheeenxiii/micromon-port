@@ -11,9 +11,6 @@ bool LeaderboardSlot::initForIndex(int index0)
 }
 
 // STUB (online feature): -[LeaderboardSlot loadSlot]
-void LeaderboardSlot::loadSlot()
-{
-    
-}
+void LeaderboardSlot::loadSlot() {}
 
 }  // namespace mm

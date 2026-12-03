@@ -52,9 +52,8 @@ void Apostoli::loadQuestView()
         _currentQuestView->removeFromParentAndCleanup(true);
         _currentQuestView = nullptr;
     }
-    auto* qv = mm::create<QuestView>([&](QuestView* o) {
-        return o->initWithQuests(asList(at(GameData::sharedData()->questData(), "Quests")));
-    });
+    auto* qv = mm::create<QuestView>(
+        [&](QuestView* o) { return o->initWithQuests(asList(at(GameData::sharedData()->questData(), "Quests"))); });
     _currentQuestView = qv;
     qv->setPosition(Vec2::ZERO);
     addChild(qv, 2);

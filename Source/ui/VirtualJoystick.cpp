@@ -35,7 +35,7 @@ bool VirtualJoystick::init()
         addChild(_thumb, 1);
     setVisible(false);
 
-    auto* listener          = EventListenerTouchAllAtOnce::create();
+    auto* listener           = EventListenerTouchAllAtOnce::create();
     listener->onTouchesBegan = [this](const std::vector<Touch*>& touches, Event*) {
         for (auto* t : touches)
         {

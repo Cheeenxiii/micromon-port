@@ -23,33 +23,18 @@ int OnlineTimer::getSubject()
 }
 
 // STUB (online feature): -[OnlineTimer loadBar]
-void OnlineTimer::loadBar()
-{
-    
-}
+void OnlineTimer::loadBar() {}
 
 // STUB (online feature): -[OnlineTimer updateDots]
-void OnlineTimer::updateDots()
-{
-    
-}
+void OnlineTimer::updateDots() {}
 
 // STUB (online feature): -[OnlineTimer reduce]
-void OnlineTimer::reduce()
-{
-    
-}
+void OnlineTimer::reduce() {}
 
 // STUB (online feature): -[OnlineTimer begoneInstant:]
-void OnlineTimer::begoneInstant(bool instant0)
-{
-    
-}
+void OnlineTimer::begoneInstant(bool instant0) {}
 
 // STUB (online feature): -[OnlineTimer suicide]
-void OnlineTimer::suicide()
-{
-    
-}
+void OnlineTimer::suicide() {}
 
 }  // namespace mm

@@ -11,28 +11,16 @@ bool GKNexus::init()
 }
 
 // STUB (online feature): -[GKNexus showGameCenterWithDelegate:]
-void GKNexus::showGameCenterWithDelegate(ax::Object* delegate0)
-{
-    
-}
+void GKNexus::showGameCenterWithDelegate(ax::Object* delegate0) {}
 
 // STUB (online feature): -[GKNexus request:finishedWithData:]
-void GKNexus::requestFinishedWithData(ax::Object* request0, const ax::ValueMap& data1)
-{
-    
-}
+void GKNexus::requestFinishedWithData(ax::Object* request0, const ax::ValueMap& data1) {}
 
 // STUB (online feature): -[GKNexus request:failedWithError:]
-void GKNexus::requestFailedWithError(ax::Object* request0, ax::Object* error1)
-{
-    
-}
+void GKNexus::requestFailedWithError(ax::Object* request0, ax::Object* error1) {}
 
 // STUB (online feature): -[GKNexus authenticateLocalPlayer]
-void GKNexus::authenticateLocalPlayer()
-{
-    
-}
+void GKNexus::authenticateLocalPlayer() {}
 
 // STUB (online feature): -[GKNexus isLocalPlayerAuthenticated]
 bool GKNexus::isLocalPlayerAuthenticated()
@@ -47,82 +35,43 @@ ax::Object* GKNexus::getLocalPlayer()
 }
 
 // STUB (online feature): -[GKNexus startMatchMakingWithDelegate:]
-void GKNexus::startMatchMakingWithDelegate(ax::Object* delegate0)
-{
-    
-}
+void GKNexus::startMatchMakingWithDelegate(ax::Object* delegate0) {}
 
 // STUB (online feature): -[GKNexus showLeaderboardsWithDelegate:]
-void GKNexus::showLeaderboardsWithDelegate(ax::Object* delegate0)
-{
-    
-}
+void GKNexus::showLeaderboardsWithDelegate(ax::Object* delegate0) {}
 
 // STUB (online feature): -[GKNexus loadDefaultLeaderboardForLocalPlayer]
-void GKNexus::loadDefaultLeaderboardForLocalPlayer()
-{
-    
-}
+void GKNexus::loadDefaultLeaderboardForLocalPlayer() {}
 
 // STUB (online feature): -[GKNexus installInvitationHandler]
-void GKNexus::installInvitationHandler()
-{
-    
-}
+void GKNexus::installInvitationHandler() {}
 
 // STUB (online feature): -[GKNexus reportScore:forLeaderboardID:]
-void GKNexus::reportScoreForLeaderboardID(int64_t score0, const std::string& id1)
-{
-    
-}
+void GKNexus::reportScoreForLeaderboardID(int64_t score0, const std::string& id1) {}
 
 // STUB (online feature): -[GKNexus getBattlePointsForLocalPlayer]
-void GKNexus::getBattlePointsForLocalPlayer()
-{
-    
-}
+void GKNexus::getBattlePointsForLocalPlayer() {}
 
 // STUB (online feature): -[GKNexus getBattlesForLocalPlayer]
-void GKNexus::getBattlesForLocalPlayer()
-{
-    
-}
+void GKNexus::getBattlesForLocalPlayer() {}
 
 // STUB (online feature): -[GKNexus getVictoriesForLocalPlayer]
-void GKNexus::getVictoriesForLocalPlayer()
-{
-    
-}
+void GKNexus::getVictoriesForLocalPlayer() {}
 
 // STUB (online feature): -[GKNexus getBattlePointsForEnemyPlayerWithID:]
-void GKNexus::getBattlePointsForEnemyPlayerWithID(const std::string& id0)
-{
-    
-}
+void GKNexus::getBattlePointsForEnemyPlayerWithID(const std::string& id0) {}
 
 // STUB (online feature): -[GKNexus getBattlesForEnemyPlayerWithID:]
-void GKNexus::getBattlesForEnemyPlayerWithID(const std::string& id0)
-{
-    
-}
+void GKNexus::getBattlesForEnemyPlayerWithID(const std::string& id0) {}
 
 // STUB (online feature): -[GKNexus getVictoriesForEnemyPlayerWithID:]
-void GKNexus::getVictoriesForEnemyPlayerWithID(const std::string& id0)
-{
-    
-}
+void GKNexus::getVictoriesForEnemyPlayerWithID(const std::string& id0) {}
 
 // STUB (online feature): -[GKNexus retrieveFriends]
-void GKNexus::retrieveFriends()
-{
-    
-}
+void GKNexus::retrieveFriends() {}
 
 // STUB (online feature): -[GKNexus determineIfEnemyPlayerIsFriendWithID:]
-void GKNexus::determineIfEnemyPlayerIsFriendWithID(const std::string& id0)
-{
-    
-}
+void GKNexus::determineIfEnemyPlayerIsFriendWithID(const std::string& id0) {}
 
 // STUB (online feature): +[GKNexus sharedNexus]
 GKNexus* GKNexus::sharedNexus()

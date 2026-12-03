@@ -16,7 +16,9 @@ bool PROVerticalScroller::init()
 }
 
 // PORT: -[PROVerticalScroller loadGraphicsWithBar:andButton:andCursor:]  @ 0x00147cac
-void PROVerticalScroller::loadGraphicsWithBarAndButtonAndCursor(ax::Object* bar0, ax::Object* button1, ax::Object* cursor2)
+void PROVerticalScroller::loadGraphicsWithBarAndButtonAndCursor(ax::Object* bar0,
+                                                                ax::Object* button1,
+                                                                ax::Object* cursor2)
 {
     TODO_PORT();
 }
@@ -52,10 +54,10 @@ void PROVerticalScroller::buttonPressed(ax::Object* pressed0)
 }
 
 // PORT: -[PROVerticalScroller resizeCursor]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROVerticalScroller::resizeCursor()
 {
-  return;
+    return;
 }
 
 // PORT: -[PROVerticalScroller positionCursor]  @ 0x00148508
@@ -71,21 +73,21 @@ void PROVerticalScroller::cleanGraphics()
 }
 
 // PORT: -[PROVerticalScroller activate]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROVerticalScroller::activate()
 {
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setMenuToEnabledValue(_menu, '\x01');
-  return;
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setMenuToEnabledValue(_menu, '\x01');
+    return;
 }
 
 // PORT: -[PROVerticalScroller deactivate]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROVerticalScroller::deactivate()
 {
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setMenuToEnabledValue(_menu, '\0');
-  return;
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setMenuToEnabledValue(_menu, '\0');
+    return;
 }
 
 }  // namespace mm

@@ -9,15 +9,15 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[WalkSmokeEmitter init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool WalkSmokeEmitter::init()
 {
-  if (!ax::Node::init())
-    return false;
-  {
-    this->loadCache();
-  }
-  return true;
+    if (!ax::Node::init())
+        return false;
+    {
+        this->loadCache();
+    }
+    return true;
 }
 
 // PORT: -[WalkSmokeEmitter loadCache]  @ 0x000e3364

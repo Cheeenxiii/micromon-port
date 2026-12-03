@@ -16,13 +16,13 @@ bool CreditsScene::init()
 }
 
 // PORT: -[CreditsScene onEnter]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void CreditsScene::onEnter()
 {
-  ax::Layer::onEnter();
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setGameState(1);
-  return;
+    ax::Layer::onEnter();
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setGameState(1);
+    return;
 }
 
 // PORT: -[CreditsScene playMusic]  @ 0x001afb0c
@@ -44,12 +44,12 @@ void CreditsScene::thanks()
 }
 
 // PORT: -[CreditsScene allowSave]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void CreditsScene::allowSave()
 {
-  this->unschedule("allowSave");
-  _canSave = 1;
-  return;
+    this->unschedule("allowSave");
+    _canSave = 1;
+    return;
 }
 
 // PORT: -[CreditsScene finish]  @ 0x001afe44
@@ -79,7 +79,8 @@ void CreditsScene::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVe
 // PORT: +[CreditsScene scene]  @ 0x001af748
 ax::Scene* CreditsScene::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

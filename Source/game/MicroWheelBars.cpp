@@ -9,25 +9,28 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[MicroWheelBars init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool MicroWheelBars::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    auto IVar2 = GameData::sharedData();
-    auto cVar1 = (IVar2)->ipad();
-    _usingIPad = cVar1;
-    this->loadBars();
-    this->loadMenu();
-    this->loadCloseButton();
-    this->loadDiamonds();
-    this->loadSilverEggs();
-    this->loadGoldenEgg();
-    this->loadBottomLabel();
-    this->schedule([this](float dt) { (void)dt; updateDisplay(); }, 0.05f, "updateDisplay");
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        auto IVar2 = GameData::sharedData();
+        auto cVar1 = (IVar2)->ipad();
+        _usingIPad = cVar1;
+        this->loadBars();
+        this->loadMenu();
+        this->loadCloseButton();
+        this->loadDiamonds();
+        this->loadSilverEggs();
+        this->loadGoldenEgg();
+        this->loadBottomLabel();
+        this->schedule([this](float dt) {
+            (void)dt;
+            updateDisplay();
+        }, 0.05f, "updateDisplay");
+    }
+    return true;
 }
 
 // PORT: -[MicroWheelBars loadBars]  @ 0x001c9980
@@ -43,11 +46,11 @@ void MicroWheelBars::loadMenu()
 }
 
 // PORT: -[MicroWheelBars instant]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MicroWheelBars::instant()
 {
-  _decidedChange = 1000;
-  return;
+    _decidedChange = 1000;
+    return;
 }
 
 // PORT: -[MicroWheelBars loadCloseButton]  @ 0x001c9b90
@@ -141,10 +144,10 @@ void MicroWheelBars::enable()
 }
 
 // PORT: -[MicroWheelBars getCloseButton]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* MicroWheelBars::getCloseButton()
 {
-  return _closeButton;
+    return _closeButton;
 }
 
 }  // namespace mm

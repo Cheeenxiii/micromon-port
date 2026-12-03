@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PROScrollBar initWithBackground:bar:andListHeight:]  @ 0x00120f40
 bool PROScrollBar::initWithBackgroundBarAndListHeight(ax::Object* background0, ax::Object* bar1, int height2)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROScrollBar loadBackgroundWithFile:]  @ 0x00120fb0

@@ -42,7 +42,7 @@ bool busy(Game* g)
 
 void tapCenter()
 {
-    auto* view = Director::getInstance()->getRenderView();
+    auto* view    = Director::getInstance()->getRenderView();
     const Size fs = view->getFrameSize();
     intptr_t id   = 0;
     float x = fs.width * 0.5f, y = fs.height * 0.5f;
@@ -54,13 +54,13 @@ struct Runner
 {
     std::vector<std::string> steps;
     size_t index      = 0;
-    float stepTime    = 0.0f;   // time spent in the current step
-    float idleTime    = 0.0f;   // dialogs: time with nothing running; goto: time without progress
+    float stepTime    = 0.0f;  // time spent in the current step
+    float idleTime    = 0.0f;  // dialogs: time with nothing running; goto: time without progress
     float tapCooldown = 0.0f;
-    float bestDist = 1e9f;     // goto/walk: closest the player got to the target
-    int leg        = 0;        // encounter: which end it is walking to
-    Game* gotoGame = nullptr;  // goto: the Game the walk started in (a transfer replaces it)
-    bool started = false;
+    float bestDist    = 1e9f;     // goto/walk: closest the player got to the target
+    int leg           = 0;        // encounter: which end it is walking to
+    Game* gotoGame    = nullptr;  // goto: the Game the walk started in (a transfer replaces it)
+    bool started      = false;
 
     void next(const std::string& why)
     {
@@ -68,7 +68,7 @@ struct Runner
         Input::shared().setTouchStick(false, 0);
         ++index;
         stepTime = idleTime = tapCooldown = 0.0f;
-        started  = false;
+        started                           = false;
     }
 
     void abort(const std::string& why)
@@ -117,10 +117,10 @@ struct Runner
         }
         if (op == "shot")
         {
-            std::string dir = env("MICROMON_SHOTS") ? env("MICROMON_SHOTS") : ".";
+            std::string dir        = env("MICROMON_SHOTS") ? env("MICROMON_SHOTS") : ".";
             const std::string file = dir + "/" + arg + ".png";
-            utils::captureScreen([file](bool ok, std::string_view) { AXLOGW("ROUTE shot {} {}", file, ok ? "saved" : "FAILED"); },
-                                 file);
+            utils::captureScreen(
+                [file](bool ok, std::string_view) { AXLOGW("ROUTE shot {} {}", file, ok ? "saved" : "FAILED"); }, file);
             next("capturing");
             return;
         }
@@ -149,8 +149,8 @@ struct Runner
         {
             abort(nsformat("no progress in 90 s (game %s, movie %d, dialog %d, player at (%.0f,%.0f))",
                            g ? "running" : "not running", g ? g->movieMode() : 0,
-                           (g && g->dialogManager()) ? g->dialogManager()->isActive() : 0, p ? p->getPosition().x : 0.0f,
-                           p ? p->getPosition().y : 0.0f));
+                           (g && g->dialogManager()) ? g->dialogManager()->isActive() : 0,
+                           p ? p->getPosition().x : 0.0f, p ? p->getPosition().y : 0.0f));
             return;
         }
         if (op == "walk" && started && (!p || busy(g)))
@@ -233,7 +233,7 @@ struct Runner
                 }
                 target = found->getPosition();
             }
-            const float dist  = pos.distance(target);
+            const float dist = pos.distance(target);
             if (dist <= 3.0f)
             {
                 if (pace)

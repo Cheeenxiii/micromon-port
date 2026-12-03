@@ -14,7 +14,8 @@ bool SkillTree::init()
 // PORT: -[SkillTree initWithMicromonData:]  @ 0x0014df74
 bool SkillTree::initWithMicromonData(const ax::ValueMap& data0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[SkillTree loadBackground]  @ 0x0014dfdc
@@ -54,13 +55,20 @@ void SkillTree::loadPassiveSkillsMenu()
 }
 
 // PORT: -[SkillTree label:withSize:andColor:at:]  @ 0x0014f0c8
-std::string SkillTree::labelWithSizeAndColorAt(const std::string& label0, float size1, const ax::Color3B& color2, const ax::Vec2& at3)
+std::string SkillTree::labelWithSizeAndColorAt(const std::string& label0,
+                                               float size1,
+                                               const ax::Color3B& color2,
+                                               const ax::Vec2& at3)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[SkillTree populateSkillSlot:withSkill:andLevelRequirement:andActive:]  @ 0x0014f144
-void SkillTree::populateSkillSlotWithSkillAndLevelRequirementAndActive(const ax::ValueVector& slot0, const ax::ValueVector& skill1, int requirement2, bool active3)
+void SkillTree::populateSkillSlotWithSkillAndLevelRequirementAndActive(const ax::ValueVector& slot0,
+                                                                       const ax::ValueVector& skill1,
+                                                                       int requirement2,
+                                                                       bool active3)
 {
     TODO_PORT();
 }
@@ -104,7 +112,8 @@ void SkillTree::deactivatePassiveSkillAtSlotIndex(int index0)
 // PORT: +[SkillTree scene]  @ 0x0014dd4c
 ax::Scene* SkillTree::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

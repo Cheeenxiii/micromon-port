@@ -16,26 +16,27 @@ bool PROBattleLoot::init()
 }
 
 // PORT: -[PROBattleLoot onEnter]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleLoot::onEnter()
 {
-  ax::Node::onEnter();
-  this->loadBackground();
-  this->loadBox();
-  return;
+    ax::Node::onEnter();
+    this->loadBackground();
+    this->loadBox();
+    return;
 }
 
 // PORT: -[PROBattleLoot reportTimesUsedGreed:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleLoot::reportTimesUsedGreed(int greed0)
 {
-  _timesUsedGreed = greed0;
-  auto iVar1 = greed0 * 3;
-  if (10 < iVar1) {
-    iVar1 = 10;
-  }
-  _extraLoot = iVar1;
-  return;
+    _timesUsedGreed = greed0;
+    auto iVar1      = greed0 * 3;
+    if (10 < iVar1)
+    {
+        iVar1 = 10;
+    }
+    _extraLoot = iVar1;
+    return;
 }
 
 // PORT: -[PROBattleLoot loadBackground]  @ 0x00124e78
@@ -59,7 +60,8 @@ void PROBattleLoot::loadItems(const ax::ValueVector& items0)
 // PORT: -[PROBattleLoot lootSlotForItem:]  @ 0x00125204
 ax::Sprite* PROBattleLoot::lootSlotForItem(const ax::ValueVector& item0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattleLoot giveItemsToPlayer:]  @ 0x0012549c

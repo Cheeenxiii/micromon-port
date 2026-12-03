@@ -41,8 +41,8 @@ private:
     bool _touchActive = false;
     int _touchDegrees = 0;
     unsigned _keyMask = 0;
-    bool _runTouch = false;
-    bool _runKey   = false;
+    bool _runTouch    = false;
+    bool _runKey      = false;
 };
 
 // Snaps an angle in degrees to the nearest of 8 directions (0..315).

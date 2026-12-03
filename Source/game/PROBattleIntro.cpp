@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[PROBattleIntro initWithType:]  @ 0x001dd410
 bool PROBattleIntro::initWithType(int type0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattleIntro start]  @ 0x001dd48c
@@ -21,12 +22,12 @@ void PROBattleIntro::start()
 }
 
 // PORT: -[PROBattleIntro finish]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleIntro::finish()
 {
-  this->unschedule("finish");
-  this->removeFromParentAndCleanup(1);
-  return;
+    this->unschedule("finish");
+    this->removeFromParentAndCleanup(1);
+    return;
 }
 
 // PORT: -[PROBattleIntro blink]  @ 0x001ddde0

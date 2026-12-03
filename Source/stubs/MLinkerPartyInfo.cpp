@@ -18,45 +18,24 @@ void MLinkerPartyInfo::onEnter()
 }
 
 // STUB (online feature): -[MLinkerPartyInfo loadDialog]
-void MLinkerPartyInfo::loadDialog()
-{
-    
-}
+void MLinkerPartyInfo::loadDialog() {}
 
 // STUB (online feature): -[MLinkerPartyInfo loadMonster]
-void MLinkerPartyInfo::loadMonster()
-{
-    
-}
+void MLinkerPartyInfo::loadMonster() {}
 
 // STUB (online feature): -[MLinkerPartyInfo loadInfo]
-void MLinkerPartyInfo::loadInfo()
-{
-    
-}
+void MLinkerPartyInfo::loadInfo() {}
 
 // STUB (online feature): -[MLinkerPartyInfo loadOverlay]
-void MLinkerPartyInfo::loadOverlay()
-{
-    
-}
+void MLinkerPartyInfo::loadOverlay() {}
 
 // STUB (online feature): -[MLinkerPartyInfo loadBars]
-void MLinkerPartyInfo::loadBars()
-{
-    
-}
+void MLinkerPartyInfo::loadBars() {}
 
 // STUB (online feature): -[MLinkerPartyInfo loadStats]
-void MLinkerPartyInfo::loadStats()
-{
-    
-}
+void MLinkerPartyInfo::loadStats() {}
 
 // STUB (online feature): -[MLinkerPartyInfo loadSkills]
-void MLinkerPartyInfo::loadSkills()
-{
-    
-}
+void MLinkerPartyInfo::loadSkills() {}
 
 }  // namespace mm

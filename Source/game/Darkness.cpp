@@ -46,8 +46,8 @@ void Darkness::loadCircle()
 void Darkness::beginCircleAnimation()
 {
     // Subtle "breathing" pulse of the light circle.
-    _circle->runAction(RepeatForever::create(
-        Sequence::create(ScaleTo::create(0.05f, 1.02f), ScaleTo::create(0.05f, 1.0f), nullptr)));
+    _circle->runAction(
+        RepeatForever::create(Sequence::create(ScaleTo::create(0.05f, 1.02f), ScaleTo::create(0.05f, 1.0f), nullptr)));
 }
 
 // PORT: -[Darkness updateDisplayWithPlayerPositionOnScreen:]  @ 0x001a4220

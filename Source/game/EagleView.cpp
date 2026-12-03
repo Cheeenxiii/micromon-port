@@ -19,22 +19,28 @@ Rect rectOf(const Value& v)
 }  // namespace
 
 // PORT: -[EagleView initWithRectangles:andMapWidth:andMapHeight:andMapName:andEvents:andEntradas:]  @ 0x0012611c
-bool EagleView::initWithRectanglesAndMapWidthAndMapHeightAndMapNameAndEventsAndEntradas(const ax::ValueVector& rectangles0, int width1, int height2, const std::string& name3, const ax::Vector<Event*>& events4, const ax::ValueVector& entradas5)
+bool EagleView::initWithRectanglesAndMapWidthAndMapHeightAndMapNameAndEventsAndEntradas(
+    const ax::ValueVector& rectangles0,
+    int width1,
+    int height2,
+    const std::string& name3,
+    const ax::Vector<Event*>& events4,
+    const ax::ValueVector& entradas5)
 {
     if (!Node::init())
         return false;
-    _mapName       = name3;
-    _rectangles    = rectangles0;
-    _events        = events4;
-    _entradas      = entradas5;
-    _mapWidth      = width1 << 6;
-    _mapHeight     = height2 << 6;
+    _mapName        = name3;
+    _rectangles     = rectangles0;
+    _events         = events4;
+    _entradas       = entradas5;
+    _mapWidth       = width1 << 6;
+    _mapHeight      = height2 << 6;
     _playerPosition = Vec2::ZERO;
-    _canvasWidth   = 0x546;
-    _canvasHeight  = 1000;
-    _enabled       = true;
-    _hasMap        = false;
-    _usingIPad     = GameData::sharedData()->ipad();
+    _canvasWidth    = 0x546;
+    _canvasHeight   = 1000;
+    _enabled        = true;
+    _hasMap         = false;
+    _usingIPad      = GameData::sharedData()->ipad();
     // Axmol: the original draws with ccDrawFilledRect inside -draw; we redraw a DrawNode child each frame instead.
     _canvas = DrawNode::create();
     _canvas->setBlendFunc(BlendFunc::ALPHA_NON_PREMULTIPLIED);  // colours below are straight (glColor4f) alpha
@@ -79,13 +85,15 @@ void EagleView::drawForIPhone()
     auto drawRects = [&](const ValueVector& list, const Color4F& color) {
         for (const auto& v : list)
         {
-            const Rect r  = rectOf(v);
-            const Rect fr = fixRect(Rect(r.origin.x - offX * 0.5f, r.origin.y - offY * 0.5f, r.size.width, r.size.height));
-            fill(fr.origin.x * 2, fr.origin.y * 2, (fr.origin.x + fr.size.width) * 2, (fr.origin.y + fr.size.height) * 2, color);
+            const Rect r = rectOf(v);
+            const Rect fr =
+                fixRect(Rect(r.origin.x - offX * 0.5f, r.origin.y - offY * 0.5f, r.size.width, r.size.height));
+            fill(fr.origin.x * 2, fr.origin.y * 2, (fr.origin.x + fr.size.width) * 2,
+                 (fr.origin.y + fr.size.height) * 2, color);
         }
     };
-    drawRects(_rectangles, Color4F(0, 0, 0, 1));            // collision rectangles
-    drawRects(_entradas, Color4F(1.0f, 1.0f, 0, 1.0f));     // entrances
+    drawRects(_rectangles, Color4F(0, 0, 0, 1));         // collision rectangles
+    drawRects(_entradas, Color4F(1.0f, 1.0f, 0, 1.0f));  // entrances
 
     // Player marker.
     const float px = _playerPosition.x - offX;
@@ -188,10 +196,10 @@ void EagleView::drawForIPad()
 }
 
 // PORT: -[EagleView getEvents]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Vector<Event*>& EagleView::getEvents()
 {
-  return _events;
+    return _events;
 }
 
 // PORT: -[EagleView fixRect:]  @ 0x00127238
@@ -217,11 +225,11 @@ ax::Rect EagleView::fixRect(const ax::Rect& rect0)
 }
 
 // PORT: -[EagleView disable]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void EagleView::disable()
 {
-  _enabled = 0;
-  return;
+    _enabled = 0;
+    return;
 }
 
 // PORT: -[EagleView updateWithPlayerPosition:]  @ 0x001272c4
@@ -257,11 +265,11 @@ void EagleView::updateQuestSignals()
 }
 
 // PORT: -[EagleView checkForMapStatus]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void EagleView::checkForMapStatus()
 {
-  _hasMap = 1;
-  return;
+    _hasMap = 1;
+    return;
 }
 
 }  // namespace mm

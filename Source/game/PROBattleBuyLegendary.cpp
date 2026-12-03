@@ -9,21 +9,21 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[PROBattleBuyLegendary init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool PROBattleBuyLegendary::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    _quantity = 1;
-    this->loadDialog();
-    this->loadQuantitySelector();
-    this->loadInfoLabels();
-    this->loadOKButton();
-    this->loadBackButton();
-    this->updateInfoLabels();
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        _quantity = 1;
+        this->loadDialog();
+        this->loadQuantitySelector();
+        this->loadInfoLabels();
+        this->loadOKButton();
+        this->loadBackButton();
+        this->updateInfoLabels();
+    }
+    return true;
 }
 
 // PORT: -[PROBattleBuyLegendary loadDialog]  @ 0x001bafdc

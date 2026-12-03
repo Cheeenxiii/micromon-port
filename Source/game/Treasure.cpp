@@ -7,8 +7,8 @@ namespace mm
 namespace
 {
 // Gold and diamonds are each split into kPieceCount float pieces (Treasure.h).
-constexpr int kPieceCount = 10;
-Treasure* s_sharedTreasure         = nullptr;
+constexpr int kPieceCount  = 10;
+Treasure* s_sharedTreasure = nullptr;
 
 void startWith(float* pieces, int value)
 {

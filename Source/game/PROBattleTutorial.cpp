@@ -22,7 +22,10 @@ void PROBattleTutorial::nextStep()
 }
 
 // PORT: -[PROBattleTutorial createSpriteWithFile:at:withMovement:andTag:]  @ 0x001a80ac
-void PROBattleTutorial::createSpriteWithFileAtWithMovementAndTag(const std::string& file0, const ax::Vec2& at1, int movement2, int tag3)
+void PROBattleTutorial::createSpriteWithFileAtWithMovementAndTag(const std::string& file0,
+                                                                 const ax::Vec2& at1,
+                                                                 int movement2,
+                                                                 int tag3)
 {
     TODO_PORT();
 }
@@ -40,10 +43,10 @@ void PROBattleTutorial::flipVerticallyLastSprite()
 }
 
 // PORT: -[PROBattleTutorial attachInstructionToLastSprite]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleTutorial::attachInstructionToLastSprite()
 {
-  return;
+    return;
 }
 
 // PORT: -[PROBattleTutorial killLastSprite]  @ 0x001a8440
@@ -53,11 +56,11 @@ void PROBattleTutorial::killLastSprite()
 }
 
 // PORT: -[PROBattleTutorial battleScene]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 PROBattleScene* PROBattleTutorial::battleScene()
 {
-  auto IVar1 = this->getParent();
-  return dynamic_cast<PROBattleScene*>(IVar1);
+    auto IVar1 = this->getParent();
+    return dynamic_cast<PROBattleScene*>(IVar1);
 }
 
 // PORT: -[PROBattleTutorial ccTouchesEnded:withEvent:]  @ 0x001a852c

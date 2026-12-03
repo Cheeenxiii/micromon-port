@@ -42,7 +42,9 @@ void FastTravel::buttonPressed(ax::Object* pressed0)
 }
 
 // PORT: -[FastTravel loadPromptWithText:andYesSelector:andNoSelector:]  @ 0x00120728
-void FastTravel::loadPromptWithTextAndYesSelectorAndNoSelector(const std::string& text0, SEL_NAME selector1, SEL_NAME selector2)
+void FastTravel::loadPromptWithTextAndYesSelectorAndNoSelector(const std::string& text0,
+                                                               SEL_NAME selector1,
+                                                               SEL_NAME selector2)
 {
     TODO_PORT();
 }
@@ -98,7 +100,8 @@ void FastTravel::barsCloseButtonPressed()
 // PORT: +[FastTravel scene]  @ 0x0011fc20
 ax::Scene* FastTravel::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

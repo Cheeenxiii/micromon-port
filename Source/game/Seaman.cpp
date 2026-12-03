@@ -43,9 +43,9 @@ void Seaman::loadOcean()
     Vector<SpriteFrame*> frames;
     for (int i = 1; i != 5; ++i)
     {
-        auto* spr  = Sprite::create(nsformat("SeamanOcean%d.png", i));
-        auto* tex  = spr->getTexture();
-        Size size  = spr->getContentSize();
+        auto* spr = Sprite::create(nsformat("SeamanOcean%d.png", i));
+        auto* tex = spr->getTexture();
+        Size size = spr->getContentSize();
         frames.pushBack(SpriteFrame::createWithTexture(tex, Rect(0.0f, 0.0f, size.width, size.height)));
     }
     auto* animate = Animate::create(Animation::createWithSpriteFrames(frames, 0.05f));
@@ -99,7 +99,8 @@ void Seaman::spawnSmoke()
     smoke->setPosition(Vec2(x, y));
     int m = _usingIPad ? 2 : 1;
     smoke->runAction(MoveBy::create(1.5f, Vec2((float)(m * -0x46), (float)(m * 0x32))));
-    smoke->runAction(Sequence::create(FadeOut::create(1.3f), CallFuncN::create([this](Node* n) { killSmoke(n); }), nullptr));
+    smoke->runAction(
+        Sequence::create(FadeOut::create(1.3f), CallFuncN::create([this](Node* n) { killSmoke(n); }), nullptr));
     addChild(smoke, 100);
     smoke->setScale(0.1f);
     smoke->runAction(ScaleTo::create(0.75f, 1.5f));
@@ -114,34 +115,36 @@ void Seaman::spawnSplashes()
         auto* s = Sprite::createWithSpriteFrameName("OceanSplash.png");
         s->setOpacity((uint8_t)(randomUniform(0x50) + 100));
         s->setScale((float)randomUniform(10) * 0.05f + 0.4f);
-        float cx   = winSize().width * 0.5f;
-        int m      = _usingIPad ? 2 : 1;
-        int rx     = (int)randomUniform(m * 0x28);
-        int ry     = (int)randomUniform(_usingIPad ? 20 : 10);
-        int y      = m * 0x69 + ry + (_usingIPad ? 0x50 : 0);
+        float cx = winSize().width * 0.5f;
+        int m    = _usingIPad ? 2 : 1;
+        int rx   = (int)randomUniform(m * 0x28);
+        int ry   = (int)randomUniform(_usingIPad ? 20 : 10);
+        int y    = m * 0x69 + ry + (_usingIPad ? 0x50 : 0);
         s->setPosition(Vec2(cx - (_usingIPad ? 80.0f : 40.0f) + (float)rx, (float)y));
         _batch->addChild(s, 0);
-        float dur  = (float)randomUniform(10) * 0.03f + 0.6f;
+        float dur = (float)randomUniform(10) * 0.03f + 0.6f;
         s->runAction(JumpBy::create(dur, Vec2(_usingIPad ? -80.0f : -40.0f, 0.0f), _usingIPad ? 50.0f : 25.0f, 1));
         float fade = (float)randomUniform(10) * 0.015f + 0.4f;
-        s->runAction(Sequence::create(FadeOut::create(fade), CallFuncN::create([this](Node* n) { killSmoke(n); }), nullptr));
+        s->runAction(
+            Sequence::create(FadeOut::create(fade), CallFuncN::create([this](Node* n) { killSmoke(n); }), nullptr));
     }
     for (int i = 0; i < 7; ++i)
     {
         auto* s = Sprite::createWithSpriteFrameName("OceanSplash.png");
         s->setOpacity((uint8_t)(randomUniform(0x50) + 100));
         s->setScale((float)randomUniform(5) * 0.05f + 0.35f);
-        float cx   = winSize().width * 0.5f;
-        int m      = _usingIPad ? 2 : 1;
-        int rx     = (int)randomUniform(m * 0xa0);
-        int ry     = (int)randomUniform(_usingIPad ? 20 : 10);
-        int y      = m * 0x73 + ry + (_usingIPad ? 0x50 : 0);
+        float cx = winSize().width * 0.5f;
+        int m    = _usingIPad ? 2 : 1;
+        int rx   = (int)randomUniform(m * 0xa0);
+        int ry   = (int)randomUniform(_usingIPad ? 20 : 10);
+        int y    = m * 0x73 + ry + (_usingIPad ? 0x50 : 0);
         s->setPosition(Vec2(cx - (_usingIPad ? 140.0f : 70.0f) + (float)rx, (float)y));
         _batch->addChild(s, 0);
-        float dur  = (float)randomUniform(10) * 0.1f + 1.6f;
+        float dur = (float)randomUniform(10) * 0.1f + 1.6f;
         s->runAction(JumpBy::create(dur, Vec2(_usingIPad ? -400.0f : -200.0f, 0.0f), _usingIPad ? 60.0f : 30.0f, 2));
         float fade = (float)randomUniform(10) * 0.015f + 0.4f;
-        s->runAction(Sequence::create(FadeOut::create(fade), CallFuncN::create([this](Node* n) { killSmoke(n); }), nullptr));
+        s->runAction(
+            Sequence::create(FadeOut::create(fade), CallFuncN::create([this](Node* n) { killSmoke(n); }), nullptr));
     }
 }
 

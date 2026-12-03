@@ -11,17 +11,18 @@ namespace mm
 // PORT: -[MicroWheelRatingStarsBar initWithStars:]  @ 0x001c41c8
 bool MicroWheelRatingStarsBar::initWithStars(float stars0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[MicroWheelRatingStarsBar reloadWithStars:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MicroWheelRatingStarsBar::reloadWithStars(float stars0)
 {
-  _stars = stars0;
-  this->removeAllChildrenWithCleanup(1);
-  this->loadStars();
-  return;
+    _stars = stars0;
+    this->removeAllChildrenWithCleanup(1);
+    this->loadStars();
+    return;
 }
 
 // PORT: -[MicroWheelRatingStarsBar loadStars]  @ 0x001c42a4

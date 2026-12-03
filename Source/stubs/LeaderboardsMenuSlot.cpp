@@ -11,10 +11,7 @@ bool LeaderboardsMenuSlot::initWithLeaderboardPositionAndProfile(int position0, 
 }
 
 // STUB (online feature): -[LeaderboardsMenuSlot loadFields]
-void LeaderboardsMenuSlot::loadFields()
-{
-    
-}
+void LeaderboardsMenuSlot::loadFields() {}
 
 // STUB (online feature): -[LeaderboardsMenuSlot getSprite]
 ax::Object* LeaderboardsMenuSlot::getSprite()

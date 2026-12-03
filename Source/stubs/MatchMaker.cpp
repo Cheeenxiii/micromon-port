@@ -23,88 +23,46 @@ bool MatchMaker::initWithAcceptedInvite(ax::Object* invite0)
 }
 
 // STUB (online feature): -[MatchMaker spawnDot]
-void MatchMaker::spawnDot()
-{
-    
-}
+void MatchMaker::spawnDot() {}
 
 // STUB (online feature): -[MatchMaker killNode:]
-void MatchMaker::killNode(ax::Object* node0)
-{
-    
-}
+void MatchMaker::killNode(ax::Object* node0) {}
 
 // STUB (online feature): -[MatchMaker loadBackgroundIcons]
-void MatchMaker::loadBackgroundIcons()
-{
-    
-}
+void MatchMaker::loadBackgroundIcons() {}
 
 // STUB (online feature): -[MatchMaker repositionScrollingTexture]
-void MatchMaker::repositionScrollingTexture()
-{
-    
-}
+void MatchMaker::repositionScrollingTexture() {}
 
 // STUB (online feature): -[MatchMaker loadBackground]
-void MatchMaker::loadBackground()
-{
-    
-}
+void MatchMaker::loadBackground() {}
 
 // STUB (online feature): -[MatchMaker loadBars]
-void MatchMaker::loadBars()
-{
-    
-}
+void MatchMaker::loadBars() {}
 
 // STUB (online feature): -[MatchMaker loadStatusBox]
-void MatchMaker::loadStatusBox()
-{
-    
-}
+void MatchMaker::loadStatusBox() {}
 
 // STUB (online feature): -[MatchMaker startRankedSearch]
-void MatchMaker::startRankedSearch()
-{
-    
-}
+void MatchMaker::startRankedSearch() {}
 
 // STUB (online feature): -[MatchMaker startFriendlyWait]
-void MatchMaker::startFriendlyWait()
-{
-    
-}
+void MatchMaker::startFriendlyWait() {}
 
 // STUB (online feature): -[MatchMaker startWithInvite]
-void MatchMaker::startWithInvite()
-{
-    
-}
+void MatchMaker::startWithInvite() {}
 
 // STUB (online feature): -[MatchMaker match:player:didChangeState:]
-void MatchMaker::matchPlayerDidChangeState(ax::Object* match0, ax::Object* player1, int state2)
-{
-    
-}
+void MatchMaker::matchPlayerDidChangeState(ax::Object* match0, ax::Object* player1, int state2) {}
 
 // STUB (online feature): -[MatchMaker match:didFailWithError:]
-void MatchMaker::matchDidFailWithError(ax::Object* match0, ax::Object* error1)
-{
-    
-}
+void MatchMaker::matchDidFailWithError(ax::Object* match0, ax::Object* error1) {}
 
 // STUB (online feature): -[MatchMaker match:didReceiveData:fromPlayer:]
-void MatchMaker::matchDidReceiveDataFromPlayer(ax::Object* match0, const ax::ValueMap& data1, ax::Object* player2)
-{
-    
-}
+void MatchMaker::matchDidReceiveDataFromPlayer(ax::Object* match0, const ax::ValueMap& data1, ax::Object* player2) {}
 
 // STUB (online feature): -[MatchMaker barsCloseButtonPressed]
-void MatchMaker::barsCloseButtonPressed()
-{
-    
-}
+void MatchMaker::barsCloseButtonPressed() {}
 
 // STUB (online feature): +[MatchMaker sceneForRankedMatch]
 ax::Object* MatchMaker::sceneForRankedMatch()

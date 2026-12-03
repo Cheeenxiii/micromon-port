@@ -41,9 +41,8 @@ void Player::loadSprite()
     const auto& avatars   = asMap(at(gd->avatarsAndPetsInfo(), "Avatars"));
     std::string avatarKey = gd->usingVehicle() ? "Vehicle" : at(gd->playerData(), "CurrentAvatar").asString();
     std::string file      = at(asMap(at(avatars, avatarKey)), "File").asString();
-    _sprite               = mm::create<SpriteCharacter>([&](SpriteCharacter* s) {
-        return s->initWithFileAndHorizontalMirrorAndDirection(file, true, "Down");
-    });
+    _sprite               = mm::create<SpriteCharacter>(
+        [&](SpriteCharacter* s) { return s->initWithFileAndHorizontalMirrorAndDirection(file, true, "Down"); });
     if (_sprite)
     {
         _sprite->setPosition(Vec2::ZERO);
@@ -64,10 +63,10 @@ void Player::changeDirection(const std::string& direction0)
 // PORT: -[Player getFrontRect]  @ 0x000d4a40
 ax::Rect Player::getFrontRect()
 {
-    const float w = _usingIPad ? 72.0f : 45.0f;
-    const float h = _usingIPad ? 100.0f : 50.0f;
-    const float k = _usingIPad ? 2.0f : 1.0f;
-    const Vec2 p  = getPosition();
+    const float w          = _usingIPad ? 72.0f : 45.0f;
+    const float h          = _usingIPad ? 100.0f : 50.0f;
+    const float k          = _usingIPad ? 2.0f : 1.0f;
+    const Vec2 p           = getPosition();
     const std::string& dir = _sprite->direction();
     if (dir == "Down")
     {
@@ -120,9 +119,9 @@ void Player::displayEmotion(const std::string& emotion0)
 // PORT: -[Player vehicleExplosion]  @ 0x000d4fe0
 void Player::vehicleExplosion()
 {
-    Node* layer     = getParent()->getParent();
-    Sprite* sprite  = Sprite::create("VehicleExplosion.png");
-    const Vec2 p    = getPosition();
+    Node* layer    = getParent()->getParent();
+    Sprite* sprite = Sprite::create("VehicleExplosion.png");
+    const Vec2 p   = getPosition();
     sprite->setPosition(Vec2(p.x + (_usingIPad ? 16.0f : 8.0f), p.y + (_usingIPad ? 80.0f : 40.0f)));
     layer->addChild(sprite, 100);
     sprite->setOpacity(0);

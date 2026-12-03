@@ -54,13 +54,13 @@ void GameTitle::requestFinishedWithData(ax::Object* request0, const ax::ValueMap
 }
 
 // PORT: -[GameTitle waited6Seconds]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void GameTitle::waited6Seconds()
 {
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setWaited6SecondsInTitleScreen('\x01');
-  this->unschedule("waited6Seconds");
-  return;
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setWaited6SecondsInTitleScreen('\x01');
+    this->unschedule("waited6Seconds");
+    return;
 }
 
 // PORT: -[GameTitle request:failedWithError:]  @ 0x0015134c
@@ -138,10 +138,10 @@ void GameTitle::loadParticles()
 // PORT: -[GameTitle loadSocialButtons]  @ 0x00151b00
 void GameTitle::loadSocialButtons()
 {
-    auto* like = MenuItemImage::create("GameTitleLike1.png", "GameTitleLike2.png",
-                                       [this](ax::Object*) { likeButtonPressed(); });
-    auto* rate = MenuItemImage::create("GameTitleRate1.png", "GameTitleRate2.png",
-                                       [this](ax::Object*) { rateButtonPressed(); });
+    auto* like =
+        MenuItemImage::create("GameTitleLike1.png", "GameTitleLike2.png", [this](ax::Object*) { likeButtonPressed(); });
+    auto* rate =
+        MenuItemImage::create("GameTitleRate1.png", "GameTitleRate2.png", [this](ax::Object*) { rateButtonPressed(); });
     like->setAnchorPoint(Vec2(0, 1));
     rate->setAnchorPoint(Vec2(1, 1));
     Size size = winSize();
@@ -167,29 +167,29 @@ void GameTitle::rateButtonPressed()
 }
 
 // PORT: -[GameTitle sound]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void GameTitle::sound()
 {
-  this->unschedule("sound");
-  auto IVar1 = (&mm::Audio::shared());
-  (IVar1)->playEffect(std::string("AchievementSound.wav"));
-  return;
+    this->unschedule("sound");
+    auto IVar1 = (&mm::Audio::shared());
+    (IVar1)->playEffect(std::string("AchievementSound.wav"));
+    return;
 }
 
 // PORT: -[GameTitle authenticate]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void GameTitle::authenticate()
 {
-  this->unschedule("authenticate");
-  auto IVar1 = GKNexus::sharedNexus();
-  (IVar1)->authenticateLocalPlayer();
-  return;
+    this->unschedule("authenticate");
+    auto IVar1 = GKNexus::sharedNexus();
+    (IVar1)->authenticateLocalPlayer();
+    return;
 }
 
 // PORT: -[GameTitle loadButtons]  @ 0x00151ed8
 void GameTitle::loadButtons()
 {
-    auto* gd = GameData::sharedData();
+    auto* gd            = GameData::sharedData();
     _singleplayerButton = MenuItemImage::create("GameTitleSingleplayer01.png", "GameTitleSingleplayer02.png",
                                                 [this](ax::Object* s) { singlePlayerPressed(s); });
     _multiplayerButton  = MenuItemImage::create("GameTitleMultiplayer01.png", "GameTitleMultiplayer02.png",
@@ -333,10 +333,10 @@ void GameTitle::killParticle(ax::Object* particle0)
 }
 
 // PORT: -[GameTitle loadDigiFlow]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void GameTitle::loadDigiFlow()
 {
-  return;
+    return;
 }
 
 // PORT: -[GameTitle onEnter]  @ 0x00152e74
@@ -359,8 +359,8 @@ void GameTitle::onEnter()
 // PORT: -[GameTitle loadBackground]  @ 0x00153068
 void GameTitle::loadBackground()
 {
-    auto* gd    = GameData::sharedData();
-    bool ipad   = gd->ipad();
+    auto* gd  = GameData::sharedData();
+    bool ipad = gd->ipad();
     if (gd->lowQualityMode())
         Texture2D::setDefaultAlphaPixelFormat(backend::PixelFormat::RGBA8);  // format 1
     Size size = winSize();
@@ -396,15 +396,18 @@ void GameTitle::loadBackground()
     flash->setPosition(banner->getPosition());
     addChild(flash, 0x78);
     flash->setOpacity(0);
-    flash->runAction(Sequence::create(DelayTime::create(0.77f), FadeIn::create(0.001f), FadeOut::create(0.3f), nullptr));
+    flash->runAction(
+        Sequence::create(DelayTime::create(0.77f), FadeIn::create(0.001f), FadeOut::create(0.3f), nullptr));
     flash->runAction(Sequence::create(DelayTime::create(0.77f), ScaleTo::create(0.3f, 1.45f), nullptr));
 
     _singlePlayer = MenuItemImage::create("GameTitleSingleplayer01.png", "GameTitleSingleplayer02.png",
                                           [this](ax::Object* s) { singlePlayerPressed(s); });
     _multiPlayer  = MenuItemImage::create("GameTitleMultiplayer01.png", "GameTitleMultiplayer02.png",
                                           [this](ax::Object* s) { multiplayerPressed(s); });
-    auto* like    = MenuItemImage::create("TitleLike1.png", "TitleLike2.png", [this](ax::Object*) { likeButtonPressed(); });
-    auto* rate    = MenuItemImage::create("TitleRate1.png", "TitleRate2.png", [this](ax::Object*) { rateButtonPressed(); });
+    auto* like =
+        MenuItemImage::create("TitleLike1.png", "TitleLike2.png", [this](ax::Object*) { likeButtonPressed(); });
+    auto* rate =
+        MenuItemImage::create("TitleRate1.png", "TitleRate2.png", [this](ax::Object*) { rateButtonPressed(); });
     _singlePlayer->setPosition(Vec2(ipad ? 216.0f : 108.0f, ipad ? 200.0f : 100.0f));
     _multiPlayer->setPosition(Vec2(ipad ? 216.0f : 108.0f, ipad ? 90.0f : 45.0f));
     like->setPosition(Vec2(ipad ? 64.0f : 32.0f, size.height - (ipad ? 64.0f : 32.0f)));
@@ -420,17 +423,17 @@ void GameTitle::loadBackground()
 
     _multiPlayer->runAction(
         Sequence::create(DelayTime::create(1.2f), FadeTo::create(0.06f, gd->savedGameExists() ? 255 : 110), nullptr));
-    _multiPlayer->runAction(
-        Sequence::create(DelayTime::create(1.2f), ScaleTo::create(0.08f, 1.25f), ScaleTo::create(0.09f, 1.0f), nullptr));
+    _multiPlayer->runAction(Sequence::create(DelayTime::create(1.2f), ScaleTo::create(0.08f, 1.25f),
+                                             ScaleTo::create(0.09f, 1.0f), nullptr));
     _singlePlayer->runAction(Sequence::create(DelayTime::create(1.2f), FadeIn::create(0.06f), nullptr));
-    _singlePlayer->runAction(
-        Sequence::create(DelayTime::create(1.2f), ScaleTo::create(0.08f, 1.25f), ScaleTo::create(0.09f, 1.0f), nullptr));
+    _singlePlayer->runAction(Sequence::create(DelayTime::create(1.2f), ScaleTo::create(0.08f, 1.25f),
+                                              ScaleTo::create(0.09f, 1.0f), nullptr));
     rate->runAction(Sequence::create(DelayTime::create(1.2f), FadeIn::create(0.06f), nullptr));
-    rate->runAction(
-        Sequence::create(DelayTime::create(1.2f), ScaleTo::create(0.13f, 1.25f), ScaleTo::create(0.09f, 1.0f), nullptr));
+    rate->runAction(Sequence::create(DelayTime::create(1.2f), ScaleTo::create(0.13f, 1.25f),
+                                     ScaleTo::create(0.09f, 1.0f), nullptr));
     like->runAction(Sequence::create(DelayTime::create(1.2f), FadeIn::create(0.06f), nullptr));
-    like->runAction(
-        Sequence::create(DelayTime::create(1.2f), ScaleTo::create(0.13f, 1.25f), ScaleTo::create(0.09f, 1.0f), nullptr));
+    like->runAction(Sequence::create(DelayTime::create(1.2f), ScaleTo::create(0.13f, 1.25f),
+                                     ScaleTo::create(0.09f, 1.0f), nullptr));
 
     // The original's argument list is cut in the lifted code; all four items are in this menu.
     _newMenu = Menu::create(_singlePlayer, _multiPlayer, like, rate, nullptr);
@@ -458,8 +461,8 @@ void GameTitle::loadEye()
     else
         eye->setPosition(Vec2(358.0f, 615.0f));
     addChild(eye, 1);
-    eye->runAction(RepeatForever::create(Sequence::create(FadeTo::create(1.125f, 127), DelayTime::create(0.5f),
-                                                          FadeTo::create(1.125f, 255), nullptr)));
+    eye->runAction(RepeatForever::create(
+        Sequence::create(FadeTo::create(1.125f, 127), DelayTime::create(0.5f), FadeTo::create(1.125f, 255), nullptr)));
 }
 
 // PORT: -[GameTitle loadClaw]  @ 0x00154170
@@ -472,8 +475,8 @@ void GameTitle::loadClaw()
     else
         claw->setPosition(Vec2(size.width * 0.5f + -15.0f, 385.0f));
     addChild(claw, 1);
-    claw->runAction(RepeatForever::create(Sequence::create(FadeTo::create(1.125f, 127), DelayTime::create(0.5f),
-                                                           FadeTo::create(1.125f, 255), nullptr)));
+    claw->runAction(RepeatForever::create(
+        Sequence::create(FadeTo::create(1.125f, 127), DelayTime::create(0.5f), FadeTo::create(1.125f, 255), nullptr)));
 }
 
 // PORT: -[GameTitle loadTitle]  @ 0x0015433c
@@ -501,8 +504,9 @@ void GameTitle::loadTap()
     auto* tap = Sprite::create("GameTitleTapScreen.png");
     tap->setPosition(Vec2(size.width * 0.5f, (!_iPad && !_iPadRetina) ? 70.0f : 170.0f));
     addChild(tap, 3);
-    tap->runAction(RepeatForever::create(Sequence::create(FadeTo::create(0.0f, 0), DelayTime::create(0.7f),
-                                                          FadeTo::create(0.0f, 255), DelayTime::create(0.7f), nullptr)));
+    tap->runAction(
+        RepeatForever::create(Sequence::create(FadeTo::create(0.0f, 0), DelayTime::create(0.7f),
+                                               FadeTo::create(0.0f, 255), DelayTime::create(0.7f), nullptr)));
 }
 
 // PORT: -[GameTitle playMusic]  @ 0x001546a8

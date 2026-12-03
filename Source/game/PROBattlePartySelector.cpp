@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[PROBattlePartySelector initWithMode:]  @ 0x0011a228
 bool PROBattlePartySelector::initWithMode(const std::string& mode0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattlePartySelector onEnter]  @ 0x0011a2dc
@@ -66,7 +67,8 @@ void PROBattlePartySelector::loadMenu()
 // PORT: -[PROBattlePartySelector slotForMonsterData:]  @ 0x0011af70
 ax::MenuItemImage* PROBattlePartySelector::slotForMonsterData(const ax::ValueMap& data0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattlePartySelector monsterSlotPressed:]  @ 0x0011bcd8
@@ -88,20 +90,20 @@ void PROBattlePartySelector::showMessageWithText(const std::string& text0)
 }
 
 // PORT: -[PROBattlePartySelector battleMenu]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 PROBattleMenu* PROBattlePartySelector::battleMenu()
 {
-  auto IVar1 = this->getParent();
-  return dynamic_cast<PROBattleMenu*>(IVar1);
+    auto IVar1 = this->getParent();
+    return dynamic_cast<PROBattleMenu*>(IVar1);
 }
 
 // PORT: -[PROBattlePartySelector battleScene]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 PROBattleScene* PROBattlePartySelector::battleScene()
 {
-  auto IVar1 = this->getParent();
-  IVar1 = (IVar1)->getParent();
-  return dynamic_cast<PROBattleScene*>(IVar1);
+    auto IVar1 = this->getParent();
+    IVar1      = (IVar1)->getParent();
+    return dynamic_cast<PROBattleScene*>(IVar1);
 }
 
 // PORT: -[PROBattlePartySelector setItemName:]  @ 0x0011ce78
@@ -135,10 +137,10 @@ void PROBattlePartySelector::closeConfirmationBox()
 }
 
 // PORT: -[PROBattlePartySelector getMenu]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Menu* PROBattlePartySelector::getMenu()
 {
-  return _menu;
+    return _menu;
 }
 
 // PORT: -[PROBattlePartySelector ccTouchesEnded:withEvent:]  @ 0x0011dcec

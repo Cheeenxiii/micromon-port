@@ -55,8 +55,8 @@ void Game::fixOla(ax::Object* ola0)
     if (!ola)
         return;
     ola->stopAllActions();
-    const uint32_t a = randomUniform(8) ;  // arc4random() & 7
-    const uint32_t b = randomUniform(10);
+    const uint32_t a  = randomUniform(8);  // arc4random() & 7
+    const uint32_t b  = randomUniform(10);
     const float delay = static_cast<float>(a * 0.2 + 0.75 + b * 0.12);
     ola->runAction(Sequence::create(DelayTime::create(delay), MoveBy::create(1.1f, Vec2(0.0f, 65.0f)), nullptr));
     ola->runAction(Sequence::create(DelayTime::create(delay), FadeIn::create(1.1f),
@@ -103,7 +103,8 @@ void Game::checkForWind()
 void Game::relocateWind(ax::Object* wind0)
 {
     if (auto* n = dynamic_cast<Node*>(wind0))
-        n->setPosition(Vec2(240.0f, static_cast<float>(randomUniform(static_cast<uint32_t>(winSize().height * 0.5f)) + 50)));
+        n->setPosition(
+            Vec2(240.0f, static_cast<float>(randomUniform(static_cast<uint32_t>(winSize().height * 0.5f)) + 50)));
 }
 
 // PORT: -[Game checkForIcebergs]  @ 0x000a0420
@@ -129,9 +130,9 @@ void Game::checkForIcebergs()
         berg->setPosition(Vec2((at(o, "x").asFloat() + 16.0f) * 2.0f, (at(o, "y").asFloat() + 16.0f) * 2.0f));
         _icebergBatch->addChild(berg, 0);
         const double r1 = randomUniform(5), r2 = randomUniform(5), r3 = randomUniform(5);
-        berg->runAction(RepeatForever::create(Sequence::create(
-            MoveBy::create(1.5f, Vec2(0.0f, -d)), MoveBy::create(1.1f, Vec2(0.0f, d)),
-            DelayTime::create(static_cast<float>(r1 * 0.03 + 0.2 + r2 * 0.03 + r3 * 0.05)), nullptr)));
+        berg->runAction(RepeatForever::create(
+            Sequence::create(MoveBy::create(1.5f, Vec2(0.0f, -d)), MoveBy::create(1.1f, Vec2(0.0f, d)),
+                             DelayTime::create(static_cast<float>(r1 * 0.03 + 0.2 + r2 * 0.03 + r3 * 0.05)), nullptr)));
     }
 }
 
@@ -161,9 +162,9 @@ void Game::spawnSeagull()
     unschedule("spawnSeagull");
     const double a = randomUniform(8), b = randomUniform(10);
     schedule([this](float) { spawnSeagull(); }, static_cast<float>(a * 0.2 + 4.0 + b * 0.25), "spawnSeagull");
-    const float k = _usingIPad ? 2.0f : 1.0f;
-    const float y = pp.y - 160.0f * k + 35.0f * k + static_cast<float>(raw);
-    auto* gull    = Sprite::createWithSpriteFrameName("Gaviota1.png");
+    const float k    = _usingIPad ? 2.0f : 1.0f;
+    const float y    = pp.y - 160.0f * k + 35.0f * k + static_cast<float>(raw);
+    auto* gull       = Sprite::createWithSpriteFrameName("Gaviota1.png");
     const float half = winSize().width * 0.5f;
     const float m    = _usingIPad ? 80.0f : 40.0f;
     if (side == 1)
@@ -204,7 +205,8 @@ void Game::spawnMagmaSparkAtRandom(bool random0)
     if (_movingToMap || g_magmaSparks >= g_maxMagmaSparks)
         return;
     ++g_magmaSparks;
-    auto* spark = Sprite::createWithSpriteFrameName(nsformat("MagmaSpark%d.png", static_cast<int>(randomUniform(3)) + 1));
+    auto* spark =
+        Sprite::createWithSpriteFrameName(nsformat("MagmaSpark%d.png", static_cast<int>(randomUniform(3)) + 1));
     float x, y;
     if (random0)
     {
@@ -229,8 +231,8 @@ void Game::spawnMagmaSparkAtRandom(bool random0)
     }
     const float t = static_cast<float>(dur);
     spark->runAction(MoveBy::create(t, Vec2(520.0f, 610.0f)));
-    spark->runAction(Sequence::create(FadeOut::create(t), CallFuncN::create([this](Node* n) { killMagmaSpark(n); }),
-                                      nullptr));
+    spark->runAction(
+        Sequence::create(FadeOut::create(t), CallFuncN::create([this](Node* n) { killMagmaSpark(n); }), nullptr));
     spark->setScale(0.9f);
 }
 

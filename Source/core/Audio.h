@@ -24,8 +24,7 @@ public:
     const std::string& currentBackgroundMusic() const { return _bgmFile; }
 
     // Returns a sound id (AudioEngine id), -1 on failure.
-    int playEffect(const std::string& file, bool loop = false, float pitch = 1.0f, float pan = 0.0f,
-                   float gain = 1.0f);
+    int playEffect(const std::string& file, bool loop = false, float pitch = 1.0f, float pan = 0.0f, float gain = 1.0f);
     void stopEffect(int soundId);
     void preloadEffect(const std::string& file);
     void unloadEffect(const std::string& file);

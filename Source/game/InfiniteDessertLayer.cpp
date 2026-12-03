@@ -9,16 +9,16 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[InfiniteDessertLayer init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool InfiniteDessertLayer::init()
 {
-  if (!ax::Node::init())
-    return false;
-  {
-    this->loadBatchNode();
-    this->loadSprites();
-  }
-  return true;
+    if (!ax::Node::init())
+        return false;
+    {
+        this->loadBatchNode();
+        this->loadSprites();
+    }
+    return true;
 }
 
 // PORT: -[InfiniteDessertLayer loadBatchNode]  @ 0x00129e1c
@@ -55,11 +55,11 @@ void InfiniteDessertLayer::playerMovedBy(const ax::Vec2& by0)
 {
     const Size ws = winSize();
     // Wrap-around limits of the 3x3 tile grid (each axis spans 3 screens).
-    const float lowX  = -0.5f * ws.width - ws.width;           // -1.5 W
-    const float highX = ws.width + (ws.width + ws.width * 0.5f);  //  2.5 W
-    const float lowY  = -0.5f * ws.height - ws.height;
-    const float highY = ws.height + (ws.height + ws.height * 0.5f);
-    const float jumpToHighX = ws.width + ws.width * 0.5f;      //  1.5 W
+    const float lowX        = -0.5f * ws.width - ws.width;              // -1.5 W
+    const float highX       = ws.width + (ws.width + ws.width * 0.5f);  //  2.5 W
+    const float lowY        = -0.5f * ws.height - ws.height;
+    const float highY       = ws.height + (ws.height + ws.height * 0.5f);
+    const float jumpToHighX = ws.width + ws.width * 0.5f;  //  1.5 W
     const float jumpToLowX  = -0.5f * ws.width;
     const float jumpToHighY = ws.height + ws.height * 0.5f;
     const float jumpToLowY  = -0.5f * ws.height;

@@ -26,15 +26,18 @@ bool CloudEngine::initWithMapSizeWithObjectGroup(const ax::Size& size0, ax::TMXO
         return false;
     _emitters.clear();
     _clouds.clear();
-    _group   = group1;  // not retained in the original either (owned by the tiled map)
-    _mapSize = size0;
-    _killed  = false;
+    _group     = group1;  // not retained in the original either (owned by the tiled map)
+    _mapSize   = size0;
+    _killed    = false;
     _usingIPad = GameData::sharedData()->ipad();
     loadCache();
     loadBatchNode();
     loadGroupObjects();
     schedule([this](float dt) { updateClouds(dt); }, 0.05f, "updateClouds");
-    schedule([this](float dt) { (void)dt; updateRespawn(); }, 1.0f, "updateRespawn");
+    schedule([this](float dt) {
+        (void)dt;
+        updateRespawn();
+    }, 1.0f, "updateRespawn");
     return true;
 }
 
@@ -153,7 +156,7 @@ void CloudEngine::createCloudAtPositionWithTag(const ax::Vec2& position0, int ta
     const auto files = split(at(it->second, "_files").asString(), ",");  // e.g. "Cloud1.png,Cloud2.png,Cloud3.png"
     if (files.empty())
         return;
-    int idx = static_cast<int>(randomUniform(static_cast<uint32_t>(files.size())));
+    int idx          = static_cast<int>(randomUniform(static_cast<uint32_t>(files.size())));
     std::string name = files[idx];
     if (2 < idx)
         name = files[0];
@@ -175,8 +178,8 @@ void CloudEngine::createCloudAtEmitter(int emitter0)
     if (it == _emitters.end())
         return;
     const float scale = _usingIPad ? 2.0f : 1.0f;
-    const float x = at(it->second, "x").asFloat() + 16.0f;  // see loadGroupObjects for the coordinate conversion
-    const float y = at(it->second, "y").asFloat() + 16.0f;
+    const float x     = at(it->second, "x").asFloat() + 16.0f;  // see loadGroupObjects for the coordinate conversion
+    const float y     = at(it->second, "y").asFloat() + 16.0f;
     createCloudAtPositionWithTag(Vec2(x * scale, y * scale), emitter0);
 }
 

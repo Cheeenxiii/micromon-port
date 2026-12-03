@@ -61,9 +61,9 @@ ValueBox* box(ax::Value v)
 Value rectValue(const Rect& r)
 {
     ValueMap m;
-    m["x"] = Value(r.origin.x);
-    m["y"] = Value(r.origin.y);
-    m["width"] = Value(r.size.width);
+    m["x"]      = Value(r.origin.x);
+    m["y"]      = Value(r.origin.y);
+    m["width"]  = Value(r.size.width);
     m["height"] = Value(r.size.height);
     return Value(std::move(m));
 }
@@ -184,8 +184,8 @@ ValueVector monsterFromRegion(const ValueMap& region, bool safari)
     const Value& val = at(region, cat);
     if (!hasLevels)
         return monsterInfo(val.asString());
-    auto names  = split(val.asString(), ",");
-    auto levels = split(at(region, "MONSTERLEVELS").asString(), ",");
+    auto names       = split(val.asString(), ",");
+    auto levels      = split(at(region, "MONSTERLEVELS").asString(), ",");
     std::string name = names[randomUniform(static_cast<uint32_t>(names.size()))];
     int level        = Value(levels[randomUniform(static_cast<uint32_t>(levels.size()))]).asInt();
     return ValueVector{Value(name), Value(level)};
@@ -270,12 +270,12 @@ bool Game::getParticleOnGrassThatIsVibrating(bool vibrating0)
     }
     else
     {
-        auto& tbi        = gd->tempBattleInformation();
-        tbi["BattleType"] = Value(0);
-        tbi["Shiny"]      = Value("NO");
-        tbi["Sleeping"]   = Value("NO");
-        tbi["Bumped"]     = Value("NO");
-        const auto& mp    = asMap(at(gd->mapPropertyData(), _mapName));
+        auto& tbi             = gd->tempBattleInformation();
+        tbi["BattleType"]     = Value(0);
+        tbi["Shiny"]          = Value("NO");
+        tbi["Sleeping"]       = Value("NO");
+        tbi["Bumped"]         = Value("NO");
+        const auto& mp        = asMap(at(gd->mapPropertyData(), _mapName));
         tbi["TerrainElement"] = Value(terrainElement(mp));
         const auto& monstersA = asMap(at(mp, "MonstersA"));
         int baseLevel         = objc::intValue(at(mp, "BaseLevelA"));
@@ -286,19 +286,19 @@ bool Game::getParticleOnGrassThatIsVibrating(bool vibrating0)
         int growth        = 5;
         if (idx == 2)
         {
-            tier       = &at(monstersA, "Tier3");
-            int r1     = randomUniform(4);
-            int r2     = randomUniform(5);
-            level      = baseLevel + r2;
-            growth     = r1 + 7;
+            tier   = &at(monstersA, "Tier3");
+            int r1 = randomUniform(4);
+            int r2 = randomUniform(5);
+            level  = baseLevel + r2;
+            growth = r1 + 7;
         }
         else if (idx == 1)
         {
-            tier       = &at(monstersA, "Tier2");
-            int r1     = randomUniform(3);
-            int r2     = randomUniform(3);
-            level      = baseLevel + r2;
-            growth     = r1 + 4;
+            tier   = &at(monstersA, "Tier2");
+            int r1 = randomUniform(3);
+            int r2 = randomUniform(3);
+            level  = baseLevel + r2;
+            growth = r1 + 4;
         }
         else
         {
@@ -387,7 +387,7 @@ void Game::loadFlorcitas()
         sprite->setPosition(tileCenter(o));
         batch->addChild(sprite, 0);
         // ((~(r1 << 1) & 2) - 1) * ((r2 & 1) | 2): +-1 times 2 or 3
-        float d = (randomUniform(2) == 0 ? 1.0f : -1.0f) * static_cast<float>(2 + randomUniform(2));
+        float d   = (randomUniform(2) == 0 ? 1.0f : -1.0f) * static_cast<float>(2 + randomUniform(2));
         auto* seq = Sequence::create(MoveBy::create(1.1f, Vec2(d, d)), MoveBy::create(2.2f, Vec2(-2 * d, -2 * d)),
                                      MoveBy::create(1.1f, Vec2(d, d)), nullptr);
         sprite->runAction(RepeatForever::create(seq));
@@ -405,7 +405,7 @@ void Game::loadHypnos()
     batch->setName("HypnoBatch");  // port: lets updateHypnos find the sprites again
     _interactiveLayer->addChild(batch, 1000);
     Texture2D::setDefaultAlphaPixelFormat(gd->lowQualityMode() ? backend::PixelFormat::RGB5A1
-                                                                : backend::PixelFormat::RGBA8);
+                                                               : backend::PixelFormat::RGBA8);
     if (!group)
         return;
     auto* cache = SpriteFrameCache::getInstance();
@@ -449,8 +449,8 @@ void Game::updateHypnos()
     Node* batch = _interactiveLayer ? _interactiveLayer->getChildByName("HypnoBatch") : nullptr;
     for (const auto& entry : _hypnoData)
     {
-        const auto& d = asMap(entry);
-        Node* sprite  = batch ? batch->getChildByTag(at(d, "_sprite").asInt()) : nullptr;
+        const auto& d        = asMap(entry);
+        Node* sprite         = batch ? batch->getChildByTag(at(d, "_sprite").asInt()) : nullptr;
         const auto& switches = asList(at(d, "_switches"));
         const auto& values   = asList(at(d, "_switchValues"));
         for (size_t i = 0; i < switches.size(); ++i)
@@ -568,7 +568,7 @@ void Game::loadGrassEncounters()
     {
         for (const auto& obj : group->getObjects())
         {
-            const auto& o = obj.asValueMap();
+            const auto& o    = obj.asValueMap();
             std::string file = at(o, "_file").asString();
             auto* grass      = mm::create<Grass>([&](Grass* g) { return g->initWithFile(file); });
             if (!grass)
@@ -589,7 +589,7 @@ void Game::loadGrassEncounters()
         int blockIndex = 0;
         for (const auto& blockValue : _grassBlocks)
         {
-            const auto& block = asList(blockValue);
+            const auto& block                        = asList(blockValue);
             _grassGroups[std::to_string(blockIndex)] = Value(ValueVector());
             _patchRecoveries.emplace_back(ValueVector());
             Rect blockRect = rectOf(at(block, 0));
@@ -651,7 +651,7 @@ void Game::assignMonstersToGrasses()
         int iter     = 1;
         do
         {
-            Grass* g = group[randomUniform(static_cast<uint32_t>(group.size()))];
+            Grass* g               = group[randomUniform(static_cast<uint32_t>(group.size()))];
             const ValueMap* region = regionAt(_regionRects, g->getPosition());
             bool done              = false;
             if (!g->vibrating() && !g->sleeping())
@@ -696,7 +696,7 @@ void Game::assignMonsterToGrass(ax::Object* grass0)
     int idx = grass->grassBlockIndex();
     if (idx < static_cast<int>(_grassBlocks.size()) && asList(_grassBlocks[idx]).size() > 1)
     {
-        const ValueMap* region = regionAt(_regionRects, grass->getPosition());
+        const ValueMap* region          = regionAt(_regionRects, grass->getPosition());
         static const char* const cats[] = {"A", "B", "C", "D", "E", "F", "G"};
         bool complete                   = region != nullptr;
         for (const char* c : cats)
@@ -716,8 +716,8 @@ void Game::assignMonsterToGrass(ax::Object* grass0)
             return;
         }
         Vec2 p = grass->getPosition();
-        AXLOGD("Inconsistency: RegionData is missing a category entry for map {}. Grass position is ({}, {})",
-               _mapName, p.x, p.y);
+        AXLOGD("Inconsistency: RegionData is missing a category entry for map {}. Grass position is ({}, {})", _mapName,
+               p.x, p.y);
     }
 }
 
@@ -771,7 +771,7 @@ void Game::loadEncounters()
         _lastVisibles.clear();
         _lastInvisibles.clear();
         loadGrassBlocks();
-        auto timersIt = gd->allMapsGrassTimers().find(_mapName);
+        auto timersIt  = gd->allMapsGrassTimers().find(_mapName);
         bool hasTimers = timersIt != gd->allMapsGrassTimers().end() && !asMap(timersIt->second).empty();
         _encounterPatches.clear();
         SpriteFrameCache::getInstance()->addSpriteFramesWithFile("Grasses.plist");
@@ -821,9 +821,9 @@ void Game::loadEncounters()
         int blockIndex = 0;
         for (const auto& blockValue : _grassBlocks)
         {
-            const auto& block = asList(blockValue);
+            const auto& block                        = asList(blockValue);
             _grassGroups[std::to_string(blockIndex)] = Value(ValueVector());
-            Rect blockRect = rectOf(at(block, 0));
+            Rect blockRect                           = rectOf(at(block, 0));
             for (int j = 0; j < static_cast<int>(_grasses.size()); ++j)
             {
                 Vec2 p = _grasses.at(j)->getPosition();
@@ -929,7 +929,7 @@ void Game::checkPlayerCollisionWithGrass()
     if (gd->ToOnlineArena() || _enteringBattle || _questView || !_grassBattlesAllowed)
         return;
 
-    const float k = _usingIPad ? 2.0f : 1.0f;  // DAT pairs are (iPhone, iPad = 2x)
+    const float k  = _usingIPad ? 2.0f : 1.0f;  // DAT pairs are (iPhone, iPad = 2x)
     auto playerPos = [&] { return _player ? _player->getPosition() : Vec2::ZERO; };
     Vec2 pp        = playerPos();
     // The player's feet box and the rect used to trigger the grass rustle effect.
@@ -961,7 +961,7 @@ void Game::checkPlayerCollisionWithGrass()
 
     auto switchIs = [&](const char* name, const char* value) { return at(gd->switches(), name).asString() == value; };
     auto& tbi     = gd->tempBattleInformation();
-    const auto& mapProps = asMap(at(gd->mapPropertyData(), _mapName));
+    const auto& mapProps     = asMap(at(gd->mapPropertyData(), _mapName));
     auto setBattleBackground = [&] { tbi["Background"] = at(mapProps, "BattleBG"); };
 
     for (auto* g : _grasses)
@@ -1023,10 +1023,11 @@ void Game::checkPlayerCollisionWithGrass()
             const auto& items = asList(at(gd->supportData(), "EncounterItems"));
             std::string item  = at(items, randomUniform(static_cast<uint32_t>(items.size()))).asString();
             _notificationManager->addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(
-                ValueVector{Value(nsformat("Found %@!", item))}, at(asMap(at(gd->itemsData(), item)), "Icon").asString(),
-                "ItemFound.wav", 1.0f, "Notification.png", "NotificationHeader_Normal.png", 0.5f);
-            ValueMap& itemData = gd->itemsData()[item].asValueMap();
-            itemData["Amount"] = Value(objc::intValue(at(itemData, "Amount")) + 1);
+                ValueVector{Value(nsformat("Found %@!", item))},
+                at(asMap(at(gd->itemsData(), item)), "Icon").asString(), "ItemFound.wav", 1.0f, "Notification.png",
+                "NotificationHeader_Normal.png", 0.5f);
+            ValueMap& itemData   = gd->itemsData()[item].asValueMap();
+            itemData["Amount"]   = Value(objc::intValue(at(itemData, "Amount")) + 1);
             _grassBattlesAllowed = false;
             schedule([this](float) { allowGrassBattles(); }, 1.6f, "allowGrassBattles");
             _enteringBattle = true;
@@ -1056,11 +1057,11 @@ void Game::checkPlayerCollisionWithGrass()
             {
                 tbi["Shiny"] = Value("NO");
             }
-            tbi["Shiny"]    = Value("NO");  // original quirk: always overwritten
-            bool sleeping   = g->sleeping();
-            tbi["Sleeping"] = Value(sleeping ? "YES" : "NO");
-            bool bumped     = _grassesMovedRecently && !g->sleeping() && !g->glowing();
-            tbi["Bumped"]   = Value(bumped ? "YES" : "NO");
+            tbi["Shiny"]          = Value("NO");  // original quirk: always overwritten
+            bool sleeping         = g->sleeping();
+            tbi["Sleeping"]       = Value(sleeping ? "YES" : "NO");
+            bool bumped           = _grassesMovedRecently && !g->sleeping() && !g->glowing();
+            tbi["Bumped"]         = Value(bumped ? "YES" : "NO");
             tbi["TerrainElement"] = Value(terrainElement(mapProps));
             grassesMovedLongAgo();
             g->setToWake();
@@ -1086,13 +1087,15 @@ void Game::checkPlayerCollisionWithGrass()
                 else
                     growth = static_cast<int>(randomUniform(3)) + 5;
             }
-            ValueMap data = gd->generateDataForMicromonWithLevelAndGrowthRate(g->getMonsterName(), g->monsterLevel(), growth);
+            ValueMap data =
+                gd->generateDataForMicromonWithLevelAndGrowthRate(g->getMonsterName(), g->monsterLevel(), growth);
             if (lowercase(at(data, "Name").asString()) == "b002")
                 _foughtWithB002 = true;
             gd->setIncomingMob(g->mobID());
             gd->setTemp_mob_data(data);
             tbi["WildBattleMobID"] = Value(g->mobID());
-            tbi["BGM"] = Value(bumped ? "SurpriseBattleBGM.mp3" : (sleeping ? "Advantagebattlebgm.mp3" : "BattleBGM_Grass.mp3"));
+            tbi["BGM"] =
+                Value(bumped ? "SurpriseBattleBGM.mp3" : (sleeping ? "Advantagebattlebgm.mp3" : "BattleBGM_Grass.mp3"));
             setBattleBackground();
             Audio::shared().playEffect("SpotBattle.wav");
             createBubblexOnTargetOfType("Player", "battle");
@@ -1106,8 +1109,8 @@ void Game::checkPlayerCollisionWithGrass()
         g->setToWake();
         g->still();
         g->setVibrating(false);
-        int regionID   = getRegionID();
-        bool hasItems  = false;
+        int regionID               = getRegionID();
+        bool hasItems              = false;
         const ValueVector& regions = asList(at(mapProps, "Regions"));
         if (regionID >= 0 && regionID < static_cast<int>(regions.size()))
         {
@@ -1160,10 +1163,11 @@ void Game::checkPlayerCollisionWithGrass()
                         {
                             std::string item = items[randomUniform(static_cast<uint32_t>(items.size()))].asString();
                             // Sound string is ambiguous in the lifted code; same chime as the other found-item popup.
-                            _notificationManager->addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeader(
-                                ValueVector{Value(nsformat("Found %@!", item))},
-                                at(asMap(at(gd->itemsData(), item)), "Icon").asString(), "ItemFound.wav", 1.5f,
-                                "Notification.png", "NotificationHeader_Normal.png");
+                            _notificationManager
+                                ->addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeader(
+                                    ValueVector{Value(nsformat("Found %@!", item))},
+                                    at(asMap(at(gd->itemsData(), item)), "Icon").asString(), "ItemFound.wav", 1.5f,
+                                    "Notification.png", "NotificationHeader_Normal.png");
                             ValueMap& itemData = gd->itemsData()[item].asValueMap();
                             itemData["Amount"] = Value(objc::intValue(at(itemData, "Amount")) + 1);
                         }
@@ -1182,7 +1186,7 @@ void Game::checkPlayerCollisionWithGrass()
         }
         // Rare canister fill
         spawnCanisterParticleForIndex(1);
-        int canister = objc::intValue(at(gd->playerData(), "CanisterValue"));
+        int canister                      = objc::intValue(at(gd->playerData(), "CanisterValue"));
         gd->playerData()["CanisterValue"] = Value(canister + 1);
         _canisterTracker->refresh();
         if (canister > 2)
@@ -1221,8 +1225,8 @@ void Game::triggerBattleForGrass(const std::string& grass0)
     Grass* grass = _grassToBeUsedForBattleTrigger;
     if (!grass)
         return;
-    auto* gd = GameData::sharedData();
-    auto& tbi = gd->tempBattleInformation();
+    auto* gd          = GameData::sharedData();
+    auto& tbi         = gd->tempBattleInformation();
     tbi["BattleType"] = Value(0);
     if (grass->glowing())
     {
@@ -1236,11 +1240,11 @@ void Game::triggerBattleForGrass(const std::string& grass0)
     {
         tbi["Shiny"] = Value("NO");
     }
-    tbi["Shiny"]    = Value("NO");  // original quirk: always overwritten
-    tbi["Sleeping"] = Value(grass->sleeping() ? "YES" : "NO");
-    bool bumped     = _grassesMovedRecently && !grass->sleeping() && !grass->glowing();
-    tbi["Bumped"]   = Value(bumped ? "YES" : "NO");
-    const auto& mapProps = asMap(at(gd->mapPropertyData(), _mapName));
+    tbi["Shiny"]          = Value("NO");  // original quirk: always overwritten
+    tbi["Sleeping"]       = Value(grass->sleeping() ? "YES" : "NO");
+    bool bumped           = _grassesMovedRecently && !grass->sleeping() && !grass->glowing();
+    tbi["Bumped"]         = Value(bumped ? "YES" : "NO");
+    const auto& mapProps  = asMap(at(gd->mapPropertyData(), _mapName));
     tbi["TerrainElement"] = Value(terrainElement(mapProps));
     grassesMovedLongAgo();
     if (!_grassBattlesAllowed)
@@ -1396,12 +1400,12 @@ void Game::checkForGrassView()
 // The two arguments are ValueBox objects holding lists of block indices (see ValueBox).
 void Game::executeGrassViewChangeWhereVisibleAreAndInvisiblesAre(ax::Object* are0, ax::Object* are1)
 {
-    auto* vis   = dynamic_cast<ValueBox*>(are0);
-    auto* invis = dynamic_cast<ValueBox*>(are1);
+    auto* vis              = dynamic_cast<ValueBox*>(are0);
+    auto* invis            = dynamic_cast<ValueBox*>(are1);
     ValueVector visibles   = vis ? asList(vis->value) : ValueVector();
     ValueVector invisibles = invis ? asList(invis->value) : ValueVector();
-    _lastVisibles   = visibles;
-    _lastInvisibles = invisibles;
+    _lastVisibles          = visibles;
+    _lastInvisibles        = invisibles;
     // The original walks [grassGroups allValues] with a running index, i.e. group i is block i.
     for (int i = 0; i < static_cast<int>(_grassGroups.size()); ++i)
     {
@@ -1502,8 +1506,8 @@ void Game::monsterYellBubble()
     _monsterBubble->setPosition(Vec2(pp.x, pp.y + (_usingIPad ? 32.0f : 16.0f)));
     _map->map()->addChild(_monsterBubble, 100);
     _monsterBubble->setScale(0.6f);
-    _monsterBubble->runAction(Sequence::create(
-        FadeOut::create(2.5f), CallFuncN::create([this](Node* n) { removeBubble(n); }), nullptr));
+    _monsterBubble->runAction(
+        Sequence::create(FadeOut::create(2.5f), CallFuncN::create([this](Node* n) { removeBubble(n); }), nullptr));
     schedule([this](float) { updateMonsterYellBubble(); }, 0.005f, "updateMonsterYellBubble");
     updateMonsterYellBubble();
 }
@@ -1739,7 +1743,7 @@ void Game::validateMapGrasses()
 // Developer aid: problems are logged instead of drawn (see validateMapGrasses).
 void Game::validateMapRegions()
 {
-    auto* gd = GameData::sharedData();
+    auto* gd                              = GameData::sharedData();
     static const char* const categories[] = {"A", "B", "C", "D", "E", "F"};
     std::vector<std::string> problems;
     for (size_t i = 0; i < _regionRects.size(); ++i)
@@ -1749,13 +1753,15 @@ void Game::validateMapRegions()
         {
             if (!region.count(cat))
             {
-                problems.push_back(nsformat("Region %d doesn't have category %@.", static_cast<int>(i), std::string(cat)));
+                problems.push_back(
+                    nsformat("Region %d doesn't have category %@.", static_cast<int>(i), std::string(cat)));
                 continue;
             }
             std::string value = at(region, cat).asString();
             if (value.empty())
             {
-                problems.push_back(nsformat("Region %d has the category entry %@ empty.", static_cast<int>(i), std::string(cat)));
+                problems.push_back(
+                    nsformat("Region %d has the category entry %@ empty.", static_cast<int>(i), std::string(cat)));
                 continue;
             }
             if (split(value, " ").size() > 1)

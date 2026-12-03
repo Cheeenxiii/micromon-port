@@ -23,19 +23,26 @@ ax::Object* MicroBoards::getTopPlayersWithLimitAndDelegate(int limit0, ax::Objec
 }
 
 // STUB (online feature): +[MicroBoards reportPlayerVictory:andKey:withDelegate:]
-ax::Object* MicroBoards::reportPlayerVictoryAndKeyWithDelegate(ax::Object* victory0, const std::string& key1, ax::Object* delegate2)
+ax::Object* MicroBoards::reportPlayerVictoryAndKeyWithDelegate(ax::Object* victory0,
+                                                               const std::string& key1,
+                                                               ax::Object* delegate2)
 {
     return nullptr;
 }
 
 // STUB (online feature): +[MicroBoards reportPlayerDefeat:andKey:withDelegate:]
-ax::Object* MicroBoards::reportPlayerDefeatAndKeyWithDelegate(ax::Object* defeat0, const std::string& key1, ax::Object* delegate2)
+ax::Object* MicroBoards::reportPlayerDefeatAndKeyWithDelegate(ax::Object* defeat0,
+                                                              const std::string& key1,
+                                                              ax::Object* delegate2)
 {
     return nullptr;
 }
 
 // STUB (online feature): +[MicroBoards reportPlayerAlias:forPlayer:andKey:withDelegate:]
-ax::Object* MicroBoards::reportPlayerAliasForPlayerAndKeyWithDelegate(ax::Object* alias0, ax::Object* player1, const std::string& key2, ax::Object* delegate3)
+ax::Object* MicroBoards::reportPlayerAliasForPlayerAndKeyWithDelegate(ax::Object* alias0,
+                                                                      ax::Object* player1,
+                                                                      const std::string& key2,
+                                                                      ax::Object* delegate3)
 {
     return nullptr;
 }
@@ -89,7 +96,9 @@ ax::Object* MicroBoards::componentsForProfile(ax::Object* profile0)
 }
 
 // STUB (online feature): +[MicroBoards keyForKeyBase:andPlayerID:andTime:]
-std::string MicroBoards::keyForKeyBaseAndPlayerIDAndTime(const std::string& base0, const std::string& id1, ax::Object* time2)
+std::string MicroBoards::keyForKeyBaseAndPlayerIDAndTime(const std::string& base0,
+                                                         const std::string& id1,
+                                                         ax::Object* time2)
 {
     return {};
 }

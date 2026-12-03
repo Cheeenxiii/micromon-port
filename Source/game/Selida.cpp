@@ -9,24 +9,24 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[Selida initWithData:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool Selida::initWithData(const ax::ValueMap& data0)
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    this->loadBackground();
-    this->loadMicromonWithData(data0);
-    this->loadNameWithData(data0);
-    this->loadTypeWithData(data0);
-    this->loadLevelWithData(data0);
-    this->loadHPWithData(data0);
-    this->loadStaminaWithData(data0);
-    this->loadMovePoolWithData(data0);
-    this->loadStatsWithData(data0);
-    this->loadExperienceWithData(data0);
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        this->loadBackground();
+        this->loadMicromonWithData(data0);
+        this->loadNameWithData(data0);
+        this->loadTypeWithData(data0);
+        this->loadLevelWithData(data0);
+        this->loadHPWithData(data0);
+        this->loadStaminaWithData(data0);
+        this->loadMovePoolWithData(data0);
+        this->loadStatsWithData(data0);
+        this->loadExperienceWithData(data0);
+    }
+    return true;
 }
 
 // PORT: -[Selida loadBackground]  @ 0x00148894
@@ -84,16 +84,20 @@ void Selida::loadStatsWithData(const ax::ValueMap& data0)
 }
 
 // PORT: -[Selida loadExperienceWithData:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Selida::loadExperienceWithData(const ax::ValueMap& data0)
 {
-  return;
+    return;
 }
 
 // PORT: -[Selida labelWithString:andFont:andSize:atPosition:]  @ 0x00149264
-std::string Selida::labelWithStringAndFontAndSizeAtPosition(const std::string& string0, ax::Object* font1, float size2, const ax::Vec2& position3)
+std::string Selida::labelWithStringAndFontAndSizeAtPosition(const std::string& string0,
+                                                            ax::Object* font1,
+                                                            float size2,
+                                                            const ax::Vec2& position3)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 }  // namespace mm

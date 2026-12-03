@@ -14,19 +14,46 @@ using ax::Value;
 using ax::ValueMap;
 using ax::ValueVector;
 
-inline const std::string& str(const std::string& s) { return s; }
-inline std::string str(const Value& v) { return v.getType() == Value::Type::NONE ? std::string() : v.asString(); }
-inline std::string str(const char* s) { return s ? s : ""; }
+inline const std::string& str(const std::string& s)
+{
+    return s;
+}
+inline std::string str(const Value& v)
+{
+    return v.getType() == Value::Type::NONE ? std::string() : v.asString();
+}
+inline std::string str(const char* s)
+{
+    return s ? s : "";
+}
 
 // -objectForKey:
-inline const Value& objectForKey(const ValueMap& m, const std::string& k) { return mm::at(m, k); }
-inline const Value& objectForKey(const Value& m, const std::string& k) { return mm::at(mm::asMap(m), k); }
+inline const Value& objectForKey(const ValueMap& m, const std::string& k)
+{
+    return mm::at(m, k);
+}
+inline const Value& objectForKey(const Value& m, const std::string& k)
+{
+    return mm::at(mm::asMap(m), k);
+}
 // -objectAtIndex:
-inline const Value& objectAtIndex(const ValueVector& v, int i) { return mm::at(v, static_cast<size_t>(i)); }
-inline const Value& objectAtIndex(const Value& v, int i) { return mm::at(mm::asList(v), static_cast<size_t>(i)); }
+inline const Value& objectAtIndex(const ValueVector& v, int i)
+{
+    return mm::at(v, static_cast<size_t>(i));
+}
+inline const Value& objectAtIndex(const Value& v, int i)
+{
+    return mm::at(mm::asList(v), static_cast<size_t>(i));
+}
 // -count
-inline int count(const ValueVector& v) { return static_cast<int>(v.size()); }
-inline int count(const ValueMap& m) { return static_cast<int>(m.size()); }
+inline int count(const ValueVector& v)
+{
+    return static_cast<int>(v.size());
+}
+inline int count(const ValueMap& m)
+{
+    return static_cast<int>(m.size());
+}
 inline int count(const Value& v)
 {
     if (v.getType() == Value::Type::VECTOR)
@@ -36,12 +63,30 @@ inline int count(const Value& v)
     return 0;
 }
 // -intValue / -floatValue / -boolValue (NSString or NSNumber)
-inline int intValue(const Value& v) { return v.getType() == Value::Type::NONE ? 0 : v.asInt(); }
-inline int intValue(const std::string& s) { return Value(s).asInt(); }
-inline float floatValue(const Value& v) { return v.getType() == Value::Type::NONE ? 0.0f : v.asFloat(); }
-inline float floatValue(const std::string& s) { return Value(s).asFloat(); }
-inline bool boolValue(const Value& v) { return v.getType() == Value::Type::NONE ? false : v.asBool(); }
-inline bool boolValue(const std::string& s) { return Value(s).asBool(); }
+inline int intValue(const Value& v)
+{
+    return v.getType() == Value::Type::NONE ? 0 : v.asInt();
+}
+inline int intValue(const std::string& s)
+{
+    return Value(s).asInt();
+}
+inline float floatValue(const Value& v)
+{
+    return v.getType() == Value::Type::NONE ? 0.0f : v.asFloat();
+}
+inline float floatValue(const std::string& s)
+{
+    return Value(s).asFloat();
+}
+inline bool boolValue(const Value& v)
+{
+    return v.getType() == Value::Type::NONE ? false : v.asBool();
+}
+inline bool boolValue(const std::string& s)
+{
+    return Value(s).asBool();
+}
 // -isEqualToString:
 template <class A, class B>
 bool isEqualToString(const A& a, const B& b)
@@ -72,7 +117,10 @@ inline bool containsObject(const ValueVector& v, const Value& x)
             return true;
     return false;
 }
-inline bool containsObject(const Value& v, const Value& x) { return containsObject(mm::asList(v), x); }
+inline bool containsObject(const Value& v, const Value& x)
+{
+    return containsObject(mm::asList(v), x);
+}
 // -componentsSeparatedByString:
 template <class A>
 ValueVector componentsSeparatedByString(const A& a, const std::string& sep)
@@ -83,16 +131,31 @@ ValueVector componentsSeparatedByString(const A& a, const std::string& sep)
     return out;
 }
 // -setObject:forKey: / -removeObjectForKey: / -addObject: / -removeObject: / -removeAllObjects
-inline void setObjectForKey(ValueMap& m, const Value& v, const std::string& k) { m[k] = v; }
-inline void removeObjectForKey(ValueMap& m, const std::string& k) { m.erase(k); }
-inline void addObject(ValueVector& v, const Value& x) { v.push_back(x); }
+inline void setObjectForKey(ValueMap& m, const Value& v, const std::string& k)
+{
+    m[k] = v;
+}
+inline void removeObjectForKey(ValueMap& m, const std::string& k)
+{
+    m.erase(k);
+}
+inline void addObject(ValueVector& v, const Value& x)
+{
+    v.push_back(x);
+}
 inline void removeObject(ValueVector& v, const Value& x)
 {
     for (auto it = v.begin(); it != v.end();)
         it = (*it == x) ? v.erase(it) : it + 1;
 }
-inline void removeAllObjects(ValueVector& v) { v.clear(); }
-inline void removeAllObjects(ValueMap& m) { m.clear(); }
+inline void removeAllObjects(ValueVector& v)
+{
+    v.clear();
+}
+inline void removeAllObjects(ValueMap& m)
+{
+    m.clear();
+}
 // -stringByAppendingString:
 template <class A, class B>
 std::string stringByAppendingString(const A& a, const B& b)

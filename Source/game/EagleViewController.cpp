@@ -45,8 +45,8 @@ void EagleViewController::loadButton()
     auto* menu = Menu::create();
     menu->setPosition(Vec2::ZERO);
     addChild(menu, 9);
-    _button = MenuItemImage::create("MinimapButton1.png", "MinimapButton2.png",
-                                    [this](ax::Object*) { buttonPressed(); });
+    _button =
+        MenuItemImage::create("MinimapButton1.png", "MinimapButton2.png", [this](ax::Object*) { buttonPressed(); });
     menu->addChild(_button, 0);
     _button->setPosition(Vec2(winSize().width - _button->getContentSize().width * 0.5f, 270.0f));
     if (at(GameData::sharedData()->switches(), "HaveMLinker").asString() == "NO")
@@ -72,12 +72,19 @@ void EagleViewController::loadArrow()
     }
 }
 
-// PORT: -[EagleViewController loadMapWithRectangles:andMapWidth:andMapHeight:andMapName:andEvents:andEntradas:]  @ 0x0012a9d8
-void EagleViewController::loadMapWithRectanglesAndMapWidthAndMapHeightAndMapNameAndEventsAndEntradas(const ax::ValueVector& rectangles0, int width1, int height2, const std::string& name3, const ax::Vector<Event*>& events4, const ax::ValueVector& entradas5)
+// PORT: -[EagleViewController loadMapWithRectangles:andMapWidth:andMapHeight:andMapName:andEvents:andEntradas:]  @
+// 0x0012a9d8
+void EagleViewController::loadMapWithRectanglesAndMapWidthAndMapHeightAndMapNameAndEventsAndEntradas(
+    const ax::ValueVector& rectangles0,
+    int width1,
+    int height2,
+    const std::string& name3,
+    const ax::Vector<Event*>& events4,
+    const ax::ValueVector& entradas5)
 {
     EagleView* view = mm::create<EagleView>([&](EagleView* o) {
         return o->initWithRectanglesAndMapWidthAndMapHeightAndMapNameAndEventsAndEntradas(rectangles0, width1, height2,
-                                                                                         name3, events4, entradas5);
+                                                                                          name3, events4, entradas5);
     });
     setMap(view);  // kept alive by addChild below
     _map->setPosition(Vec2(winSize().width - 92.0f, 244.0f));
@@ -148,14 +155,14 @@ void EagleViewController::buttonPressed()
     // d: the base duration of the animation (0.15, or 0.001 when re-opening instantly)
     const float d = pick(fast, 0.15f, 0.001f);
     _button->runAction(ScaleTo::create(d, 2.0f));
-    _button->runAction(Sequence::create(FadeTo::create(d, 0), CallFunc::create([this] { buttonFinishedExpanding(); }),
-                                        nullptr));
+    _button->runAction(
+        Sequence::create(FadeTo::create(d, 0), CallFunc::create([this] { buttonFinishedExpanding(); }), nullptr));
 
     // The arrow slides left, waits, slides right and fades out.
-    _arrow->runAction(Sequence::create(
-        MoveBy::create(d, Vec2(ipad ? -145.0f : -70.0f, 0)), DelayTime::create(d),
-        MoveBy::create(pick(fast, 0.25f, 0.001f), Vec2(ipad ? 210.0f : 100.0f, 0)),
-        DelayTime::create(pick(fast, 0.2f, 0.001f)), FadeTo::create(pick(fast, 0.1f, 0.001f), 0), nullptr));
+    _arrow->runAction(Sequence::create(MoveBy::create(d, Vec2(ipad ? -145.0f : -70.0f, 0)), DelayTime::create(d),
+                                       MoveBy::create(pick(fast, 0.25f, 0.001f), Vec2(ipad ? 210.0f : 100.0f, 0)),
+                                       DelayTime::create(pick(fast, 0.2f, 0.001f)),
+                                       FadeTo::create(pick(fast, 0.1f, 0.001f), 0), nullptr));
 
     // The pixel is positioned next to the arrow, then stretched into the minimap frame.
     _pixel->setPosition(Vec2(winSize().width - 26.0f - 68.0f, _arrow->getPositionY() - 9.0f));
@@ -187,44 +194,44 @@ void EagleViewController::removeButtonPressed()
     const bool ipad = GameData::sharedData()->ipad();
 
     const float d = pick(fast, 0.15f, 0.001f);
-    _pixel->runAction(Sequence::create(
-        CallFunc::create([this] { setPixelWhite(); }), FadeTo::create(pick(fast, 0.6f, 0.001f), 220),
-        ScaleTo::create(d, 110.0f, 1.0f), DelayTime::create(pick(fast, 0.3f, 0.001f)),
-        ScaleTo::create(0.25f, 1.0f, 1.0f), FadeTo::create(pick(fast, 0.1f, 0.001f), 0), nullptr));
+    _pixel->runAction(Sequence::create(CallFunc::create([this] { setPixelWhite(); }),
+                                       FadeTo::create(pick(fast, 0.6f, 0.001f), 220), ScaleTo::create(d, 110.0f, 1.0f),
+                                       DelayTime::create(pick(fast, 0.3f, 0.001f)), ScaleTo::create(0.25f, 1.0f, 1.0f),
+                                       FadeTo::create(pick(fast, 0.1f, 0.001f), 0), nullptr));
 
-    const double dd = d;
+    const double dd    = d;
     const double small = fast ? 0.001 : 0.1;
-    _arrow->runAction(Sequence::create(
-        DelayTime::create(static_cast<float>(small + dd + (fast ? 0.001 : 0.6))),
-        FadeTo::create(pick(fast, 0.1f, 0.001f), 255), DelayTime::create(pick(fast, 0.1f, 0.001f)),
-        MoveBy::create(pick(fast, 0.25f, 0.001f), Vec2(ipad ? -210.0f : -100.0f, 0)), DelayTime::create(d),
-        MoveBy::create(d, Vec2(ipad ? 145.0f : 70.0f, 0)), CallFunc::create([this] { recoverExpandedButton(); }),
-        nullptr));
+    _arrow->runAction(Sequence::create(DelayTime::create(static_cast<float>(small + dd + (fast ? 0.001 : 0.6))),
+                                       FadeTo::create(pick(fast, 0.1f, 0.001f), 255),
+                                       DelayTime::create(pick(fast, 0.1f, 0.001f)),
+                                       MoveBy::create(pick(fast, 0.25f, 0.001f), Vec2(ipad ? -210.0f : -100.0f, 0)),
+                                       DelayTime::create(d), MoveBy::create(d, Vec2(ipad ? 145.0f : 70.0f, 0)),
+                                       CallFunc::create([this] { recoverExpandedButton(); }), nullptr));
 
     _button->runAction(Sequence::create(
-        DelayTime::create(static_cast<float>(dd + dd + (fast ? 0.001 : 0.25) + (fast ? 0.001 : 0.3) + dd +
-                                             (fast ? 0.001 : 0.6))),
+        DelayTime::create(
+            static_cast<float>(dd + dd + (fast ? 0.001 : 0.25) + (fast ? 0.001 : 0.3) + dd + (fast ? 0.001 : 0.6))),
         FadeTo::create(d, 255), CallFunc::create([this] { allowOpen(); }), nullptr));
     _button->runAction(Sequence::create(
-        DelayTime::create(static_cast<float>(dd + dd + (fast ? 0.001 : 0.25) + (fast ? 0.001 : 0.3) + dd +
-                                             (fast ? 0.001 : 0.6))),
+        DelayTime::create(
+            static_cast<float>(dd + dd + (fast ? 0.001 : 0.25) + (fast ? 0.001 : 0.3) + dd + (fast ? 0.001 : 0.6))),
         ScaleTo::create(d, 1.0f), nullptr));
 }
 
 // PORT: -[EagleViewController buttonFinishedExpanding]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void EagleViewController::buttonFinishedExpanding()
 {
-  (_button)->setVisible(0);
-  return;
+    (_button)->setVisible(0);
+    return;
 }
 
 // PORT: -[EagleViewController recoverExpandedButton]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void EagleViewController::recoverExpandedButton()
 {
-  (_button)->setVisible(1);
-  return;
+    (_button)->setVisible(1);
+    return;
 }
 
 // PORT: -[EagleViewController allowOpen]  @ 0x0012bd48
@@ -240,7 +247,7 @@ void EagleViewController::allowOpen()
 void EagleViewController::displayBorder()
 {
     unschedule("displayBorder");
-    _border = Sprite::create("MinimapBorder.png");
+    _border       = Sprite::create("MinimapBorder.png");
     const Size cs = _border->getContentSize();
     _border->setPosition(Vec2(winSize().width - cs.width * 0.5f + 0.0f,
                               320.0f - cs.height * 0.5f + (GameData::sharedData()->ipad() ? 45.0f : 0.0f)));
@@ -259,12 +266,12 @@ void EagleViewController::displayMap()
 }
 
 // PORT: -[EagleViewController hideMap]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void EagleViewController::hideMap()
 {
-  (_map)->setVisible(0);
-  (_noDataSprite)->setVisible(0);
-  return;
+    (_map)->setVisible(0);
+    (_noDataSprite)->setVisible(0);
+    return;
 }
 
 // PORT: -[EagleViewController hideBorder]  @ 0x0012c158

@@ -9,18 +9,18 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[PROBattlePartyIndicator init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool PROBattlePartyIndicator::init()
 {
-  if (!ax::Node::init())
-    return false;
-  {
-    auto IVar2 = GameData::sharedData();
-    auto cVar1 = (IVar2)->ipad();
-    _usingIPad = cVar1;
-    this->loadBackground();
-  }
-  return true;
+    if (!ax::Node::init())
+        return false;
+    {
+        auto IVar2 = GameData::sharedData();
+        auto cVar1 = (IVar2)->ipad();
+        _usingIPad = cVar1;
+        this->loadBackground();
+    }
+    return true;
 }
 
 // PORT: -[PROBattlePartyIndicator loadBackground]  @ 0x00122460

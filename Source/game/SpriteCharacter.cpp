@@ -21,7 +21,8 @@ std::string capitalized(const std::string& s)
 }  // namespace
 
 // PORT: -[SpriteCharacter initWithFile:andHorizontalMirror:andDirection:]  @ 0x000dc944
-bool SpriteCharacter::initWithFileAndHorizontalMirrorAndDirection(const std::string& file0, bool mirror1,
+bool SpriteCharacter::initWithFileAndHorizontalMirrorAndDirection(const std::string& file0,
+                                                                  bool mirror1,
                                                                   const std::string& direction2)
 {
     if (!Node::init())
@@ -30,12 +31,12 @@ bool SpriteCharacter::initWithFileAndHorizontalMirrorAndDirection(const std::str
     _horizontalMirror = mirror1;
     _animation        = "Idle";
     // Port safety: the original stores the direction as is (nil would print "(null)" in frame names).
-    _direction        = direction2.empty() ? "Down" : direction2;
-    _idleInterval     = 0.078f;
-    _walkInterval     = 0.078f;
-    _runInterval      = 0.049f;
+    _direction    = direction2.empty() ? "Down" : direction2;
+    _idleInterval = 0.078f;
+    _walkInterval = 0.078f;
+    _runInterval  = 0.049f;
     _idleFrames = _walkFrames = _runFrames = 6.0f;
-    _animationSuffix = "";
+    _animationSuffix                       = "";
     loadCache();
     loadSprite();
     playAnimationAndForced(_animation, true);
@@ -148,7 +149,7 @@ Action* SpriteCharacter::getActionsForAnimation(const std::string& animation0)
 {
     if (_sprite)
         _sprite->setFlippedX(false);
-    std::string dir = _direction;
+    std::string dir  = _direction;
     std::string anim = animation0.empty() ? "Idle" : animation0;
     if (dir == "Right")
     {
@@ -171,7 +172,8 @@ Action* SpriteCharacter::getActionsForAnimation(const std::string& animation0)
     auto* cache = SpriteFrameCache::getInstance();
     auto add    = [&](int index) {
         // addObject:nil would raise in ObjC; missing frames are skipped.
-        if (auto* f = cache->getSpriteFrameByName(nsformat("%@_%@_%@%@%d.png", _file, dir, anim, _animationSuffix, index)))
+        if (auto* f =
+                cache->getSpriteFrameByName(nsformat("%@_%@_%@%@%d.png", _file, dir, anim, _animationSuffix, index)))
             list.pushBack(f);
     };
     // Forward pass 1..N.
@@ -188,11 +190,11 @@ Action* SpriteCharacter::getActionsForAnimation(const std::string& animation0)
 }
 
 // PORT: -[SpriteCharacter getAnimationName]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 std::string SpriteCharacter::getAnimationName()
 {
-  auto IVar1 = std::string(_animation);
-  return IVar1;
+    auto IVar1 = std::string(_animation);
+    return IVar1;
 }
 
 }  // namespace mm

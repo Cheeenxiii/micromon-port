@@ -88,17 +88,17 @@ bool Game::init()
     gd->setWillGoToTitleScreen(false);
     gd->setGameState(1);
     setUsingHealingConsole(false);
-    _madeRunningShoesErrorSound = false;
-    _movementAllowed            = true;
-    _thereWasAConfirmationBox   = false;
-    _grassParticleCounter       = 0;
-    _usingIPad                  = gd->ipad();
-    _grassBattlesAllowed        = true;
-    _canSpawnGrassEffect        = false;
-    _preDealloced               = false;
-    _autoStartupPositionHandled = false;
-    _enteredOnce                = false;
-    _cameraOffset               = Vec2::ZERO;
+    _madeRunningShoesErrorSound    = false;
+    _movementAllowed               = true;
+    _thereWasAConfirmationBox      = false;
+    _grassParticleCounter          = 0;
+    _usingIPad                     = gd->ipad();
+    _grassBattlesAllowed           = true;
+    _canSpawnGrassEffect           = false;
+    _preDealloced                  = false;
+    _autoStartupPositionHandled    = false;
+    _enteredOnce                   = false;
+    _cameraOffset                  = Vec2::ZERO;
     _grassToBeUsedForBattleTrigger = nullptr;
     // PORT: [[CCTextureCache sharedTextureCache] startDisposalPoolNamed:@"game"] (custom disposal pool): not needed.
     _screenShaking = false;
@@ -106,11 +106,11 @@ bool Game::init()
     _queuedGrassRecoveries.clear();
     // -[Game init]: bubblexes are updated every 0.02 s (the dictionary lives in EventActions).
     schedule([this](float) { updateBubblexes(); }, 0.02f, "updateBubblexes");
-    _keepInterfaceOnDialog     = false;
-    _movieMode                 = false;
+    _keepInterfaceOnDialog      = false;
+    _movieMode                  = false;
     _automaticEventsInterpreted = false;
-    _displayTalkBubble         = true;
-    _teleportInterfaceOpen     = false;
+    _displayTalkBubble          = true;
+    _teleportInterfaceOpen      = false;
     gd->refreshMusicVolume();
     gd->refreshSoundVolume();
     _lastKnownJoystickDirection = 0;
@@ -135,24 +135,25 @@ bool Game::init()
     // [self setIsAccelerometerEnabled:YES]: the handler -[Game accelerometer:didAccelerate:] is empty.
     Device::setAccelerometerEnabled(true);
     getEventDispatcher()->addEventListenerWithSceneGraphPriority(
-        EventListenerAcceleration::create([this](Acceleration*, ax::Event*) { accelerometerDidAccelerate(nullptr, nullptr); }),
+        EventListenerAcceleration::create(
+            [this](Acceleration*, ax::Event*) { accelerometerDidAccelerate(nullptr, nullptr); }),
         this);
-    _fallingFromFloorCrack   = false;
-    _demoBlockScheduled      = false;
-    _canShowDemoBlockMessage = true;
+    _fallingFromFloorCrack    = false;
+    _demoBlockScheduled       = false;
+    _canShowDemoBlockMessage  = true;
     _goToShopMessageScheduled = false;
-    _canGoToShopMessage      = true;
-    _petOnTop                = false;
-    _toReVaitheBattle        = false;
-    _bubble                  = nullptr;
-    _usingJoystick           = false;
-    _movingToMap             = false;
-    _shownTalkingBubble      = false;
+    _canGoToShopMessage       = true;
+    _petOnTop                 = false;
+    _toReVaitheBattle         = false;
+    _bubble                   = nullptr;
+    _usingJoystick            = false;
+    _movingToMap              = false;
+    _shownTalkingBubble       = false;
     enterMapBlackTransition();
-    _steps             = 0;
-    _puzzleModeActive  = false;
-    _questSceneActive  = false;
-    _mapName           = gd->mapName();
+    _steps                   = 0;
+    _puzzleModeActive        = false;
+    _questSceneActive        = false;
+    _mapName                 = gd->mapName();
     _vehicleAllowedOnThisMap = true;
     {
         const auto& mapProps = asMap(at(gd->mapPropertyData(), _mapName));
@@ -181,7 +182,10 @@ bool Game::init()
     _player->changeDirection(gd->playerDirection());
     _savedPlayerPosition = _player->getPosition();
     // The original schedules checkJoystick: and updateCamera every 0.01 s; once per frame is equivalent.
-    schedule([this](float dt) { checkJoystick(dt); updateCamera(); }, "checkJoystick");
+    schedule([this](float dt) {
+        checkJoystick(dt);
+        updateCamera();
+    }, "checkJoystick");
 
     std::string file = at(asMap(at(gd->mapPropertyData(), _mapName)), "File").asString();
     if (file.empty())
@@ -294,15 +298,15 @@ bool Game::init()
         const float k = _usingIPad ? 2.0f : 1.0f;
         _player->setPosition(_player->getPosition() + gd->extraPostion() * k);
     }
-    _lastPushDirection     = "";
-    _lastJoystickDirection = "";
-    _balanceMode           = false;
-    _balanceLost           = false;
+    _lastPushDirection        = "";
+    _lastJoystickDirection    = "";
+    _balanceMode              = false;
+    _balanceLost              = false;
     _choosingBalanceDirection = false;
-    _balanceWind           = 0.0f;
-    _ax                    = 0.0f;
-    _ay                    = 0.0f;
-    _balanceControl        = 0.0f;
+    _balanceWind              = 0.0f;
+    _ax                       = 0.0f;
+    _ay                       = 0.0f;
+    _balanceControl           = 0.0f;
     _floorCracks.clear();
     _lastFloorCrackTag       = 0;
     _floorCrackFallScheduled = false;
@@ -340,11 +344,10 @@ bool Game::init()
     if (gd->ipad())
         pencil->setPosition(pencil->getPosition() + Vec2(30.0f, 65.0f));
     _newQuestButton->addChild(pencil, 10);
-    pencil->runAction(RepeatForever::create(Sequence::create(RotateBy::create(0.4f, 12.0f),
-                                                             RotateBy::create(0.8f, -24.0f),
-                                                             RotateBy::create(0.4f, 12.0f), nullptr)));
+    pencil->runAction(RepeatForever::create(Sequence::create(
+        RotateBy::create(0.4f, 12.0f), RotateBy::create(0.8f, -24.0f), RotateBy::create(0.4f, 12.0f), nullptr)));
     loadStairs();
-    _stairY = 0;
+    _stairY              = 0;
     _usingCanisterSystem = false;
     if (gd->usingCanisterSystem())
         loadCanisterSystem();
@@ -359,14 +362,14 @@ bool Game::init()
         addChild(fog, 10);
     }
     checkForEventZPosition();
-    _foughtWithB002             = false;
-    _canKillBlackScreenOnEnter  = true;
+    _foughtWithB002            = false;
+    _canKillBlackScreenOnEnter = true;
 
     // Fixed player start positions for some story moments (absolute points, x2 on iPad).
     {
-        const float k      = _usingIPad ? 2.0f : 1.0f;
+        const float k       = _usingIPad ? 2.0f : 1.0f;
         const std::string m = lowercase(gd->mapName());
-        auto place = [&](float x, float y, const char* direction, bool handled) {
+        auto place          = [&](float x, float y, const char* direction, bool handled) {
             _player->setPosition(Vec2(x * k, y * k));
             if (direction)
                 _player->sprite()->changeDirection(direction);
@@ -475,8 +478,8 @@ bool Game::init()
     loadVehicleMenu();
     {
         const std::string m = lowercase(_mapName);
-        _randomBattlesActive = m == "minisite_dungeon" || m == "route_5" || m == "pixarahi" || m == "route_6_1" ||
-                               m == "route_6_2";
+        _randomBattlesActive =
+            m == "minisite_dungeon" || m == "route_5" || m == "pixarahi" || m == "route_6_1" || m == "route_6_2";
         _randomBattleSteps = 0;
         if (m == "minisite_growtown")
         {
@@ -526,7 +529,8 @@ bool Game::init()
         _fallingRocks->setPosition(Vec2::ZERO);
         addChild(_fallingRocks, 100);
     }
-    if (lowercase(gd->mapName()) == "minisite_root" && gd->boolForSwitch("BeatLeah") && !gd->boolForSwitch("BeatVaithe"))
+    if (lowercase(gd->mapName()) == "minisite_root" && gd->boolForSwitch("BeatLeah") &&
+        !gd->boolForSwitch("BeatVaithe"))
         startEmergencyRedLight();
     _foughtVaithe = false;
     gd->reportMemoryUsage();
@@ -555,8 +559,8 @@ void Game::checkForQueuedSupportData()
     for (const auto& entry : queued)
     {
         const ValueMap item = asMap(entry);
-        const Value& sec = at(item, "Seconds");
-        bool already     = false;
+        const Value& sec    = at(item, "Seconds");
+        bool already        = false;
         for (const auto& u : used.asValueVector())
             if (u.asString() == sec.asString())
                 already = true;
@@ -620,8 +624,7 @@ void Game::e()
 {
     if (_movieMode || _interfaceTutorial || popupManagerActive())
         return;
-    if (switchIs("TrainWithBot", "YES") && switchIs("PostTraining", "NO") &&
-        switchIs("TeleportedToPostTraining", "NO"))
+    if (switchIs("TrainWithBot", "YES") && switchIs("PostTraining", "NO") && switchIs("TeleportedToPostTraining", "NO"))
         return;
     saveMapData();
     hideInterface();
@@ -784,8 +787,8 @@ void Game::onEnter()
         setRotation(0.0f);
         if (!gd->comingFromShop())
         {
-            for (Node* n : std::initializer_list<Node*>{_vehicleMenu, _microDexButton, _backpackButton, _keyItems,
-                                                        _actionButton})
+            for (Node* n :
+                 std::initializer_list<Node*>{_vehicleMenu, _microDexButton, _backpackButton, _keyItems, _actionButton})
                 if (n)
                     n->setVisible(true);
         }
@@ -989,8 +992,8 @@ void Game::onExit()
 // PORT: -[Game checkAutoBGM]  @ 0x00072550
 void Game::checkAutoBGM()
 {
-    auto* gd          = GameData::sharedData();
-    const auto& props = asMap(at(gd->mapPropertyData(), _mapName));
+    auto* gd           = GameData::sharedData();
+    const auto& props  = asMap(at(gd->mapPropertyData(), _mapName));
     const Value& auto_ = at(props, "AutoBGM");
     if (auto_.isNull())
     {
@@ -1055,16 +1058,16 @@ void Game::registerWithTouchDispatcher()
     // Original: addStandardDelegate:self priority:0, i.e. raw touches go to
     // ccTouchesBegan/Moved/Ended:withEvent:. The translated handlers take (Object*, ValueVector), so the
     // first touch is passed as the object and the event vector is empty.
-    auto* l            = EventListenerTouchAllAtOnce::create();
-    l->onTouchesBegan  = [this](const std::vector<Touch*>& t, ax::Event*) {
+    auto* l           = EventListenerTouchAllAtOnce::create();
+    l->onTouchesBegan = [this](const std::vector<Touch*>& t, ax::Event*) {
         if (!t.empty())
             ccTouchesBeganWithEvent(t[0], ValueVector());
     };
-    l->onTouchesMoved  = [this](const std::vector<Touch*>& t, ax::Event*) {
+    l->onTouchesMoved = [this](const std::vector<Touch*>& t, ax::Event*) {
         if (!t.empty())
             ccTouchesMovedWithEvent(t[0], ValueVector());
     };
-    l->onTouchesEnded  = [this](const std::vector<Touch*>& t, ax::Event*) {
+    l->onTouchesEnded = [this](const std::vector<Touch*>& t, ax::Event*) {
         if (!t.empty())
             ccTouchesEndedWithEvent(t[0], ValueVector());
     };
@@ -1235,8 +1238,8 @@ void Game::createIcons()
         icon->setPosition(Vec2(static_cast<float>(static_cast<int>(sw("x").asFloat())) + 16.0f,
                                static_cast<float>(static_cast<int>(sw("y").asFloat())) + 16.0f));
         _map->map()->addChild(icon, 1000);
-        icon->runAction(RepeatForever::create(
-            Sequence::create(MoveBy::create(0.6f, Vec2(0.0f, 7.0f)), MoveBy::create(0.6f, Vec2(0.0f, -7.0f)), nullptr)));
+        icon->runAction(RepeatForever::create(Sequence::create(MoveBy::create(0.6f, Vec2(0.0f, 7.0f)),
+                                                               MoveBy::create(0.6f, Vec2(0.0f, -7.0f)), nullptr)));
         icon->setTag(0x23a3);
     }
 }
@@ -1276,7 +1279,7 @@ void Game::checkForPlayerBehindHUD()
     if (_tempPlayerBehindHUDPosition.x == pp.x && _tempPlayerBehindHUDPosition.y == pp.y)
         return;
     _tempPlayerBehindHUDPosition = pp;
-    const Vec2 mp = _map ? _map->getPosition() : Vec2::ZERO;
+    const Vec2 mp                = _map ? _map->getPosition() : Vec2::ZERO;
     // 50x50 box around the player's position on screen.
     const Rect box(mp.x + pp.x - 25.0f, mp.y + pp.y - 25.0f, 50.0f, 50.0f);
     auto* gd = GameData::sharedData();
@@ -1405,8 +1408,8 @@ void Game::hideInterface()
 // PORT: -[Game showInterface]  @ 0x000a5c74
 void Game::showInterface()
 {
-    for (Node* n : std::initializer_list<Node*>{_vehicleMenu, _actionButton, _keyItems, _backpackButton,
-                                                _microDexButton})
+    for (Node* n :
+         std::initializer_list<Node*>{_vehicleMenu, _actionButton, _keyItems, _backpackButton, _microDexButton})
         if (n)
             n->setVisible(true);
     // Quirk kept: the quest button menu is hidden, not shown.
@@ -1428,7 +1431,7 @@ void Game::showInterface()
 void Game::fadeOut()
 {
     unschedule("fadeOut");
-    auto* black = Sprite::create("BlackPixel.png");
+    auto* black   = Sprite::create("BlackPixel.png");
     const Size ws = winSize();
     black->setPosition(Vec2(ws.width * 0.5f, ws.height * 0.5f));
     black->setScaleX(1136.0f);
@@ -1513,10 +1516,10 @@ void Game::preDealloc()
         return;
     if (_staminaBar)
         _staminaBar->setVisible(false);
-    for (const char* key : {"updateBubblexes", "spawnSeagull", "updateDarknessDisplay", "checkJoystick",
-                            "checkPlayerCollisionWithGrass", "updateTimerForGrasses", "checkForPlayerBehindHUD",
-                            "recoverStamina", "followStaminaBar", "checkForPressedActionButton", "playRunningSound",
-                            "updatePetZOrder"})
+    for (const char* key :
+         {"updateBubblexes", "spawnSeagull", "updateDarknessDisplay", "checkJoystick", "checkPlayerCollisionWithGrass",
+          "updateTimerForGrasses", "checkForPlayerBehindHUD", "recoverStamina", "followStaminaBar",
+          "checkForPressedActionButton", "playRunningSound", "updatePetZOrder"})
         unschedule(key);
     pause();
     // [joystickbase.joystick release]: the touch stick is a plain child here (removed below).

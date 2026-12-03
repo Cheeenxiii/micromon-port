@@ -62,7 +62,8 @@ void AudioMenu::barsCloseButtonPressed()
 // PORT: +[AudioMenu scene]  @ 0x001212b0
 ax::Scene* AudioMenu::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

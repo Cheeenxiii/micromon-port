@@ -18,8 +18,8 @@ void ultraLowQualityIdle(PROBattleMonster* monster)
 {
     monster->sprite()->stopAllActions();
     monster->sprite()->setScale(0.45f);
-    monster->sprite()->runAction(RepeatForever::create(Sequence::create(
-        ScaleTo::create(0.5f, 0.45f, 0.46f), ScaleTo::create(0.8f, 0.45f, 0.45f), nullptr)));
+    monster->sprite()->runAction(RepeatForever::create(
+        Sequence::create(ScaleTo::create(0.5f, 0.45f, 0.46f), ScaleTo::create(0.8f, 0.45f, 0.45f), nullptr)));
 }
 
 // All the items of a menu (the menu only contains the slot buttons).
@@ -49,9 +49,10 @@ bool InitialMicromonSelection::init()
 {
     if (!ax::Layer::init())
         return false;
-    // PORT: [[CCTextureCache sharedTextureCache] startDisposalPoolNamed:@"initialmicromonselection"] (custom pool): not needed.
-    _index    = -1;
-    _monsters = {"Vidri", "Finleon", "Glareon", "Gust", "Crystoise"};
+    // PORT: [[CCTextureCache sharedTextureCache] startDisposalPoolNamed:@"initialmicromonselection"] (custom pool): not
+    // needed.
+    _index               = -1;
+    _monsters            = {"Vidri", "Finleon", "Glareon", "Gust", "Crystoise"};
     _usingIPad           = GameData::sharedData()->ipad();
     _showingStarterScene = false;
     _loadedOnce          = false;
@@ -112,18 +113,18 @@ void InitialMicromonSelection::loadDialog()
     auto* tap = Sprite::create("InitialMicromonSelectionTap.png");
     tap->setPosition(Vec2(_dialog->getContentSize().width * 0.5f, _usingIPad ? 22.0f : 11.0f));
     _dialog->addChild(tap, 0);
-    tap->runAction(RepeatForever::create(Sequence::create(FadeTo::create(0.3f, 100), FadeTo::create(0.3f, 255),
-                                                          DelayTime::create(0.5f), nullptr)));
+    tap->runAction(RepeatForever::create(
+        Sequence::create(FadeTo::create(0.3f, 100), FadeTo::create(0.3f, 255), DelayTime::create(0.5f), nullptr)));
 }
 
 // PORT: -[InitialMicromonSelection loadSlots]  @ 0x001a8d58
 void InitialMicromonSelection::loadSlots()
 {
-    auto* gd   = GameData::sharedData();
-    _slotsMenu = Menu::create();
+    auto* gd      = GameData::sharedData();
+    _slotsMenu    = Menu::create();
     const float k = _usingIPad ? 2.0f : 1.0f;
-    int row = 0;
-    int col = 0;
+    int row       = 0;
+    int col       = 0;
     for (int n = 0; n < (int)_monsters.size(); ++n)
     {
         const std::string& name = _monsters[n];
@@ -140,8 +141,8 @@ void InitialMicromonSelection::loadSlots()
                 gd->generateDataForMicromonWithLevelAndGrowthRate(name, 1, 0), "Front");
         });
         const Size is = item->getContentSize();
-        monster->sprite()->setPosition(Vec2(is.width * 0.5f - (_usingIPad ? 12.0f : 6.0f),
-                                            is.height * 0.5f - (_usingIPad ? 20.0f : 10.0f)));
+        monster->sprite()->setPosition(
+            Vec2(is.width * 0.5f - (_usingIPad ? 12.0f : 6.0f), is.height * 0.5f - (_usingIPad ? 20.0f : 10.0f)));
         item->addChild(monster, 1);
         if (!gd->ultraLowQualityMode())
         {
@@ -161,8 +162,8 @@ void InitialMicromonSelection::loadSlots()
             monster->setPosition(Vec2(monster->getPosition().x, monster->getPosition().y - (_usingIPad ? 6.0f : 3.0f)));
 
         auto* overlay = Sprite::create("InitialMicromonSelectionSlotOverlay.png");
-        overlay->setPosition(Vec2(is.width * 0.5f + (_usingIPad ? 1.0f : 0.5f),
-                                  is.height * 0.5f - (_usingIPad ? 2.0f : 1.0f)));
+        overlay->setPosition(
+            Vec2(is.width * 0.5f + (_usingIPad ? 1.0f : 0.5f), is.height * 0.5f - (_usingIPad ? 2.0f : 1.0f)));
         item->addChild(overlay, 2);
         item->setTag(n);
         overlay->setScale(1.0f);
@@ -180,7 +181,7 @@ void InitialMicromonSelection::loadSlots()
         item->addChild(label, 1000);
 
         const std::string element = at(asMap(at(gd->mobimon(), name)), "Element").asString();
-        auto* icon = Sprite::create(nsformat("%@_ElementIcon.png", element));
+        auto* icon                = Sprite::create(nsformat("%@_ElementIcon.png", element));
         icon->setPosition(Vec2(is.width - 10.0f * k, 8.0f * k));
         item->addChild(icon, 1000);
         icon->setScale(0.33f);
@@ -209,7 +210,7 @@ void InitialMicromonSelection::loadInfo()
     addChild(_info, 10);
 
     const std::string name = _monsters.at(_index);
-    auto* monster = mm::create<PROBattleMonster>([&](PROBattleMonster* o) {
+    auto* monster          = mm::create<PROBattleMonster>([&](PROBattleMonster* o) {
         return o->initWithDataForInitialMicromonSelectionScreenAndDirection(
             gd->generateDataForMicromonWithLevelAndGrowthRate(name, 1, 0), "Front");
     });
@@ -248,7 +249,8 @@ void InitialMicromonSelection::loadInfo()
         prefix = "";
     else if (spot > 8)
         prefix = "0";
-    auto* numberLabel = Label::createWithBMFont("KarnivoreBlack22.fnt", nsformat("%@%d", std::string(prefix), spot + 1));
+    auto* numberLabel =
+        Label::createWithBMFont("KarnivoreBlack22.fnt", nsformat("%@%d", std::string(prefix), spot + 1));
     numberLabel->setAnchorPoint(Vec2::ZERO);
     numberLabel->setPosition(Vec2(120.0f * k, 198.0f * k));
     _info->addChild(numberLabel, 0);
@@ -256,7 +258,7 @@ void InitialMicromonSelection::loadInfo()
     // Description, wrapped at 40 characters.
     // Quirk kept: the original splits on a run of 38 spaces, which the shipped descriptions do not contain,
     // so the whole text normally ends up on a single line.
-    const ValueMap& micromon = asMap(at(gd->mobimon(), name));
+    const ValueMap& micromon       = asMap(at(gd->mobimon(), name));
     std::vector<std::string> parts = split(at(micromon, "Description").asString(), std::string(38, ' '));
     std::vector<std::string> lines{""};
     for (const auto& part : parts)
@@ -277,7 +279,7 @@ void InitialMicromonSelection::loadInfo()
     }
 
     const std::string element = at(micromon, "Element").asString();
-    auto* elementLabel = Label::createWithBMFont("KarnivoreBlack22.fnt", element);
+    auto* elementLabel        = Label::createWithBMFont("KarnivoreBlack22.fnt", element);
     elementLabel->setAnchorPoint(Vec2::ZERO);
     elementLabel->setPosition(Vec2(monster->getPosition().x, _usingIPad ? 308.0f : 154.0f));
     _info->addChild(elementLabel, 2);
@@ -313,12 +315,12 @@ void InitialMicromonSelection::loadConfirmation()
     _confirmation->setPosition(Vec2(ws.width * 0.5f, ws.height * 0.5f));
     addChild(_confirmation, 0x65);
 
-    auto* yes = MenuItemImage::create("InitialMicromonSelectionConfirmationDialogYes1.png",
-                                      "InitialMicromonSelectionConfirmationDialogYes2.png",
-                                      [this](Object*) { yesButton(); });
-    auto* no  = MenuItemImage::create("InitialMicromonSelectionConfirmationDialogNo1.png",
-                                      "InitialMicromonSelectionConfirmationDialogNo2.png",
-                                      [this](Object*) { noButton(); });
+    auto* yes =
+        MenuItemImage::create("InitialMicromonSelectionConfirmationDialogYes1.png",
+                              "InitialMicromonSelectionConfirmationDialogYes2.png", [this](Object*) { yesButton(); });
+    auto* no =
+        MenuItemImage::create("InitialMicromonSelectionConfirmationDialogNo1.png",
+                              "InitialMicromonSelectionConfirmationDialogNo2.png", [this](Object*) { noButton(); });
     _confirmationMenu = Menu::create(yes, no, nullptr);
     _confirmationMenu->setPosition(Vec2(ws.width * 0.5f, _usingIPad ? 160.0f : 80.0f));
     _confirmationMenu->alignItemsHorizontallyWithPadding(_usingIPad ? 80.0f : 40.0f);
@@ -378,7 +380,8 @@ void InitialMicromonSelection::yesButton()
         if (it != gd->playerData().end() && it->second.getType() == Value::Type::VECTOR)
             it->second.asValueVector().push_back(v);
     };
-    append("PlayerMobimon", Value(gd->generateDataForMicromonWithLevelAndGrowthRateWithLimitedSkillset(name, 5, 10, false)));
+    append("PlayerMobimon",
+           Value(gd->generateDataForMicromonWithLevelAndGrowthRateWithLimitedSkillset(name, 5, 10, false)));
     append("SeenMicromon", Value(name));
     append("CapturedMicromon", Value(name));
     _showingStarterScene = true;

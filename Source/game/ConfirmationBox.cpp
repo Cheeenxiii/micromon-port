@@ -50,7 +50,8 @@ void ConfirmationBox::loadBackground()
     _background = Sprite::create("ConfirmationBox.png");
     _background->setAnchorPoint(Vec2(1.0f, 0.0f));
     const int scale = _usingIPad ? 2 : 1;  // always 1 in the port (iPhone layout)
-    _background->setPosition(Vec2(winSize().width - static_cast<float>(scale * 30), static_cast<float>(scale) * 102.5f));
+    _background->setPosition(
+        Vec2(winSize().width - static_cast<float>(scale * 30), static_cast<float>(scale) * 102.5f));
     addChild(_background, 0);
     if (GameData::sharedData()->lowQualityMode())
         Texture2D::setDefaultAlphaPixelFormat(backend::PixelFormat::RGB5A1);
@@ -61,11 +62,11 @@ void ConfirmationBox::loadMenu()
 {
     if (GameData::sharedData()->lowQualityMode())
         Texture2D::setDefaultAlphaPixelFormat(backend::PixelFormat::RGBA8);
-    auto* yes  = MenuItemImage::create("ConfirmationBoxYES1.png", "ConfirmationBoxYES2.png",
-                                       [this](Object*) { chooseYES(); });
-    auto* no   = MenuItemImage::create("ConfirmationBoxNO1.png", "ConfirmationBoxNO2.png",
-                                       [this](Object*) { chooseNO(); });
-    auto* menu = Menu::create(yes, no, nullptr);
+    auto* yes =
+        MenuItemImage::create("ConfirmationBoxYES1.png", "ConfirmationBoxYES2.png", [this](Object*) { chooseYES(); });
+    auto* no =
+        MenuItemImage::create("ConfirmationBoxNO1.png", "ConfirmationBoxNO2.png", [this](Object*) { chooseNO(); });
+    auto* menu    = Menu::create(yes, no, nullptr);
     const Size cs = _background->getContentSize();
     // 2.5 on iPhone, 5.0 on iPad (doubles at 0x000e2e00 / 0x000e2e08).
     const float offset = _usingIPad ? 5.0f : 2.5f;

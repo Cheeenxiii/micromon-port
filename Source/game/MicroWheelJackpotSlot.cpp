@@ -9,17 +9,21 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[MicroWheelJackpotSlot initWithMonster:andIndex:withLevel:andGrowth:]  @ 0x001c3594
-bool MicroWheelJackpotSlot::initWithMonsterAndIndexWithLevelAndGrowth(const ax::ValueVector& monster0, int index1, int level2, int growth3)
+bool MicroWheelJackpotSlot::initWithMonsterAndIndexWithLevelAndGrowth(const ax::ValueVector& monster0,
+                                                                      int index1,
+                                                                      int level2,
+                                                                      int growth3)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[MicroWheelJackpotSlot onEnter]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MicroWheelJackpotSlot::onEnter()
 {
-  ax::Layer::onEnter();
-  return;
+    ax::Layer::onEnter();
+    return;
 }
 
 // PORT: -[MicroWheelJackpotSlot loadSlot]  @ 0x001c3870

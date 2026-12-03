@@ -9,9 +9,12 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[MicroWheelJackpot initWithMonsters:andInitialLevel:andInitialGrowth:]  @ 0x001c2038
-bool MicroWheelJackpot::initWithMonstersAndInitialLevelAndInitialGrowth(const ax::ValueVector& monsters0, int level1, int growth2)
+bool MicroWheelJackpot::initWithMonstersAndInitialLevelAndInitialGrowth(const ax::ValueVector& monsters0,
+                                                                        int level1,
+                                                                        int growth2)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[MicroWheelJackpot reloadWithMonsters:]  @ 0x001c2134
@@ -27,11 +30,11 @@ void MicroWheelJackpot::reloadWithMonstersWithEnterAnimation(const ax::ValueVect
 }
 
 // PORT: -[MicroWheelJackpot onEnter]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MicroWheelJackpot::onEnter()
 {
-  ax::Layer::onEnter();
-  return;
+    ax::Layer::onEnter();
+    return;
 }
 
 // PORT: -[MicroWheelJackpot loadHeader]  @ 0x001c2244
@@ -41,11 +44,11 @@ void MicroWheelJackpot::loadHeader()
 }
 
 // PORT: -[MicroWheelJackpot loadSlots]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MicroWheelJackpot::loadSlots()
 {
-  this->loadSlotsWithEnterAnimation(0);
-  return;
+    this->loadSlotsWithEnterAnimation(0);
+    return;
 }
 
 // PORT: -[MicroWheelJackpot loadSlotsWithEnterAnimation:]  @ 0x001c2310

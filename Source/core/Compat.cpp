@@ -13,11 +13,15 @@ std::string valueToString(const Value& v)
 {
     switch (v.getType())
     {
-    case Value::Type::NONE: return "(null)";
-    case Value::Type::BOOLEAN: return v.asBool() ? "1" : "0";
+    case Value::Type::NONE:
+        return "(null)";
+    case Value::Type::BOOLEAN:
+        return v.asBool() ? "1" : "0";
     case Value::Type::FLOAT:
-    case Value::Type::DOUBLE: return fmt::format("{}", v.asDouble());
-    default: return v.asString();
+    case Value::Type::DOUBLE:
+        return fmt::format("{}", v.asDouble());
+    default:
+        return v.asString();
     }
 }
 }  // namespace
@@ -35,7 +39,7 @@ std::string nsformatv(std::string_view fmt, const std::vector<Value>& args)
             continue;
         }
         // Parse flags/width/precision/length, then the conversion.
-        size_t j = i + 1;
+        size_t j         = i + 1;
         std::string spec = "%";
         while (j < fmt.size() && std::strchr("-+ #0123456789.", fmt[j]))
             spec += fmt[j++];
@@ -44,7 +48,7 @@ std::string nsformatv(std::string_view fmt, const std::vector<Value>& args)
         if (j >= fmt.size())
             break;
         char conv = fmt[j];
-        i = j;
+        i         = j;
         if (conv == '%')
         {
             out += '%';
@@ -55,7 +59,9 @@ std::string nsformatv(std::string_view fmt, const std::vector<Value>& args)
         switch (conv)
         {
         case '@':
-        case 's': out += valueToString(a); break;
+        case 's':
+            out += valueToString(a);
+            break;
         case 'd':
         case 'i':
             std::snprintf(buf, sizeof(buf), (spec + "lld").c_str(), static_cast<long long>(a.asInt64()));
@@ -74,8 +80,12 @@ std::string nsformatv(std::string_view fmt, const std::vector<Value>& args)
             std::snprintf(buf, sizeof(buf), (spec + conv).c_str(), a.asDouble());
             out += buf;
             break;
-        case 'c': out += static_cast<char>(a.asInt()); break;
-        default: out += spec + conv; break;
+        case 'c':
+            out += static_cast<char>(a.asInt());
+            break;
+        default:
+            out += spec + conv;
+            break;
         }
     }
     return out;

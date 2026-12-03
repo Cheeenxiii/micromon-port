@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[HatcheryBuyDialog initWithData:andCurrency:]  @ 0x001492f4
 bool HatcheryBuyDialog::initWithDataAndCurrency(const ax::ValueMap& data0, int currency1)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[HatcheryBuyDialog loadBackground]  @ 0x001493f0
@@ -31,7 +32,8 @@ void HatcheryBuyDialog::loadMenu()
 // PORT: -[HatcheryBuyDialog getCurrentPrice]  @ 0x00149974
 int HatcheryBuyDialog::getCurrentPrice()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[HatcheryBuyDialog buttonPressed:]  @ 0x001499c4

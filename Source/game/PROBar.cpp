@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[PROBar initWithFile:andMax:andCurrent:]  @ 0x00114ff8
 bool PROBar::initWithFileAndMaxAndCurrent(const std::string& file0, float max1, float current2)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBar echo]  @ 0x00115184
@@ -49,7 +50,8 @@ void PROBar::instantBarFinish()
 // PORT: -[PROBar widthForCurrent:andMax:]  @ 0x00115670
 float PROBar::widthForCurrentAndMax(float current0, float max1)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 }  // namespace mm

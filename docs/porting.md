@@ -1,39 +1,56 @@
-# Porting guide: translating Micromon classes to C++
+# Porting
 
-This guide is for anyone translating original classes. Read it fully before starting.
+How the game's classes are recovered from the binary and translated to C++.
 
-## 1. Where things are
+## 1. Pipeline
+
+```
+Ghidra headless ──► classes.json + per-method lifted code   (tools/re/)
+classes.json    ──► C++ headers and .cpp stubs, 1:1 with ObjC (tools/codegen/)
+stubs           ──► translated class by class from the lifted code
+```
+
+- `tools/re/`: Ghidra headless scripts. They export each ObjC class (superclass, ivars with types, methods) to `classes.json` and decompile every method. `lift.py` then resolves `objc_msgSend` selectors, ivar offsets and string constants, so each method reads close to the original ObjC ("lifted" code). Run with `tools/re/run_re.sh`.
+- `tools/codegen/headers.py`: generates the C++ skeleton from `classes.json`. Every game method becomes a stub marked `// PORT: -[Class selector]  @ address` with a `TODO_PORT()` call, which logs the method's name when a run reaches it.
+- `tools/codegen/transpile.py`: translates simple methods mechanically. Its output is marked `// PORT-AUTO` until reviewed.
+- `tools/progress.py`: counts translated and stubbed methods, per class and overall.
+
+The reverse-engineering output goes to `work/` (ignored by git):
 
 | What | Where |
 |---|---|
-| Repo (C++ port) | `micromon-port/` |
-| Generated class skeletons | `Source/game/<Class>.h/.cpp` (online stubs in `Source/stubs/`) |
-| Lifted original code (pseudo-ObjC, one file per class) | `../work/re/lifted/<Class>.m` |
-| One method, cleaned up | `python3 tools/re/method.py ../work/re/lifted "-[Class selector:]"` |
-| Class metadata (ivars, methods, types) | `../work/re/classes.json` |
-| Converted game assets (for checking file names, plist keys) | `../work/assets_out/` |
-| Helpers for ObjC idioms | `Source/core/Compat.h`, `Source/core/Audio.h` |
-| Compile check for your files | `python3 tools/check_compile.py Source/game/<Class>.cpp` |
-| Progress report | `python3 tools/progress.py ../work/re/classes.json --class <Class>` |
+| Class metadata (ivars, methods, types) | `work/re/classes.json` |
+| Lifted code, one file per class | `work/re/lifted/<Class>.m` |
+| Converted assets, to check file names and plist keys | `work/assets_out/` |
+| The game binary | `work/bin/Mobimon` |
+
+Useful commands:
+
+```bash
+python3 tools/re/method.py work/re/lifted "-[Class selector:]"   # one method, without declaration noise
+python3 tools/check_compile.py Source/game/Foo.cpp               # syntax check (needs compile_commands.json)
+python3 tools/progress.py work/re/classes.json --class Foo        # progress of one class
+python3 tools/codegen/split_class.py Source/game/X.cpp X Group=word,word   # move stubs into themed files
+```
 
 Read numeric constants from the binary when the lifted code shows a data address (`&DAT_0008db6c`):
 
 ```bash
-python3 -c "import sys,struct;sys.path.insert(0,'tools/re');from objc_dump import MachO32;m=MachO32(open('../work/bin/Mobimon','rb').read());v=m.u32(0x8db6c);print(struct.unpack('<f',struct.pack('<I',v))[0])"
+python3 -c "import sys,struct;sys.path.insert(0,'tools/re');from objc_dump import MachO32;m=MachO32(open('work/bin/Mobimon','rb').read());v=m.u32(0x8db6c);print(struct.unpack('<f',struct.pack('<I',v))[0])"
 ```
 
 ## 2. Rules
 
 1. **Faithful translation.** Same logic, same constants, same order of operations, same strings and file names. Don't simplify, "improve", rebalance or invent behaviour. If the original has a quirk or bug, keep it, with a comment.
 2. **No original art, fonts or sounds.** Use only the game's own assets, by the names the original code uses (the converter stripped `-hd`, so `@"Foo.png"` loads `Foo.png`).
-3. **Only edit your assigned classes' `.h` and `.cpp`.** Never edit another class, the core helpers or the generators. If you need something from another class that doesn't exist or is wrong, call what exists and list the problem in your report.
-4. **Public signatures are a contract.** Other classes call them. You may change your own class's public method signatures only when the generated type is clearly wrong (the generator guessed object types from selector words). List every change in your report under "Signature changes". Private members (`_ivars`) are yours: retype, rename or add as needed.
-5. **Keep the `// PORT: -[Class sel]` line** above each method. Delete `TODO_PORT();` only when the method is completely translated. If something is left out (e.g. it depends on an unported system), keep `TODO_PORT();` and add a comment saying exactly what's missing.
-6. **Online features are not implemented** (Game Center, online arena, MLinker, leaderboards, IAP servers). Calls into `Source/stubs/` classes are fine (they do nothing). Real-money shop purchases succeed for free; in-game currency works as in the original.
-7. **Drop** analytics (Flurry, AppsFlyer, TestFlight), ads (`CP*`), crash handlers, `TFLog`/`NSLog` (or turn useful ones into `AXLOGD`).
-8. **Compile your files** with `tools/check_compile.py` until they pass. Don't run the full build.
+3. **Public signatures are a contract.** Other classes call them. Change one only when the generated type is clearly wrong (the generator guesses object types from selector words), and update its callers. Private members (`_ivars`) can be retyped, renamed or added as needed.
+4. **Keep the `// PORT: -[Class sel]` line** above each method. Delete `TODO_PORT();` only when the method is completely translated. If something is left out (e.g. it depends on an unported system), keep `TODO_PORT();` and add a comment saying exactly what's missing.
+5. **Online features are not implemented** (Game Center, online arena, MLinker, leaderboards, IAP servers). Calls into `Source/stubs/` classes are fine (they do nothing). Real-money shop purchases succeed for free; in-game currency works as in the original.
+6. **Drop** analytics (Flurry, AppsFlyer, TestFlight), ads (`CP*`), crash handlers, `TFLog`/`NSLog` (or turn useful ones into `AXLOGD`).
 
-## 3. Reading the lifted code (Ghidra artifacts)
+## 3. Reading the lifted code
+
+The lifted code is Ghidra's decompiler output with the ObjC runtime resolved. Its usual artifacts:
 
 - `self`, `_cmd`: the method's receiver and selector. `param_3`, `param_4`... are the arguments in order.
 - `[recv sel:arg]` is a message send. `/*?*/` means the argument was set outside the visible code; recover it from context (often it's the method's own parameter, e.g. `param_3`).
@@ -162,14 +179,16 @@ bool Player::init()
     ...
 ```
 
-## 7. Report format
+## 7. Conventions and pitfalls
 
-When done, reply with:
-
-```
-Classes: <names>
-Methods: <translated>/<total> fully translated; partial: <list with what's missing>
-Signature changes: <Class::method old -> new, why>  (or "none")
-Needs from other classes: <Class::method expected behaviour/signature>  (or "none")
-Notes: <anything surprising: quirks kept, assumptions, open questions>
-```
+- **Layout:** design resolution 480x320, fixed height, content scale 2; iPhone layout only.
+- **TMX in Axmol:** `getTileSize()` is in pixels, so use `OMap::tileSizeInPoints`. Object coordinates are already points with a bottom-left origin, so drop the original's `*0.5`.
+- **Data encodings:** rects in ValueVectors and ValueMaps are `ValueMap{x, y, width, height}`; points are `{x, y}`. Collisions live in `Game::_collisions` (`Source/world/Collisions.h`).
+- **Node lists:** use `ax::Vector<T*>` and `ax::Map`. A ValueVector can't hold nodes, so when a generated type is wrong, fix the type.
+- **nil messages:** ObjC messages to nil were harmless, so add null guards where the original relied on that (e.g. `CurrencyView`).
+- **Parent access:** several classes reach Game through `dynamic_cast<Game*>(getParent())`, so those nodes must stay direct children of Game.
+- **Engine hooks:** overrides of `onEnter` and the like must chain to the base class.
+- **Scheduler keys** must match between `schedule` and `unschedule` calls.
+- **Decompiler pitfalls:** Ghidra drops variadic arguments (`CCSequence actions:`, `menuWithItems:`) and values held in reused registers. Constants shown as `DAT_...` are read from the binary (see section 1).
+- **One-character strings:** `@"." /*one of: ...*/` is ambiguous (see [known-issues.md](known-issues.md)); check separators against the data they parse.
+- **Quirks:** a "quirk kept" comment deserves suspicion when the behaviour is visibly wrong; the camera clamp was one.

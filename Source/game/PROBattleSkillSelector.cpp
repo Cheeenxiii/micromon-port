@@ -9,26 +9,26 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[PROBattleSkillSelector init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool PROBattleSkillSelector::init()
 {
-  if (!ax::Node::init())
-    return false;
-  {
-    this->loadBackground();
-    this->loadBackMenu();
-  }
-  return true;
+    if (!ax::Node::init())
+        return false;
+    {
+        this->loadBackground();
+        this->loadBackMenu();
+    }
+    return true;
 }
 
 // PORT: -[PROBattleSkillSelector onEnter]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleSkillSelector::onEnter()
 {
-  ax::Node::onEnter();
-  this->loadSkillsMenu();
-  this->loadStaminaLabel();
-  return;
+    ax::Node::onEnter();
+    this->loadSkillsMenu();
+    this->loadStaminaLabel();
+    return;
 }
 
 // PORT: -[PROBattleSkillSelector loadBackground]  @ 0x001193bc
@@ -52,7 +52,8 @@ void PROBattleSkillSelector::loadStaminaLabel()
 // PORT: -[PROBattleSkillSelector skillSlotForSkillName:]  @ 0x00119880
 ax::MenuItemImage* PROBattleSkillSelector::skillSlotForSkillName(const std::string& name0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattleSkillSelector skillSlotChosen:]  @ 0x00119f90
@@ -68,40 +69,41 @@ void PROBattleSkillSelector::loadBackMenu()
 }
 
 // PORT: -[PROBattleSkillSelector backButtonPressed:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleSkillSelector::backButtonPressed(ax::Object* pressed0)
 {
-  return;
+    return;
 }
 
 // PORT: -[PROBattleSkillSelector battleMenu]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 PROBattleMenu* PROBattleSkillSelector::battleMenu()
 {
-  auto IVar1 = this->getParent();
-  return dynamic_cast<PROBattleMenu*>(IVar1);
+    auto IVar1 = this->getParent();
+    return dynamic_cast<PROBattleMenu*>(IVar1);
 }
 
 // PORT: -[PROBattleSkillSelector battleScene]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 PROBattleScene* PROBattleSkillSelector::battleScene()
 {
-  auto IVar1 = this->getParent();
-  IVar1 = (IVar1)->getParent();
-  return dynamic_cast<PROBattleScene*>(IVar1);
+    auto IVar1 = this->getParent();
+    IVar1      = (IVar1)->getParent();
+    return dynamic_cast<PROBattleScene*>(IVar1);
 }
 
 // PORT: -[PROBattleSkillSelector backMonsterSkills]  @ 0x0011a1cc
 ax::ValueVector PROBattleSkillSelector::backMonsterSkills()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattleSkillSelector getMenu]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Menu* PROBattleSkillSelector::getMenu()
 {
-  return _skillsMenu;
+    return _skillsMenu;
 }
 
 }  // namespace mm

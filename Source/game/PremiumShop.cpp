@@ -18,7 +18,8 @@ bool PremiumShop::init()
 // PORT: -[PremiumShop initWithPromoOffer:]  @ 0x001cf598
 bool PremiumShop::initWithPromoOffer(ax::Object* offer0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PremiumShop updateTrainerTimers]  @ 0x001cfac0
@@ -35,78 +36,78 @@ void PremiumShop::onEnter()
 }
 
 // PORT: -[PremiumShop onExit]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PremiumShop::onExit()
 {
-  ax::Layer::onExit();
-  this->unschedule("updateTrainerTimers");
-  return;
+    ax::Layer::onExit();
+    this->unschedule("updateTrainerTimers");
+    return;
 }
 
 // PORT: -[PremiumShop goToBuyDiamonds]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PremiumShop::goToBuyDiamonds()
 {
-  this->loadViewForButtonTagAtPage(0, 0);
-  return;
+    this->loadViewForButtonTagAtPage(0, 0);
+    return;
 }
 
 // PORT: -[PremiumShop goToBuyGold]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PremiumShop::goToBuyGold()
 {
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setToBuyGold('\x01');
-  this->loadViewForButtonTagAtPage(0, 3);
-  return;
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setToBuyGold('\x01');
+    this->loadViewForButtonTagAtPage(0, 3);
+    return;
 }
 
 // PORT: -[PremiumShop goToBuySilverEggs]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PremiumShop::goToBuySilverEggs()
 {
-  this->loadViewForButtonTagAtPage(1, 1);
-  return;
+    this->loadViewForButtonTagAtPage(1, 1);
+    return;
 }
 
 // PORT: -[PremiumShop goToBuyGoldenEggs]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PremiumShop::goToBuyGoldenEggs()
 {
-  this->loadViewForButtonTagAtPage(1, 0);
-  return;
+    this->loadViewForButtonTagAtPage(1, 0);
+    return;
 }
 
 // PORT: -[PremiumShop goToBuyMasterChips]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PremiumShop::goToBuyMasterChips()
 {
-  this->loadViewForButtonTagAtPage(2, 0);
-  return;
+    this->loadViewForButtonTagAtPage(2, 0);
+    return;
 }
 
 // PORT: -[PremiumShop goToBuyAvatars]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PremiumShop::goToBuyAvatars()
 {
-  this->loadViewForButtonTagAtPage(3, 0);
-  return;
+    this->loadViewForButtonTagAtPage(3, 0);
+    return;
 }
 
 // PORT: -[PremiumShop goToBuyPets]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PremiumShop::goToBuyPets()
 {
-  this->loadViewForButtonTagAtPage(4, 0);
-  return;
+    this->loadViewForButtonTagAtPage(4, 0);
+    return;
 }
 
 // PORT: -[PremiumShop goToBuyVehicle]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PremiumShop::goToBuyVehicle()
 {
-  this->loadViewForButtonTagAtPage(6, 0);
-  return;
+    this->loadViewForButtonTagAtPage(6, 0);
+    return;
 }
 
 // PORT: -[PremiumShop loadBackground]  @ 0x001cfe0c
@@ -170,10 +171,10 @@ void PremiumShop::barsWantToBuyGold()
 }
 
 // PORT: -[PremiumShop getBars]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* PremiumShop::getBars()
 {
-  return _bars;
+    return _bars;
 }
 
 // PORT: -[PremiumShop showDialogForCurrentShoppingTutorialStage]  @ 0x001d1114
@@ -213,46 +214,52 @@ void PremiumShop::closeMessageDialog()
 }
 
 // PORT: -[PremiumShop getPromoData]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::ValueMap PremiumShop::getPromoData()
 {
-  return _promoOfferData;
+    return _promoOfferData;
 }
 
 // PORT: +[PremiumShop scene]  @ 0x001cef9c
 ax::Scene* PremiumShop::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 // PORT: +[PremiumShop sceneForBuyingDiamonds]  @ 0x001cf034
 ax::Scene* PremiumShop::sceneForBuyingDiamonds()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 // PORT: +[PremiumShop sceneForBuyingGold]  @ 0x001cf0e0
 ax::Scene* PremiumShop::sceneForBuyingGold()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 // PORT: +[PremiumShop sceneForBuyingSilverEggs]  @ 0x001cf18c
 ax::Scene* PremiumShop::sceneForBuyingSilverEggs()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 // PORT: +[PremiumShop sceneForBuyingGoldenEggs]  @ 0x001cf238
 ax::Scene* PremiumShop::sceneForBuyingGoldenEggs()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 // PORT: +[PremiumShop sceneWithPromoOffer:]  @ 0x001cf2e4
 ax::Object* PremiumShop::sceneWithPromoOffer(ax::Object* offer0)
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

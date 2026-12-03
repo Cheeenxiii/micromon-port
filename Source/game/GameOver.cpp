@@ -34,7 +34,8 @@ void GameOver::loadTap()
     sprite->setPosition(Vec2(winSize().width * 0.5f, y));
     addChild(sprite, 100);
     sprite->setOpacity(0);
-    sprite->runAction(RepeatForever::create(Sequence::create(FadeTo::create(0.7f, 255), FadeTo::create(0.7f, 90), nullptr)));
+    sprite->runAction(
+        RepeatForever::create(Sequence::create(FadeTo::create(0.7f, 255), FadeTo::create(0.7f, 90), nullptr)));
 }
 
 // PORT: -[GameOver loadSprite]  @ 0x001b3fc0
@@ -56,12 +57,12 @@ void GameOver::playMusic()
 }
 
 // PORT: -[GameOver allowTap]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void GameOver::allowTap()
 {
-  this->unschedule("allowTap");
-  _tapAllowed = 1;
-  return;
+    this->unschedule("allowTap");
+    _tapAllowed = 1;
+    return;
 }
 
 // PORT: -[GameOver ccTouchesEnded:withEvent:]  @ 0x001b4200

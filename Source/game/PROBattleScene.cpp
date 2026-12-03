@@ -9,10 +9,10 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[PROBattleScene setPassiveLabelTextTo:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::setPassiveLabelTextTo(const std::string& to0)
 {
-  return;
+    return;
 }
 
 // PORT: -[PROBattleScene init]  @ 0x000f0744
@@ -29,24 +29,25 @@ void PROBattleScene::showGoSprite()
 }
 
 // PORT: -[PROBattleScene goSound]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::goSound()
 {
-  auto IVar1 = (&mm::Audio::shared());
-  (IVar1)->playEffect(std::string("PROBattleIntroSound.wav"));
-  return;
+    auto IVar1 = (&mm::Audio::shared());
+    (IVar1)->playEffect(std::string("PROBattleIntroSound.wav"));
+    return;
 }
 
 // PORT: -[PROBattleScene noBattleReadyMessageFromEnemy]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::noBattleReadyMessageFromEnemy()
 {
-  this->unschedule("noBattleReadyMessageFromEnemy");
-  if (_multiplayerBattle == '\0') {
+    this->unschedule("noBattleReadyMessageFromEnemy");
+    if (_multiplayerBattle == '\0')
+    {
+        return;
+    }
+    this->getChildByTag(0x852ae);
     return;
-  }
-  this->getChildByTag(0x852ae);
-  return;
 }
 
 // PORT: -[PROBattleScene zoom:]  @ 0x000f1a40
@@ -62,12 +63,12 @@ void PROBattleScene::reportReadyForBattle()
 }
 
 // PORT: -[PROBattleScene postIntro]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::postIntro()
 {
-  this->unschedule("postIntro");
-  this->executeTurn();
-  return;
+    this->unschedule("postIntro");
+    this->executeTurn();
+    return;
 }
 
 // PORT: -[PROBattleScene onEnter]  @ 0x000f2018
@@ -114,10 +115,10 @@ void PROBattleScene::loadBase()
 }
 
 // PORT: -[PROBattleScene loadIslands]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::loadIslands()
 {
-  return;
+    return;
 }
 
 // PORT: -[PROBattleScene loadEnemyAI]  @ 0x000f2bd4
@@ -235,12 +236,12 @@ void PROBattleScene::showOnlineTimerForSubject(int subject0)
 }
 
 // PORT: -[PROBattleScene lastTimerFullyAnimated]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::lastTimerFullyAnimated()
 {
-  this->unschedule("lastTimerFullyAnimated");
-  _lastTimerFullyAnimated = 1;
-  return;
+    this->unschedule("lastTimerFullyAnimated");
+    _lastTimerFullyAnimated = 1;
+    return;
 }
 
 // PORT: -[PROBattleScene enemyTakingTooLong]  @ 0x000f57ec
@@ -268,11 +269,11 @@ void PROBattleScene::onlineTimerIsOverForSubject(int subject0)
 }
 
 // PORT: -[PROBattleScene animateFrontIsland]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::animateFrontIsland()
 {
-  this->unschedule("animateFrontIsland");
-  return;
+    this->unschedule("animateFrontIsland");
+    return;
 }
 
 // PORT: -[PROBattleScene beginCaughtMonsterSequence]  @ 0x001055b0
@@ -282,12 +283,12 @@ void PROBattleScene::beginCaughtMonsterSequence()
 }
 
 // PORT: -[PROBattleScene allowTouchOnEvolutionScreen]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::allowTouchOnEvolutionScreen()
 {
-  this->unschedule("allowTouchOnEvolutionScreen");
-  _canExitFromEvolutionScreen = 1;
-  return;
+    this->unschedule("allowTouchOnEvolutionScreen");
+    _canExitFromEvolutionScreen = 1;
+    return;
 }
 
 // PORT: -[PROBattleScene showInterface]  @ 0x00107abc
@@ -303,74 +304,74 @@ void PROBattleScene::hideInterface()
 }
 
 // PORT: -[PROBattleScene allowExitFromCaughtMicromonScene]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::allowExitFromCaughtMicromonScene()
 {
-  this->unschedule("allowExitFromCaughtMicromonScene");
-  _canExitFromCaughtMicromonScene = 1;
-  return;
+    this->unschedule("allowExitFromCaughtMicromonScene");
+    _canExitFromCaughtMicromonScene = 1;
+    return;
 }
 
 // PORT: -[PROBattleScene allowExitFromLootScene]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::allowExitFromLootScene()
 {
-  this->unschedule("allowExitFromLootScene");
-  _canExitFromLootScreen = 1;
-  return;
+    this->unschedule("allowExitFromLootScene");
+    _canExitFromLootScreen = 1;
+    return;
 }
 
 // PORT: -[PROBattleScene getBattleLoot]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::ValueVector PROBattleScene::getBattleLoot()
 {
-  auto IVar1 = (_enemyAI)->getBattleLoot();
-  return IVar1;
+    auto IVar1 = (_enemyAI)->getBattleLoot();
+    return IVar1;
 }
 
 // PORT: -[PROBattleScene getPartyMonsterIndex]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 int PROBattleScene::getPartyMonsterIndex()
 {
-  return _partyMonsterIndex;
+    return _partyMonsterIndex;
 }
 
 // PORT: -[PROBattleScene setPartyMonsterIndex:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::setPartyMonsterIndex(int index0)
 {
-  _partyMonsterIndex = index0;
-  return;
+    _partyMonsterIndex = index0;
+    return;
 }
 
 // PORT: -[PROBattleScene ccTouchesEnded:withEvent:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1)
 {
-  return;
+    return;
 }
 
 // PORT: -[PROBattleScene updateHatchingEggs]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::updateHatchingEggs()
 {
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->updateEggHatchingCounters();
-  return;
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->updateEggHatchingCounters();
+    return;
 }
 
 // PORT: -[PROBattleScene getCapturedMonsterData]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::ValueMap& PROBattleScene::getCapturedMonsterData()
 {
-  return _capturedMonsterData;
+    return _capturedMonsterData;
 }
 
 // PORT: -[PROBattleScene getTimesUsedGreed]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 int PROBattleScene::getTimesUsedGreed()
 {
-  return _timesUsedGreed;
+    return _timesUsedGreed;
 }
 
 // PORT: -[PROBattleScene disableAllInteractions]  @ 0x00109e74
@@ -386,17 +387,17 @@ void PROBattleScene::enableAllInteractions()
 }
 
 // PORT: -[PROBattleScene getBattleMenu]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 PROBattleMenu* PROBattleScene::getBattleMenu()
 {
-  return _battleMenu;
+    return _battleMenu;
 }
 
 // PORT: -[PROBattleScene getBattleBuffers]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 PROBattleBuffers* PROBattleScene::getBattleBuffers()
 {
-  return _buffers;
+    return _buffers;
 }
 
 // PORT: -[PROBattleScene respondToBattleTesterButtonTag:]  @ 0x0010a510
@@ -408,17 +409,18 @@ void PROBattleScene::respondToBattleTesterButtonTag(int tag0)
 // PORT: -[PROBattleScene memoryUsage]  @ 0x0010b944
 unsigned int PROBattleScene::memoryUsage()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattleScene changeStaminaZOrderTo:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::changeStaminaZOrderTo(int to0)
 {
-  this->reorderChild(_staminaBarBackground, to0 - 1);
-  this->reorderChild(_staminaBar, to0);
-  this->reorderChild(_staminaLabel, to0);
-  return;
+    this->reorderChild(_staminaBarBackground, to0 - 1);
+    this->reorderChild(_staminaBar, to0);
+    this->reorderChild(_staminaLabel, to0);
+    return;
 }
 
 // PORT: -[PROBattleScene changeStaminaOpacityTo:]  @ 0x0010b9f8
@@ -440,18 +442,18 @@ void PROBattleScene::showStamina()
 }
 
 // PORT: -[PROBattleScene updateChanceToReboot:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::updateChanceToReboot(int reboot0)
 {
-  _currentChanceForReboot = reboot0;
-  return;
+    _currentChanceForReboot = reboot0;
+    return;
 }
 
 // PORT: -[PROBattleScene getTurnManager]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 PROBattleTurnManager* PROBattleScene::getTurnManager()
 {
-  return _turnManager;
+    return _turnManager;
 }
 
 // PORT: -[PROBattleScene multiplayerLocalPlayerDisconnected]  @ 0x0010be30
@@ -467,35 +469,36 @@ void PROBattleScene::multiplayerEnemyPlayerDisconnected()
 }
 
 // PORT: -[PROBattleScene zoomToEnemy]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::zoomToEnemy()
 {
-  this->zoom(2);
-  return;
+    this->zoom(2);
+    return;
 }
 
 // PORT: -[PROBattleScene zoomToLocal]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::zoomToLocal()
 {
-  this->zoom(1);
-  return;
+    this->zoom(1);
+    return;
 }
 
 // PORT: -[PROBattleScene playTurnSound]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleScene::playTurnSound()
 {
-  this->unschedule("playTurnSound");
-  auto IVar1 = (&mm::Audio::shared());
-  (IVar1)->playEffect(std::string("AchievementSound.wav"));
-  return;
+    this->unschedule("playTurnSound");
+    auto IVar1 = (&mm::Audio::shared());
+    (IVar1)->playEffect(std::string("AchievementSound.wav"));
+    return;
 }
 
 // PORT: +[PROBattleScene scene]  @ 0x000f06f0
 ax::Scene* PROBattleScene::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

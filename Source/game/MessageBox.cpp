@@ -50,7 +50,7 @@ void MessageBox::updateButton()
     if (_buttonIndex > 1)
         next = 1;
     _buttonIndex = next;
-    auto* tmp = Sprite::create(nsformat("MessageBoxButton%d.png", _buttonIndex));
+    auto* tmp    = Sprite::create(nsformat("MessageBoxButton%d.png", _buttonIndex));
     if (_button && tmp)
         _button->setTexture(tmp->getTexture());
 }
@@ -98,7 +98,7 @@ void MessageBox::write()
     {
         if (i > 5)
             break;
-        auto* label = dynamic_cast<Label*>(child);
+        auto* label            = dynamic_cast<Label*>(child);
         const std::string text = static_cast<size_t>(i) < _lines.size()
                                      ? at(_lines, i).asString()
                                      : std::string("                                      ");  // 38 spaces
@@ -139,7 +139,8 @@ void MessageBox::show()
 void MessageBox::hide()
 {
     _bg->setScale(1.0f);
-    _bg->runAction(Sequence::create(ScaleTo::create(0.2f, 0.01f), CallFunc::create([this] { toggleVisible(); }), nullptr));
+    _bg->runAction(
+        Sequence::create(ScaleTo::create(0.2f, 0.01f), CallFunc::create([this] { toggleVisible(); }), nullptr));
 }
 
 }  // namespace mm

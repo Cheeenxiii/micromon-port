@@ -23,12 +23,12 @@ void SplashScreen::onEnter()
 }
 
 // PORT: -[SplashScreen sound]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void SplashScreen::sound()
 {
-  auto IVar1 = (&mm::Audio::shared());
-  (IVar1)->playEffect(std::string("UI Open Menu.wav"));
-  return;
+    auto IVar1 = (&mm::Audio::shared());
+    (IVar1)->playEffect(std::string("UI Open Menu.wav"));
+    return;
 }
 
 // PORT: -[SplashScreen two]  @ 0x00044ec8
@@ -44,19 +44,20 @@ void SplashScreen::three()
 }
 
 // PORT: -[SplashScreen four]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void SplashScreen::four()
 {
-  auto IVar1 = ax::Director::getInstance();
-  auto IVar2 = GameTitle::scene();
-  (IVar1)->replaceScene(IVar2);
-  return;
+    auto IVar1 = ax::Director::getInstance();
+    auto IVar2 = GameTitle::scene();
+    (IVar1)->replaceScene(IVar2);
+    return;
 }
 
 // PORT: +[SplashScreen scene]  @ 0x00044a34
 ax::Scene* SplashScreen::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

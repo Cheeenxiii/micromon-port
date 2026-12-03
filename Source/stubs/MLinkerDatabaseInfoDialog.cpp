@@ -11,28 +11,16 @@ bool MLinkerDatabaseInfoDialog::initWithMicromonName(const std::string& name0)
 }
 
 // STUB (online feature): -[MLinkerDatabaseInfoDialog loadBlackScreen]
-void MLinkerDatabaseInfoDialog::loadBlackScreen()
-{
-    
-}
+void MLinkerDatabaseInfoDialog::loadBlackScreen() {}
 
 // STUB (online feature): -[MLinkerDatabaseInfoDialog loadBackground]
-void MLinkerDatabaseInfoDialog::loadBackground()
-{
-    
-}
+void MLinkerDatabaseInfoDialog::loadBackground() {}
 
 // STUB (online feature): -[MLinkerDatabaseInfoDialog loadInfo]
-void MLinkerDatabaseInfoDialog::loadInfo()
-{
-    
-}
+void MLinkerDatabaseInfoDialog::loadInfo() {}
 
 // STUB (online feature): -[MLinkerDatabaseInfoDialog loadBackButton]
-void MLinkerDatabaseInfoDialog::loadBackButton()
-{
-    
-}
+void MLinkerDatabaseInfoDialog::loadBackButton() {}
 
 // STUB (online feature): -[MLinkerDatabaseInfoDialog numberString]
 std::string MLinkerDatabaseInfoDialog::numberString()
@@ -41,9 +29,6 @@ std::string MLinkerDatabaseInfoDialog::numberString()
 }
 
 // STUB (online feature): -[MLinkerDatabaseInfoDialog back]
-void MLinkerDatabaseInfoDialog::back()
-{
-    
-}
+void MLinkerDatabaseInfoDialog::back() {}
 
 }  // namespace mm

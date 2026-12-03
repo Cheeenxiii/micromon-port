@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[HatcheryHatchDialog initWithItem:andTimeString:]  @ 0x00194590
 bool HatcheryHatchDialog::initWithItemAndTimeString(const ax::ValueVector& item0, const std::string& string1)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[HatcheryHatchDialog loadBackground]  @ 0x00194618
@@ -27,10 +28,10 @@ void HatcheryHatchDialog::loadButtons()
 }
 
 // PORT: -[HatcheryHatchDialog drawItemIcon]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void HatcheryHatchDialog::drawItemIcon()
 {
-  return;
+    return;
 }
 
 // PORT: -[HatcheryHatchDialog drawTimeString]  @ 0x00194908

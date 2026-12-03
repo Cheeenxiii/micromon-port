@@ -52,11 +52,11 @@ bool OMap::initWithMapFile(const std::string& file0)
                 for (int y = 0; y < (int)mapSize.height; ++y)
                 {
                     const Vec2 coord((float)x, (float)y);
-                    int gid = layer->getTileGIDAt(coord);
+                    int gid     = layer->getTileGIDAt(coord);
                     Value props = _map->getPropertiesForGID(gid);
                     if (props.getType() != Value::Type::MAP)
                         continue;
-                    const ValueMap& tile = props.asValueMap();
+                    const ValueMap& tile     = props.asValueMap();
                     const Value& framesValue = at(tile, "AnimationFrames");
                     if (framesValue.isNull())
                         continue;

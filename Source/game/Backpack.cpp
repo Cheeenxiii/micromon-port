@@ -29,12 +29,12 @@ void Backpack::onEnter()
 }
 
 // PORT: -[Backpack onExit]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Backpack::onExit()
 {
-  ax::Layer::onExit();
-  this->unschedule("updateTrainerTimers");
-  return;
+    ax::Layer::onExit();
+    this->unschedule("updateTrainerTimers");
+    return;
 }
 
 // PORT: -[Backpack loadBars]  @ 0x0012c708
@@ -140,23 +140,25 @@ void Backpack::itemSelected(ax::Object* selected0)
 }
 
 // PORT: -[Backpack refreshCategoryPages]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Backpack::refreshCategoryPages()
 {
-  this->loadItemPagesForCategory(_lastCategoryName);
-  return;
+    this->loadItemPagesForCategory(_lastCategoryName);
+    return;
 }
 
 // PORT: -[Backpack itemsForCategory:]  @ 0x0012e54c
 std::string Backpack::itemsForCategory(const std::string& category0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[Backpack itemPageDistributionForCategory:]  @ 0x0012e6ec
 std::string Backpack::itemPageDistributionForCategory(const std::string& category0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[Backpack backButtonPressed]  @ 0x0012e864
@@ -198,7 +200,8 @@ void Backpack::mlinkerPartyCancel()
 // PORT: +[Backpack scene]  @ 0x0012c300
 ax::Scene* Backpack::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

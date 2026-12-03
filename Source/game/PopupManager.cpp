@@ -62,7 +62,7 @@ void PopupManager::showNextPopup()
 }
 
 // PORT: -[PopupManager ccTouchesEnded:withEvent:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PopupManager::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1)
 {
     if (!active())

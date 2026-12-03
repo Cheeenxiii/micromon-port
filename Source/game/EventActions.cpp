@@ -82,8 +82,12 @@ bool EventActions::boolValue(const ax::Value& v)
     }
 }
 
-void EventActions::addNotification(Game& game, const ax::ValueVector& lines, const std::string& icon,
-                                   const std::string& sound, float duration, const std::string& background,
+void EventActions::addNotification(Game& game,
+                                   const ax::ValueVector& lines,
+                                   const std::string& icon,
+                                   const std::string& sound,
+                                   float duration,
+                                   const std::string& background,
                                    const std::string& header)
 {
     if (!game._notificationManager)
@@ -260,7 +264,6 @@ void EventActions::interpretEvent(Game& game, Event* event)
     int index = event->actionIndex();
     if (static_cast<int>(actions.size()) <= index)
     {
-        // LAB_00087694
         event->setActionIndex(0);
         game._shownTalkingBubble = false;
         return;
@@ -268,13 +271,13 @@ void EventActions::interpretEvent(Game& game, Event* event)
 
     for (;;)
     {
-        // LAB_000871cc. Quirk kept: the loop walks its own index and only bumps the event's
+        // Quirk kept: the loop walks its own index and only bumps the event's
         // actionIndex, so a handler that changes actionIndex doesn't change which action runs next.
         event->setActionIndex(event->actionIndex() + 1);
         const ax::ValueMap& action = asMap(at(actions, index));
 
-        bool run                = true;
-        const ax::Value& conds  = at(action, "Conditions");
+        bool run               = true;
+        const ax::Value& conds = at(action, "Conditions");
         if (!conds.isNull())
         {
             const ax::ValueVector& list = asList(conds);
@@ -284,7 +287,6 @@ void EventActions::interpretEvent(Game& game, Event* event)
 
         if (run)
         {
-            // LAB_0008728a
             if (index == 0 && game._dialogManager)
                 game._dialogManager->setNewDialogIncoming(true);
 
@@ -321,11 +323,9 @@ void EventActions::interpretEvent(Game& game, Event* event)
             }
         }
 
-        // LAB_0008766e
         ++index;
         if (static_cast<int>(actions.size()) <= index)
         {
-            // LAB_00087694
             event->setActionIndex(0);
             game._shownTalkingBubble = false;
             return;
@@ -429,7 +429,7 @@ bool EventActions::interpretCondition(Game& game, const ax::ValueVector& conditi
         {
             // Quirk kept: decides the whole result (YES when all five are captured).
             static const char* const kUltras[] = {"Quartoise", "Eldergust", "Vigaras", "Finzealon", "Plasmeon"};
-            const ax::ValueVector& captured   = asList(at(gd->playerData(), "CapturedMicromon"));
+            const ax::ValueVector& captured    = asList(at(gd->playerData(), "CapturedMicromon"));
             for (const char* ultra : kUltras)
             {
                 bool has = false;
@@ -456,7 +456,7 @@ bool EventActions::interpretCondition(Game& game, const ax::ValueVector& conditi
 // ---------------------------------------------------------------------------------------------
 
 // PORT-ACTION: Dialog
-// Original branch: ie.m lines 643-846 (ends at LAB_00087d06: setNewDialogIncoming:NO, return).
+// Ends with setNewDialogIncoming:NO and a return.
 EventActions::Flow EventActions::Dialog(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -536,7 +536,7 @@ EventActions::Flow EventActions::Dialog(Game& game, Event* event, const ax::Valu
 }
 
 // PORT-ACTION: Wait
-// Original branch: ie.m lines 3135-3146 (waits; resumeWaitingEvent runs the script again).
+// Waits; resumeWaitingEvent runs the script again.
 EventActions::Flow EventActions::Wait(Game& game, Event* event, const ax::ValueMap& action)
 {
     const float value  = at(action, "Value").asFloat();
@@ -547,7 +547,6 @@ EventActions::Flow EventActions::Wait(Game& game, Event* event, const ax::ValueM
 }
 
 // PORT-ACTION: Bubblex
-// Original branch: ie.m lines 2574-2583.
 EventActions::Flow EventActions::Bubblex(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -556,7 +555,6 @@ EventActions::Flow EventActions::Bubblex(Game& game, Event* event, const ax::Val
 }
 
 // PORT-ACTION: Movie
-// Original branch: ie.m lines 2680-2770.
 EventActions::Flow EventActions::Movie(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -594,7 +592,6 @@ EventActions::Flow EventActions::Movie(Game& game, Event* event, const ax::Value
 }
 
 // PORT-ACTION: PlayerAnimation
-// Original branch: ie.m lines 2605-2628.
 EventActions::Flow EventActions::PlayerAnimation(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -607,7 +604,6 @@ EventActions::Flow EventActions::PlayerAnimation(Game& game, Event* event, const
 }
 
 // PORT-ACTION: Switch
-// Original branch: ie.m lines 4922-4938.
 EventActions::Flow EventActions::Switch(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -617,7 +613,6 @@ EventActions::Flow EventActions::Switch(Game& game, Event* event, const ax::Valu
 }
 
 // PORT-ACTION: Item
-// Original branch: ie.m Type check at line 4827 (negated if); branch body lines 5441-5531.
 EventActions::Flow EventActions::Item(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -653,7 +648,6 @@ EventActions::Flow EventActions::Item(Game& game, Event* event, const ax::ValueM
 }
 
 // PORT-ACTION: PlayerDirection
-// Original branch: ie.m lines 5051-5059.
 EventActions::Flow EventActions::PlayerDirection(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -663,7 +657,6 @@ EventActions::Flow EventActions::PlayerDirection(Game& game, Event* event, const
 }
 
 // PORT-ACTION: ExecuteMeAfterDialog
-// Original branch: ie.m lines 4686-4691.
 EventActions::Flow EventActions::ExecuteMeAfterDialog(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)action;
@@ -672,7 +665,6 @@ EventActions::Flow EventActions::ExecuteMeAfterDialog(Game& game, Event* event, 
 }
 
 // PORT-ACTION: IgnoreMeAfterDialog
-// Original branch: ie.m lines 4695-4699.
 EventActions::Flow EventActions::IgnoreMeAfterDialog(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -682,7 +674,6 @@ EventActions::Flow EventActions::IgnoreMeAfterDialog(Game& game, Event* event, c
 }
 
 // PORT-ACTION: DisableTalkBubble
-// Original branch: ie.m lines 3990-3994.
 EventActions::Flow EventActions::DisableTalkBubble(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -692,7 +683,6 @@ EventActions::Flow EventActions::DisableTalkBubble(Game& game, Event* event, con
 }
 
 // PORT-ACTION: EnableTalkBubble
-// Original branch: ie.m lines 3980-3986.
 EventActions::Flow EventActions::EnableTalkBubble(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -702,7 +692,7 @@ EventActions::Flow EventActions::EnableTalkBubble(Game& game, Event* event, cons
 }
 
 // PORT-ACTION: KillEventsNamed
-// Original branch: ie.m lines 2886-2966 (returns if the running event was among the killed).
+// Returns if the running event was among the killed.
 EventActions::Flow EventActions::KillEventsNamed(Game& game, Event* event, const ax::ValueMap& action)
 {
     const std::string name = lowercase(at(action, "Name").asString());
@@ -726,7 +716,7 @@ EventActions::Flow EventActions::KillEventsNamed(Game& game, Event* event, const
 }
 
 // PORT-ACTION: ModifyPlayerPosition
-// Original branch: ie.m lines 4324-4430 (doesn't wait: scripts follow it with a Wait).
+// Doesn't wait: scripts follow it with a Wait.
 EventActions::Flow EventActions::ModifyPlayerPosition(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -771,7 +761,6 @@ EventActions::Flow EventActions::ModifyPlayerPosition(Game& game, Event* event, 
 }
 
 // PORT-ACTION: EventDirection
-// Original branch: ie.m lines 5063-5106.
 EventActions::Flow EventActions::EventDirection(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -786,7 +775,6 @@ EventActions::Flow EventActions::EventDirection(Game& game, Event* event, const 
 }
 
 // PORT-ACTION: EventAnimation
-// Original branch: ie.m lines 2632-2676.
 EventActions::Flow EventActions::EventAnimation(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -801,7 +789,6 @@ EventActions::Flow EventActions::EventAnimation(Game& game, Event* event, const 
 }
 
 // PORT-ACTION: SetEventPosition
-// Original branch: ie.m lines 3150-3218.
 EventActions::Flow EventActions::SetEventPosition(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -825,7 +812,7 @@ EventActions::Flow EventActions::SetEventPosition(Game& game, Event* event, cons
 }
 
 // PORT-ACTION: KillMeForever
-// Original branch: ie.m lines 2970-3002 (returns).
+// Returns.
 EventActions::Flow EventActions::KillMeForever(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)action;
@@ -843,7 +830,6 @@ EventActions::Flow EventActions::KillMeForever(Game& game, Event* event, const a
 }
 
 // PORT-ACTION: PlaySoundEffect
-// Original branch: ie.m lines 2824-2840.
 EventActions::Flow EventActions::PlaySoundEffect(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;

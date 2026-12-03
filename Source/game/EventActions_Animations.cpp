@@ -25,10 +25,16 @@ const Color3B kFlashWhite(255, 255, 255);
 const Color3B kRed(255, 75, 105);
 
 // "[[action objectForKey:key] intValue]"
-int intAt(const ax::ValueMap& action, const char* key) { return at(action, key).asInt(); }
+int intAt(const ax::ValueMap& action, const char* key)
+{
+    return at(action, key).asInt();
+}
 
 // DAT_000827a4 / DAT_000827a8 = 1.0 / 2.0: the iPad multiplier of coordinates and scales.
-float padScale(bool usingIPad) { return usingIPad ? 2.0f : 1.0f; }
+float padScale(bool usingIPad)
+{
+    return usingIPad ? 2.0f : 1.0f;
+}
 
 // [CCSprite spriteWithSpriteFrameName:@"TeleportAnimation1.png"] + its recall animation
 // (getRecallAnimationFrames, delay 0.045, then killSprite:), added to the interactive layer at z 10000.
@@ -37,10 +43,10 @@ ax::Sprite* spawnRecallSprite(Game& game)
 {
     ax::Sprite* sprite = ax::Sprite::createWithSpriteFrameName("TeleportAnimation1.png");
     game.interactiveLayer()->addChild(sprite, 10000);
-    ax::Animate* animate =
-        ax::Animate::create(ax::Animation::createWithSpriteFrames(GameData::sharedData()->getRecallAnimationFrames(), 0.045f));
-    sprite->runAction(ax::Sequence::create(
-        animate, ax::CallFuncN::create([&game](ax::Node* n) { game.killSprite(n); }), nullptr));
+    ax::Animate* animate = ax::Animate::create(
+        ax::Animation::createWithSpriteFrames(GameData::sharedData()->getRecallAnimationFrames(), 0.045f));
+    sprite->runAction(
+        ax::Sequence::create(animate, ax::CallFuncN::create([&game](ax::Node* n) { game.killSprite(n); }), nullptr));
     return sprite;
 }
 
@@ -55,21 +61,18 @@ ax::Vec2 truncatedPlayerPosition(Game& game)
 }  // namespace
 
 // PORT-ACTION: RockExplosion
-// Original branch: ie.m lines 2254-2282.
-// Shared tails jumped to: LAB_0007ea5c (line 2360).
-// Catalogue: 2 uses; keys: X (2), Y (2).
+// Used 2 times in EventActionsData_SYSTEM.plist. Keys: X, Y.
 EventActions::Flow EventActions::RockExplosion(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
     const float k = padScale(game._usingIPad);
-    game.rockExplosionAt(ax::Vec2(static_cast<float>(intAt(action, "X")) * k, static_cast<float>(intAt(action, "Y")) * k));
+    game.rockExplosionAt(
+        ax::Vec2(static_cast<float>(intAt(action, "X")) * k, static_cast<float>(intAt(action, "Y")) * k));
     return Flow::Continue;
 }
 
 // PORT-ACTION: GreenParticles
-// Original branch: ie.m lines 2315-2340.
-// Shared tails jumped to: LAB_0007e98a (line 2320).
-// Catalogue: 6 uses; keys: Conditions (2).
+// Used 6 times in EventActionsData_SYSTEM.plist. Keys: Conditions.
 EventActions::Flow EventActions::GreenParticles(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -80,31 +83,28 @@ EventActions::Flow EventActions::GreenParticles(Game& game, Event* event, const 
 }
 
 // PORT-ACTION: GreenParticlesAt
-// Original branch: ie.m lines 2344-2362.
-// Shared tails jumped to: LAB_0007b8c0 (line 2336).
-// Catalogue: 1 uses; keys: Conditions (1), X (1), Y (1).
+// Used once in EventActionsData_SYSTEM.plist. Keys: Conditions, X, Y.
 EventActions::Flow EventActions::GreenParticlesAt(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
     // No iPad multiplier here (unlike RockExplosion).
-    game.spawnGreenParticlesAt(ax::Vec2(static_cast<float>(intAt(action, "X")), static_cast<float>(intAt(action, "Y"))));
+    game.spawnGreenParticlesAt(
+        ax::Vec2(static_cast<float>(intAt(action, "X")), static_cast<float>(intAt(action, "Y"))));
     return Flow::Continue;
 }
 
 // PORT-ACTION: TopGreenParticlesAt
-// Original branch: ie.m lines 2366-2383.
-// Shared tails jumped to: LAB_0007ea5c (line 2360).
-// Catalogue: 1 uses; keys: Conditions (1), X (1), Y (1).
+// Used once in EventActionsData_SYSTEM.plist. Keys: Conditions, X, Y.
 EventActions::Flow EventActions::TopGreenParticlesAt(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
-    game.spawnTopGreenParticlesAt(ax::Vec2(static_cast<float>(intAt(action, "X")), static_cast<float>(intAt(action, "Y"))));
+    game.spawnTopGreenParticlesAt(
+        ax::Vec2(static_cast<float>(intAt(action, "X")), static_cast<float>(intAt(action, "Y"))));
     return Flow::Continue;
 }
 
 // PORT-ACTION: DestroyParticle
-// Original branch: ie.m Type check at line 1624 (negated if); branch body lines 6522-6552.
-// Catalogue: 5 uses; keys: Tag (5).
+// Used 5 times in EventActionsData_SYSTEM.plist. Keys: Tag.
 EventActions::Flow EventActions::DestroyParticle(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -121,7 +121,7 @@ EventActions::Flow EventActions::DestroyParticle(Game& game, Event* event, const
             break;
         game._particles.eraseObject(child);
         child->removeFromParentAndCleanup(true);
-        bound          = counter + 1;
+        bound           = counter + 1;
         const bool more = counter < 0x31;
         counter         = bound;
         if (!more)
@@ -141,9 +141,7 @@ EventActions::Flow EventActions::DestroyParticle(Game& game, Event* event, const
 }
 
 // PORT-ACTION: ParticleVisibility
-// Original branch: ie.m lines 1099-1121.
-// Shared tails jumped to: LAB_0007bf2e (line 1543).
-// Catalogue: 1 uses; keys: Conditions (1), Tag (1), Value (1).
+// Used once in EventActionsData_SYSTEM.plist. Keys: Conditions, Tag, Value.
 EventActions::Flow EventActions::ParticleVisibility(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -156,8 +154,7 @@ EventActions::Flow EventActions::ParticleVisibility(Game& game, Event* event, co
 }
 
 // PORT-ACTION: BadgeExplosion
-// Original branch: ie.m lines 1785-1867.
-// Catalogue: 4 uses; keys: Target (4).
+// Used 4 times in EventActionsData_SYSTEM.plist. Keys: Target.
 EventActions::Flow EventActions::BadgeExplosion(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -169,9 +166,9 @@ EventActions::Flow EventActions::BadgeExplosion(Game& game, Event* event, const 
         if (at(e->eventData(), "_actions").asString() != target)
             continue;
         // The sequence arguments are (scale 2s -> 2.5, badgeExplosionSound, scale 0.3s -> 40, nil).
-        e->sprite()->runAction(ax::Sequence::create(
-            ax::ScaleTo::create(2.0f, 2.5f), ax::CallFunc::create([&game] { game.badgeExplosionSound(); }),
-            ax::ScaleTo::create(0.3f, 40.0f), nullptr));
+        e->sprite()->runAction(ax::Sequence::create(ax::ScaleTo::create(2.0f, 2.5f),
+                                                    ax::CallFunc::create([&game] { game.badgeExplosionSound(); }),
+                                                    ax::ScaleTo::create(0.3f, 40.0f), nullptr));
         e->sprite()->runAction(ax::Sequence::create(ax::FadeIn::create(1.3f), ax::DelayTime::create(0.8f),
                                                     ax::FadeOut::create(0.2f), nullptr));
         const ax::Vec2 p = e->getPosition();
@@ -183,8 +180,7 @@ EventActions::Flow EventActions::BadgeExplosion(Game& game, Event* event, const 
 }
 
 // PORT-ACTION: WhiteBallExplosion
-// Original branch: ie.m lines 3222-3292.
-// Catalogue: 1 uses; keys: Target (1).
+// Used once in EventActionsData_SYSTEM.plist. Keys: Target.
 EventActions::Flow EventActions::WhiteBallExplosion(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -208,9 +204,7 @@ EventActions::Flow EventActions::WhiteBallExplosion(Game& game, Event* event, co
 }
 
 // PORT-ACTION: HitAnimation
-// Original branch: ie.m lines 3528-3716.
-// Shared tails jumped to: LAB_0007be76 (line 1973), LAB_00082af2 (line 3579).
-// Catalogue: 37 uses; keys: Scale (37), X (37), Y (37), FlipX (35), FlipY (35), Top (35).
+// Used 37 times in EventActionsData_SYSTEM.plist. Keys: Scale, X, Y, FlipX, FlipY, Top.
 EventActions::Flow EventActions::HitAnimation(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -225,7 +219,6 @@ EventActions::Flow EventActions::HitAnimation(Game& game, Event* event, const ax
         const bool top     = action.find("Top") != action.end() && boolValue(at(action, "Top"));
         if (!top)
         {
-            // LAB_00082af2
             game._interactiveLayer->addChild(sprite, 100000);
             sprite->setPosition(ax::Vec2(ix, iy));
         }
@@ -241,9 +234,10 @@ EventActions::Flow EventActions::HitAnimation(Game& game, Event* event, const ax
             sprite->setFlippedX(true);
         if (action.find("FlipY") != action.end() && boolValue(at(action, "FlipY")))
             sprite->setFlippedY(true);
-        sprite->runAction(ax::Sequence::create(
-            ax::Animate::create(ax::Animation::createWithSpriteFrames(GameData::sharedData()->getHitAnimationFrames(), 0.04f)),
-            ax::CallFuncN::create([&game](ax::Node* n) { game.killSprite(n); }), nullptr));
+        sprite->runAction(ax::Sequence::create(ax::Animate::create(ax::Animation::createWithSpriteFrames(
+                                                   GameData::sharedData()->getHitAnimationFrames(), 0.04f)),
+                                               ax::CallFuncN::create([&game](ax::Node* n) { game.killSprite(n); }),
+                                               nullptr));
         sprite->setScale(sc);
     }
     else
@@ -257,9 +251,7 @@ EventActions::Flow EventActions::HitAnimation(Game& game, Event* event, const ax
 }
 
 // PORT-ACTION: SpawnAnimation
-// Original branch: ie.m Type check at line 3312 (negated if); branch body lines 6107-6167.
-// Shared tails jumped to: LAB_0007bf2e (line 1543), LAB_00087666 (line 6561).
-// Catalogue: not used by EventActionsData_SYSTEM.plist.
+// Not used by EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::SpawnAnimation(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -280,9 +272,7 @@ EventActions::Flow EventActions::SpawnAnimation(Game& game, Event* event, const 
 }
 
 // PORT-ACTION: SpawnAnimationEvil
-// Original branch: ie.m Type check at line 3317 (negated if); branch body lines 6066-6106.
-// Shared tails jumped to: LAB_00081298 (line 6114).
-// Catalogue: 1 uses; keys: X (1), Y (1).
+// Used once in EventActionsData_SYSTEM.plist. Keys: X, Y.
 EventActions::Flow EventActions::SpawnAnimationEvil(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -306,17 +296,15 @@ EventActions::Flow EventActions::SpawnAnimationEvil(Game& game, Event* event, co
 }
 
 // PORT-ACTION: RecallAnimation
-// Original branch: ie.m Type check at line 3322 (negated if); branch body lines 5987-6065.
-// Shared tails jumped to: LAB_0007be76 (line 1973).
-// Catalogue: 45 uses; keys: Scale (45), X (45), Y (45), Conditions (4).
+// Used 45 times in EventActionsData_SYSTEM.plist. Keys: Scale, X, Y, Conditions.
 EventActions::Flow EventActions::RecallAnimation(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
     if (!GameData::sharedData()->ultraLowQualityMode())
     {
-        const int ix   = intAt(action, "X") * (game._usingIPad ? 2 : 1);
-        const int iy   = intAt(action, "Y") * (game._usingIPad ? 2 : 1);
-        const float sc = at(action, "Scale").asFloat();
+        const int ix       = intAt(action, "X") * (game._usingIPad ? 2 : 1);
+        const int iy       = intAt(action, "Y") * (game._usingIPad ? 2 : 1);
+        const float sc     = at(action, "Scale").asFloat();
         ax::Sprite* sprite = spawnRecallSprite(game);
         sprite->setScale(sc * padScale(game._usingIPad));
         sprite->setPosition(ax::Vec2(static_cast<float>(ix), static_cast<float>(iy)));
@@ -325,15 +313,12 @@ EventActions::Flow EventActions::RecallAnimation(Game& game, Event* event, const
     {
         game.doFlash(kFlashWhite);
     }
-    // LAB_00082db6
     Audio::shared().playEffect("SpawningSound.wav");
     return Flow::Continue;
 }
 
 // PORT-ACTION: RecallAnimationPlayer
-// Original branch: ie.m Type check at line 3327 (negated if); branch body lines 5905-5986.
-// Shared tails jumped to: LAB_00081d98 (line 5914), LAB_000825ee (line 5888).
-// Catalogue: 5 uses; keys: Conditions (5), Scale (5).
+// Used 5 times in EventActionsData_SYSTEM.plist. Keys: Conditions, Scale.
 EventActions::Flow EventActions::RecallAnimationPlayer(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -360,9 +345,7 @@ EventActions::Flow EventActions::RecallAnimationPlayer(Game& game, Event* event,
 }
 
 // PORT-ACTION: RecallAnimationPlayerRed
-// Original branch: ie.m Type check at line 3332 (negated if); branch body lines 5823-5904.
-// Shared tails jumped to: LAB_00081a7e (line 5969), LAB_000823b4 (line 5834).
-// Catalogue: 4 uses; keys: Conditions (4), Scale (4).
+// Used 4 times in EventActionsData_SYSTEM.plist. Keys: Conditions, Scale.
 EventActions::Flow EventActions::RecallAnimationPlayerRed(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -389,9 +372,7 @@ EventActions::Flow EventActions::RecallAnimationPlayerRed(Game& game, Event* eve
 }
 
 // PORT-ACTION: RecallAnimationEvent
-// Original branch: ie.m lines 3337-3524.
-// Shared tails jumped to: LAB_00082330 (line 3439), LAB_00082db6 (line 6059).
-// Catalogue: 8 uses; keys: Appear (8), Scale (8), Target (8).
+// Used 8 times in EventActionsData_SYSTEM.plist. Keys: Appear, Scale, Target.
 EventActions::Flow EventActions::RecallAnimationEvent(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -437,15 +418,12 @@ EventActions::Flow EventActions::RecallAnimationEvent(Game& game, Event* event, 
     {
         game.doFlash(kFlashWhite);
     }
-    // LAB_00082db6
     Audio::shared().playEffect("SpawningSound.wav");
     return Flow::Continue;
 }
 
 // PORT-ACTION: Emotion
-// Original branch: ie.m lines 5135-5203.
-// Shared tails jumped to: LAB_0007bf2e (line 1543), LAB_00086fa6 (line 2518).
-// Catalogue: not used by EventActionsData_SYSTEM.plist.
+// Not used by EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::Emotion(Game& game, Event* event, const ax::ValueMap& action)
 {
     const std::string target = lowercase(at(action, "Target").asString());
@@ -476,9 +454,7 @@ EventActions::Flow EventActions::Emotion(Game& game, Event* event, const ax::Val
 }
 
 // PORT-ACTION: Bubble
-// Original branch: ie.m lines 3998-4005.
-// Shared tails jumped to: LAB_00086fa6 (line 2518).
-// Catalogue: not used by EventActionsData_SYSTEM.plist.
+// Not used by EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::Bubble(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;

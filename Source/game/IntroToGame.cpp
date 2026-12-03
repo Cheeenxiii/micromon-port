@@ -11,8 +11,8 @@ namespace
 // [CCTexture2D setDefaultAlphaPixelFormat:n] with the cocos2d 1.x enum (1 = RGBA8888, 6 = RGBA4444, 7 = RGB5A1).
 void setPixelFormat(int n)
 {
-    Texture2D::setDefaultAlphaPixelFormat(n == 1 ? backend::PixelFormat::RGBA8
-                                                 : (n == 6 ? backend::PixelFormat::RGBA4 : backend::PixelFormat::RGB5A1));
+    Texture2D::setDefaultAlphaPixelFormat(
+        n == 1 ? backend::PixelFormat::RGBA8 : (n == 6 ? backend::PixelFormat::RGBA4 : backend::PixelFormat::RGB5A1));
 }
 Vec2 center()
 {
@@ -23,19 +23,19 @@ Vec2 center()
 namespace mm
 {
 // PORT: -[IntroToGame init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool IntroToGame::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    auto IVar1 = (&mm::Audio::shared());
-    (IVar1)->playEffect(std::string("Tunnel SFX.mp3"));
-    this->loadBackground();
-    this->loadParticles();
-    this->loadPlayer();
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        auto IVar1 = (&mm::Audio::shared());
+        (IVar1)->playEffect(std::string("Tunnel SFX.mp3"));
+        this->loadBackground();
+        this->loadParticles();
+        this->loadPlayer();
+    }
+    return true;
 }
 
 // PORT: -[IntroToGame loadBackground]  @ 0x001adb60
@@ -78,7 +78,8 @@ void IntroToGame::loadPlayer()
     player->setScale(8.0f);
     player->sprite()->sprite()->setOpacity(0);
     player->sprite()->playAnimationAndForced("Run", true);
-    player->sprite()->sprite()->runAction(Sequence::create(DelayTime::create(0.2f), FadeTo::create(1.0f, 255), nullptr));
+    player->sprite()->sprite()->runAction(
+        Sequence::create(DelayTime::create(0.2f), FadeTo::create(1.0f, 255), nullptr));
     _playerBase->runAction(Sequence::create(DelayTime::create(0.4f), ScaleTo::create(5.0f, 0.005f), nullptr));
     _playerBase->runAction(
         Sequence::create(DelayTime::create(0.4f), CallFunc::create([this] { rotatePlayerBase(); }), nullptr));
@@ -186,14 +187,14 @@ void IntroToGame::blackOut()
 }
 
 // PORT: -[IntroToGame showMessage]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void IntroToGame::showMessage()
 {
-  auto IVar1 = (&mm::Audio::shared());
-  (IVar1)->stopBackgroundMusic();
-  this->unschedule("showMessage");
-  this->goToGame();
-  return;
+    auto IVar1 = (&mm::Audio::shared());
+    (IVar1)->stopBackgroundMusic();
+    this->unschedule("showMessage");
+    this->goToGame();
+    return;
 }
 
 // PORT: -[IntroToGame goToGame]  @ 0x001aeeb8
@@ -220,7 +221,8 @@ void IntroToGame::flash()
     white->setPosition(center());
     addChild(white, 9);
     white->setScale(4.0f);
-    white->runAction(Sequence::create(FadeOut::create(1.2f), CallFuncN::create([this](ax::Node* n) { killSprite(n); }), nullptr));
+    white->runAction(
+        Sequence::create(FadeOut::create(1.2f), CallFuncN::create([this](ax::Node* n) { killSprite(n); }), nullptr));
     Audio::shared().playEffect("EvolutionFlashSound.wav");
 }
 

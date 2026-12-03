@@ -23,25 +23,25 @@ bool LoadingScreen::init()
 }
 
 // PORT: -[LoadingScreen onEnter]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void LoadingScreen::onEnter()
 {
-  ax::Layer::onEnter();
-  auto IVar1 = ax::Director::getInstance();
-  (IVar1)->drawScene();
-  this->startLoading();
-  return;
+    ax::Layer::onEnter();
+    auto IVar1 = ax::Director::getInstance();
+    (IVar1)->drawScene();
+    this->startLoading();
+    return;
 }
 
 // PORT: -[LoadingScreen startLoading]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void LoadingScreen::startLoading()
 {
-  this->unschedule("startLoading");
-  auto IVar1 = ax::Director::getInstance();
-  auto IVar2 = Game::scene();
-  (IVar1)->replaceScene(IVar2);
-  return;
+    this->unschedule("startLoading");
+    auto IVar1 = ax::Director::getInstance();
+    auto IVar2 = Game::scene();
+    (IVar1)->replaceScene(IVar2);
+    return;
 }
 
 // PORT: -[LoadingScreen loadBackground]  @ 0x0019c99c

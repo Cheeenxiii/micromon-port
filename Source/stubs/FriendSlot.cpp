@@ -11,27 +11,15 @@ bool FriendSlot::initWithPlayerIDAndAliasAndIndex(const std::string& id0, ax::Ob
 }
 
 // STUB (online feature): -[FriendSlot request:finishedWithData:]
-void FriendSlot::requestFinishedWithData(ax::Object* request0, const ax::ValueMap& data1)
-{
-    
-}
+void FriendSlot::requestFinishedWithData(ax::Object* request0, const ax::ValueMap& data1) {}
 
 // STUB (online feature): -[FriendSlot request:failedWithError:]
-void FriendSlot::requestFailedWithError(ax::Object* request0, ax::Object* error1)
-{
-    
-}
+void FriendSlot::requestFailedWithError(ax::Object* request0, ax::Object* error1) {}
 
 // STUB (online feature): -[FriendSlot load]
-void FriendSlot::load()
-{
-    
-}
+void FriendSlot::load() {}
 
 // STUB (online feature): -[FriendSlot challengePressed]
-void FriendSlot::challengePressed()
-{
-    
-}
+void FriendSlot::challengePressed() {}
 
 }  // namespace mm

@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[PROBattleChips initWithChanceForA:andChanceForB:andCategory:]  @ 0x001b7f78
 bool PROBattleChips::initWithChanceForAAndChanceForBAndCategory(float a0, float b1, const std::string& category2)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattleChips onEnter]  @ 0x001b8130
@@ -112,11 +113,11 @@ void PROBattleChips::dismissNotEnoughDiamondsDialog()
 }
 
 // PORT: -[PROBattleChips battleScene]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 PROBattleScene* PROBattleChips::battleScene()
 {
-  auto IVar1 = this->getParent();
-  return dynamic_cast<PROBattleScene*>(IVar1);
+    auto IVar1 = this->getParent();
+    return dynamic_cast<PROBattleScene*>(IVar1);
 }
 
 // PORT: -[PROBattleChips showErrorSprite]  @ 0x001ba6b4
@@ -138,16 +139,17 @@ void PROBattleChips::randomizeChanceLabels()
 }
 
 // PORT: -[PROBattleChips ccTouchesEnded:withEvent:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleChips::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1)
 {
-  if (_errorSprite == 0) {
+    if (_errorSprite == 0)
+    {
+        return;
+    }
+    this->killErrorSprite();
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setMenuToEnabledValue(_slotsMenu, '\x01');
     return;
-  }
-  this->killErrorSprite();
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setMenuToEnabledValue(_slotsMenu, '\x01');
-  return;
 }
 
 }  // namespace mm

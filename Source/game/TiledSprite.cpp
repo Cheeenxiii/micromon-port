@@ -5,9 +5,13 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[TiledSprite initWithFile:horizontalTiles:verticalTiles:andInitiallyVisible:]  @ 0x001acdc8
-bool TiledSprite::initWithFileHorizontalTilesVerticalTilesAndInitiallyVisible(const std::string& file0, int tiles1, int tiles2, bool visible3)
+bool TiledSprite::initWithFileHorizontalTilesVerticalTilesAndInitiallyVisible(const std::string& file0,
+                                                                              int tiles1,
+                                                                              int tiles2,
+                                                                              bool visible3)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[TiledSprite createTiles]  @ 0x001acffc
@@ -19,13 +23,15 @@ void TiledSprite::createTiles()
 // PORT: -[TiledSprite width]  @ 0x001ad2bc
 float TiledSprite::width()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[TiledSprite height]  @ 0x001ad2fc
 float TiledSprite::height()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[TiledSprite randomFadeInTilesWithDuration:]  @ 0x001ad340

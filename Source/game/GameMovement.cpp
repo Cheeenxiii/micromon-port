@@ -417,11 +417,28 @@ void Game::checkJoystick(float joystick0)
         stepY                       = -step;
         break;
     // Diagonals face sideways and don't update the last known direction.
-    case 45: direction = "Right"; stepX = step; stepY = step; break;
-    case 135: direction = "Left"; stepX = -step; stepY = step; break;
-    case 225: direction = "Left"; stepX = -step; stepY = -step; break;
-    case 315: direction = "Right"; stepX = step; stepY = -step; break;
-    default: return;
+    case 45:
+        direction = "Right";
+        stepX     = step;
+        stepY     = step;
+        break;
+    case 135:
+        direction = "Left";
+        stepX     = -step;
+        stepY     = step;
+        break;
+    case 225:
+        direction = "Left";
+        stepX     = -step;
+        stepY     = -step;
+        break;
+    case 315:
+        direction = "Right";
+        stepX     = step;
+        stepY     = -step;
+        break;
+    default:
+        return;
     }
     if (_usingIPad)
     {
@@ -556,8 +573,8 @@ void Game::checkJoystick(float joystick0)
     if (vehicle)
         spawnWalkSmoke();
     // playerOnWhatCrack returns the crack's tag (10 + index), 0 when none.
-    const bool onCrack = playerOnWhatCrack() != 0;
-    _playerRunning     = false;
+    const bool onCrack      = playerOnWhatCrack() != 0;
+    _playerRunning          = false;
     const bool overburdened = _overburdenIcon || _overburdenSmallIcon;
     float speedX = 0.0f, speedY = 0.0f;  // local_34c, fVar19
     const bool runRequested = actionHeld() && actionTag() != 3;
@@ -628,15 +645,16 @@ void Game::checkJoystick(float joystick0)
         const int limit = lowercase(_mapName) == "pixarahi" ? 300 : 200;
         if (limit <= steps && randomUniform(100) < 20)
         {
-            _randomBattleSteps = 0;
-            auto& info         = gd->tempBattleInformation();
-            info["BattleType"] = 0;
-            info["Shiny"]      = "NO";
-            info["Sleeping"]   = "NO";
-            info["Bumped"]     = "NO";
-            const auto& props  = asMap(at(gd->mapPropertyData(), _mapName));
+            _randomBattleSteps   = 0;
+            auto& info           = gd->tempBattleInformation();
+            info["BattleType"]   = 0;
+            info["Shiny"]        = "NO";
+            info["Sleeping"]     = "NO";
+            info["Bumped"]       = "NO";
+            const auto& props    = asMap(at(gd->mapPropertyData(), _mapName));
             const Value& terrain = at(props, "TerrainElement");
-            info["TerrainElement"] = terrain.isNull() ? std::string("Normal") : capitalized(lowercase(terrain.asString()));
+            info["TerrainElement"] =
+                terrain.isNull() ? std::string("Normal") : capitalized(lowercase(terrain.asString()));
             saveMapData();
             _enteringBattle = true;
             if (_staminaBar)
@@ -649,8 +667,9 @@ void Game::checkJoystick(float joystick0)
                     _canisterTracker->setVisible(true);
             }
             const std::string category = _safariMap ? gd->randomWildCategoryForSafari() : gd->randomWildCategory();
-            const auto names = split(at(asMap(at(props, "Categories")), category).asString(), ",");
-            const std::string picked = names.empty() ? std::string() : names[randomUniform(static_cast<uint32_t>(names.size()))];
+            const auto names           = split(at(asMap(at(props, "Categories")), category).asString(), ",");
+            const std::string picked =
+                names.empty() ? std::string() : names[randomUniform(static_cast<uint32_t>(names.size()))];
             const auto& levels = asList(at(props, "Levels"));
             const int level    = at(levels, randomUniform(static_cast<uint32_t>(levels.size()))).asInt();
             const int rate     = gd->randomGrowthRateForWildMicromon();
@@ -747,8 +766,8 @@ void Game::checkJoystick(float joystick0)
     if (!insideFootprintAera(_player->getPosition()) || _footprintsSteps++ < 3)
         return;
     _footprintsSteps = 0;
-    float fx = _player->getPosition().x;
-    float fy = _player->getPosition().y;
+    float fx         = _player->getPosition().x;
+    float fy         = _player->getPosition().y;
     if (!gd->usingVehicle())
     {
         const std::string& dir = _player->sprite()->direction();
@@ -792,7 +811,7 @@ void Game::checkJoystick(float joystick0)
 // PORT: -[Game playerCollidesWithCollision]  @ 0x00090010
 bool Game::playerCollidesWithCollision()
 {
-    const Rect front = _player ? _player->getFrontRect() : Rect::ZERO;
+    const Rect front  = _player ? _player->getFrontRect() : Rect::ZERO;
     const float limit = _usingIPad ? 40.0f : 20.0f;  // DAT_00090558 / DAT_0009055c
     for (const Rect& r : _collisions.rectCollisions())
     {
@@ -847,8 +866,8 @@ ax::Rect Game::getBodyRectForDirection(const std::string& direction0)
     // Only used by interpretPushWithDirection:matrixPoint: through
     // rectCollidesWithCollision:, which always answers NO, so the result has no
     // effect. Translated as lifted (Ghidra lost some lanes, e.g. the zero y).
-    const Vec2 p = _player ? _player->getPosition() : Vec2::ZERO;
-    SpriteCharacter* sc = _player ? _player->sprite() : nullptr;
+    const Vec2 p         = _player ? _player->getPosition() : Vec2::ZERO;
+    SpriteCharacter* sc  = _player ? _player->sprite() : nullptr;
     const Size charSize  = sc ? sc->getContentSize() : Size::ZERO;
     const Size innerSize = (sc && sc->sprite()) ? sc->sprite()->getContentSize() : Size::ZERO;
     if (direction0 == "right")
@@ -908,9 +927,9 @@ ax::Rect Game::getFrontOfPlayer()
 bool Game::checkOutsideBounds(const ax::Vec2& bounds0)
 {
     // bounds0 is in the map's parent space (map position + map-local point).
-    const Vec2 mp   = _map ? _map->getPosition() : Vec2::ZERO;
-    const Size ms   = (_map && _map->map()) ? _map->map()->getMapSize() : Size::ZERO;
-    const float k   = _usingIPad ? 64.0f : 32.0f;  // DAT_00092c98 / DAT_00092c94: tile size in points
+    const Vec2 mp = _map ? _map->getPosition() : Vec2::ZERO;
+    const Size ms = (_map && _map->map()) ? _map->map()->getMapSize() : Size::ZERO;
+    const float k = _usingIPad ? 64.0f : 32.0f;  // DAT_00092c98 / DAT_00092c94: tile size in points
     if (bounds0.x <= mp.x + ms.width * k && mp.x <= bounds0.x && bounds0.y <= mp.y + ms.height * k)
         return bounds0.y < mp.y;
     return true;
@@ -1001,9 +1020,9 @@ void Game::ccTouchesMovedWithEvent(ax::Object* moved0, const ax::ValueVector& ev
     if (!touch)
         return;
     // Quirk kept: currentTouch is the raw location while startingTouch had the map position added.
-    _currentTouch  = touch->getLocation();
-    const float dx = _currentTouch.x - _startingTouch.x;
-    const float dy = _currentTouch.y - _startingTouch.y;
+    _currentTouch        = touch->getLocation();
+    const float dx       = _currentTouch.x - _startingTouch.x;
+    const float dy       = _currentTouch.y - _startingTouch.y;
     std::string dir      = dx >= 0.0f ? "Right" : "Left";
     const std::string vt = dy >= 0.0f ? "Up" : "Down";
     const int ix         = std::abs(static_cast<int>(dy));
@@ -1043,8 +1062,8 @@ void Game::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& ev
     _touching = false;
     if (_canMoveBox && _touchingEvent)
     {
-        const float dx = _currentTouch.x - _startingTouch.x;
-        const float dy = _currentTouch.y - _startingTouch.y;
+        const float dx       = _currentTouch.x - _startingTouch.x;
+        const float dy       = _currentTouch.y - _startingTouch.y;
         std::string dir      = dx > 0.0f ? "Right" : (dx < 0.0f ? "Left" : "NONE");
         const std::string vt = dy > 0.0f ? "Up" : (dy < 0.0f ? "Down" : "NONE");
         const int ix         = std::abs(static_cast<int>(dy));
@@ -1052,9 +1071,10 @@ void Game::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& ev
         if (jx <= ix)
             dir = jx < ix ? vt : "NONE";
         auto push = [this](const Vec2& by) {
-            _touchingEvent->runAction(Sequence::create(
-                MoveBy::create(0.2f, by), CallFuncN::create([this](Node* n) { checkForFloorSwitchesWithEvent(dynamic_cast<Event*>(n)); }),
-                nullptr));
+            _touchingEvent->runAction(Sequence::create(MoveBy::create(0.2f, by), CallFuncN::create([this](Node* n) {
+                checkForFloorSwitchesWithEvent(dynamic_cast<Event*>(n));
+            }),
+                                                       nullptr));
         };
         if (dir == "Up")
             push(Vec2(0.0f, 32.0f));
@@ -1217,12 +1237,12 @@ void Game::startFrenzyRun()
     _player->sprite()->playAnimationAndForced("Run", true);
     _pointsForFrenzy.clear();
     const float s = _usingIPad ? 2.0f : 1.0f;
-    auto* seq     = Sequence::create(CallFunc::create([this] { pFaceLeft(); }), MoveBy::create(0.15f, Vec2(-40.0f * s, 0.0f)),
-                                     CallFunc::create([this] { pFaceUp(); }), MoveBy::create(0.3f, Vec2(0.0f, 70.0f * s)),
-                                     CallFunc::create([this] { pFaceRight(); }), MoveBy::create(0.3f, Vec2(80.0f * s, 0.0f)),
-                                     CallFunc::create([this] { pFaceDown(); }), MoveBy::create(0.3f, Vec2(0.0f, -70.0f * s)),
-                                     CallFunc::create([this] { pFaceLeft(); }), MoveBy::create(0.15f, Vec2(-40.0f * s, 0.0f)),
-                                     nullptr);
+    auto* seq     = Sequence::create(
+        CallFunc::create([this] { pFaceLeft(); }), MoveBy::create(0.15f, Vec2(-40.0f * s, 0.0f)),
+        CallFunc::create([this] { pFaceUp(); }), MoveBy::create(0.3f, Vec2(0.0f, 70.0f * s)),
+        CallFunc::create([this] { pFaceRight(); }), MoveBy::create(0.3f, Vec2(80.0f * s, 0.0f)),
+        CallFunc::create([this] { pFaceDown(); }), MoveBy::create(0.3f, Vec2(0.0f, -70.0f * s)),
+        CallFunc::create([this] { pFaceLeft(); }), MoveBy::create(0.15f, Vec2(-40.0f * s, 0.0f)), nullptr);
     auto* rep = RepeatForever::create(seq);
     rep->setTag(1000);
     _player->runAction(rep);
@@ -1287,8 +1307,8 @@ void Game::dash()
         return;
     _randomBattleSteps += static_cast<int>(static_cast<double>(pixels) / 3.0);
     Audio::shared().playEffect("Shovel.wav");
-    _dashing   = true;
-    _mightDash = false;
+    _dashing              = true;
+    _mightDash            = false;
     const std::string dir = lowercase(_player->sprite()->direction());
     Vec2 by               = Vec2::ZERO;
     if (dir == "down")
@@ -1360,11 +1380,20 @@ int Game::walkablePixelsFromPlayerTowardsAndLimit(int towards0, int limit1)
     float dx = 0.0f, dy = 0.0f;
     switch (towards0)
     {
-    case 2: dy = -1.0f; break;
-    case 4: dx = -1.0f; break;
-    case 6: dx = 1.0f; break;
-    case 8: dy = 1.0f; break;
-    default: break;
+    case 2:
+        dy = -1.0f;
+        break;
+    case 4:
+        dx = -1.0f;
+        break;
+    case 6:
+        dx = 1.0f;
+        break;
+    case 8:
+        dy = 1.0f;
+        break;
+    default:
+        break;
     }
     int n = 0;
     while (n < limit1)
@@ -1381,11 +1410,11 @@ int Game::walkablePixelsFromPlayerTowardsAndLimit(int towards0, int limit1)
 // PORT: -[Game walkablePixelsAheadOfPlayerUpTo:]  @ 0x000ad00c
 int Game::walkablePixelsAheadOfPlayerUpTo(int to0)
 {
-    const Vec2 pp  = _player ? _player->getPosition() : Vec2::ZERO;
-    const int s    = _usingIPad ? 2 : 1;
-    float x        = pp.x - (_usingIPad ? 30.0f : 15.0f);  // DAT_000ad258 / DAT_000ad254
-    float y        = pp.y - static_cast<float>(s * 22);
-    const float wh = static_cast<float>(s * 30);
+    const Vec2 pp         = _player ? _player->getPosition() : Vec2::ZERO;
+    const int s           = _usingIPad ? 2 : 1;
+    float x               = pp.x - (_usingIPad ? 30.0f : 15.0f);  // DAT_000ad258 / DAT_000ad254
+    float y               = pp.y - static_cast<float>(s * 22);
+    const float wh        = static_cast<float>(s * 30);
     const std::string dir = lowercase(_player->sprite()->direction());
     float dx = 0.0f, dy = 0.0f;
     if (dir == "down")

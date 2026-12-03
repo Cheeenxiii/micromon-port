@@ -27,7 +27,7 @@ private:
     ax::Sprite* _thumb = nullptr;
     ax::Rect _activeArea;
     ax::Vec2 _center;
-    int _touchId = -1;
+    int _touchId                       = -1;
     static constexpr float kRadius     = 64.0f;  // initWithRect:{0,0,128,128}
     static constexpr float kDeadRadius = 8.0f;
 };

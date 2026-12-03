@@ -27,7 +27,8 @@ void ChaosLayer::loadBlack()
     _black->setAnchorPoint(Vec2::ZERO);
     _black->setPosition(Vec2::ZERO);
     _black->setOpacity(0);
-    _black->runAction(Sequence::create(FadeTo::create(1.0f, 255), DelayTime::create(1.0f), CallFunc::create([this] { nextSprite(); }), nullptr));
+    _black->runAction(Sequence::create(FadeTo::create(1.0f, 255), DelayTime::create(1.0f),
+                                       CallFunc::create([this] { nextSprite(); }), nullptr));
     addChild(_black, 0);
 }
 
@@ -64,10 +65,11 @@ void ChaosLayer::nextSprite()
     }
     loadSprite();
     float dy = _usingIPad ? -100.0f : -50.0f;
-    _sprite->runAction(Sequence::create(FadeTo::create(1.0f, 255), DelayTime::create(1.0f), MoveBy::create(2.0f, Vec2(0.0f, dy)),
-                                        DelayTime::create(1.0f), CallFunc::create([this] { shakeSprite(); }), DelayTime::create(3.0f),
-                                        CallFunc::create([this] { fadingSpriteOut(); }), FadeTo::create(1.5f, 0), DelayTime::create(1.0f),
-                                        CallFunc::create([this] { nextSprite(); }), nullptr));
+    _sprite->runAction(Sequence::create(FadeTo::create(1.0f, 255), DelayTime::create(1.0f),
+                                        MoveBy::create(2.0f, Vec2(0.0f, dy)), DelayTime::create(1.0f),
+                                        CallFunc::create([this] { shakeSprite(); }), DelayTime::create(3.0f),
+                                        CallFunc::create([this] { fadingSpriteOut(); }), FadeTo::create(1.5f, 0),
+                                        DelayTime::create(1.0f), CallFunc::create([this] { nextSprite(); }), nullptr));
     _index++;
 }
 
@@ -75,8 +77,9 @@ void ChaosLayer::nextSprite()
 void ChaosLayer::shakeSprite()
 {
     float d = _usingIPad ? 30.0f : 15.0f;
-    _sprite->runAction(RepeatForever::create(Sequence::create(MoveBy::create(0.035f, Vec2(0.0f, d)), DelayTime::create(0.01f),
-                                                              MoveBy::create(0.035f, Vec2(0.0f, -d)), DelayTime::create(0.01f), nullptr)));
+    _sprite->runAction(RepeatForever::create(
+        Sequence::create(MoveBy::create(0.035f, Vec2(0.0f, d)), DelayTime::create(0.01f),
+                         MoveBy::create(0.035f, Vec2(0.0f, -d)), DelayTime::create(0.01f), nullptr)));
     if (auto* excl = _sprite->getChildByTag(100))
         static_cast<Sprite*>(excl)->setOpacity(0xff);
     if (GameData::sharedData()->canVibrate())

@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[StarterScene initWithName:]  @ 0x001df608
 bool StarterScene::initWithName(const std::string& name0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[StarterScene load]  @ 0x001df72c
@@ -39,12 +40,12 @@ void StarterScene::spawnMonster()
 }
 
 // PORT: -[StarterScene jumpSound]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void StarterScene::jumpSound()
 {
-  auto IVar1 = (&mm::Audio::shared());
-  (IVar1)->playEffect(std::string("JumpSound.wav"));
-  return;
+    auto IVar1 = (&mm::Audio::shared());
+    (IVar1)->playEffect(std::string("JumpSound.wav"));
+    return;
 }
 
 // PORT: -[StarterScene spawnSunburst]  @ 0x001dfff4
@@ -72,18 +73,19 @@ void StarterScene::spawnMenu()
 }
 
 // PORT: -[StarterScene continuePressed]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void StarterScene::continuePressed()
 {
-  auto IVar1 = ax::Director::getInstance();
-  (IVar1)->popScene();
-  return;
+    auto IVar1 = ax::Director::getInstance();
+    (IVar1)->popScene();
+    return;
 }
 
 // PORT: +[StarterScene sceneWithName:]  @ 0x001df588
 ax::Scene* StarterScene::sceneWithName(const std::string& name0)
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

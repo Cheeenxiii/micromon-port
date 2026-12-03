@@ -29,12 +29,12 @@ void Agora::onEnter()
 }
 
 // PORT: -[Agora onExit]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Agora::onExit()
 {
-  ax::Layer::onExit();
-  this->unschedule("updateTrainerTimers");
-  return;
+    ax::Layer::onExit();
+    this->unschedule("updateTrainerTimers");
+    return;
 }
 
 // PORT: -[Agora loadBackground]  @ 0x0013be74
@@ -104,11 +104,11 @@ void Agora::backButtonPressed()
 }
 
 // PORT: -[Agora updateCurrency]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Agora::updateCurrency()
 {
-  (_bars)->updateData();
-  return;
+    (_bars)->updateData();
+    return;
 }
 
 // PORT: -[Agora showMessageDialogWithText:]  @ 0x0013cc10
@@ -132,36 +132,37 @@ void Agora::closeItemViewer()
 // PORT: -[Agora getBackButton]  @ 0x0013d134
 ax::Object* Agora::getBackButton()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 // PORT: -[Agora getBuyButton]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* Agora::getBuyButton()
 {
-  return _buyButton;
+    return _buyButton;
 }
 
 // PORT: -[Agora getSellButton]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* Agora::getSellButton()
 {
-  return _sellButton;
+    return _sellButton;
 }
 
 // PORT: -[Agora getCurrencyView]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* Agora::getCurrencyView()
 {
-  return _currencyView;
+    return _currencyView;
 }
 
 // PORT: -[Agora barsCloseButtonPressed]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Agora::barsCloseButtonPressed()
 {
-  this->backButtonPressed();
-  return;
+    this->backButtonPressed();
+    return;
 }
 
 // PORT: -[Agora barsWantToBuyDiamonds]  @ 0x0013d1ac
@@ -177,14 +178,16 @@ void Agora::barsWantToBuyGold()
 }
 
 // PORT: -[Agora getBars]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* Agora::getBars()
 {
-  return _bars;
+    return _bars;
 }
 
 // PORT: -[Agora loadPromptWithText:andYesSelector:andNoSelector:]  @ 0x0013d26c
-void Agora::loadPromptWithTextAndYesSelectorAndNoSelector(const std::string& text0, SEL_NAME selector1, SEL_NAME selector2)
+void Agora::loadPromptWithTextAndYesSelectorAndNoSelector(const std::string& text0,
+                                                          SEL_NAME selector1,
+                                                          SEL_NAME selector2)
 {
     TODO_PORT();
 }
@@ -202,16 +205,17 @@ void Agora::noBuyMoreGold()
 }
 
 // PORT: -[Agora ccTouchesEnded:withEvent:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Agora::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
 {
-  return;
+    return;
 }
 
 // PORT: +[Agora scene]  @ 0x0013bbb8
 ax::Scene* Agora::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[ColoredCircleSprite initWithColor:radius:]  @ 0x000b0ea4
 bool ColoredCircleSprite::initWithColorRadius(const ax::Color4B& color0, float radius1)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[ColoredCircleSprite init]  @ 0x000b0f48
@@ -41,24 +42,26 @@ void ColoredCircleSprite::setColor(const ax::Color3B& color)
 }
 
 // PORT: -[ColoredCircleSprite setOpacity:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void ColoredCircleSprite::setOpacity(uint8_t opacity)
 {
-  _opacity_ = opacity;
-  this->updateColor();
-  return;
+    _opacity_ = opacity;
+    this->updateColor();
+    return;
 }
 
 // PORT: -[ColoredCircleSprite containsPoint:]  @ 0x000b1310
 bool ColoredCircleSprite::containsPoint(const ax::Vec2& point0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: +[ColoredCircleSprite circleWithColor:radius:]  @ 0x000b0e64
 ColoredCircleSprite* ColoredCircleSprite::circleWithColorRadius(const ax::Color4B& color0, float radius1)
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

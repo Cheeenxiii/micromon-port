@@ -87,7 +87,8 @@ void UITutorial::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, 
     _tap->stopAllActions();
     _tap->setOpacity(255);
     _tap->runAction(ax::ScaleTo::create(0.15f, 1.6f));
-    _tap->runAction(ax::Sequence::create(ax::FadeTo::create(0.15f, 0), ax::CallFunc::create([this] { dismiss(); }), nullptr));
+    _tap->runAction(
+        ax::Sequence::create(ax::FadeTo::create(0.15f, 0), ax::CallFunc::create([this] { dismiss(); }), nullptr));
     _dismissing = true;
 }
 

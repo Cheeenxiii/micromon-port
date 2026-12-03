@@ -24,7 +24,8 @@ void HitRock::loadButton()
 {
     bool ipad = GameData::sharedData()->ipad();
 
-    _button = MenuItemImage::create("HitRockButton1.png", "HitRockButton2.png", [this](ax::Object*) { buttonPressed(); });
+    _button =
+        MenuItemImage::create("HitRockButton1.png", "HitRockButton2.png", [this](ax::Object*) { buttonPressed(); });
     _button->setAnchorPoint(Vec2(1.0f, 0.0f));
     _button->setPosition(Vec2(winSize().width, 0.0f));
     auto* menu = Menu::create(_button, nullptr);
@@ -37,7 +38,8 @@ void HitRock::loadButton()
     addChild(_arrow, 1);
 
     float d = ipad ? 20.0f : 10.0f;
-    _arrow->runAction(RepeatForever::create(Sequence::create(MoveBy::create(0.15f, Vec2(0.0f, -d)), MoveBy::create(0.15f, Vec2(0.0f, d)),
+    _arrow->runAction(RepeatForever::create(Sequence::create(MoveBy::create(0.15f, Vec2(0.0f, -d)),
+                                                             MoveBy::create(0.15f, Vec2(0.0f, d)),
                                                              DelayTime::create(0.1f), nullptr)));
 }
 

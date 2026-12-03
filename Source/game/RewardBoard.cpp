@@ -59,10 +59,10 @@ void RewardBoard::loadArrows()
 }
 
 // PORT: -[RewardBoard buttonPressed:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void RewardBoard::buttonPressed(ax::Object* pressed0)
 {
-  return;
+    return;
 }
 
 // PORT: -[RewardBoard toRewardsPressed]  @ 0x000219e8
@@ -116,7 +116,8 @@ void RewardBoard::barsCloseButtonPressed()
 // PORT: +[RewardBoard scene]  @ 0x00020a18
 ax::Scene* RewardBoard::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

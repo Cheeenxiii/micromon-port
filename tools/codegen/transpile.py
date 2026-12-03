@@ -14,7 +14,7 @@ tool understands, rewrites it to C++:
 Locals get `auto` at their first assignment. Anything unknown rejects the
 method. Accepted methods replace their stub, the file is compiled, and
 methods that break compilation are reverted. Each accepted method carries
-"// PORT-AUTO:" so it can be reviewed later.
+"// PORT-AUTO" until it is reviewed.
 """
 from __future__ import annotations
 
@@ -352,7 +352,7 @@ def process_class(cls: str, data: dict, max_lines: int, dry: bool) -> tuple[int,
             except Exception as e:  # parser corner cases
                 reasons["parser"] = reasons.get("parser", 0) + 1
                 continue
-            cands.append((start, end, f"// PORT: {tag}\n// PORT-AUTO: tools/codegen/transpile.py (review)\n{code}", tag))
+            cands.append((start, end, f"// PORT: {tag}\n// PORT-AUTO\n{code}", tag))
         if not cands or dry:
             accepted += len(cands)
             continue

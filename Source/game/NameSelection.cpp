@@ -9,17 +9,17 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[NameSelection init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool NameSelection::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    this->loadBackground();
-    this->loadTextField();
-    this->loadButton();
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        this->loadBackground();
+        this->loadTextField();
+        this->loadButton();
+    }
+    return true;
 }
 
 // PORT: -[NameSelection loadBackground]  @ 0x00196fa0
@@ -43,7 +43,8 @@ void NameSelection::loadButton()
 // PORT: -[NameSelection textField]  @ 0x00197194
 std::string NameSelection::textField()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[NameSelection buttonPressed]  @ 0x001971a4

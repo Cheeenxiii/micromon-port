@@ -19,64 +19,34 @@ void MLinkerData::onEnter()
 }
 
 // STUB (online feature): -[MLinkerData loadBackground]
-void MLinkerData::loadBackground()
-{
-    
-}
+void MLinkerData::loadBackground() {}
 
 // STUB (online feature): -[MLinkerData loadMenu]
-void MLinkerData::loadMenu()
-{
-    
-}
+void MLinkerData::loadMenu() {}
 
 // STUB (online feature): -[MLinkerData loadNoDataMenu]
-void MLinkerData::loadNoDataMenu()
-{
-    
-}
+void MLinkerData::loadNoDataMenu() {}
 
 // STUB (online feature): -[MLinkerData loadExistingDataMenu]
-void MLinkerData::loadExistingDataMenu()
-{
-    
-}
+void MLinkerData::loadExistingDataMenu() {}
 
 // STUB (online feature): -[MLinkerData noDataButtonPressed]
-void MLinkerData::noDataButtonPressed()
-{
-    
-}
+void MLinkerData::noDataButtonPressed() {}
 
 // STUB (online feature): -[MLinkerData loadButtonPressed]
-void MLinkerData::loadButtonPressed()
-{
-    
-}
+void MLinkerData::loadButtonPressed() {}
 
 // STUB (online feature): -[MLinkerData saveButtonPressed]
-void MLinkerData::saveButtonPressed()
-{
-    
-}
+void MLinkerData::saveButtonPressed() {}
 
 // STUB (online feature): -[MLinkerData newButtonPressed]
-void MLinkerData::newButtonPressed()
-{
-    
-}
+void MLinkerData::newButtonPressed() {}
 
 // STUB (online feature): -[MLinkerData yesOverwrite]
-void MLinkerData::yesOverwrite()
-{
-    
-}
+void MLinkerData::yesOverwrite() {}
 
 // STUB (online feature): -[MLinkerData noOverwrite]
-void MLinkerData::noOverwrite()
-{
-    
-}
+void MLinkerData::noOverwrite() {}
 
 // STUB (online feature): -[MLinkerData onOverwriteMode]
 bool MLinkerData::onOverwriteMode()
@@ -85,22 +55,13 @@ bool MLinkerData::onOverwriteMode()
 }
 
 // STUB (online feature): -[MLinkerData exitOverwriteMode]
-void MLinkerData::exitOverwriteMode()
-{
-    
-}
+void MLinkerData::exitOverwriteMode() {}
 
 // STUB (online feature): -[MLinkerData yesLoad]
-void MLinkerData::yesLoad()
-{
-    
-}
+void MLinkerData::yesLoad() {}
 
 // STUB (online feature): -[MLinkerData noLoad]
-void MLinkerData::noLoad()
-{
-    
-}
+void MLinkerData::noLoad() {}
 
 // STUB (online feature): -[MLinkerData onLoadMode]
 bool MLinkerData::onLoadMode()
@@ -109,22 +70,13 @@ bool MLinkerData::onLoadMode()
 }
 
 // STUB (online feature): -[MLinkerData exitLoadMode]
-void MLinkerData::exitLoadMode()
-{
-    
-}
+void MLinkerData::exitLoadMode() {}
 
 // STUB (online feature): -[MLinkerData yesNew]
-void MLinkerData::yesNew()
-{
-    
-}
+void MLinkerData::yesNew() {}
 
 // STUB (online feature): -[MLinkerData noNew]
-void MLinkerData::noNew()
-{
-    
-}
+void MLinkerData::noNew() {}
 
 // STUB (online feature): -[MLinkerData onNewMode]
 bool MLinkerData::onNewMode()
@@ -133,9 +85,6 @@ bool MLinkerData::onNewMode()
 }
 
 // STUB (online feature): -[MLinkerData exitNewMode]
-void MLinkerData::exitNewMode()
-{
-    
-}
+void MLinkerData::exitNewMode() {}
 
 }  // namespace mm

@@ -141,8 +141,8 @@ void Game::spawnSmokeAt(const ax::Vec2& at0)
     sprite->setScale(0.05f);
     sprite->runAction(ScaleTo::create(1.0f, 1.8f));
     sprite->setOpacity(255);
-    sprite->runAction(Sequence::create(FadeOut::create(1.0f), CallFuncN::create([this](Node* n) { killSprite(n); }),
-                                       nullptr));
+    sprite->runAction(
+        Sequence::create(FadeOut::create(1.0f), CallFuncN::create([this](Node* n) { killSprite(n); }), nullptr));
 }
 
 // PORT: -[Game spawnGreenParticlesAt:]  @ 0x0006c368
@@ -150,12 +150,13 @@ void Game::spawnGreenParticlesAt(const ax::Vec2& at0)
 {
     for (int i = 0; i < 20; ++i)
     {
-        auto* p        = Sprite::create("GreenParticle.png");
-        const int m    = _usingIPad ? 2 : 1;
-        const float dx = _usingIPad ? 50.0f : 25.0f;  // DAT_0006c694 / UNK_0006c690
+        auto* p           = Sprite::create("GreenParticle.png");
+        const int m       = _usingIPad ? 2 : 1;
+        const float dx    = _usingIPad ? 50.0f : 25.0f;  // DAT_0006c694 / UNK_0006c690
         const uint32_t rx = randomUniform(m * 50);
         const uint32_t ry = randomUniform(_usingIPad ? 110 : 55);
-        p->setPosition(Vec2((at0.x - dx) + static_cast<float>(rx), (at0.y - static_cast<float>(m * 15)) + static_cast<float>(ry)));
+        p->setPosition(
+            Vec2((at0.x - dx) + static_cast<float>(rx), (at0.y - static_cast<float>(m * 15)) + static_cast<float>(ry)));
         _interactiveLayer->addChild(p, 0);
         p->setOpacity(static_cast<uint8_t>(randomUniform(56) + 200));  // (r % 56) - 56 as a GLubyte
         const int base = _usingIPad ? 120 : 60;
@@ -172,12 +173,13 @@ void Game::spawnTopGreenParticlesAt(const ax::Vec2& at0)
     // Same as spawnGreenParticlesAt: but added at z 0x32.
     for (int i = 0; i < 20; ++i)
     {
-        auto* p        = Sprite::create("GreenParticle.png");
-        const int m    = _usingIPad ? 2 : 1;
-        const float dx = _usingIPad ? 50.0f : 25.0f;  // DAT_0006c9bc / UNK_0006c9b8
+        auto* p           = Sprite::create("GreenParticle.png");
+        const int m       = _usingIPad ? 2 : 1;
+        const float dx    = _usingIPad ? 50.0f : 25.0f;  // DAT_0006c9bc / UNK_0006c9b8
         const uint32_t rx = randomUniform(m * 50);
         const uint32_t ry = randomUniform(_usingIPad ? 110 : 55);
-        p->setPosition(Vec2((at0.x - dx) + static_cast<float>(rx), (at0.y - static_cast<float>(m * 15)) + static_cast<float>(ry)));
+        p->setPosition(
+            Vec2((at0.x - dx) + static_cast<float>(rx), (at0.y - static_cast<float>(m * 15)) + static_cast<float>(ry)));
         _interactiveLayer->addChild(p, 0x32);
         p->setOpacity(static_cast<uint8_t>(randomUniform(56) + 200));
         const int base = _usingIPad ? 120 : 60;
@@ -207,8 +209,8 @@ void Game::loadWaterGlows()
             const auto& data = obj.asValueMap();
             auto* glow       = mm::create<WaterGlow>();
             // Axmol gives object coordinates in points; the original read 64 px tile pixels (x2).
-            const float x    = at(data, "x").asFloat() * AX_CONTENT_SCALE_FACTOR();
-            const float y    = at(data, "y").asFloat() * AX_CONTENT_SCALE_FACTOR();
+            const float x = at(data, "x").asFloat() * AX_CONTENT_SCALE_FACTOR();
+            const float y = at(data, "y").asFloat() * AX_CONTENT_SCALE_FACTOR();
             glow->setPosition(Vec2((x * 0.015625f * 32.0f + 16.0f) * s, (y * 0.015625f * 32.0f + 16.0f) * s));
             addChild(glow);
             _waterGlows.pushBack(glow);
@@ -225,28 +227,28 @@ void Game::createParticles()
     if (gd->lowQualityMode())
         setAlphaFormat(1);
     _particles.clear();
-    auto* tmx      = _map->map();
-    const float s  = _usingIPad ? 2.0f : 1.0f;
-    const int m16  = (_usingIPad ? 2 : 1) << 4;
+    auto* tmx     = _map->map();
+    const float s = _usingIPad ? 2.0f : 1.0f;
+    const int m16 = (_usingIPad ? 2 : 1) << 4;
 
     // Builds a ParticleObject from an object of the PARTICLES / PARTICLESBOTTOM group.
-    auto build = [&](const ValueMap& data) -> ParticleObject*
-    {
+    auto build = [&](const ValueMap& data) -> ParticleObject* {
         int tag = 0;
         if (data.count("_tag"))
             tag = at(data, "_tag").asInt();
-        auto* p = mm::create<ParticleObject>([&](ParticleObject* o) { return o->initWithFile(at(data, "_file").asString()); });
+        auto* p = mm::create<ParticleObject>(
+            [&](ParticleObject* o) { return o->initWithFile(at(data, "_file").asString()); });
         p->setTag(tag);
         // Axmol gives object coordinates in points; the original read 64 px tile pixels (x2).
         const float x = at(data, "x").asFloat() * AX_CONTENT_SCALE_FACTOR();
         const float y = at(data, "y").asFloat() * AX_CONTENT_SCALE_FACTOR();
-        p->setPosition(Vec2(static_cast<float>((static_cast<double>(x) * 0.015625 * s)) * 32.0f + static_cast<float>(m16),
-                            static_cast<float>((static_cast<double>(y) * 0.015625 * s)) * 32.0f + static_cast<float>(m16)));
+        p->setPosition(
+            Vec2(static_cast<float>((static_cast<double>(x) * 0.015625 * s)) * 32.0f + static_cast<float>(m16),
+                 static_cast<float>((static_cast<double>(y) * 0.015625 * s)) * 32.0f + static_cast<float>(m16)));
         return p;
     };
     // The "_dependsOn" test: no key, or an event whose "_actions" matches it (case-insensitive).
-    auto allowed = [&](const ValueMap& data) -> bool
-    {
+    auto allowed = [&](const ValueMap& data) -> bool {
         if (!data.count("_dependsOn"))
             return true;
         const std::string dep = lowercase(at(data, "_dependsOn").asString());
@@ -392,10 +394,11 @@ void Game::checkForSkyLighting()
     auto* sprite = Sprite::create(file.asString());
     sprite->setPosition(Vec2(240.0f, 160.0f));
     addChild(sprite, 1000000);
-    sprite->setBlendFunc(BlendFunc{backend::BlendFactor::SRC_ALPHA, backend::BlendFactor::ONE});  // {GL_SRC_ALPHA, GL_ONE}
-    sprite->runAction(RepeatForever::create(Sequence::create(FadeTo::create(2.1f, 110), DelayTime::create(0.4f),
-                                                             FadeTo::create(1.4f, 255), DelayTime::create(0.55f),
-                                                             nullptr)));
+    sprite->setBlendFunc(
+        BlendFunc{backend::BlendFactor::SRC_ALPHA, backend::BlendFactor::ONE});  // {GL_SRC_ALPHA, GL_ONE}
+    sprite->runAction(
+        RepeatForever::create(Sequence::create(FadeTo::create(2.1f, 110), DelayTime::create(0.4f),
+                                               FadeTo::create(1.4f, 255), DelayTime::create(0.55f), nullptr)));
 }
 
 // PORT: -[Game checkForFoam]  @ 0x0009e678
@@ -405,8 +408,7 @@ void Game::checkForFoam()
     auto* gd      = GameData::sharedData();
     const float s = _usingIPad ? 2.0f : 1.0f;
     const float o = _usingIPad ? 32.0f : 16.0f;  // DAT_0009edfc / DAT_0009edf8
-    auto place = [&](Foam* foam, const ValueMap& data)
-    {
+    auto place    = [&](Foam* foam, const ValueMap& data) {
         // Axmol gives object coordinates in points; the original read 64 px tile pixels (x2).
         const float x = at(data, "x").asFloat() * AX_CONTENT_SCALE_FACTOR();
         const float y = at(data, "y").asFloat() * AX_CONTENT_SCALE_FACTOR();
@@ -429,7 +431,7 @@ void Game::checkForFoam()
         for (const auto& obj : group->getObjects())
         {
             const auto& data = obj.asValueMap();
-            auto* foam = mm::create<Foam>([&](Foam* f) { return f->initWithName(at(data, "_file").asString()); });
+            auto* foam       = mm::create<Foam>([&](Foam* f) { return f->initWithName(at(data, "_file").asString()); });
             place(foam, data);
             addChild(foam, -5);
             _foams.pushBack(foam);
@@ -446,7 +448,7 @@ void Game::checkForFoam()
         for (const auto& obj : group->getObjects())
         {
             const auto& data = obj.asValueMap();
-            auto* foam = mm::create<Foam>([&](Foam* f) { return f->initWithName(at(data, "_file").asString()); });
+            auto* foam       = mm::create<Foam>([&](Foam* f) { return f->initWithName(at(data, "_file").asString()); });
             place(foam, data);
             foam->setTop(true);
             addChild(foam, 0);
@@ -481,7 +483,8 @@ void Game::checkForClouds()
         const Size ms   = tmx->getMapSize();
         const Size tile = OMap::tileSizeInPoints(tmx);
         const Size size(ms.width * tile.width * 0.5f, ms.height * tile.height * 0.5f);
-        _cloudEngine = mm::create<CloudEngine>([&](CloudEngine* c) { return c->initWithMapSizeWithObjectGroup(size, group); });
+        _cloudEngine =
+            mm::create<CloudEngine>([&](CloudEngine* c) { return c->initWithMapSizeWithObjectGroup(size, group); });
         _cloudEngine->setPosition(Vec2::ZERO);
         tmx->addChild(_cloudEngine, 0x3eb);
     }
@@ -521,13 +524,13 @@ void Game::updateAeraClouds()
 {
     if (_movingToMap)
         return;
-    auto* tmx       = _map->map();
+    auto* tmx = _map->map();
     for (auto* cloud : _aeraClouds)
     {
         const Vec2 cp = cloud->getPosition();
         cloud->setPosition(Vec2(static_cast<float>(static_cast<double>(cp.x) + 0.3), cp.y));
-        const Vec2 np = cloud->getPosition();
-        const Size cs = cloud->getContentSize();
+        const Vec2 np     = cloud->getPosition();
+        const Size cs     = cloud->getContentSize();
         const float right = np.x + cs.width * 0.5f;
         const Size ms     = tmx->getMapSize();
         const Size tile   = OMap::tileSizeInPoints(tmx);
@@ -577,11 +580,12 @@ void Game::checkForLavaGlow()
                 auto* spr = Sprite::createWithTexture(
                     batch->getTexture(), Rect(static_cast<float>(col * tileW), static_cast<float>(row * tileH),
                                               static_cast<float>(tileW), static_cast<float>(tileH)));
-                spr->setPosition(Vec2(static_cast<float>(col * tileW - texW / 2), static_cast<float>(row * tileH - texH / 2)));
+                spr->setPosition(
+                    Vec2(static_cast<float>(col * tileW - texW / 2), static_cast<float>(row * tileH - texH / 2)));
                 batch->addChild(spr, 0);
-                spr->runAction(RepeatForever::create(Sequence::create(FadeTo::create(1.6f, 100), DelayTime::create(0.35f),
-                                                                      FadeTo::create(1.6f, 255), DelayTime::create(0.35f),
-                                                                      nullptr)));
+                spr->runAction(RepeatForever::create(
+                    Sequence::create(FadeTo::create(1.6f, 100), DelayTime::create(0.35f), FadeTo::create(1.6f, 255),
+                                     DelayTime::create(0.35f), nullptr)));
                 // NOTE: the lifted code runs this MoveTo on the Game's player (not the sprite),
                 // towards batch position + sprite position. Kept as lifted; no shipped map has a LAVAGLOW group.
                 if (_player)
@@ -634,7 +638,8 @@ void Game::spawnWalkSmoke()
         auto* sprite  = Sprite::createWithSpriteFrameName("WalkSmoke.png");
         const Vec2 pp = _player ? _player->getPosition() : Vec2::ZERO;
         sprite->setPosition(Vec2(pp.x, pp.y + -23.0f));
-        const std::string dir = _player && _player->sprite() ? lowercase(_player->sprite()->direction()) : std::string();
+        const std::string dir =
+            _player && _player->sprite() ? lowercase(_player->sprite()->direction()) : std::string();
         if (dir == "left" || dir == "right")
         {
             const Vec2 sp = sprite->getPosition();
@@ -728,7 +733,7 @@ void Game::checkForAutoFootprintsAndSmoke()
     bool spawn = false;
     if (insideFootprintAera(_player->getPosition()))
     {
-        const int steps = _footprintsSteps;
+        const int steps  = _footprintsSteps;
         _footprintsSteps = steps + 1;
         spawn            = steps >= 3;
     }
@@ -742,7 +747,7 @@ void Game::checkForAutoFootprintsAndSmoke()
             const std::string& dir = _player->sprite()->direction();
             if (dir == "Right" || dir == "Left")
             {
-                p.y -= ipad ? 44.0f : 22.0f;  // DAT_000ab74c / DAT_000ab748
+                p.y -= ipad ? 44.0f : 22.0f;            // DAT_000ab74c / DAT_000ab748
                 const float off = ipad ? 10.0f : 5.0f;  // DAT_000ab754 / DAT_000ab750
                 if (_player->rightFeet())
                 {

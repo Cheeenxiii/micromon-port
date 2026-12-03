@@ -16,11 +16,11 @@ bool MicroWheelFever::init()
 }
 
 // PORT: -[MicroWheelFever onEnter]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MicroWheelFever::onEnter()
 {
-  ax::Layer::onEnter();
-  return;
+    ax::Layer::onEnter();
+    return;
 }
 
 // PORT: -[MicroWheelFever loadBase]  @ 0x001c2800
@@ -60,34 +60,35 @@ void MicroWheelFever::emptyFever()
 }
 
 // PORT: -[MicroWheelFever faceSpriteFile]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 std::string MicroWheelFever::faceSpriteFile()
 {
-  switch(_feverLevel) {
-  case 0:
-  case 1:
-    return std::string("MicroWheelFace1.png");
-  case 2:
-  case 3:
-    return std::string("MicroWheelFace2.png");
-  case 4:
-  case 5:
-    return std::string("MicroWheelFace3.png");
-  case 6:
-  case 7:
-    return std::string("MicroWheelFace4.png");
-  case 8:
-    return std::string("MicroWheelFace51.png");
-  default:
-    return 0;
-  }
+    switch (_feverLevel)
+    {
+    case 0:
+    case 1:
+        return std::string("MicroWheelFace1.png");
+    case 2:
+    case 3:
+        return std::string("MicroWheelFace2.png");
+    case 4:
+    case 5:
+        return std::string("MicroWheelFace3.png");
+    case 6:
+    case 7:
+        return std::string("MicroWheelFace4.png");
+    case 8:
+        return std::string("MicroWheelFace51.png");
+    default:
+        return 0;
+    }
 }
 
 // PORT: -[MicroWheelFever getFeverLevel]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 int MicroWheelFever::getFeverLevel()
 {
-  return _feverLevel;
+    return _feverLevel;
 }
 
 }  // namespace mm

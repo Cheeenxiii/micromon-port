@@ -19,14 +19,14 @@ bool EncounterLeaves::init()
 // PORT: -[EncounterLeaves loadSprites]  @ 0x000e1d50
 void EncounterLeaves::loadSprites()
 {
-    Game* game = static_cast<Game*>(getParent());
+    Game* game     = static_cast<Game*>(getParent());
     uint32_t count = randomUniform(5) + 6;
     for (uint32_t i = 0; i < count; ++i)
     {
-        int ox = (int)randomUniform(0x18) - 0xc;
-        int oy = (int)randomUniform(0x18) - 0xc;
+        int ox       = (int)randomUniform(0x18) - 0xc;
+        int oy       = (int)randomUniform(0x18) - 0xc;
         Sprite* leaf = Sprite::createWithSpriteFrameName("EncounterLeaf1.png");
-        Vec2 p = game->getPosition();
+        Vec2 p       = game->getPosition();
         leaf->setPosition(Vec2((float)ox + p.x, (float)oy + p.y));
         game->encounterLeavesBatch()->addChild(leaf, 0);
         float rot = (float)randomUniform(0x168);
@@ -34,7 +34,7 @@ void EncounterLeaves::loadSprites()
         // NOTE: the lifted code shows the duration through an int conversion; taken here as the
         // plain float (r % 10) * 0.065 + 1.35.
         float dur = (float)((double)randomUniform(10) * 0.065 + 1.35);
-        float dy = (float)(-10 - (int)randomUniform(0x14));
+        float dy  = (float)(-10 - (int)randomUniform(0x14));
         auto move = MoveBy::create(dur, Vec2(0.0f, dy));
         auto spin = RotateBy::create(dur, (float)(randomUniform(0x96) + 100));
         auto fade = Sequence::create(FadeOut::create(dur), CallFunc::create([this] { kill(); }), nullptr);

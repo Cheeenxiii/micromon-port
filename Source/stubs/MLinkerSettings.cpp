@@ -19,58 +19,31 @@ void MLinkerSettings::onEnter()
 }
 
 // STUB (online feature): -[MLinkerSettings loadBackground]
-void MLinkerSettings::loadBackground()
-{
-    
-}
+void MLinkerSettings::loadBackground() {}
 
 // STUB (online feature): -[MLinkerSettings loadBars]
-void MLinkerSettings::loadBars()
-{
-    
-}
+void MLinkerSettings::loadBars() {}
 
 // STUB (online feature): -[MLinkerSettings loadDots]
-void MLinkerSettings::loadDots()
-{
-    
-}
+void MLinkerSettings::loadDots() {}
 
 // STUB (online feature): -[MLinkerSettings loadButtons]
-void MLinkerSettings::loadButtons()
-{
-    
-}
+void MLinkerSettings::loadButtons() {}
 
 // STUB (online feature): -[MLinkerSettings soundLeft]
-void MLinkerSettings::soundLeft()
-{
-    
-}
+void MLinkerSettings::soundLeft() {}
 
 // STUB (online feature): -[MLinkerSettings soundRight]
-void MLinkerSettings::soundRight()
-{
-    
-}
+void MLinkerSettings::soundRight() {}
 
 // STUB (online feature): -[MLinkerSettings musicLeft]
-void MLinkerSettings::musicLeft()
-{
-    
-}
+void MLinkerSettings::musicLeft() {}
 
 // STUB (online feature): -[MLinkerSettings musicRight]
-void MLinkerSettings::musicRight()
-{
-    
-}
+void MLinkerSettings::musicRight() {}
 
 // STUB (online feature): -[MLinkerSettings vibrationBoxPressed]
-void MLinkerSettings::vibrationBoxPressed()
-{
-    
-}
+void MLinkerSettings::vibrationBoxPressed() {}
 
 // STUB (online feature): -[MLinkerSettings lastVisibleDotFromArray:]
 ax::ValueVector MLinkerSettings::lastVisibleDotFromArray(const ax::ValueVector& array0)

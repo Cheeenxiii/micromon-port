@@ -10,7 +10,7 @@ namespace mm
 {
 namespace
 {
-Guardian* s_sharedGuardian      = nullptr;
+Guardian* s_sharedGuardian = nullptr;
 
 void setPieces(float* pieces, float* mirror, int count, int value, float divisor)
 {
@@ -42,14 +42,14 @@ bool analyzePieces(const float* pieces, const float* mirror, int count, int have
     float total       = 0.0f;
     for (int i = 0; i < count; ++i)
     {
-        float piece  = pieces[i];
-        float twice  = mirror[i] * -2.0f;
-        float negp   = -piece;
-        float diff   = std::fabs(negp - twice);
+        float piece = pieces[i];
+        float twice = mirror[i] * -2.0f;
+        float negp  = -piece;
+        float diff  = std::fabs(negp - twice);
         if (20.0f < diff)
         {
-            AXLOGD("Guardian inconsistency: {} piece number {} ({}) differs from its mirror ({}), difference of {}", what,
-                   i, negp, twice, diff);
+            AXLOGD("Guardian inconsistency: {} piece number {} ({}) differs from its mirror ({}), difference of {}",
+                   what, i, negp, twice, diff);
             inconsistent = true;
         }
         total = total - piece;
@@ -130,20 +130,20 @@ void Guardian::analyzePartyStatsAndCorrectThem(bool them0)
     bool corrected = false;
     for (size_t idx = 0; idx < party.size(); ++idx)
     {
-        ValueMap& micromon  = party[idx].asValueMap();
-        std::string name    = at(micromon, "Name").asString();
-        ValueMap& mstats    = micromon["Stats"].asValueMap();
-        int level           = at(mstats, "LEVEL").asInt();
-        int growth          = at(mstats, "GROWTH").asInt();
+        ValueMap& micromon = party[idx].asValueMap();
+        std::string name   = at(micromon, "Name").asString();
+        ValueMap& mstats   = micromon["Stats"].asValueMap();
+        int level          = at(mstats, "LEVEL").asInt();
+        int growth         = at(mstats, "GROWTH").asInt();
 
         if (99 < level)
         {
             AXLOGD("Guardian inconsistency: Micromon level higher than 99.");
             if (them0)
             {
-                level            = 99;
-                mstats["LEVEL"]  = Value(99);
-                corrected        = true;
+                level           = 99;
+                mstats["LEVEL"] = Value(99);
+                corrected       = true;
             }
         }
         if (10 < growth)
@@ -220,12 +220,12 @@ void Guardian::analyzeDiamondsAndCorrectThem(bool them0)
 }
 
 // PORT: -[Guardian addCorrecti0n]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Guardian::addCorrecti0n()
 {
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->addCorrection();
-  return;
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->addCorrection();
+    return;
 }
 
 // PORT: +[Guardian sharedGuardian]  @ 0x0000da14

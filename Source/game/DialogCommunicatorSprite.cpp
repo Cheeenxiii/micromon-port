@@ -50,8 +50,7 @@ void DialogCommunicatorSprite::load()
     _phone->runAction(
         RepeatForever::create(Sequence::create(Repeat::create(wiggle, 5), DelayTime::create(0.8f), nullptr)));
     _box->setScaleX(0.01f);
-    _box->runAction(
-        Sequence::create(ScaleTo::create(0.2f, 1.15f, 1.0f), ScaleTo::create(0.09f, 1.0f, 1.0f), nullptr));
+    _box->runAction(Sequence::create(ScaleTo::create(0.2f, 1.15f, 1.0f), ScaleTo::create(0.09f, 1.0f, 1.0f), nullptr));
     schedule([this](float) { updateDots(); }, 0.6f, "updateDots");
 }
 

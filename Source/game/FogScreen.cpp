@@ -9,19 +9,22 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[FogScreen init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool FogScreen::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    auto IVar2 = GameData::sharedData();
-    auto cVar1 = (IVar2)->ipad();
-    _usingIPad = cVar1;
-    this->loadFog();
-    this->schedule([this](float dt) { (void)dt; updateFog(); }, 0.03f, "updateFog");
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        auto IVar2 = GameData::sharedData();
+        auto cVar1 = (IVar2)->ipad();
+        _usingIPad = cVar1;
+        this->loadFog();
+        this->schedule([this](float dt) {
+            (void)dt;
+            updateFog();
+        }, 0.03f, "updateFog");
+    }
+    return true;
 }
 
 // PORT: -[FogScreen loadFog]  @ 0x001af3f4

@@ -74,7 +74,8 @@ void ManualScene::barsCloseButtonPressed()
 // PORT: +[ManualScene scene]  @ 0x001ddf7c
 ax::Scene* ManualScene::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

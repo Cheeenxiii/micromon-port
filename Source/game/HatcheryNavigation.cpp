@@ -9,18 +9,18 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[HatcheryNavigation init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool HatcheryNavigation::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    auto IVar2 = GameData::sharedData();
-    auto cVar1 = (IVar2)->ipad();
-    _usingIPad = cVar1;
-    this->loadMainMenu();
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        auto IVar2 = GameData::sharedData();
+        auto cVar1 = (IVar2)->ipad();
+        _usingIPad = cVar1;
+        this->loadMainMenu();
+    }
+    return true;
 }
 
 // PORT: -[HatcheryNavigation loadMainMenu]  @ 0x0013fa18
@@ -48,10 +48,10 @@ void HatcheryNavigation::loadBuyingMenu()
 }
 
 // PORT: -[HatcheryNavigation loadBackMenu]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void HatcheryNavigation::loadBackMenu()
 {
-  return;
+    return;
 }
 
 // PORT: -[HatcheryNavigation restoreButtons]  @ 0x0013fd38
@@ -69,7 +69,8 @@ void HatcheryNavigation::clearMenu()
 // PORT: -[HatcheryNavigation buttonWithTag:]  @ 0x0013ff94
 ax::Object* HatcheryNavigation::buttonWithTag(int tag0)
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 // PORT: -[HatcheryNavigation buttonPressed:]  @ 0x00140050
@@ -79,17 +80,18 @@ void HatcheryNavigation::buttonPressed(ax::Object* pressed0)
 }
 
 // PORT: -[HatcheryNavigation hatcheryScene]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* HatcheryNavigation::hatcheryScene()
 {
-  auto IVar1 = this->getParent();
-  return IVar1;
+    auto IVar1 = this->getParent();
+    return IVar1;
 }
 
 // PORT: -[HatcheryNavigation baseButtonNameForTag:]  @ 0x00140f34
 std::string HatcheryNavigation::baseButtonNameForTag(int tag0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[HatcheryNavigation resetMenuButtons]  @ 0x00140fd4

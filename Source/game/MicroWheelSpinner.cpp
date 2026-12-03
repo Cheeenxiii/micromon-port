@@ -11,15 +11,16 @@ namespace mm
 // PORT: -[MicroWheelSpinner initWithRewards:]  @ 0x001c5028
 bool MicroWheelSpinner::initWithRewards(const ax::ValueVector& rewards0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[MicroWheelSpinner onEnter]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MicroWheelSpinner::onEnter()
 {
-  ax::Layer::onEnter();
-  return;
+    ax::Layer::onEnter();
+    return;
 }
 
 // PORT: -[MicroWheelSpinner loadTextures]  @ 0x001c5138
@@ -55,7 +56,8 @@ void MicroWheelSpinner::stop()
 // PORT: -[MicroWheelSpinner getChosenReward]  @ 0x001c5660
 ax::ValueVector MicroWheelSpinner::getChosenReward()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 }  // namespace mm

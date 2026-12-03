@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[MicroWheelRewardTableEntry initWithQuality:andSlots:duplicable:]  @ 0x001dc578
 bool MicroWheelRewardTableEntry::initWithQualityAndSlotsDuplicable(int quality0, int slots1, bool duplicable2)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[MicroWheelRewardTableEntry populateMonsterNames]  @ 0x001dc628

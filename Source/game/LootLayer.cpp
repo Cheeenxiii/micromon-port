@@ -11,15 +11,16 @@ namespace mm
 // PORT: -[LootLayer initWithReward:withHPValue:andStaminaValue:]  @ 0x001d5370
 bool LootLayer::initWithRewardWithHPValueAndStaminaValue(int reward0, int value1, int value2)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[LootLayer onEnter]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void LootLayer::onEnter()
 {
-  ax::Layer::onEnter();
-  return;
+    ax::Layer::onEnter();
+    return;
 }
 
 // PORT: -[LootLayer loadGoldBar]  @ 0x001d5558
@@ -73,19 +74,22 @@ void LootLayer::removeLootFromWithPriceHigherThan(ax::Object* from0, int than1)
 // PORT: -[LootLayer getCheapest:itemsFrom:]  @ 0x001d70c8
 ax::Object* LootLayer::getCheapestItemsFrom(int cheapest0, ax::Object* from1)
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 // PORT: -[LootLayer cheapestItemIndexFrom:]  @ 0x001d7184
 int LootLayer::cheapestItemIndexFrom(ax::Object* from0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[LootLayer mostExpensiveLootWithPriceLowerThan:]  @ 0x001d72c8
 ax::Object* LootLayer::mostExpensiveLootWithPriceLowerThan(int than0)
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 // PORT: -[LootLayer ccTouchesBegan:withEvent:]  @ 0x001d740c

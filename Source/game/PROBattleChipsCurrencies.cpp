@@ -9,21 +9,21 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[PROBattleChipsCurrencies init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool PROBattleChipsCurrencies::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    auto IVar2 = GameData::sharedData();
-    auto cVar1 = (IVar2)->ipad();
-    _usingIPad = cVar1;
-    this->loadBackground();
-    this->loadButton();
-    this->loadLabels();
-    this->updateLabels();
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        auto IVar2 = GameData::sharedData();
+        auto cVar1 = (IVar2)->ipad();
+        _usingIPad = cVar1;
+        this->loadBackground();
+        this->loadButton();
+        this->loadLabels();
+        this->updateLabels();
+    }
+    return true;
 }
 
 // PORT: -[PROBattleChipsCurrencies loadBackground]  @ 0x001bd0f0
@@ -57,19 +57,19 @@ void PROBattleChipsCurrencies::plusPressed()
 }
 
 // PORT: -[PROBattleChipsCurrencies disable]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleChipsCurrencies::disable()
 {
-  (_plus)->setEnabled(0);
-  return;
+    (_plus)->setEnabled(0);
+    return;
 }
 
 // PORT: -[PROBattleChipsCurrencies enable]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleChipsCurrencies::enable()
 {
-  (_plus)->setEnabled(1);
-  return;
+    (_plus)->setEnabled(1);
+    return;
 }
 
 }  // namespace mm

@@ -62,7 +62,7 @@ bool Event::initWithInfo(const ax::ValueMap& info0)
         for (const auto& part : split(at(info0, "_playerDirections").asString(), ","))
         {
             // lowercaseString + stringByTrimmingCharactersInSet:whitespaceCharacterSet
-            std::string d = lowercase(part);
+            std::string d  = lowercase(part);
             const char* ws = " \t\n\r\v\f";
             size_t b       = d.find_first_not_of(ws);
             size_t e       = d.find_last_not_of(ws);
@@ -451,8 +451,8 @@ void Event::spawnFlowerGlitterAt(const ax::Vec2& at0)
         return;
     glitter->setPosition(at0);
     _glitterBatchNode->addChild(glitter, 0);
-    glitter->runAction(Sequence::create(FadeOut::create(0.35f),
-                                        CallFuncN::create([this](Node* n) { killGlitter(n); }), nullptr));
+    glitter->runAction(
+        Sequence::create(FadeOut::create(0.35f), CallFuncN::create([this](Node* n) { killGlitter(n); }), nullptr));
     glitter->setScale((float)((double)randomUniform(3) * 0.1 + 0.2));
 }
 

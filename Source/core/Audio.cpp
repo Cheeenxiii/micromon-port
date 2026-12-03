@@ -49,8 +49,7 @@ void Audio::resumeBackgroundMusic()
 
 bool Audio::isBackgroundMusicPlaying() const
 {
-    return _bgmId != AudioEngine::INVALID_AUDIO_ID &&
-           AudioEngine::getState(_bgmId) == AudioEngine::AudioState::PLAYING;
+    return _bgmId != AudioEngine::INVALID_AUDIO_ID && AudioEngine::getState(_bgmId) == AudioEngine::AudioState::PLAYING;
 }
 
 int Audio::playEffect(const std::string& file, bool loop, float pitch, float pan, float gain)

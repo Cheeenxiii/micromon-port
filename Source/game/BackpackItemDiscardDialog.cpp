@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[BackpackItemDiscardDialog initWithItem:]  @ 0x00136274
 bool BackpackItemDiscardDialog::initWithItem(const ax::ValueVector& item0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[BackpackItemDiscardDialog onEnter]  @ 0x00136370

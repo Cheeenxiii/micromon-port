@@ -26,21 +26,21 @@ bool MatrixFragments::init()
 }
 
 // PORT: -[MatrixFragments loadCache]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MatrixFragments::loadCache()
 {
-  auto IVar1 = ax::SpriteFrameCache::getInstance();
-  (IVar1)->addSpriteFramesWithFile(std::string("MatrixFragments.plist"));
-  return;
+    auto IVar1 = ax::SpriteFrameCache::getInstance();
+    (IVar1)->addSpriteFramesWithFile(std::string("MatrixFragments.plist"));
+    return;
 }
 
 // PORT: -[MatrixFragments unloadCache]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MatrixFragments::unloadCache()
 {
-  auto IVar1 = ax::SpriteFrameCache::getInstance();
-  (IVar1)->removeSpriteFramesFromFile(std::string("MatrixFragments.plist"));
-  return;
+    auto IVar1 = ax::SpriteFrameCache::getInstance();
+    (IVar1)->removeSpriteFramesFromFile(std::string("MatrixFragments.plist"));
+    return;
 }
 
 // PORT: -[MatrixFragments spawnRandomFragment]  @ 0x001b1034
@@ -62,8 +62,8 @@ void MatrixFragments::spawnFragmentAt(const ax::Vec2& at0)
     sprite->runAction(RepeatForever::create(flip));
     float duration = (float)((double)randomUniform(30) * 0.05 + 0.7);
     sprite->runAction(MoveBy::create(duration, Vec2(0.0f, 100.0f)));
-    sprite->runAction(Sequence::create(FadeOut::create(duration),
-                                       CallFuncN::create([this](Node* n) { killSprite(n); }), nullptr));
+    sprite->runAction(
+        Sequence::create(FadeOut::create(duration), CallFuncN::create([this](Node* n) { killSprite(n); }), nullptr));
     sprite->setColor(Color3B(0, 0, 1));  // (_ccColor3B)0x10000
     sprite->runAction(TintTo::create(duration, 0, 0, 1));
 }

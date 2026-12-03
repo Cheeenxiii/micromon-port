@@ -110,9 +110,8 @@ void Collisions::build(TMXTiledMap* map)
             _tile.emplace_back(origin.x + r.origin.x, origin.y + r.origin.y, r.size.width, r.size.height);
     });
 
-    forEachTile(map->getLayer("META_BOXTRACKS"), [&](int, const Vec2& origin) {
-        _boxTracks.emplace_back(origin.x, origin.y, ts.width, ts.height);
-    });
+    forEachTile(map->getLayer("META_BOXTRACKS"),
+                [&](int, const Vec2& origin) { _boxTracks.emplace_back(origin.x, origin.y, ts.width, ts.height); });
 
     if (auto* g = map->getObjectGroup("RECTCOLLISIONS"))
         for (const auto& v : g->getObjects())

@@ -9,22 +9,22 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[PROBattleItemSelector init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool PROBattleItemSelector::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    _chosenIndex = 0;
-    auto IVar2 = GameData::sharedData();
-    auto cVar1 = (IVar2)->ipad();
-    _usingIPad = cVar1;
-    this->loadItemsToDisplay();
-    this->loadBackground();
-    this->loadScroller();
-    this->loadSlots();
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        _chosenIndex = 0;
+        auto IVar2   = GameData::sharedData();
+        auto cVar1   = (IVar2)->ipad();
+        _usingIPad   = cVar1;
+        this->loadItemsToDisplay();
+        this->loadBackground();
+        this->loadScroller();
+        this->loadSlots();
+    }
+    return true;
 }
 
 // PORT: -[PROBattleItemSelector loadItemsToDisplay]  @ 0x0014fe34
@@ -66,23 +66,24 @@ void PROBattleItemSelector::slotPressed(ax::Object* pressed0)
 // PORT: -[PROBattleItemSelector numberOfScrollerSteps]  @ 0x00150f30
 int PROBattleItemSelector::numberOfScrollerSteps()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattleItemSelector upButton]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleItemSelector::upButton()
 {
-  this->loadSlots();
-  return;
+    this->loadSlots();
+    return;
 }
 
 // PORT: -[PROBattleItemSelector downButton]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleItemSelector::downButton()
 {
-  this->loadSlots();
-  return;
+    this->loadSlots();
+    return;
 }
 
 // PORT: -[PROBattleItemSelector tryToUseCurrentItem]  @ 0x00150fcc

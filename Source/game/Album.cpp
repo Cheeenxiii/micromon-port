@@ -29,12 +29,12 @@ void Album::onEnter()
 }
 
 // PORT: -[Album onExit]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Album::onExit()
 {
-  ax::Layer::onExit();
-  this->unschedule("updateTrainerTimers");
-  return;
+    ax::Layer::onExit();
+    this->unschedule("updateTrainerTimers");
+    return;
 }
 
 // PORT: -[Album loadBackground]  @ 0x0003cf10
@@ -74,12 +74,15 @@ void Album::loadComments()
 }
 
 // PORT: -[Album startUpdatingComments]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Album::startUpdatingComments()
 {
-  this->unschedule("startUpdatingComments");
-  this->schedule([this](float dt) { (void)dt; updateComments(); }, 0.01f, "updateComments");
-  return;
+    this->unschedule("startUpdatingComments");
+    this->schedule([this](float dt) {
+        (void)dt;
+        updateComments();
+    }, 0.01f, "updateComments");
+    return;
 }
 
 // PORT: -[Album updateComments]  @ 0x0003d888
@@ -89,23 +92,23 @@ void Album::updateComments()
 }
 
 // PORT: -[Album disable]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Album::disable()
 {
-  (_bars)->disable();
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setMenuToEnabledValue(_categoryMenu, '\0');
-  return;
+    (_bars)->disable();
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setMenuToEnabledValue(_categoryMenu, '\0');
+    return;
 }
 
 // PORT: -[Album enable]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Album::enable()
 {
-  (_bars)->enable();
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setMenuToEnabledValue(_categoryMenu, '\x01');
-  return;
+    (_bars)->enable();
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setMenuToEnabledValue(_categoryMenu, '\x01');
+    return;
 }
 
 // PORT: -[Album categoryButtonPressed:]  @ 0x0003db60
@@ -157,7 +160,9 @@ void Album::tryToBuyMicromonNamedWithDiamondPrice(ax::Object* named0, int price1
 }
 
 // PORT: -[Album loadPromptWithText:andYesSelector:andNoSelector:]  @ 0x0003e530
-void Album::loadPromptWithTextAndYesSelectorAndNoSelector(const std::string& text0, SEL_NAME selector1, SEL_NAME selector2)
+void Album::loadPromptWithTextAndYesSelectorAndNoSelector(const std::string& text0,
+                                                          SEL_NAME selector1,
+                                                          SEL_NAME selector2)
 {
     TODO_PORT();
 }
@@ -195,7 +200,8 @@ void Album::closeHatch()
 // PORT: +[Album scene]  @ 0x0003cb50
 ax::Scene* Album::scene()
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

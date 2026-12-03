@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[ColoredSquareSprite initWithColor:size:]  @ 0x000b14a8
 bool ColoredSquareSprite::initWithColorSize(const ax::Color4B& color0, const ax::Size& size1)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[ColoredSquareSprite init]  @ 0x000b1548
@@ -41,24 +42,26 @@ void ColoredSquareSprite::setColor(const ax::Color3B& color)
 }
 
 // PORT: -[ColoredSquareSprite setOpacity:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void ColoredSquareSprite::setOpacity(uint8_t opacity)
 {
-  _opacity_ = opacity;
-  this->updateColor();
-  return;
+    _opacity_ = opacity;
+    this->updateColor();
+    return;
 }
 
 // PORT: -[ColoredSquareSprite containsPoint:]  @ 0x000b1898
 bool ColoredSquareSprite::containsPoint(const ax::Vec2& point0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: +[ColoredSquareSprite squareWithColor:size:]  @ 0x000b1460
 ax::Object* ColoredSquareSprite::squareWithColorSize(const ax::Color4B& color0, const ax::Size& size1)
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 }  // namespace mm

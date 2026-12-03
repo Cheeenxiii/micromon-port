@@ -30,30 +30,27 @@ void MapBanner::loadSprite()
                                  winSize().height - (_usingIPad ? 80.0f : 40.0f)));
     addChild(_spriteNew, 0);
     _spriteNew->runAction(ax::Sequence::create(
-        ax::DelayTime::create(0.7f),
-        ax::MoveBy::create(0.2f, Vec2(-ss.width - (_usingIPad ? 40.0f : 20.0f), 0.0f)),
-        ax::MoveBy::create(0.2f, Vec2(_usingIPad ? 50.0f : 25.0f, 0.0f)),
-        ax::DelayTime::create(1.5f),
+        ax::DelayTime::create(0.7f), ax::MoveBy::create(0.2f, Vec2(-ss.width - (_usingIPad ? 40.0f : 20.0f), 0.0f)),
+        ax::MoveBy::create(0.2f, Vec2(_usingIPad ? 50.0f : 25.0f, 0.0f)), ax::DelayTime::create(1.5f),
         ax::MoveBy::create(0.2f, Vec2(_usingIPad ? -50.0f : -25.0f, 0.0f)),
-        ax::MoveBy::create(0.2f, Vec2(ss.width + (_usingIPad ? 50.0f : 25.0f), 0.0f)),
-        ax::FadeOut::create(0.5f),
+        ax::MoveBy::create(0.2f, Vec2(ss.width + (_usingIPad ? 50.0f : 25.0f), 0.0f)), ax::FadeOut::create(0.5f),
         ax::CallFunc::create([this] { killSprite(); }), nullptr));
 }
 
 // PORT: -[MapBanner getSprite]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Sprite* MapBanner::getSprite()
 {
-  return _spriteNew;
+    return _spriteNew;
 }
 
 // PORT: -[MapBanner killSprite]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void MapBanner::killSprite()
 {
-  this->unschedule("killSprite");
-  (_spriteNew)->removeFromParentAndCleanup(1);
-  return;
+    this->unschedule("killSprite");
+    (_spriteNew)->removeFromParentAndCleanup(1);
+    return;
 }
 
 }  // namespace mm

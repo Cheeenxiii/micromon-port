@@ -18,69 +18,36 @@ void IAPBuyer::onEnter()
 }
 
 // STUB (online feature): -[IAPBuyer loadBackground]
-void IAPBuyer::loadBackground()
-{
-    
-}
+void IAPBuyer::loadBackground() {}
 
 // STUB (online feature): -[IAPBuyer loadLabel]
-void IAPBuyer::loadLabel()
-{
-    
-}
+void IAPBuyer::loadLabel() {}
 
 // STUB (online feature): -[IAPBuyer purchase]
-void IAPBuyer::purchase()
-{
-    
-}
+void IAPBuyer::purchase() {}
 
 // STUB (online feature): -[IAPBuyer loadRetryAndCancelButtons]
-void IAPBuyer::loadRetryAndCancelButtons()
-{
-    
-}
+void IAPBuyer::loadRetryAndCancelButtons() {}
 
 // STUB (online feature): -[IAPBuyer loadOKButtons]
-void IAPBuyer::loadOKButtons()
-{
-    
-}
+void IAPBuyer::loadOKButtons() {}
 
 // STUB (online feature): -[IAPBuyer retryButtonPressed]
-void IAPBuyer::retryButtonPressed()
-{
-    
-}
+void IAPBuyer::retryButtonPressed() {}
 
 // STUB (online feature): -[IAPBuyer cancelButtonPressed]
-void IAPBuyer::cancelButtonPressed()
-{
-    
-}
+void IAPBuyer::cancelButtonPressed() {}
 
 // STUB (online feature): -[IAPBuyer okButtonPressed]
-void IAPBuyer::okButtonPressed()
-{
-    
-}
+void IAPBuyer::okButtonPressed() {}
 
 // STUB (online feature): -[IAPBuyer transactionSuccessful]
-void IAPBuyer::transactionSuccessful()
-{
-    
-}
+void IAPBuyer::transactionSuccessful() {}
 
 // STUB (online feature): -[IAPBuyer transactionCancelled]
-void IAPBuyer::transactionCancelled()
-{
-    
-}
+void IAPBuyer::transactionCancelled() {}
 
 // STUB (online feature): -[IAPBuyer transactionError]
-void IAPBuyer::transactionError()
-{
-    
-}
+void IAPBuyer::transactionError() {}
 
 }  // namespace mm

@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[ItemPage initWithItems:]  @ 0x0012ed34
 bool ItemPage::initWithItems(const ax::ValueVector& items0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[ItemPage loadBackground]  @ 0x0012ee0c
@@ -53,50 +54,53 @@ void ItemPage::leftArrowPressed()
 // PORT: -[ItemPage itemButtonForItem:withTag:]  @ 0x0012f958
 ax::ValueVector ItemPage::itemButtonForItemWithTag(const ax::ValueVector& item0, int tag1)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[ItemPage setMenuActive:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void ItemPage::setMenuActive(bool active0)
 {
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setMenuToEnabledValue(_menu, active0);
-  return;
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setMenuToEnabledValue(_menu, active0);
+    return;
 }
 
 // PORT: -[ItemPage backpackScene]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* ItemPage::backpackScene()
 {
-  auto IVar1 = this->getParent();
-  return IVar1;
+    auto IVar1 = this->getParent();
+    return IVar1;
 }
 
 // PORT: -[ItemPage getFirstItemName]  @ 0x0012fd28
 std::string ItemPage::getFirstItemName()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[ItemPage getCurrentItemName]  @ 0x0012fd6c
 std::string ItemPage::getCurrentItemName()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[ItemPage getRightArrow]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* ItemPage::getRightArrow()
 {
-  return _rightArrow;
+    return _rightArrow;
 }
 
 // PORT: -[ItemPage getLeftArrow]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* ItemPage::getLeftArrow()
 {
-  return _leftArrow;
+    return _leftArrow;
 }
 
 }  // namespace mm

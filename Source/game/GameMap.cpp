@@ -96,7 +96,10 @@ ax::Action* forever(ax::ActionInterval* a)
 // `sprite` is already positioned. Returns the node to add to the parent when the
 // effect wraps the sprite (nullptr: add the sprite itself).
 // `withLampara`: the "LAMPARA" effect only exists in the SPRITES loop.
-ax::Node* applySpriteEffect(ax::Sprite* sprite, const ax::ValueMap& data, bool usingIPad, bool withLampara,
+ax::Node* applySpriteEffect(ax::Sprite* sprite,
+                            const ax::ValueMap& data,
+                            bool usingIPad,
+                            bool withLampara,
                             const std::function<void(ax::Node*)>& fixOla)
 {
     using namespace ax;
@@ -119,21 +122,21 @@ ax::Node* applySpriteEffect(ax::Sprite* sprite, const ax::ValueMap& data, bool u
     };
     auto costa = [&](float x1, float y1) {
         // MoveBy there, MoveBy back (a bit shorter), pause.
-        sprite->runAction(forever(seq({MoveBy::create(2.8f, Vec2(x1, y1)), MoveBy::create(2.3f, Vec2(-x1, -y1)),
-                                       DelayTime::create(0.2f)})));
+        sprite->runAction(forever(
+            seq({MoveBy::create(2.8f, Vec2(x1, y1)), MoveBy::create(2.3f, Vec2(-x1, -y1)), DelayTime::create(0.2f)})));
     };
     auto fadeBlink = [&](float d, uint8_t low, float pause) {
-        sprite->runAction(forever(seq({FadeTo::create(d, low), DelayTime::create(pause), FadeTo::create(d, 255),
-                                       DelayTime::create(pause)})));
+        sprite->runAction(forever(
+            seq({FadeTo::create(d, low), DelayTime::create(pause), FadeTo::create(d, 255), DelayTime::create(pause)})));
     };
 
     if (effect == "NaviaBoat")
     {
+        sprite->runAction(
+            forever(seq({RotateBy::create(3.0f, 3.5f), RotateBy::create(6.0f, -7.0f), RotateBy::create(3.0f, 3.5f)})));
         sprite->runAction(forever(
-            seq({RotateBy::create(3.0f, 3.5f), RotateBy::create(6.0f, -7.0f), RotateBy::create(3.0f, 3.5f)})));
-        sprite->runAction(forever(seq({MoveBy::create(2.8f, Vec2(0, -10.0f)), DelayTime::create(0.65f),
-                                       MoveBy::create(5.6f, Vec2(0, 20.0f)), MoveBy::create(2.8f, Vec2(0, -10.0f)),
-                                       DelayTime::create(0.65f)})));
+            seq({MoveBy::create(2.8f, Vec2(0, -10.0f)), DelayTime::create(0.65f), MoveBy::create(5.6f, Vec2(0, 20.0f)),
+                 MoveBy::create(2.8f, Vec2(0, -10.0f)), DelayTime::create(0.65f)})));
     }
     else if (effect == "AeraSuperCloud")
     {
@@ -169,8 +172,7 @@ ax::Node* applySpriteEffect(ax::Sprite* sprite, const ax::ValueMap& data, bool u
         scalePair(3.2f, 1.036f, 2.7f, 1.0f);
     else if (effect == "VerticalRiver1")
     {
-        sprite->runAction(
-            forever(seq({ScaleTo::create(3.2f, 1.25f, 1.0f), ScaleTo::create(2.7f, 1.0f, 1.0f)})));
+        sprite->runAction(forever(seq({ScaleTo::create(3.2f, 1.25f, 1.0f), ScaleTo::create(2.7f, 1.0f, 1.0f)})));
     }
     else if (effect == "Electricity1")
     {
@@ -188,12 +190,12 @@ ax::Node* applySpriteEffect(ax::Sprite* sprite, const ax::ValueMap& data, bool u
         const uint32_t r1 = randomUniform(0x19);
         const uint32_t r2 = randomUniform(10);
         // (int) cast kept: the delay is a whole number of seconds.
-        const float d = static_cast<float>(static_cast<int>(static_cast<double>(r1) * 0.176 + 4.0 +
-                                                            static_cast<double>(r2) * 0.11));
+        const float d = static_cast<float>(
+            static_cast<int>(static_cast<double>(r1) * 0.176 + 4.0 + static_cast<double>(r2) * 0.11));
         sprite->runAction(forever(
             seq({DelayTime::create(d), FadeTo::create(0.1f, 150), DelayTime::create(4.0f), FadeTo::create(4.0f, 0)})));
-        sprite->runAction(
-            forever(seq({DelayTime::create(d), MoveBy::create(8.1f, Vec2(120, 0)), MoveBy::create(0.001f, Vec2(-120, 0))})));
+        sprite->runAction(forever(
+            seq({DelayTime::create(d), MoveBy::create(8.1f, Vec2(120, 0)), MoveBy::create(0.001f, Vec2(-120, 0))})));
     }
     else if (effect == "MilitiaHelice1" || effect == "MilitiaHelice2")
     {
@@ -211,12 +213,11 @@ ax::Node* applySpriteEffect(ax::Sprite* sprite, const ax::ValueMap& data, bool u
     {
         const uint32_t r1 = randomUniform(10);
         const uint32_t r2 = randomUniform(6);
-        auto* flicker     = Repeat::create(
-            seq({FadeTo::create(0.001f, 50), DelayTime::create(0.05f), FadeTo::create(0.001f, 255),
-                 DelayTime::create(0.05f)}),
-            4);
-        sprite->runAction(forever(seq({DelayTime::create(static_cast<float>(r1) * 0.15f + 2.0f + static_cast<float>(r2) * 0.15f),
-                                       flicker})));
+        auto* flicker     = Repeat::create(seq({FadeTo::create(0.001f, 50), DelayTime::create(0.05f),
+                                                FadeTo::create(0.001f, 255), DelayTime::create(0.05f)}),
+                                           4);
+        sprite->runAction(forever(
+            seq({DelayTime::create(static_cast<float>(r1) * 0.15f + 2.0f + static_cast<float>(r2) * 0.15f), flicker})));
     }
     else if (effect == "MilitiaLamp2")
         fadeBlink(1.3f, 20, 0.2f);
@@ -357,14 +358,12 @@ const ax::ValueMap* Game::currentStair()
 // PORT: -[Game loadDexAndBackpackButtons]  @ 0x00071bc4
 void Game::loadDexAndBackpackButtons()
 {
-    auto* gd = GameData::sharedData();
-    _microDexButton =
-        MenuItemImage::create("11.png", "12.png", [this](ax::Object*) { enterMicroDex(); });
+    auto* gd        = GameData::sharedData();
+    _microDexButton = MenuItemImage::create("11.png", "12.png", [this](ax::Object*) { enterMicroDex(); });
     _microDexButton->setPosition(gd->ipad() ? Vec2(60.0f, 645.0f) : Vec2(26.0f, 265.0f));
     if (gd->lowQualityMode())
         Texture2D::setDefaultAlphaPixelFormat(backend::PixelFormat::RGBA4);  // enum 6
-    _backpackButton =
-        MenuItemImage::create("21.png", "22.png", [this](ax::Object*) { enterBackpack(); });
+    _backpackButton = MenuItemImage::create("21.png", "22.png", [this](ax::Object*) { enterBackpack(); });
     if (gd->lowQualityMode())
         Texture2D::setDefaultAlphaPixelFormat(backend::PixelFormat::RGB5A1);  // enum 7
     _backpackButton->setPosition(gd->ipad() ? Vec2(65.0f, 440.0f) : Vec2(31.0f, 170.0f));
@@ -453,7 +452,8 @@ void Game::saveMapData()
 }
 
 // PORT: -[Game transferToMap:withPosition:andDirection:]  @ 0x00091f78
-void Game::transferToMapWithPositionAndDirection(const std::string& map0, const ax::Vec2& position1,
+void Game::transferToMapWithPositionAndDirection(const std::string& map0,
+                                                 const ax::Vec2& position1,
                                                  const std::string& direction2)
 {
     if (_movingToMap)
@@ -484,15 +484,15 @@ void Game::transferToMapWithPositionAndDirection(const std::string& map0, const 
     if (!skipSound && !getChildByTag(0x15b38) && isYes(at(sw, "IntroWithMalk")))
         Audio::shared().playEffect(gd->fastTraveling() ? "LaserBeam.wav" : "TransferSound.wav");
 
-    auto& stuck                    = gd->stuckInfo();
-    stuck["Origin map"]            = ax::Value(_mapName);
-    stuck["Target map"]            = ax::Value(map0);
-    stuck["Target coordinates"]    = ax::Value(nsformat("(%.0f,%.0f)", position1.x, position1.y));
-    const Vec2 extra               = gd->extraPostion();
+    auto& stuck                       = gd->stuckInfo();
+    stuck["Origin map"]               = ax::Value(_mapName);
+    stuck["Target map"]               = ax::Value(map0);
+    stuck["Target coordinates"]       = ax::Value(nsformat("(%.0f,%.0f)", position1.x, position1.y));
+    const Vec2 extra                  = gd->extraPostion();
     stuck["Extra target coordinates"] = ax::Value(nsformat("(%.0f,%.0f)", extra.x, extra.y));
-    stuck["Using iPad?"]           = ax::Value(gd->ipad() ? "YES" : "NO");
-    stuck["Using iPhone 5?"]       = ax::Value(gd->iphone5() ? "YES" : "NO");
-    stuck["MACHINE NAME"]          = ax::Value(gd->machineName());
+    stuck["Using iPad?"]              = ax::Value(gd->ipad() ? "YES" : "NO");
+    stuck["Using iPhone 5?"]          = ax::Value(gd->iphone5() ? "YES" : "NO");
+    stuck["MACHINE NAME"]             = ax::Value(gd->machineName());
 
     gd->setFastTraveling(false);
     gd->setNeedTransferRefresh(true);
@@ -783,9 +783,9 @@ void Game::loadPet()
         _pet->removeFromParentAndCleanup(true);
         _pet = nullptr;
     }
-    auto* gd    = GameData::sharedData();
+    auto* gd         = GameData::sharedData();
     std::string file = at(gd->playerData(), "CurrentPet").asString();
-    _pet = mm::create<Pet>([&](Pet* p) { return p->initWithFile(file); });
+    _pet             = mm::create<Pet>([&](Pet* p) { return p->initWithFile(file); });
     // Quirk kept: the x offset is not applied (only y + 10).
     Vec2 pos(0.0f, 10.0f);
     if (_player)
@@ -815,8 +815,8 @@ void Game::reloadAvatarSprite()
     auto* gd              = GameData::sharedData();
     const char* direction = friendlyDirectionName(gd->friendlyLastDirection());
     const auto& avatars   = asMap(at(gd->avatarsAndPetsInfo(), "Avatars"));
-    std::string key       = gd->usingVehicle() ? std::string("Vehicle") : at(gd->playerData(), "CurrentAvatar").asString();
-    std::string file      = at(asMap(at(avatars, key)), "File").asString();
+    std::string key  = gd->usingVehicle() ? std::string("Vehicle") : at(gd->playerData(), "CurrentAvatar").asString();
+    std::string file = at(asMap(at(avatars, key)), "File").asString();
     if (_player && _player->sprite())
         _player->sprite()->reloadWithFileAndDirection(file, direction);
 }
@@ -885,9 +885,9 @@ bool Game::checkForTransferCollisionWithFrontRect(const ax::Rect& rect0)
 
         const auto& data = t.data;
         // "_position" is "x,y" (1-based tile coordinates).
-        const auto posParts   = split(at(data, "_position").asString(), ",");
-        const Vec2 targetPos  = Vec2(static_cast<float>(ax::Value(posParts.size() > 0 ? posParts[0] : "").asInt()),
-                                     static_cast<float>(ax::Value(posParts.size() > 1 ? posParts[1] : "").asInt()));
+        const auto posParts  = split(at(data, "_position").asString(), ",");
+        const Vec2 targetPos = Vec2(static_cast<float>(ax::Value(posParts.size() > 0 ? posParts[0] : "").asInt()),
+                                    static_cast<float>(ax::Value(posParts.size() > 1 ? posParts[1] : "").asInt()));
         const std::string targetMap = at(data, "_map").asString();
         const std::string direction = at(data, "_direction").asString();
         if (data.count("_green"))
@@ -958,8 +958,8 @@ bool Game::checkForTransferCollisionWithFrontRect(const ax::Rect& rect0)
             const float ty = static_cast<float>(static_cast<int>(_player->getPosition().y));
             auto* fx       = Sprite::createWithSpriteFrameName("TeleportAnimation1.png");
             _interactiveLayer->addChild(fx, 10000);
-            auto& frames = gd->getRecallAnimationFrames();
-            auto* anim   = Animation::createWithSpriteFrames(frames, 0.038f);
+            auto& frames  = gd->getRecallAnimationFrames();
+            auto* anim    = Animation::createWithSpriteFrames(frames, 0.038f);
             auto* animate = Animate::create(anim);  // restoreOriginalFrame = NO
             animate->getAnimation()->setRestoreOriginalFrame(false);
             fx->runAction(Sequence::create(animate, CallFuncN::create([this](Node* n) { killSprite(n); }), nullptr));
@@ -974,7 +974,7 @@ bool Game::checkForTransferCollisionWithFrontRect(const ax::Rect& rect0)
         gd->setNeedAutoSave(true);
         // Position saved with the auto-save data: the player's position pushed one
         // step against the last joystick direction (15 points, 30 on iPad).
-        Vec2 savePos = _player ? _player->getPosition() : Vec2::ZERO;
+        Vec2 savePos     = _player ? _player->getPosition() : Vec2::ZERO;
         const float step = _usingIPad ? 30.0f : 15.0f;  // DAT_000ae18c / DAT_000ae190
         switch (_lastKnownJoystickDirection)
         {

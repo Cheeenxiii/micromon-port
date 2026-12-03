@@ -21,15 +21,30 @@ bool NotificationManager::init()
 }
 
 // PORT: -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
-void NotificationManager::addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeader(const ax::ValueVector& lines0, const std::string& icon1, const std::string& sound2, float duration3, const std::string& background4, const std::string& header5)
+// PORT-AUTO
+void NotificationManager::addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeader(
+    const ax::ValueVector& lines0,
+    const std::string& icon1,
+    const std::string& sound2,
+    float duration3,
+    const std::string& background4,
+    const std::string& header5)
 {
-  this->addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(lines0, icon1, sound2, duration3, background4, header5, 0.01f);
-  return;
+    this->addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(
+        lines0, icon1, sound2, duration3, background4, header5, 0.01f);
+    return;
 }
 
-// PORT: -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:withDelay:]  @ 0x0018d5ec
-void NotificationManager::addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(const ax::ValueVector& lines0, const std::string& icon1, const std::string& sound2, float duration3, const std::string& background4, const std::string& header5, float delay6)
+// PORT: -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:withDelay:]
+// @ 0x0018d5ec
+void NotificationManager::addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(
+    const ax::ValueVector& lines0,
+    const std::string& icon1,
+    const std::string& sound2,
+    float duration3,
+    const std::string& background4,
+    const std::string& header5,
+    float delay6)
 {
     ax::ValueMap dict;
     dict["DURATION"] = ax::Value(duration3);
@@ -51,7 +66,7 @@ void NotificationManager::executeNotification()
     if (gd->lowQualityMode())
         ax::Texture2D::setDefaultAlphaPixelFormat(ax::backend::PixelFormat::RGBA4);
     _runningNotification = true;
-    ax::ValueMap note = _notifications.front().asValueMap();
+    ax::ValueMap note    = _notifications.front().asValueMap();
     _notifications.erase(_notifications.begin());
     const std::string icon = at(note, "ICON").asString();
     const float delay      = at(note, "DELAY").asFloat();
@@ -181,13 +196,13 @@ void NotificationManager::notificationDone(ax::Node* node)
 }
 
 // PORT: -[NotificationManager clearAllNotifications]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void NotificationManager::clearAllNotifications()
 {
-  _runningNotification = 0;
-  mm::objc::removeAllObjects(_notifications);
-  this->removeAllChildrenWithCleanup(1);
-  return;
+    _runningNotification = 0;
+    mm::objc::removeAllObjects(_notifications);
+    this->removeAllChildrenWithCleanup(1);
+    return;
 }
 
 }  // namespace mm

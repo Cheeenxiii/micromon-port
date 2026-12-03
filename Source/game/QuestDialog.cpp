@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[QuestDialog initWithQuest:]  @ 0x0013a548
 bool QuestDialog::initWithQuest(const ax::ValueVector& quest0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[QuestDialog loadDialog]  @ 0x0013a668

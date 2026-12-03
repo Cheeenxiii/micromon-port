@@ -53,22 +53,22 @@ bool DataScreen::init()
 }
 
 // PORT: -[DataScreen shouldCallSupport]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void DataScreen::shouldCallSupport()
 {
-  this->unschedule("shouldCallSupport");
-  _callSupport = 1;
-  return;
+    this->unschedule("shouldCallSupport");
+    _callSupport = 1;
+    return;
 }
 
 // PORT: -[DataScreen onEnter]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void DataScreen::onEnter()
 {
-  ax::Layer::onEnter();
-  auto IVar1 = GameData::sharedData();
-  (IVar1)->setGameState(1);
-  return;
+    ax::Layer::onEnter();
+    auto IVar1 = GameData::sharedData();
+    (IVar1)->setGameState(1);
+    return;
 }
 
 // PORT: -[DataScreen loadBG]  @ 0x001991b0
@@ -114,13 +114,14 @@ void DataScreen::loadButtons()
     }
     else
     {
-        ValueMap saved           = gd->getSavedData();
-        const ValueMap& player   = asMap(at(saved, "PLAYERDATA"));
-        const std::string name   = at(player, "Name").asString();
+        ValueMap saved         = gd->getSavedData();
+        const ValueMap& player = asMap(at(saved, "PLAYERDATA"));
+        const std::string name = at(player, "Name").asString();
         Node* nameLabel;
         if (!gd->isNormalText(name))
         {
-            // PORT: original uses CCLabelTTF "HiraKakuProN-W3" 11pt (system font); only the game's KKK.ttf is available.
+            // PORT: original uses CCLabelTTF "HiraKakuProN-W3" 11pt (system font); only the game's KKK.ttf is
+            // available.
             auto* l = Label::createWithTTF(nsformat("%@", name), "KKK.ttf", 11.0f);
             l->setAnchorPoint(Vec2::ZERO);
             l->setPosition(ipad() ? Vec2(190.0f, 394.0f) : Vec2(90.0f, 197.0f));
@@ -135,12 +136,12 @@ void DataScreen::loadButtons()
         // Map title
         const std::string mapName = nsformat("%@", at(saved, "MAPNAME").asString());
         const Value& title        = at(asMap(at(gd->mapPropertyData(), mapName)), "Title");
-        std::string titleText     = title.getType() == Value::Type::NONE ? std::string("<NAMEMISSING>") : title.asString();
+        std::string titleText = title.getType() == Value::Type::NONE ? std::string("<NAMEMISSING>") : title.asString();
         _dialog->addChild(infoLabel(titleText, ipad() ? 190.0f : 90.0f, ipad() ? 220.0f : 114.0f), 0);
 
-        _dialog->addChild(infoLabel(nsformat("%d", at(player, "Gold").asInt()), ipad() ? 190.0f : 90.0f,
-                                    ipad() ? 322.0f : 162.0f),
-                          0);
+        _dialog->addChild(
+            infoLabel(nsformat("%d", at(player, "Gold").asInt()), ipad() ? 190.0f : 90.0f, ipad() ? 322.0f : 162.0f),
+            0);
         _dialog->addChild(infoLabel(nsformat("%d", at(player, "SpecialGold").asInt()), ipad() ? 190.0f : 90.0f,
                                     ipad() ? 288.0f : 147.0f),
                           0);
@@ -148,8 +149,8 @@ void DataScreen::loadButtons()
         if (player.find("SupportCode") != player.end())
         {
             // PORT: original uses CCLabelTTF "Arial"; only the game's KKK.ttf is available.
-            auto* support = Label::createWithTTF(nsformat("Support: %@", at(player, "SupportCode").asString()), "KKK.ttf",
-                                                 ipad() ? 22.0f : 11.0f);
+            auto* support = Label::createWithTTF(nsformat("Support: %@", at(player, "SupportCode").asString()),
+                                                 "KKK.ttf", ipad() ? 22.0f : 11.0f);
             support->setAnchorPoint(Vec2(1.0f, 0.0f));
             support->setPosition(Vec2(winSize().width - (ipad() ? 12.0f : 6.0f), ipad() ? 4.0f : 2.0f));
             addChild(support, 10);
@@ -159,14 +160,12 @@ void DataScreen::loadButtons()
         // "%d / %d" with (captured, total) chosen.
         int total    = static_cast<int>(gd->mobimon().size());
         int captured = static_cast<int>(asList(at(player, "CapturedMicromon")).size());
-        _dialog->addChild(infoLabel(nsformat("%d / %d", captured, total), ipad() ? 190.0f : 90.0f,
-                                    ipad() ? 255.0f : 130.0f),
-                          0);
+        _dialog->addChild(
+            infoLabel(nsformat("%d / %d", captured, total), ipad() ? 190.0f : 90.0f, ipad() ? 255.0f : 130.0f), 0);
 
         auto* avatar = mm::create<SpriteCharacter>([&](SpriteCharacter* o) {
             const ValueMap& avatars = asMap(at(gd->avatarsAndPetsInfo(), "Avatars"));
-            const std::string file =
-                at(asMap(at(avatars, at(player, "CurrentAvatar").asString())), "File").asString();
+            const std::string file  = at(asMap(at(avatars, at(player, "CurrentAvatar").asString())), "File").asString();
             return o->initWithFileAndHorizontalMirrorAndDirection(file, true, "Down");
         });
         if (avatar)
@@ -177,14 +176,16 @@ void DataScreen::loadButtons()
         }
     }
 
-    auto* start = MenuItemImage::create("DataScreenStart1.png", "DataScreenStart2.png", [this](ax::Object*) { loadGame(); });
+    auto* start =
+        MenuItemImage::create("DataScreenStart1.png", "DataScreenStart2.png", [this](ax::Object*) { loadGame(); });
     _menu->addChild(start, 0);
     if (!gd->savedGameExists())
     {
         start->setEnabled(false);
         start->setOpacity(50);
     }
-    auto* newItem = MenuItemImage::create("DataScreenNew1.png", "DataScreenNew2.png", [this](ax::Object*) { newGame(); });
+    auto* newItem =
+        MenuItemImage::create("DataScreenNew1.png", "DataScreenNew2.png", [this](ax::Object*) { newGame(); });
     _menu->addChild(newItem, 0);
     _menu->alignItemsVerticallyWithPadding(5.0f);
     float half = _dialog ? _dialog->getContentSize().width * 0.5f : 0.0f;
@@ -211,8 +212,10 @@ void DataScreen::newGameWarning()
     _newGameMenu = Menu::create();
     _newGameMenu->setPosition(Vec2::ZERO);
     _dialog->addChild(_newGameMenu, 0);
-    auto* yes = MenuItemImage::create("MLinkerOverwriteYes1.png", "MLinkerOverwriteYes2.png", [this](ax::Object*) { yesNew(); });
-    auto* no  = MenuItemImage::create("MLinkerOverwriteNo1.png", "MLinkerOverwriteNo2.png", [this](ax::Object*) { noNew(); });
+    auto* yes = MenuItemImage::create("MLinkerOverwriteYes1.png", "MLinkerOverwriteYes2.png",
+                                      [this](ax::Object*) { yesNew(); });
+    auto* no =
+        MenuItemImage::create("MLinkerOverwriteNo1.png", "MLinkerOverwriteNo2.png", [this](ax::Object*) { noNew(); });
     if (ipad())
     {
         yes->setPosition(Vec2(463.0f, 70.0f));
@@ -247,8 +250,10 @@ void DataScreen::newGame()
     _newGameMenu->setPosition(Vec2::ZERO);
     _dialog->addChild(_newGameMenu, 0);
     // The "Yes" button leads to the overwrite warning when a save exists.
-    auto* yes = MenuItemImage::create("MLinkerOverwriteYes1.png", "MLinkerOverwriteYes2.png", [this](ax::Object*) { newGameWarning(); });
-    auto* no  = MenuItemImage::create("MLinkerOverwriteNo1.png", "MLinkerOverwriteNo2.png", [this](ax::Object*) { noNew(); });
+    auto* yes = MenuItemImage::create("MLinkerOverwriteYes1.png", "MLinkerOverwriteYes2.png",
+                                      [this](ax::Object*) { newGameWarning(); });
+    auto* no =
+        MenuItemImage::create("MLinkerOverwriteNo1.png", "MLinkerOverwriteNo2.png", [this](ax::Object*) { noNew(); });
     if (ipad())
     {
         yes->setPosition(Vec2(463.0f, 70.0f));

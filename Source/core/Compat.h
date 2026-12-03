@@ -1,6 +1,6 @@
 #pragma once
 // Helpers for translating the original Objective-C / cocos2d-iphone code.
-// See docs/PORTING.md for the conventions they support.
+// See docs/porting.md for the conventions they support.
 
 #include "axmol.h"
 
@@ -17,15 +17,15 @@ namespace mm
 using SEL_NAME = std::string;
 
 // Marks a method body that hasn't been translated yet. Logs once per call site.
-#define TODO_PORT()                                                                  \
-    do                                                                               \
-    {                                                                                \
-        static bool _mm_logged = false;                                              \
-        if (!_mm_logged)                                                             \
-        {                                                                            \
-            _mm_logged = true;                                                       \
-            AXLOGW("TODO_PORT: {} ({}:{})", __func__, __FILE__, __LINE__);           \
-        }                                                                            \
+#define TODO_PORT()                                                        \
+    do                                                                     \
+    {                                                                      \
+        static bool _mm_logged = false;                                    \
+        if (!_mm_logged)                                                   \
+        {                                                                  \
+            _mm_logged = true;                                             \
+            AXLOGW("TODO_PORT: {} ({}:{})", __func__, __FILE__, __LINE__); \
+        }                                                                  \
     } while (0)
 
 // ---- Object creation -------------------------------------------------------

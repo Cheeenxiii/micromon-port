@@ -11,16 +11,10 @@ bool OnlineBattleManager::init()
 }
 
 // STUB (online feature): -[OnlineBattleManager reset]
-void OnlineBattleManager::reset()
-{
-    
-}
+void OnlineBattleManager::reset() {}
 
 // STUB (online feature): -[OnlineBattleManager clearProcessedMessageHistory]
-void OnlineBattleManager::clearProcessedMessageHistory()
-{
-    
-}
+void OnlineBattleManager::clearProcessedMessageHistory() {}
 
 // STUB (online feature): -[OnlineBattleManager isMessageProcessed:]
 bool OnlineBattleManager::isMessageProcessed(const std::string& processed0)
@@ -29,16 +23,10 @@ bool OnlineBattleManager::isMessageProcessed(const std::string& processed0)
 }
 
 // STUB (online feature): -[OnlineBattleManager addProcessedMessage:]
-void OnlineBattleManager::addProcessedMessage(const std::string& message0)
-{
-    
-}
+void OnlineBattleManager::addProcessedMessage(const std::string& message0) {}
 
 // STUB (online feature): -[OnlineBattleManager recoverPartyFor:]
-void OnlineBattleManager::recoverPartyFor(int for0)
-{
-    
-}
+void OnlineBattleManager::recoverPartyFor(int for0) {}
 
 // STUB (online feature): -[OnlineBattleManager playerDataFor:]
 ax::ValueMap OnlineBattleManager::playerDataFor(int for0)
@@ -59,46 +47,28 @@ bool OnlineBattleManager::sendMessage(const std::string& message0)
 }
 
 // STUB (online feature): -[OnlineBattleManager interpretMessage:]
-void OnlineBattleManager::interpretMessage(const std::string& message0)
-{
-    
-}
+void OnlineBattleManager::interpretMessage(const std::string& message0) {}
 
 // STUB (online feature): -[OnlineBattleManager localPlayerDisconnected]
-void OnlineBattleManager::localPlayerDisconnected()
-{
-    
-}
+void OnlineBattleManager::localPlayerDisconnected() {}
 
 // STUB (online feature): -[OnlineBattleManager enemyPlayerDisconnected]
-void OnlineBattleManager::enemyPlayerDisconnected()
-{
-    
-}
+void OnlineBattleManager::enemyPlayerDisconnected() {}
 
 // STUB (online feature): -[OnlineBattleManager returnedFromBackground]
-void OnlineBattleManager::returnedFromBackground()
-{
-    
-}
+void OnlineBattleManager::returnedFromBackground() {}
 
 // STUB (online feature): -[OnlineBattleManager match:didReceiveData:fromPlayer:]
-void OnlineBattleManager::matchDidReceiveDataFromPlayer(ax::Object* match0, const ax::ValueMap& data1, ax::Object* player2)
-{
-    
-}
+void OnlineBattleManager::matchDidReceiveDataFromPlayer(ax::Object* match0,
+                                                        const ax::ValueMap& data1,
+                                                        ax::Object* player2)
+{}
 
 // STUB (online feature): -[OnlineBattleManager match:player:didChangeState:]
-void OnlineBattleManager::matchPlayerDidChangeState(ax::Object* match0, ax::Object* player1, int state2)
-{
-    
-}
+void OnlineBattleManager::matchPlayerDidChangeState(ax::Object* match0, ax::Object* player1, int state2) {}
 
 // STUB (online feature): -[OnlineBattleManager match:didFailWithError:]
-void OnlineBattleManager::matchDidFailWithError(ax::Object* match0, ax::Object* error1)
-{
-    
-}
+void OnlineBattleManager::matchDidFailWithError(ax::Object* match0, ax::Object* error1) {}
 
 // STUB (online feature): -[OnlineBattleManager currentMatch]
 ax::Object* OnlineBattleManager::currentMatch()

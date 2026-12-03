@@ -9,16 +9,16 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[HatcheryCurrencyView init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool HatcheryCurrencyView::init()
 {
-  if (!ax::Node::init())
-    return false;
-  {
-    this->loadLabels();
-    this->updateLabels();
-  }
-  return true;
+    if (!ax::Node::init())
+        return false;
+    {
+        this->loadLabels();
+        this->updateLabels();
+    }
+    return true;
 }
 
 // PORT: -[HatcheryCurrencyView loadLabels]  @ 0x00149e18
@@ -28,17 +28,17 @@ void HatcheryCurrencyView::loadLabels()
 }
 
 // PORT: -[HatcheryCurrencyView plusGold]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void HatcheryCurrencyView::plusGold()
 {
-  return;
+    return;
 }
 
 // PORT: -[HatcheryCurrencyView plusDiamond]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void HatcheryCurrencyView::plusDiamond()
 {
-  return;
+    return;
 }
 
 // PORT: -[HatcheryCurrencyView deactivate]  @ 0x0014a174

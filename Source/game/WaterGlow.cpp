@@ -12,10 +12,10 @@ bool WaterGlow::init()
 {
     if (!Node::init())
         return false;
-    _maxGlows = 12;
-    _minMovement = 25;
+    _maxGlows         = 12;
+    _minMovement      = 25;
     _movementVariance = 10;
-    _usingIPad = GameData::sharedData()->ipad();
+    _usingIPad        = GameData::sharedData()->ipad();
     return true;
 }
 
@@ -32,20 +32,18 @@ void WaterGlow::spawnGlow()
     if (!canSpawn())
         return;
     Sprite* glow = Sprite::createWithSpriteFrameName("WaterGlow1.png");
-    Vec2 p = getPosition();
-    float x = p.x - (_usingIPad ? 30.0f : 15.0f) + (float)randomUniform(_usingIPad ? 60 : 30);
-    float y = p.y - (_usingIPad ? 80.0f : 40.0f) + (float)randomUniform(_usingIPad ? 160 : 80);
+    Vec2 p       = getPosition();
+    float x      = p.x - (_usingIPad ? 30.0f : 15.0f) + (float)randomUniform(_usingIPad ? 60 : 30);
+    float y      = p.y - (_usingIPad ? 80.0f : 40.0f) + (float)randomUniform(_usingIPad ? 160 : 80);
     glow->setPosition(Vec2(x, y));
     glow->setScaleX(1.1f);
     glow->setScaleY(0.4f);
     batchNode()->addChild(glow);
     glow->setOpacity(0);
     float d = (float)randomUniform(9) * 0.3f + 0.6f;  // original computes this in double
-    glow->runAction(Sequence::create(
-        MoveBy::create(d, Vec2(_usingIPad ? -14.0f : -7.0f, 0.0f)),
-        DelayTime::create(d - 0.5f),
-        CallFuncN::create([this](Node* n) { removeGlow(n); }),
-        FadeOut::create(0.25f), nullptr));
+    glow->runAction(Sequence::create(MoveBy::create(d, Vec2(_usingIPad ? -14.0f : -7.0f, 0.0f)),
+                                     DelayTime::create(d - 0.5f), CallFuncN::create([this](Node* n) { removeGlow(n); }),
+                                     FadeOut::create(0.25f), nullptr));
     glow->runAction(FadeTo::create(0.25f, 255));
 }
 

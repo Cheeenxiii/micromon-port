@@ -103,7 +103,8 @@ void PROBattleScene::storeRevivalItemTempDataWithItem(const std::string& item0)
 // PORT: -[PROBattleScene getCaptureChancesUsingChipNamed:andElement:]  @ 0x0010748c
 float PROBattleScene::getCaptureChancesUsingChipNamedAndElement(const std::string& named0, const std::string& element1)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattleScene reviveCancelled]  @ 0x001074b8
@@ -121,19 +122,22 @@ void PROBattleScene::itemCancelled()
 // PORT: -[PROBattleScene isRevivalItem:]  @ 0x00107620
 bool PROBattleScene::isRevivalItem(const std::string& item0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattleScene isCaptureItem:]  @ 0x00107750
 bool PROBattleScene::isCaptureItem(const std::string& item0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattleScene chipElementForItem:]  @ 0x00107880
 std::string PROBattleScene::chipElementForItem(const std::string& item0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattleScene hideInterfaceForCapture]  @ 0x00107da0
@@ -145,7 +149,8 @@ void PROBattleScene::hideInterfaceForCapture()
 // PORT: -[PROBattleScene getBasicCaptureChance]  @ 0x0010a154
 float PROBattleScene::getBasicCaptureChance()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattleScene disableCaptureButton]  @ 0x0010a224
@@ -163,7 +168,8 @@ void PROBattleScene::enableCaptureButton()
 // PORT: -[PROBattleScene captureChancesUsingChipOfLevel:]  @ 0x0010b6b8
 float PROBattleScene::captureChancesUsingChipOfLevel(int level0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 }  // namespace mm

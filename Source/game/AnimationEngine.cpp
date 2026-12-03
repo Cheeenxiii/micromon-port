@@ -11,7 +11,8 @@ namespace mm
 // PORT: -[AnimationEngine initWithType:andTarget:]  @ 0x0015ed50
 bool AnimationEngine::initWithTypeAndTarget(int type0, int target1)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[AnimationEngine start]  @ 0x0015ee78
@@ -27,25 +28,32 @@ void AnimationEngine::updateSounds()
 }
 
 // PORT: -[AnimationEngine finish]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void AnimationEngine::finish()
 {
-  this->unschedule("finish");
-  this->cleanCache();
-  this->removeFromParentAndCleanup(1);
-  return;
+    this->unschedule("finish");
+    this->cleanCache();
+    this->removeFromParentAndCleanup(1);
+    return;
 }
 
 // PORT: -[AnimationEngine frameByFrameAnimationWithName:andFrames:andDelay:at:]  @ 0x0015f650
-ax::Sprite* AnimationEngine::frameByFrameAnimationWithNameAndFramesAndDelayAt(const std::string& name0, int frames1, float delay2, const ax::Vec2& at3)
+ax::Sprite* AnimationEngine::frameByFrameAnimationWithNameAndFramesAndDelayAt(const std::string& name0,
+                                                                              int frames1,
+                                                                              float delay2,
+                                                                              const ax::Vec2& at3)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[AnimationEngine animateActionWithName:andFrames:andDelay:]  @ 0x0015f864
-ax::Animate* AnimationEngine::animateActionWithNameAndFramesAndDelay(const std::string& name0, int frames1, float delay2)
+ax::Animate* AnimationEngine::animateActionWithNameAndFramesAndDelay(const std::string& name0,
+                                                                     int frames1,
+                                                                     float delay2)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[AnimationEngine scheduleSoundWithFile:withDelay:]  @ 0x0015f9f8

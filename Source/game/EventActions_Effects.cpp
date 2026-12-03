@@ -16,8 +16,7 @@ using namespace ax;
 namespace mm
 {
 // PORT-ACTION: EnterBlack
-// Original branch: ie.m lines 882-923.
-// Catalogue: 112 uses; keys: Conditions (13), Duration (5).
+// Used 112 times in EventActionsData_SYSTEM.plist. Keys: Conditions, Duration.
 EventActions::Flow EventActions::EnterBlack(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -30,7 +29,7 @@ EventActions::Flow EventActions::EnterBlack(Game& game, Event* event, const ax::
     float duration = 0.25f;  // 0x3e800000
     if (!at(action, "Duration").isNull())
         duration = at(action, "Duration").asFloat();
-    Sprite* overlay = fullScreenSprite("BlackScreen.png");
+    Sprite* overlay    = fullScreenSprite("BlackScreen.png");
     game._blackOverlay = overlay;  // kept alive by addChild below
     overlay->setAnchorPoint(Vec2(0.0f, 0.0f));
     overlay->setPosition(Vec2(0.0f, 0.0f));
@@ -41,9 +40,7 @@ EventActions::Flow EventActions::EnterBlack(Game& game, Event* event, const ax::
 }
 
 // PORT-ACTION: EnterWhite
-// Original branch: ie.m lines 927-948.
-// Shared tails jumped to: LAB_0007b8c0 (line 2336).
-// Catalogue: 1 uses; keys: none.
+// Used once in EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::EnterWhite(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -59,8 +56,7 @@ EventActions::Flow EventActions::EnterWhite(Game& game, Event* event, const ax::
 }
 
 // PORT-ACTION: ExitBlack
-// Original branch: ie.m lines 2428-2458.
-// Catalogue: 105 uses; keys: Conditions (10), Duration (7).
+// Used 105 times in EventActionsData_SYSTEM.plist. Keys: Conditions, Duration.
 EventActions::Flow EventActions::ExitBlack(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -78,9 +74,7 @@ EventActions::Flow EventActions::ExitBlack(Game& game, Event* event, const ax::V
 }
 
 // PORT-ACTION: Flash
-// Original branch: ie.m lines 3006-3081.
-// Shared tails jumped to: LAB_0007be76 (line 1973).
-// Catalogue: 102 uses; keys: End (102), Start (102), Tint (102), Conditions (1).
+// Used 102 times in EventActionsData_SYSTEM.plist. Keys: End, Start, Tint, Conditions.
 EventActions::Flow EventActions::Flash(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -96,9 +90,9 @@ EventActions::Flow EventActions::Flash(Game& game, Event* event, const ax::Value
                                       CallFuncN::create([&game](Node* n) { game.killSprite(n); }), nullptr));
     // "Tint" is "r,g,b" (the original's components separator candidate list is truncated).
     const auto rgb = split(at(action, "Tint").asString(), ",");
-    const int r = rgb.size() > 0 ? Value(rgb[0]).asInt() : 0;
-    const int g = rgb.size() > 1 ? Value(rgb[1]).asInt() : 0;
-    const int b = rgb.size() > 2 ? Value(rgb[2]).asInt() : 0;
+    const int r    = rgb.size() > 0 ? Value(rgb[0]).asInt() : 0;
+    const int g    = rgb.size() > 1 ? Value(rgb[1]).asInt() : 0;
+    const int b    = rgb.size() > 2 ? Value(rgb[2]).asInt() : 0;
     flash->setColor(Color3B((uint8_t)r, (uint8_t)g, (uint8_t)b));
     if (r == 0xff && g == 0xff && b == 0xff)
         Audio::shared().playEffect("FlashReverb.wav");
@@ -106,9 +100,7 @@ EventActions::Flow EventActions::Flash(Game& game, Event* event, const ax::Value
 }
 
 // PORT-ACTION: ShakeScreen
-// Original branch: ie.m lines 2540-2554.
-// Shared tails jumped to: LAB_0007b8c0 (line 2336).
-// Catalogue: 34 uses; keys: Duration (34), Intensity (34).
+// Used 34 times in EventActionsData_SYSTEM.plist. Keys: Duration, Intensity.
 EventActions::Flow EventActions::ShakeScreen(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -119,25 +111,21 @@ EventActions::Flow EventActions::ShakeScreen(Game& game, Event* event, const ax:
 }
 
 // PORT-ACTION: StartInfiniteShake
-// Original branch: ie.m lines 1645-1663.
-// Shared tails jumped to: LAB_0007b8c0 (line 2336).
-// Catalogue: 3 uses; keys: none.
+// Used 3 times in EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::StartInfiniteShake(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
     (void)action;
     game.startInfiniteShake();
     FallingRocks* rocks = mm::create<FallingRocks>();
-    game._fallingRocks = rocks;  // the original alloc/init'ed it (+1 retain); the parent keeps it alive here
+    game._fallingRocks  = rocks;  // the original alloc/init'ed it (+1 retain); the parent keeps it alive here
     rocks->setPosition(Vec2::ZERO);
     game.addChild(rocks, 100);
     return Flow::Continue;
 }
 
 // PORT-ACTION: StopInfiniteShake
-// Original branch: ie.m lines 1667-1673.
-// Shared tails jumped to: LAB_00087666 (line 6561).
-// Catalogue: not used by EventActionsData_SYSTEM.plist.
+// Not used by EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::StopInfiniteShake(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -147,8 +135,7 @@ EventActions::Flow EventActions::StopInfiniteShake(Game& game, Event* event, con
 }
 
 // PORT-ACTION: Vibrate
-// Original branch: ie.m lines 1629-1641.
-// Catalogue: 20 uses; keys: none.
+// Used 20 times in EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::Vibrate(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -161,9 +148,7 @@ EventActions::Flow EventActions::Vibrate(Game& game, Event* event, const ax::Val
 }
 
 // PORT-ACTION: StopEmergencyRedLight
-// Original branch: ie.m lines 3085-3089.
-// Shared tails jumped to: LAB_00086ff0 (line 1670).
-// Catalogue: 1 uses; keys: none.
+// Used once in EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::StopEmergencyRedLight(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -173,9 +158,7 @@ EventActions::Flow EventActions::StopEmergencyRedLight(Game& game, Event* event,
 }
 
 // PORT-ACTION: Chaos
-// Original branch: ie.m lines 1610-1620.
-// Shared tails jumped to: LAB_0007b8c0 (line 2336).
-// Catalogue: 1 uses; keys: none.
+// Used once in EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::Chaos(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -187,9 +170,7 @@ EventActions::Flow EventActions::Chaos(Game& game, Event* event, const ax::Value
 }
 
 // PORT-ACTION: ReduceSandstorm
-// Original branch: ie.m lines 1602-1606.
-// Shared tails jumped to: LAB_00086ff0 (line 1670).
-// Catalogue: 1 uses; keys: none.
+// Used once in EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::ReduceSandstorm(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -199,8 +180,7 @@ EventActions::Flow EventActions::ReduceSandstorm(Game& game, Event* event, const
 }
 
 // PORT-ACTION: PlayBGM
-// Original branch: ie.m lines 2844-2872.
-// Catalogue: 12 uses; keys: File (12), Conditions (1).
+// Used 12 times in EventActionsData_SYSTEM.plist. Keys: File, Conditions.
 EventActions::Flow EventActions::PlayBGM(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -216,9 +196,7 @@ EventActions::Flow EventActions::PlayBGM(Game& game, Event* event, const ax::Val
 }
 
 // PORT-ACTION: StopMusic
-// Original branch: ie.m lines 2558-2570.
-// Shared tails jumped to: LAB_0007bf2e (line 1543).
-// Catalogue: 1 uses; keys: none.
+// Used once in EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::StopMusic(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -230,9 +208,7 @@ EventActions::Flow EventActions::StopMusic(Game& game, Event* event, const ax::V
 }
 
 // PORT-ACTION: SE
-// Original branch: ie.m lines 4884-4894.
-// Shared tails jumped to: LAB_0007be76 (line 1973).
-// Catalogue: not used by EventActionsData_SYSTEM.plist.
+// Not used by EventActionsData_SYSTEM.plist.
 EventActions::Flow EventActions::SE(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;

@@ -7,7 +7,8 @@ namespace mm
 // PORT: -[BalanceInterface initWithAxis:]  @ 0x000e5320
 bool BalanceInterface::initWithAxis(ax::Object* axis0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[BalanceInterface updateAxisWithAxis:]  @ 0x000e5410
@@ -61,13 +62,15 @@ void BalanceInterface::directionOptionChosen(const std::string& chosen0)
 // PORT: -[BalanceInterface getLoseStatus]  @ 0x000e6348
 int BalanceInterface::getLoseStatus()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[BalanceInterface getLoseStatusFromDeathArea]  @ 0x000e6448
 int BalanceInterface::getLoseStatusFromDeathArea()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 }  // namespace mm

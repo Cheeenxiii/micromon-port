@@ -11,40 +11,22 @@ bool LeaderboardsMenu::initWithPlayerProfileAndTop100Profiles(ax::Object* profil
 }
 
 // STUB (online feature): -[LeaderboardsMenu ccTouchesBegan:withEvent:]
-void LeaderboardsMenu::ccTouchesBeganWithEvent(ax::Object* began0, const ax::ValueVector& event1)
-{
-    
-}
+void LeaderboardsMenu::ccTouchesBeganWithEvent(ax::Object* began0, const ax::ValueVector& event1) {}
 
 // STUB (online feature): -[LeaderboardsMenu ccTouchesMoved:withEvent:]
-void LeaderboardsMenu::ccTouchesMovedWithEvent(ax::Object* moved0, const ax::ValueVector& event1)
-{
-    
-}
+void LeaderboardsMenu::ccTouchesMovedWithEvent(ax::Object* moved0, const ax::ValueVector& event1) {}
 
 // STUB (online feature): -[LeaderboardsMenu ccTouchesEnded:withEvent:]
-void LeaderboardsMenu::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1)
-{
-    
-}
+void LeaderboardsMenu::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1) {}
 
 // STUB (online feature): -[LeaderboardsMenu pollPoint]
-void LeaderboardsMenu::pollPoint()
-{
-    
-}
+void LeaderboardsMenu::pollPoint() {}
 
 // STUB (online feature): -[LeaderboardsMenu runMotor]
-void LeaderboardsMenu::runMotor()
-{
-    
-}
+void LeaderboardsMenu::runMotor() {}
 
 // STUB (online feature): -[LeaderboardsMenu loadInitialSlots]
-void LeaderboardsMenu::loadInitialSlots()
-{
-    
-}
+void LeaderboardsMenu::loadInitialSlots() {}
 
 // STUB (online feature): -[LeaderboardsMenu firstSlot]
 ax::ValueVector LeaderboardsMenu::firstSlot()
@@ -59,9 +41,6 @@ ax::ValueVector LeaderboardsMenu::lastSlot()
 }
 
 // STUB (online feature): -[LeaderboardsMenu checkBounds]
-void LeaderboardsMenu::checkBounds()
-{
-    
-}
+void LeaderboardsMenu::checkBounds() {}
 
 }  // namespace mm

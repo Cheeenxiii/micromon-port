@@ -19,7 +19,6 @@ using namespace ax;
 namespace mm
 {
 // PORT-ACTION: ShowItem
-// Original branch: ie.m lines 1177-1368.
 EventActions::Flow EventActions::ShowItem(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -55,7 +54,8 @@ EventActions::Flow EventActions::ShowItem(Game& game, Event* event, const ax::Va
     node->runAction(Sequence::create(MoveBy::create(0.45f, Vec2(0, rise)), DelayTime::create(2.0f),
                                      MoveBy::create(0.45f, Vec2(0, -rise)),
                                      CallFuncN::create([&game](Node* n) { game.killNode(n); }), nullptr));
-    sprite->runAction(Sequence::create(FadeIn::create(0.45f), DelayTime::create(2.0f), FadeOut::create(0.45f), nullptr));
+    sprite->runAction(
+        Sequence::create(FadeIn::create(0.45f), DelayTime::create(2.0f), FadeOut::create(0.45f), nullptr));
 
     Sunburst* sun = mm::create<Sunburst>([](Sunburst* o) { return o->initWithScaling(0.3f); });
     sun->setPosition(Vec2::ZERO);
@@ -69,7 +69,6 @@ EventActions::Flow EventActions::ShowItem(Game& game, Event* event, const ax::Va
 }
 
 // PORT-ACTION: ReceiveGold
-// Original branch: ie.m lines 1426-1459.
 EventActions::Flow EventActions::ReceiveGold(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -84,7 +83,6 @@ EventActions::Flow EventActions::ReceiveGold(Game& game, Event* event, const ax:
 }
 
 // PORT-ACTION: ReceiveDiamonds
-// Original branch: ie.m lines 1463-1498.
 EventActions::Flow EventActions::ReceiveDiamonds(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -95,14 +93,13 @@ EventActions::Flow EventActions::ReceiveDiamonds(Game& game, Event* event, const
         addNotification(game, ax::ValueVector{ax::Value(line)}, "General_Diamond.png", "ItemSound.mp3", 2.5f,
                         "Notification.png", "NotificationHeader_ItemReceived.png");
     }
-    // LAB_000831b0: [currencyView setVisible:YES]
+    // [currencyView setVisible:YES]
     if (game._currencyView)
         game._currencyView->setVisible(true);
     return Flow::Continue;
 }
 
 // PORT-ACTION: LoseItem
-// Original branch: ie.m lines 4833-4867.
 EventActions::Flow EventActions::LoseItem(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -121,7 +118,6 @@ EventActions::Flow EventActions::LoseItem(Game& game, Event* event, const ax::Va
 }
 
 // PORT-ACTION: Quest
-// Original branch: ie.m Type check at line 5110 (negated if); branch body lines 5389-5440.
 EventActions::Flow EventActions::Quest(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -148,7 +144,6 @@ EventActions::Flow EventActions::Quest(Game& game, Event* event, const ax::Value
 }
 
 // PORT-ACTION: Abort
-// Original branch: ie.m lines 5115-5119.
 EventActions::Flow EventActions::Abort(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -158,7 +153,6 @@ EventActions::Flow EventActions::Abort(Game& game, Event* event, const ax::Value
 }
 
 // PORT-ACTION: QuestSignal
-// Original branch: ie.m lines 5123-5131.
 EventActions::Flow EventActions::QuestSignal(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -167,21 +161,18 @@ EventActions::Flow EventActions::QuestSignal(Game& game, Event* event, const ax:
 }
 
 // PORT-ACTION: Notification
-// Original branch: ie.m lines 4703-4737.
 EventActions::Flow EventActions::Notification(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
     std::string header = "NotificationHeader_Normal.png";
     if (action.find("Header") != action.end())
         header = at(action, "Header").asString();
-    addNotification(game, asList(at(action, "Lines")), at(action, "Icon").asString(),
-                    at(action, "Sound").asString(), at(action, "Duration").asFloat(),
-                    at(action, "Background").asString(), header);
+    addNotification(game, asList(at(action, "Lines")), at(action, "Icon").asString(), at(action, "Sound").asString(),
+                    at(action, "Duration").asFloat(), at(action, "Background").asString(), header);
     return Flow::Continue;
 }
 
 // PORT-ACTION: Badge
-// Original branch: ie.m lines 2524-2536.
 EventActions::Flow EventActions::Badge(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -195,7 +186,6 @@ EventActions::Flow EventActions::Badge(Game& game, Event* event, const ax::Value
 }
 
 // PORT-ACTION: FinalMedal
-// Original branch: ie.m lines 952-1085.
 EventActions::Flow EventActions::FinalMedal(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)event;
@@ -204,8 +194,7 @@ EventActions::Flow EventActions::FinalMedal(Game& game, Event* event, const ax::
     Sprite* medal = Sprite::create("scene_medalcomplete.png");
     medal->setPosition(Vec2(ws.width * 0.5f, ws.height * 0.5f));
     medal->setScale(0.01f);
-    medal->runAction(Sequence::create(ScaleTo::create(0.3f, 1.0f), DelayTime::create(5.0f),
-                                      FadeOut::create(0.5f),
+    medal->runAction(Sequence::create(ScaleTo::create(0.3f, 1.0f), DelayTime::create(5.0f), FadeOut::create(0.5f),
                                       CallFuncN::create([&game](Node* n) { game.killSprite(n); }), nullptr));
 
     Sunburst* sun = mm::create<Sunburst>([](Sunburst* o) { return o->initWithScaling(2.2f); });
@@ -217,14 +206,13 @@ EventActions::Flow EventActions::FinalMedal(Game& game, Event* event, const ax::
         for (Node* child : base->getChildren())
             child->runAction(Sequence::create(DelayTime::create(5.3f), FadeOut::create(0.5f), nullptr));
     }
-    sun->runAction(Sequence::create(DelayTime::create(5.8f),
-                                    CallFuncN::create([&game](Node* n) { game.killNode(n); }), nullptr));
+    sun->runAction(
+        Sequence::create(DelayTime::create(5.8f), CallFuncN::create([&game](Node* n) { game.killNode(n); }), nullptr));
     Audio::shared().playEffect("FinalBadgeAchievement.mp3");
     return Flow::Continue;
 }
 
 // PORT-ACTION: CheckInventoryCapacity
-// Original branch: ie.m Type check at line 4816 (negated if); branch body lines 5533-5533.
 // The original branch body is empty: it only falls through to the next action.
 EventActions::Flow EventActions::CheckInventoryCapacity(Game& game, Event* event, const ax::ValueMap& action)
 {
@@ -235,7 +223,6 @@ EventActions::Flow EventActions::CheckInventoryCapacity(Game& game, Event* event
 }
 
 // PORT-ACTION: QuestSystem
-// Original branch: ie.m Type check at line 4821 (negated if); branch body lines 5532-5532.
 // The original branch body is empty: it only falls through to the next action.
 EventActions::Flow EventActions::QuestSystem(Game& game, Event* event, const ax::ValueMap& action)
 {
@@ -246,7 +233,6 @@ EventActions::Flow EventActions::QuestSystem(Game& game, Event* event, const ax:
 }
 
 // PORT-ACTION: Variable
-// Original branch: ie.m lines 4942-5024.
 EventActions::Flow EventActions::Variable(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -270,7 +256,6 @@ EventActions::Flow EventActions::Variable(Game& game, Event* event, const ax::Va
 }
 
 // PORT-ACTION: Confirmation
-// Original branch: ie.m lines 4898-4918.
 EventActions::Flow EventActions::Confirmation(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)action;

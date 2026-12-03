@@ -9,16 +9,16 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[PROBattleBuyLegendaryMissingDialog init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool PROBattleBuyLegendaryMissingDialog::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    this->loadDialog();
-    this->loadMenu();
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        this->loadDialog();
+        this->loadMenu();
+    }
+    return true;
 }
 
 // PORT: -[PROBattleBuyLegendaryMissingDialog loadDialog]  @ 0x001bbd38
@@ -34,12 +34,12 @@ void PROBattleBuyLegendaryMissingDialog::loadMenu()
 }
 
 // PORT: -[PROBattleBuyLegendaryMissingDialog yesPressed]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleBuyLegendaryMissingDialog::yesPressed()
 {
-  auto IVar1 = (&mm::Audio::shared());
-  (IVar1)->playEffect(std::string("UI Select Option.wav"));
-  return;
+    auto IVar1 = (&mm::Audio::shared());
+    (IVar1)->playEffect(std::string("UI Select Option.wav"));
+    return;
 }
 
 // PORT: -[PROBattleBuyLegendaryMissingDialog noPressed]  @ 0x001bc044

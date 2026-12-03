@@ -9,9 +9,12 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[PROBattleCaptureAttempt initWithChipItemName:andChances:andMicromonName:]  @ 0x001720f8
-bool PROBattleCaptureAttempt::initWithChipItemNameAndChancesAndMicromonName(const std::string& name0, float chances1, const std::string& name2)
+bool PROBattleCaptureAttempt::initWithChipItemNameAndChancesAndMicromonName(const std::string& name0,
+                                                                            float chances1,
+                                                                            const std::string& name2)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[PROBattleCaptureAttempt showDex]  @ 0x0017222c
@@ -69,12 +72,12 @@ void PROBattleCaptureAttempt::segmentMade()
 }
 
 // PORT: -[PROBattleCaptureAttempt sound]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleCaptureAttempt::sound()
 {
-  auto IVar1 = (&mm::Audio::shared());
-  (IVar1)->playEffect(std::string("CaptureJiggle.wav"));
-  return;
+    auto IVar1 = (&mm::Audio::shared());
+    (IVar1)->playEffect(std::string("CaptureJiggle.wav"));
+    return;
 }
 
 }  // namespace mm

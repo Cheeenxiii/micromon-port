@@ -16,12 +16,12 @@ bool Aguja::initWithSpriteAndAxisAndID(const std::string& file, const std::strin
     _sprite = Sprite::create(file);
     _sprite->setPosition(Vec2::ZERO);
     addChild(_sprite, 0);
-    _right = (axis == "Right");
-    _myPos = "NONE";
-    _moving = false;
-    _number = id;
+    _right     = (axis == "Right");
+    _myPos     = "NONE";
+    _moving    = false;
+    _number    = id;
     _firstTime = true;
-    _myAxis = axis;
+    _myAxis    = axis;
     setAnchor();
     return true;
 }
@@ -53,8 +53,8 @@ void Aguja::lower()
         return;
     _lifted = false;
     _moving = true;
-    _sprite->runAction(Sequence::create(RotateTo::create(0.6f, 0.0f),
-                                        CallFunc::create([this] { stopMoving(); }), nullptr));
+    _sprite->runAction(
+        Sequence::create(RotateTo::create(0.6f, 0.0f), CallFunc::create([this] { stopMoving(); }), nullptr));
 }
 
 // PORT: -[Aguja setAbove]  @ 0x000dc314
@@ -80,11 +80,11 @@ void Aguja::setBelow()
 }
 
 // PORT: -[Aguja stopMoving]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void Aguja::stopMoving()
 {
-  _moving = 0;
-  return;
+    _moving = 0;
+    return;
 }
 
 // PORT: -[Aguja updateWithPlayerPosition:]  @ 0x000dc3d4

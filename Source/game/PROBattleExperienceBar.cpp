@@ -9,16 +9,16 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[PROBattleExperienceBar init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool PROBattleExperienceBar::init()
 {
-  if (!ax::Node::init())
-    return false;
-  {
-    this->loadSprites();
-    this->loadBar();
-  }
-  return true;
+    if (!ax::Node::init())
+        return false;
+    {
+        this->loadSprites();
+        this->loadBar();
+    }
+    return true;
 }
 
 // PORT: -[PROBattleExperienceBar loadSprites]  @ 0x00119098

@@ -9,19 +9,19 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[CanisterTracker init]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 bool CanisterTracker::init()
 {
-  if (!ax::Layer::init())
-    return false;
-  {
-    _canisterValue = 0;
-    this->loadCanisterBars();
-    this->loadCanisterLoading();
-    this->loadOverlay();
-    this->refresh();
-  }
-  return true;
+    if (!ax::Layer::init())
+        return false;
+    {
+        _canisterValue = 0;
+        this->loadCanisterBars();
+        this->loadCanisterLoading();
+        this->loadOverlay();
+        this->refresh();
+    }
+    return true;
 }
 
 // PORT: -[CanisterTracker loadBackground]  @ 0x0003ee5c
@@ -93,21 +93,21 @@ void CanisterTracker::refresh()
     if (_canisterValue == value)
         return;
     _canisterValue = value;
-    int n = value < 1 ? 1 : value;
-    auto tmp = ax::Sprite::create(nsformat("CanisterTrackerBar%d.png", n));
+    int n          = value < 1 ? 1 : value;
+    auto tmp       = ax::Sprite::create(nsformat("CanisterTrackerBar%d.png", n));
     _canisterBars->setTexture(tmp->getTexture());
     _canisterBars->setVisible(_canisterValue > 0);
 }
 
 // PORT: -[CanisterTracker doEcho]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void CanisterTracker::doEcho()
 {
-  this->unschedule("doEcho");
-  this->echoFromSprite(_background);
-  this->echoFromSprite(_canisterBars);
-  this->echoFromSprite(_overlay);
-  return;
+    this->unschedule("doEcho");
+    this->echoFromSprite(_background);
+    this->echoFromSprite(_canisterBars);
+    this->echoFromSprite(_overlay);
+    return;
 }
 
 // PORT: -[CanisterTracker echoFromSprite:]  @ 0x0003f38c

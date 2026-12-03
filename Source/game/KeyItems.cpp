@@ -18,11 +18,11 @@ bool KeyItems::init()
     loadMenu();
     schedule([this](float) { updateMovement(); }, 0.0005f, "updateMovement");
     _testSoundIndex = 0;
-    _sound1 = 0;
-    _sound2 = 0;
-    _sound3 = 0;
-    _sound4 = 0;
-    _sound5 = 0;
+    _sound1         = 0;
+    _sound2         = 0;
+    _sound3         = 0;
+    _sound4         = 0;
+    _sound5         = 0;
     for (const char* effect : {"Collect Item.wav"})
         Audio::shared().preloadEffect(effect);
     return true;
@@ -45,18 +45,20 @@ void KeyItems::loadBackground()
 void KeyItems::loadMenu()
 {
     auto toggleItem = ax::MenuItemImage::create("41.png", "42.png", [this](ax::Object*) { toggle(); });
-    _lamp    = ax::MenuItemImage::create("KeyItemLamp1.png", "KeyItemLamp2.png", [this](ax::Object*) { useLamp(); });
-    _axe     = ax::MenuItemImage::create("KeyItemAxe1.png", "KeyItemAxe2.png", [this](ax::Object*) { useAxe(); });
-    _pickaxe = ax::MenuItemImage::create("KeyItemPickaxe1.png", "KeyItemPickaxe2.png", [this](ax::Object*) { usePickaxe(); });
-    _shovel  = ax::MenuItemImage::create("KeyItemShovel1.png", "KeyItemShovel2.png", [this](ax::Object*) { useShovel(); });
-    _rod     = ax::MenuItemImage::create("KeyItemRod1.png", "KeyItemRod2.png", [this](ax::Object*) { useRod(); });
-    _bomb    = ax::MenuItemImage::create("KeyItemBomb1.png", "KeyItemBomb2.png", [this](ax::Object*) { useBomb(); });
+    _lamp = ax::MenuItemImage::create("KeyItemLamp1.png", "KeyItemLamp2.png", [this](ax::Object*) { useLamp(); });
+    _axe  = ax::MenuItemImage::create("KeyItemAxe1.png", "KeyItemAxe2.png", [this](ax::Object*) { useAxe(); });
+    _pickaxe =
+        ax::MenuItemImage::create("KeyItemPickaxe1.png", "KeyItemPickaxe2.png", [this](ax::Object*) { usePickaxe(); });
+    _shovel =
+        ax::MenuItemImage::create("KeyItemShovel1.png", "KeyItemShovel2.png", [this](ax::Object*) { useShovel(); });
+    _rod  = ax::MenuItemImage::create("KeyItemRod1.png", "KeyItemRod2.png", [this](ax::Object*) { useRod(); });
+    _bomb = ax::MenuItemImage::create("KeyItemBomb1.png", "KeyItemBomb2.png", [this](ax::Object*) { useBomb(); });
 
     // Only the x lane of the toggle position is negated in the original (a sign-bit XOR on the low lane).
     const Size ts = toggleItem->getContentSize();
     toggleItem->setPosition(Vec2(-(ts.width * 0.5f), ts.height * 0.5f));
     // The six tool buttons sit in a row spaced by (lamp width + 10).
-    const Size ls = _lamp->getContentSize();
+    const Size ls    = _lamp->getContentSize();
     const float step = ls.width + 10.0f;
     const float cy   = ls.height * 0.5f;
     const float half = ls.width * 0.5f;
@@ -96,45 +98,45 @@ void KeyItems::toggle()
 }
 
 // PORT: -[KeyItems useLamp]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void KeyItems::useLamp()
 {
-  return;
+    return;
 }
 
 // PORT: -[KeyItems useAxe]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void KeyItems::useAxe()
 {
-  return;
+    return;
 }
 
 // PORT: -[KeyItems usePickaxe]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void KeyItems::usePickaxe()
 {
-  return;
+    return;
 }
 
 // PORT: -[KeyItems useShovel]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void KeyItems::useShovel()
 {
-  return;
+    return;
 }
 
 // PORT: -[KeyItems useRod]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void KeyItems::useRod()
 {
-  return;
+    return;
 }
 
 // PORT: -[KeyItems useBomb]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void KeyItems::useBomb()
 {
-  return;
+    return;
 }
 
 // PORT: -[KeyItems updateMovement]  @ 0x000e42e8

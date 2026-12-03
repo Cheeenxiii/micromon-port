@@ -25,11 +25,10 @@ void Pet::loadPetWithFile(const std::string& file0)
     GameData* gd = GameData::sharedData();
     if (gd->lowQualityMode())
         Texture2D::setDefaultAlphaPixelFormat(backend::PixelFormat::RGBA4);  // cocos2d format 6
-    std::string file = at(asMap(at(asMap(at(gd->avatarsAndPetsInfo(), "Pets")), file0)), "File").asString();
-    _savedFile = lowercase(file0);
-    SpriteCharacter* sprite = mm::create<SpriteCharacter>([&](SpriteCharacter* o) {
-        return o->initWithFileAndHorizontalMirrorAndDirection(file, true, "Down");
-    });
+    std::string file        = at(asMap(at(asMap(at(gd->avatarsAndPetsInfo(), "Pets")), file0)), "File").asString();
+    _savedFile              = lowercase(file0);
+    SpriteCharacter* sprite = mm::create<SpriteCharacter>(
+        [&](SpriteCharacter* o) { return o->initWithFileAndHorizontalMirrorAndDirection(file, true, "Down"); });
     setSprite(sprite);
     sprite->setPosition(Vec2(0.0f, -11.0f));
     addChild(sprite, 0);
@@ -47,7 +46,7 @@ void Pet::changedFile(const std::string& file0)
 void Pet::executeMoveWithDistance(const std::string& move0, float distance1)
 {
     std::string dir = lowercase(move0);
-    Vec2 p = getPosition();
+    Vec2 p          = getPosition();
     if (dir == "right")
         setPosition(Vec2(p.x + distance1, p.y));
     else if (dir == "left")

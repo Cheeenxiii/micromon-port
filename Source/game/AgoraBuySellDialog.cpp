@@ -5,9 +5,12 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[AgoraBuySellDialog initWithData:andCurrency:andMode:]  @ 0x0014ccec
-bool AgoraBuySellDialog::initWithDataAndCurrencyAndMode(const ax::ValueMap& data0, int currency1, const std::string& mode2)
+bool AgoraBuySellDialog::initWithDataAndCurrencyAndMode(const ax::ValueMap& data0,
+                                                        int currency1,
+                                                        const std::string& mode2)
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[AgoraBuySellDialog onEnter]  @ 0x0014cde0
@@ -38,7 +41,8 @@ void AgoraBuySellDialog::loadMenu()
 // PORT: -[AgoraBuySellDialog getCurrentPrice]  @ 0x0014d620
 int AgoraBuySellDialog::getCurrentPrice()
 {
-    TODO_PORT(); return {};
+    TODO_PORT();
+    return {};
 }
 
 // PORT: -[AgoraBuySellDialog buttonPressed:]  @ 0x0014d670

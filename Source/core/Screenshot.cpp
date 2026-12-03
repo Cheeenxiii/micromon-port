@@ -5,9 +5,9 @@ namespace mm
 ax::Texture2D* takeScreenshotTexture()
 {
     static ax::RenderTexture* s_last = nullptr;  // keeps the latest texture alive
-    auto* director                  = ax::Director::getInstance();
-    ax::Scene* scene                = director->getRunningScene();
-    const ax::Size size             = director->getWinSize();
+    auto* director                   = ax::Director::getInstance();
+    ax::Scene* scene                 = director->getRunningScene();
+    const ax::Size size              = director->getWinSize();
     auto* rt = ax::RenderTexture::create(static_cast<int>(size.width), static_cast<int>(size.height),
                                          ax::backend::PixelFormat::RGBA8, ax::backend::PixelFormat::D24S8);
     if (!rt)

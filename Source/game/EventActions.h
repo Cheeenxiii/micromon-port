@@ -55,10 +55,15 @@ struct EventActions
     static Handler handlerForType(const std::string& type);
 
     // ---- Game methods whose generated signature in Game.h is wrong (real versions) ----
-    static void changeActionButtonState(Game& game, const std::string& state);     // -[Game changeActionButtonState:]
-    static void executeQuestSignalChange(Game& game, const ax::ValueVector& change);  // -[Game executeQuestSignalChange:]
-    static void createEventIcon(Game& game, const std::string& icon, const ax::Vec2& at);  // -[Game createEventIcon:at:]
-    static void interpretAction(Game& game, const ax::ValueVector& action, const ax::ValueMap& event);  // -[Game interpretAction:fromEvent:]
+    static void changeActionButtonState(Game& game, const std::string& state);  // -[Game changeActionButtonState:]
+    static void executeQuestSignalChange(Game& game,
+                                         const ax::ValueVector& change);  // -[Game executeQuestSignalChange:]
+    static void createEventIcon(Game& game,
+                                const std::string& icon,
+                                const ax::Vec2& at);  // -[Game createEventIcon:at:]
+    static void interpretAction(Game& game,
+                                const ax::ValueVector& action,
+                                const ax::ValueMap& event);  // -[Game interpretAction:fromEvent:]
 
     // Game::bubblexes (NSMutableDictionary of Bubblex keyed by "%p" of the target node).
     static ax::Map<std::string, mm::Bubblex*>& bubblexes(Game& game);
@@ -69,8 +74,12 @@ struct EventActions
     // [NSString boolValue] / [NSNumber boolValue]
     static bool boolValue(const ax::Value& v);
     // NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:
-    static void addNotification(Game& game, const ax::ValueVector& lines, const std::string& icon,
-                                const std::string& sound, float duration, const std::string& background,
+    static void addNotification(Game& game,
+                                const ax::ValueVector& lines,
+                                const std::string& icon,
+                                const std::string& sound,
+                                float duration,
+                                const std::string& background,
                                 const std::string& header);
 
     // ---- Action handlers (one per "Type") ----

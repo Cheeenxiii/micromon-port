@@ -36,7 +36,8 @@ void PROBattleItemSelectorOLD::loadBackMenu()
 // PORT: -[PROBattleItemSelectorOLD slotForItemNamed:]  @ 0x0011e998
 ax::Object* PROBattleItemSelectorOLD::slotForItemNamed(ax::Object* named0)
 {
-    TODO_PORT(); return nullptr;
+    TODO_PORT();
+    return nullptr;
 }
 
 // PORT: -[PROBattleItemSelectorOLD itemSlotPressed:]  @ 0x0011ef4c
@@ -58,11 +59,11 @@ void PROBattleItemSelectorOLD::confirmationMenuYes(ax::Object* yes0)
 }
 
 // PORT: -[PROBattleItemSelectorOLD confirmationMenuNo:]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 void PROBattleItemSelectorOLD::confirmationMenuNo(ax::Object* no0)
 {
-  this->closeConfirmationMenu();
-  return;
+    this->closeConfirmationMenu();
+    return;
 }
 
 // PORT: -[PROBattleItemSelectorOLD closeConfirmationMenu]  @ 0x0011f570
@@ -102,20 +103,20 @@ void PROBattleItemSelectorOLD::backButtonPressed(ax::Object* pressed0)
 }
 
 // PORT: -[PROBattleItemSelectorOLD battleMenu]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* PROBattleItemSelectorOLD::battleMenu()
 {
-  auto IVar1 = this->getParent();
-  return IVar1;
+    auto IVar1 = this->getParent();
+    return IVar1;
 }
 
 // PORT: -[PROBattleItemSelectorOLD battleScene]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT-AUTO
 ax::Object* PROBattleItemSelectorOLD::battleScene()
 {
-  auto IVar1 = this->getParent();
-  IVar1 = (IVar1)->getParent();
-  return IVar1;
+    auto IVar1 = this->getParent();
+    IVar1      = (IVar1)->getParent();
+    return IVar1;
 }
 
 }  // namespace mm

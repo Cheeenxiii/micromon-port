@@ -13,7 +13,7 @@ bool SystemPrompt::initWithTextAndDarkScreen(const std::string& text0, bool scre
 {
     if (!ax::Layer::init())
         return false;
-    _text = text0;
+    _text   = text0;
     auto gd = GameData::sharedData();
     if (gd->lowQualityMode())
         ax::Texture2D::setDefaultAlphaPixelFormat(ax::backend::PixelFormat::RGBA4);

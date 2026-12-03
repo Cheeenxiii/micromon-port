@@ -12,10 +12,7 @@ bool OnlineCircleBar::init()
 }
 
 // STUB (online feature): -[OnlineCircleBar updateDisplay]
-void OnlineCircleBar::updateDisplay()
-{
-    
-}
+void OnlineCircleBar::updateDisplay() {}
 
 // STUB (online feature): -[OnlineCircleBar maskedTextureWithSprite:maskSprite:]
 ax::Object* OnlineCircleBar::maskedTextureWithSpriteMaskSprite(ax::Object* sprite0, ax::Object* sprite1)
