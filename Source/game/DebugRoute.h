@@ -8,7 +8,7 @@
 //     goto:x,y     walk to map point (x, y) in points, steering by the player's live position
 //     walk:x,y     like goto, but stopping on the way (an encounter, a cutscene) ends the step
 //     encounter:x1,y1,x2,y2  pace between two points until a battle starts (encounters are random)
-//     grass        walk into the shaking grass that holds a monster (ends when the battle starts)
+//     grass        walk to just above the shaking grass that holds a monster (ends when the battle starts)
 //     face:Dir     push the stick that way for 0.15 s (Up, Down, Left, Right)
 //     action       press and release the action button (talk, examine)
 //     tap          tap the middle of the screen once

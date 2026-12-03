@@ -56,6 +56,7 @@ struct Runner
     size_t index      = 0;
     float stepTime    = 0.0f;  // time spent in the current step
     float idleTime    = 0.0f;  // dialogs: time with nothing running; goto: time without progress
+    float stoodTime   = 0.0f;  // grass: time spent at the target without an encounter
     float tapCooldown = 0.0f;
     float bestDist    = 1e9f;     // goto/walk: closest the player got to the target
     int leg           = 0;        // encounter: which end it is walking to
@@ -67,8 +68,8 @@ struct Runner
         AXLOGW("ROUTE [{}] {} -> {}", index, steps[index], why);
         Input::shared().setTouchStick(false, 0);
         ++index;
-        stepTime = idleTime = tapCooldown = 0.0f;
-        started                           = false;
+        stepTime = idleTime = stoodTime = tapCooldown = 0.0f;
+        started                                       = false;
     }
 
     void abort(const std::string& why)
@@ -231,7 +232,10 @@ struct Runner
                     abort("no shaking grass with a monster on this map");
                     return;
                 }
-                target = found->getPosition();
+                // The encounter check (Game::checkPlayerCollisionWithGrass) tests the player's feet box, 15 to 35
+                // points below the position, against a 4-point box on the tuft: it fires when the player stands
+                // 13 to 37 points above the tuft. Stop inside that band, which the walk crosses from either side.
+                target = found->getPosition() + Vec2(0.0f, 20.0f);
             }
             const float dist = pos.distance(target);
             if (dist <= 3.0f)
@@ -241,6 +245,15 @@ struct Runner
                     ++leg;
                     bestDist = 1e9f;
                     idleTime = 0.0f;
+                    return;
+                }
+                if (tuft)
+                {
+                    // The check runs every 0.05 s, so an encounter is due within moments of standing still.
+                    stoodTime += dt;
+                    Input::shared().setTouchStick(false, 0);
+                    if (stoodTime > 2.0f)
+                        abort(nsformat("no encounter at (%.0f,%.0f), above the monster's tuft", pos.x, pos.y));
                     return;
                 }
                 next(nsformat("arrived at (%.0f,%.0f)", pos.x, pos.y));
