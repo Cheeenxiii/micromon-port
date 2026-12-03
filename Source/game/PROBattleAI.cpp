@@ -56,7 +56,9 @@ std::string takeItem(const std::vector<std::string>& names)
 {
     if (names.empty())
         return {};
-    std::string name   = names[randomUniform(static_cast<uint32_t>(names.size()))];
+    std::string name = names[randomUniform(static_cast<uint32_t>(names.size()))];
+    // As in the original, the item is taken from the player's inventory (itemsData), not from the
+    // trainer's list. No trainer in TrainerData.plist carries items, so the game never gets here.
     ax::ValueMap& item = GameData::sharedData()->itemsData()[name].asValueMap();
     item["Amount"]     = ax::Value(objc::intValue(item["Amount"]) - 1);
     return name;
