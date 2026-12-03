@@ -37,13 +37,14 @@ public:
     void healParty();                                                        // -[PROBattleAI healParty]
     int partySize();                                                         // -[PROBattleAI partySize]
     int livingPartySize();                                                   // -[PROBattleAI livingPartySize]
-    ax::ValueVector partyMicromonWithMoreHPThanCurrentOne();  // -[PROBattleAI partyMicromonWithMoreHPThanCurrentOne]
-    void currentMicromonDied();                               // -[PROBattleAI currentMicromonDied]
-    int getCurrentMonsterPartyIndex();                        // -[PROBattleAI getCurrentMonsterPartyIndex]
+    std::vector<ax::ValueMap*>
+    partyMicromonWithMoreHPThanCurrentOne();  // -[PROBattleAI partyMicromonWithMoreHPThanCurrentOne]
+    void currentMicromonDied();               // -[PROBattleAI currentMicromonDied]
+    int getCurrentMonsterPartyIndex();        // -[PROBattleAI getCurrentMonsterPartyIndex]
     ax::ValueVector itemsWithPriceBelowFrom(int below0,
                                             const ax::ValueVector& from1);  // -[PROBattleAI itemsWithPriceBelow:from:]
     ax::ValueVector getBattleLoot();                                        // -[PROBattleAI getBattleLoot]
-    ax::ValueVector getParty();                                             // -[PROBattleAI getParty]
+    std::vector<ax::ValueMap*> getParty();                                  // -[PROBattleAI getParty]
 
 protected:
     int _type{};                        // 0x4

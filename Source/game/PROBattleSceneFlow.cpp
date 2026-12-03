@@ -17,7 +17,7 @@ void PROBattleScene::performDelayedMonsterSummon()
 }
 
 // PORT: -[PROBattleScene summonMonsterWithData:andDirection:]  @ 0x000f5cc8
-void PROBattleScene::summonMonsterWithDataAndDirection(const ax::ValueMap& data0, const std::string& direction1)
+void PROBattleScene::summonMonsterWithDataAndDirection(ax::ValueMap& data0, const std::string& direction1)
 {
     TODO_PORT();
 }
@@ -29,7 +29,7 @@ void PROBattleScene::replaceFrontMonsterWithFrontPartyIndex(int index0)
 }
 
 // PORT: -[PROBattleScene replaceMonsterAtDirection:withData:]  @ 0x000f8ce8
-void PROBattleScene::replaceMonsterAtDirectionWithData(const std::string& direction0, const ax::ValueMap& data1)
+void PROBattleScene::replaceMonsterAtDirectionWithData(const std::string& direction0, ax::ValueMap& data1)
 {
     TODO_PORT();
 }
@@ -239,10 +239,10 @@ ax::ValueMap& PROBattleScene::getBattleInformation()
 }
 
 // PORT: -[PROBattleScene firstAliveMicromonInPlayerParty]  @ 0x00108e04
-ax::ValueMap PROBattleScene::firstAliveMicromonInPlayerParty()
+ax::ValueMap* PROBattleScene::firstAliveMicromonInPlayerParty()
 {
     TODO_PORT();
-    return {};
+    return nullptr;
 }
 
 // PORT: -[PROBattleScene indexOfFirstAliveMicromonInPlayerParty]  @ 0x00108ee4

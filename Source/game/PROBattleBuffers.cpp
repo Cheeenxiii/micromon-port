@@ -5,20 +5,21 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[PROBattleBuffers initWithBackParty:andFrontParty:]  @ 0x001a4504
-bool PROBattleBuffers::initWithBackPartyAndFrontParty(const ax::ValueVector& party0, const ax::ValueVector& party1)
+bool PROBattleBuffers::initWithBackPartyAndFrontParty(const std::vector<ax::ValueMap*>& party0,
+                                                      const std::vector<ax::ValueMap*>& party1)
 {
     TODO_PORT();
     return {};
 }
 
 // PORT: -[PROBattleBuffers loadBuffersForBackMonsters:]  @ 0x001a459c
-void PROBattleBuffers::loadBuffersForBackMonsters(const ax::ValueVector& monsters0)
+void PROBattleBuffers::loadBuffersForBackMonsters(const std::vector<ax::ValueMap*>& monsters0)
 {
     TODO_PORT();
 }
 
 // PORT: -[PROBattleBuffers loadBuffersForFrontMonsters:]  @ 0x001a46bc
-void PROBattleBuffers::loadBuffersForFrontMonsters(const ax::ValueVector& monsters0)
+void PROBattleBuffers::loadBuffersForFrontMonsters(const std::vector<ax::ValueMap*>& monsters0)
 {
     TODO_PORT();
 }

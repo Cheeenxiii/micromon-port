@@ -9,7 +9,7 @@ using namespace ax;
 namespace mm
 {
 // PORT: -[PROBattleMonster initWithData:andDirection:]  @ 0x000ea6a8
-bool PROBattleMonster::initWithDataAndDirection(const ax::ValueMap& data0, const std::string& direction1)
+bool PROBattleMonster::initWithDataAndDirection(ax::ValueMap& data0, const std::string& direction1)
 {
     TODO_PORT();
     return {};
@@ -24,7 +24,7 @@ bool PROBattleMonster::initWithDataForInitialMicromonSelectionScreenAndDirection
 }
 
 // PORT: -[PROBattleMonster loadDataWithInstanceData:]  @ 0x000ea8e8
-void PROBattleMonster::loadDataWithInstanceData(const ax::ValueMap& data0)
+void PROBattleMonster::loadDataWithInstanceData(ax::ValueMap& data0)
 {
     TODO_PORT();
 }
@@ -203,7 +203,7 @@ void PROBattleMonster::doBlueRecallAnimation()
 // PORT-AUTO
 ax::ValueMap& PROBattleMonster::getInstanceData()
 {
-    return _instance_Data;
+    return *_instance_Data;
 }
 
 // PORT: -[PROBattleMonster overwriteInstanceData:]  @ 0x000edcdc

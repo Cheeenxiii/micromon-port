@@ -11,24 +11,24 @@ public:
     PROBattleMonster()           = default;
     ~PROBattleMonster() override = default;
 
-    bool initWithDataAndDirection(const ax::ValueMap& data0,
+    bool initWithDataAndDirection(ax::ValueMap& data0,
                                   const std::string& direction1);  // -[PROBattleMonster initWithData:andDirection:]
     bool initWithDataForInitialMicromonSelectionScreenAndDirection(
         const ax::ValueMap& screen0,
         const std::string&
             direction1);  // -[PROBattleMonster initWithDataForInitialMicromonSelectionScreen:andDirection:]
-    void loadDataWithInstanceData(const ax::ValueMap& data0);  // -[PROBattleMonster loadDataWithInstanceData:]
-    void loadCache();                                          // -[PROBattleMonster loadCache]
-    void unloadCache();                                        // -[PROBattleMonster unloadCache]
-    void loadSprite();                                         // -[PROBattleMonster loadSprite]
-    void playAnimationWithName(const std::string& name0);      // -[PROBattleMonster playAnimationWithName:]
-    void playIdleAnimation();                                  // -[PROBattleMonster playIdleAnimation]
-    void playAttackAnimation();                                // -[PROBattleMonster playAttackAnimation]
-    void playDeathAnimation();                                 // -[PROBattleMonster playDeathAnimation]
-    void spawnShadow();                                        // -[PROBattleMonster spawnShadow]
-    void stopSpawningShadows();                                // -[PROBattleMonster stopSpawningShadows]
-    void playReviveAnimation();                                // -[PROBattleMonster playReviveAnimation]
-    ax::Animate* animationForName(const std::string& name0);   // -[PROBattleMonster animationForName:]
+    void loadDataWithInstanceData(ax::ValueMap& data0);       // -[PROBattleMonster loadDataWithInstanceData:]
+    void loadCache();                                         // -[PROBattleMonster loadCache]
+    void unloadCache();                                       // -[PROBattleMonster unloadCache]
+    void loadSprite();                                        // -[PROBattleMonster loadSprite]
+    void playAnimationWithName(const std::string& name0);     // -[PROBattleMonster playAnimationWithName:]
+    void playIdleAnimation();                                 // -[PROBattleMonster playIdleAnimation]
+    void playAttackAnimation();                               // -[PROBattleMonster playAttackAnimation]
+    void playDeathAnimation();                                // -[PROBattleMonster playDeathAnimation]
+    void spawnShadow();                                       // -[PROBattleMonster spawnShadow]
+    void stopSpawningShadows();                               // -[PROBattleMonster stopSpawningShadows]
+    void playReviveAnimation();                               // -[PROBattleMonster playReviveAnimation]
+    ax::Animate* animationForName(const std::string& name0);  // -[PROBattleMonster animationForName:]
     ax::Vector<ax::SpriteFrame*> animationFramesForName(
         const std::string& name0);               // -[PROBattleMonster animationFramesForName:]
     void prepareForReplacement();                // -[PROBattleMonster prepareForReplacement]
@@ -114,7 +114,7 @@ protected:
     ax::Sprite* _sprite{nullptr};            // 0xe8
     std::string _coreName{};                 // 0xec
     std::string _direction{};                // 0xf0
-    ax::ValueMap _instance_Data{};           // 0xf4
+    ax::ValueMap* _instance_Data = nullptr;  // 0xf4, the party entry this monster stands for (shared)
     ax::ValueMap _core_Data{};               // 0xf8
     std::string _currentAnimation{};         // 0xfc
     bool _reversibleAnimation{};             // 0x100

@@ -180,7 +180,7 @@ int PROBattleAI::livingPartySize()
 }
 
 // PORT: -[PROBattleAI partyMicromonWithMoreHPThanCurrentOne]  @ 0x0010f35c
-ax::ValueVector PROBattleAI::partyMicromonWithMoreHPThanCurrentOne()
+std::vector<ax::ValueMap*> PROBattleAI::partyMicromonWithMoreHPThanCurrentOne()
 {
     TODO_PORT();
     return {};
@@ -214,7 +214,7 @@ ax::ValueVector PROBattleAI::getBattleLoot()
 }
 
 // PORT: -[PROBattleAI getParty]  @ 0x0010fd64
-ax::ValueVector PROBattleAI::getParty()
+std::vector<ax::ValueMap*> PROBattleAI::getParty()
 {
     TODO_PORT();
     return {};

@@ -57,7 +57,7 @@ public:
     void onlineTimerIsOverForSubject(int subject0);       // -[PROBattleScene onlineTimerIsOverForSubject:]
     void performDelayedMonsterSummon();                   // -[PROBattleScene performDelayedMonsterSummon]
     void summonMonsterWithDataAndDirection(
-        const ax::ValueMap& data0,
+        ax::ValueMap& data0,
         const std::string& direction1);  // -[PROBattleScene summonMonsterWithData:andDirection:]
     void applyTerrainElementOnMonster(const std::string& monster0);  // -[PROBattleScene applyTerrainElementOnMonster:]
     void executeSkillNamedFrom(const std::string& named0,
@@ -72,7 +72,7 @@ public:
         int index0);  // -[PROBattleScene replaceFrontMonsterWithFrontPartyIndex:]
     void replaceMonsterAtDirectionWithData(
         const std::string& direction0,
-        const ax::ValueMap& data1);                   // -[PROBattleScene replaceMonsterAtDirection:withData:]
+        ax::ValueMap& data1);                         // -[PROBattleScene replaceMonsterAtDirection:withData:]
     void reviveMonsterWithData(ax::ValueMap& data0);  // -[PROBattleScene reviveMonsterWithData:]
     void resumeAfterRevivingMonster();                // -[PROBattleScene resumeAfterRevivingMonster]
     void interpretSkill();                            // -[PROBattleScene interpretSkill]
@@ -178,8 +178,8 @@ public:
     void goToMap();                                                        // -[PROBattleScene goToMap]
     void saveBattleData();                                                 // -[PROBattleScene saveBattleData]
     ax::ValueMap& getBattleInformation();                                  // -[PROBattleScene getBattleInformation]
-    ax::ValueMap firstAliveMicromonInPlayerParty();  // -[PROBattleScene firstAliveMicromonInPlayerParty]
-    int indexOfFirstAliveMicromonInPlayerParty();    // -[PROBattleScene indexOfFirstAliveMicromonInPlayerParty]
+    ax::ValueMap* firstAliveMicromonInPlayerParty();  // -[PROBattleScene firstAliveMicromonInPlayerParty]
+    int indexOfFirstAliveMicromonInPlayerParty();     // -[PROBattleScene indexOfFirstAliveMicromonInPlayerParty]
     void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
                                  ax::Event* event1);   // -[PROBattleScene ccTouchesEnded:withEvent:]
     void updateHatchingEggs();                         // -[PROBattleScene updateHatchingEggs]
@@ -226,7 +226,7 @@ public:
     PROBattleMonster* frontMonster() const
     {
         return _frontMonster;
-    }                                                               // PORT: -[PROBattleScene frontMonster] (generated)
+    }  // PORT: -[PROBattleScene frontMonster] (generated)
     PROBattleMonster* backMonster() const { return _backMonster; }  // PORT: -[PROBattleScene backMonster] (generated)
     PROBattleTutorial* tutorial() const { return _tutorial; }       // PORT: -[PROBattleScene tutorial] (generated)
     void setTutorial(PROBattleTutorial* v) { _tutorial = v; }       // PORT: -[PROBattleScene setTutorial:] (generated)
@@ -245,7 +245,7 @@ public:
     void setRunningFromBattle(bool v)
     {
         _runningFromBattle = v;
-    }                                                    // PORT: -[PROBattleScene setRunningFromBattle:] (generated)
+    }  // PORT: -[PROBattleScene setRunningFromBattle:] (generated)
     bool vaitheBattle() const { return _vaitheBattle; }  // PORT: -[PROBattleScene vaitheBattle] (generated)
     void setVaitheBattle(bool v) { _vaitheBattle = v; }  // PORT: -[PROBattleScene setVaitheBattle:] (generated)
     bool multiplayerBattle() const
@@ -282,22 +282,23 @@ public:
     void setCapturedMicromonIsInParty(bool v)
     {
         _capturedMicromonIsInParty = v;
-    }                           // PORT: -[PROBattleScene setCapturedMicromonIsInParty:] (generated)
+    }  // PORT: -[PROBattleScene setCapturedMicromonIsInParty:] (generated)
     static ax::Scene* scene();  // +[PROBattleScene scene]
 
 protected:
-    int _currentZoom{};                                      // 0xec
-    int _onlineBattleReadyMessagesSent{};                    // 0xf0
-    int _partyMonsterIndex{};                                // 0xf4
-    int _turn{};                                             // 0xf8
-    bool _someoneLeveledUp{};                                // 0xfc
-    bool _canExitFromCaughtMicromonScene{};                  // 0xfd
-    bool _canExitFromEvolutionScreen{};                      // 0xfe
-    bool _canExitFromLootScreen{};                           // 0xff
-    bool _runningFromBattle{};                               // 0x100
-    bool _forcingMicromonChange{};                           // 0x101
-    ax::ValueMap _battleInformation{};                       // 0x104
-    ax::ValueVector _localPlayerPartyData{};                 // 0x108
+    int _currentZoom{};                                // 0xec
+    int _onlineBattleReadyMessagesSent{};              // 0xf0
+    int _partyMonsterIndex{};                          // 0xf4
+    int _turn{};                                       // 0xf8
+    bool _someoneLeveledUp{};                          // 0xfc
+    bool _canExitFromCaughtMicromonScene{};            // 0xfd
+    bool _canExitFromEvolutionScreen{};                // 0xfe
+    bool _canExitFromLootScreen{};                     // 0xff
+    bool _runningFromBattle{};                         // 0x100
+    bool _forcingMicromonChange{};                     // 0x101
+    ax::ValueMap _battleInformation{};                 // 0x104
+    ax::ValueVector* _localPlayerPartyData = nullptr;  // 0x108, GameData's PlayerMobimon, or _multiplayerPartyCopy
+    ax::ValueVector _multiplayerPartyCopy{};
     PROBattleBackground* _background{nullptr};               // 0x10c
     ax::Layer* _base{nullptr};                               // 0x110
     ax::Layer* _statusBase{nullptr};                         // 0x114
@@ -365,7 +366,7 @@ protected:
     bool _usingIPad{};                                       // 0x1ee
     bool _startingBattle{};                                  // 0x1ef
     int _captureAttempts{};                                  // 0x1f0
-    ax::ValueMap _delayedSummonMonsterData{};                // 0x1f4
+    ax::ValueMap* _delayedSummonMonsterData = nullptr;       // 0x1f4
     std::string _delayedSummonMonsterDirection{};            // 0x1f8
     int _lastTimerSubject{};                                 // 0x1fc
     bool _lastTimerFullyAnimated{};                          // 0x200

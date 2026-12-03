@@ -12,12 +12,12 @@ public:
     ~PROBattleBuffers() override = default;
 
     bool initWithBackPartyAndFrontParty(
-        const ax::ValueVector& party0,
-        const ax::ValueVector& party1);  // -[PROBattleBuffers initWithBackParty:andFrontParty:]
+        const std::vector<ax::ValueMap*>& party0,
+        const std::vector<ax::ValueMap*>& party1);  // -[PROBattleBuffers initWithBackParty:andFrontParty:]
     void loadBuffersForBackMonsters(
-        const ax::ValueVector& monsters0);  // -[PROBattleBuffers loadBuffersForBackMonsters:]
+        const std::vector<ax::ValueMap*>& monsters0);  // -[PROBattleBuffers loadBuffersForBackMonsters:]
     void loadBuffersForFrontMonsters(
-        const ax::ValueVector& monsters0);  // -[PROBattleBuffers loadBuffersForFrontMonsters:]
+        const std::vector<ax::ValueMap*>& monsters0);  // -[PROBattleBuffers loadBuffersForFrontMonsters:]
     void setBufferForMicromonWithValue(const std::string& buffer0,
                                        const ax::ValueMap& micromon1,
                                        int value2);  // -[PROBattleBuffers setBuffer:forMicromon:withValue:]
@@ -31,6 +31,6 @@ public:
     void decreaseBuffers();              // -[PROBattleBuffers decreaseBuffers]
 
 protected:
-    ax::ValueMap _buffers{};  // 0x4
+    ax::ValueMap _buffers{};  // 0x4, keyed by the monster dictionary's address ("%p")
 };
 }  // namespace mm
