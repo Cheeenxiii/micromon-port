@@ -683,6 +683,14 @@ void Game::battleLoading()
     _loading->setPosition(Vec2(winSize().width, 0.0f));
     _loading->setAnchorPoint(Vec2(1.0f, 0.0f));
     addChild(_loading, 999999999);
+    // port: the image is 568 pt wide (iPhone 5); on wider screens fill the rest with black, as
+    // the letterbox would. A child of the image, so it goes away with it.
+    if (const float uncovered = winSize().width - _loading->getContentSize().width; uncovered > 0.0f)
+    {
+        auto* fill = LayerColor::create(Color4B::BLACK, uncovered + 2.0f, _loading->getContentSize().height);
+        fill->setPosition(Vec2(-uncovered - 2.0f, 0.0f));
+        _loading->addChild(fill, -1);
+    }
     setScale(1.0f);
     setRotation(0.0f);
     _loading->setScale(1.0f);

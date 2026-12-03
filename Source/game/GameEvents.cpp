@@ -66,8 +66,9 @@ void Game::interpretEvents()
         const ax::ValueMap& ev = asMap(value);
         if (at(ev, "_trigger").asString() != "OVERLAP")
             continue;
-        const float ex      = at(ev, "x").asFloat() * 0.015625f;
-        const float ey      = at(ev, "y").asFloat() * 0.015625f;
+        // Axmol gives object coordinates in points; the original read 64 px tile pixels (x2).
+        const float ex      = at(ev, "x").asFloat() * AX_CONTENT_SCALE_FACTOR() * 0.015625f;
+        const float ey      = at(ev, "y").asFloat() * AX_CONTENT_SCALE_FACTOR() * 0.015625f;
         const Size mapSize  = (_map && _map->map()) ? _map->map()->getMapSize() : Size::ZERO;
         const float row     = (mapSize.height - ey) + -2.0f;
         // Quirk kept: compares the row with tile.x unless tile.x matches the column.

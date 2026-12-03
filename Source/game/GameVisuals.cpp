@@ -206,8 +206,9 @@ void Game::loadWaterGlows()
         {
             const auto& data = obj.asValueMap();
             auto* glow       = mm::create<WaterGlow>();
-            const float x    = at(data, "x").asFloat();
-            const float y    = at(data, "y").asFloat();
+            // Axmol gives object coordinates in points; the original read 64 px tile pixels (x2).
+            const float x    = at(data, "x").asFloat() * AX_CONTENT_SCALE_FACTOR();
+            const float y    = at(data, "y").asFloat() * AX_CONTENT_SCALE_FACTOR();
             glow->setPosition(Vec2((x * 0.015625f * 32.0f + 16.0f) * s, (y * 0.015625f * 32.0f + 16.0f) * s));
             addChild(glow);
             _waterGlows.pushBack(glow);
@@ -236,8 +237,9 @@ void Game::createParticles()
             tag = at(data, "_tag").asInt();
         auto* p = mm::create<ParticleObject>([&](ParticleObject* o) { return o->initWithFile(at(data, "_file").asString()); });
         p->setTag(tag);
-        const float x = at(data, "x").asFloat();
-        const float y = at(data, "y").asFloat();
+        // Axmol gives object coordinates in points; the original read 64 px tile pixels (x2).
+        const float x = at(data, "x").asFloat() * AX_CONTENT_SCALE_FACTOR();
+        const float y = at(data, "y").asFloat() * AX_CONTENT_SCALE_FACTOR();
         p->setPosition(Vec2(static_cast<float>((static_cast<double>(x) * 0.015625 * s)) * 32.0f + static_cast<float>(m16),
                             static_cast<float>((static_cast<double>(y) * 0.015625 * s)) * 32.0f + static_cast<float>(m16)));
         return p;
@@ -405,8 +407,9 @@ void Game::checkForFoam()
     const float o = _usingIPad ? 32.0f : 16.0f;  // DAT_0009edfc / DAT_0009edf8
     auto place = [&](Foam* foam, const ValueMap& data)
     {
-        const float x = at(data, "x").asFloat();
-        const float y = at(data, "y").asFloat();
+        // Axmol gives object coordinates in points; the original read 64 px tile pixels (x2).
+        const float x = at(data, "x").asFloat() * AX_CONTENT_SCALE_FACTOR();
+        const float y = at(data, "y").asFloat() * AX_CONTENT_SCALE_FACTOR();
         foam->setPosition(Vec2(static_cast<float>(static_cast<double>(x) * 0.015625 * s) * 32.0f + o,
                                static_cast<float>(static_cast<double>(y) * 0.015625 * s) * 32.0f + o));
     };

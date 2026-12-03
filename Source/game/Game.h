@@ -407,6 +407,8 @@ public:
     bool teleportInterfaceOpen() const { return _teleportInterfaceOpen; }  // PORT: -[Game teleportInterfaceOpen] (generated)
     void setTeleportInterfaceOpen(bool v) { _teleportInterfaceOpen = v; }  // PORT: -[Game setTeleportInterfaceOpen:] (generated)
     bool movieMode() const { return _movieMode; }  // PORT: -[Game movieMode] (generated)
+    bool enteringBattle() const { return _enteringBattle; }  // port: read by the debug route runner
+    const ax::Vector<Grass*>& grasses() const { return _grasses; }  // port: read by the debug route runner
     void setMovieMode(bool v) { _movieMode = v; }  // PORT: -[Game setMovieMode:] (generated)
     UITutorial* interfaceTutorial() const { return _interfaceTutorial; }  // PORT: -[Game interfaceTutorial] (generated)
     void setInterfaceTutorial(UITutorial* v) { _interfaceTutorial = v; }  // PORT: -[Game setInterfaceTutorial:] (generated)

@@ -71,10 +71,12 @@ ax::Vec2 pointFromValue(const ax::Value& v)
     return ax::Vec2(at(m, "x").asFloat(), at(m, "y").asFloat());
 }
 
-// "12.34" -> (12, 34): componentsSeparatedByString:@"." + intValue.
+// "12,34" -> (12, 34): componentsSeparatedByString:@"," + intValue.
+// The lifted code shows @"." here, but that label is shared by 17 one-character strings
+// (tools/re/lift.py lists only six). The game data is all "x,y", so the separator is ",".
 ax::Vec2 dottedPoint(const std::string& s)
 {
-    auto parts = split(s, ".");
+    auto parts = split(s, ",");
     float x    = parts.size() > 0 ? static_cast<float>(ax::Value(parts[0]).asInt()) : 0.0f;
     float y    = parts.size() > 1 ? static_cast<float>(ax::Value(parts[1]).asInt()) : 0.0f;
     return ax::Vec2(x, y);

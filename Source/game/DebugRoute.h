@@ -1,0 +1,28 @@
+#pragma once
+// Developer autopilot for playtesting (desktop). Off unless the environment asks for it;
+// adds no art and changes no game logic.
+//
+//   MICROMON_START=map,x,y        boot on this map at tile (x, y) (1-based, y from the bottom)
+//   MICROMON_SWITCHES=A=YES,B=NO  set story switches before the first scene
+//   MICROMON_ROUTE=step;step;...  run these steps, in order:
+//     goto:x,y     walk to map point (x, y) in points, steering by the player's live position
+//     walk:x,y     like goto, but stopping on the way (an encounter, a cutscene) ends the step
+//     encounter:x1,y1,x2,y2  pace between two points until a battle starts (encounters are random)
+//     grass        walk into the shaking grass that holds a monster (ends when the battle starts)
+//     face:Dir     push the stick that way for 0.15 s (Up, Down, Left, Right)
+//     action       press and release the action button (talk, examine)
+//     tap          tap the middle of the screen once
+//     dialogs      tap until no dialog or cutscene has been running for 1.5 s
+//     wait:s       wait s seconds
+//     shot:name    save a screenshot as name.png (in MICROMON_SHOTS, default the working dir)
+//     quit         end the program
+//
+// Each step logs a "ROUTE" line (position on arrival, or why it stopped).
+
+namespace mm::debugroute
+{
+// Applies MICROMON_START / MICROMON_SWITCHES to GameData. Call after GameData is reset.
+void applyStartState();
+// Starts the MICROMON_ROUTE runner on the director's scheduler. Safe to call when unset.
+void startRoute();
+}  // namespace mm::debugroute

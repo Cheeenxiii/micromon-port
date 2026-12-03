@@ -33,10 +33,12 @@ Event* findEventExact(const ax::Vector<Event*>& events, const std::string& name)
     return nullptr;
 }
 
-// "a.b" -> (a, b) as ints converted to floats ([[s componentsSeparatedByString:@"."] intValue]).
+// "a,b" -> (a, b) as ints converted to floats ([[s componentsSeparatedByString:@","] intValue]).
+// The lifted code shows @"." here, but that label is shared by 17 one-character strings
+// (tools/re/lift.py lists only six). The game data is all "x,y", so the separator is ",".
 ax::Vec2 pointFromDotted(const std::string& s)
 {
-    const std::vector<std::string> parts = split(s, ".");
+    const std::vector<std::string> parts = split(s, ",");
     // (objectAtIndex: raises when out of range in the original; 0 here)
     const int x = parts.size() > 0 ? ax::Value(parts[0]).asInt() : 0;
     const int y = parts.size() > 1 ? ax::Value(parts[1]).asInt() : 0;

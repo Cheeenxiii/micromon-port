@@ -495,8 +495,9 @@ bool Game::init()
     }
     _safariMap = false;
     {
-        // [mapName componentsSeparatedByString:@"."]: first component.
-        auto parts = split(_mapName, ".");
+        // [mapName componentsSeparatedByString:@"_"]: first component. The lifted code shows @"."
+        // (an ambiguous one-character label); safari maps are named safari_aera, safari_magma...
+        auto parts = split(_mapName, "_");
         if (!parts.empty() && lowercase(parts[0]) == "safari")
         {
             _safariMap = true;

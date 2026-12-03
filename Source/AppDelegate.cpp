@@ -6,6 +6,7 @@
 
 #include "audio/AudioEngine.h"
 #include "core/Assets.h"
+#include "game/DebugRoute.h"
 #include "game/Game.h"
 #include "game/GameData.h"
 #include "game/GameTitle.h"
@@ -62,11 +63,14 @@ bool AppDelegate::applicationDidFinishLaunching()
     mm::GameData::sharedData()->createEncryptionPassword();
     // New game, as the title screen would start one (title screen not ported yet).
     mm::GameData::sharedData()->resetAllData();
+    // Developer autopilot (MICROMON_START / MICROMON_SWITCHES / MICROMON_ROUTE); inert when unset.
+    mm::debugroute::applyStartState();
     // The title screen's one-time preload (title screen not ported yet).
     mm::GameTitle::initialLoad();
 
 #if !_AX_TESTS
     director->runWithScene(mm::Game::scene());
+    mm::debugroute::startRoute();
 #endif
     return true;
 }
