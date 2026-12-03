@@ -41,7 +41,7 @@ bool OnlineBattleManager::matchShouldReinvitePlayer(ax::Object* match0, ax::Obje
 }
 
 // STUB (online feature): -[OnlineBattleManager sendMessage:]
-bool OnlineBattleManager::sendMessage(const std::string& message0)
+bool OnlineBattleManager::sendMessage(const ax::ValueMap& message0)
 {
     return {};
 }

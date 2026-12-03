@@ -20,7 +20,7 @@ public:
     ax::ValueMap playerDataFor(int for0);                    // -[OnlineBattleManager playerDataFor:]
     bool matchShouldReinvitePlayer(ax::Object* match0,
                                    ax::Object* player1);  // -[OnlineBattleManager match:shouldReinvitePlayer:]
-    bool sendMessage(const std::string& message0);        // -[OnlineBattleManager sendMessage:]
+    bool sendMessage(const ax::ValueMap& message0);       // -[OnlineBattleManager sendMessage:]
     void interpretMessage(const std::string& message0);   // -[OnlineBattleManager interpretMessage:]
     void localPlayerDisconnected();                       // -[OnlineBattleManager localPlayerDisconnected]
     void enemyPlayerDisconnected();                       // -[OnlineBattleManager enemyPlayerDisconnected]
@@ -85,7 +85,7 @@ public:
     void setIsMultiplayerBattle(bool v)
     {
         _isMultiplayerBattle = v;
-    }                                            // PORT: -[OnlineBattleManager setIsMultiplayerBattle:] (generated)
+    }  // PORT: -[OnlineBattleManager setIsMultiplayerBattle:] (generated)
     std::string& myAlias() { return _myAlias; }  // PORT: -[OnlineBattleManager myAlias] (generated)
     const std::string& myAlias() const { return _myAlias; }
     void setMyAlias(const std::string& v) { _myAlias = v; }  // PORT: -[OnlineBattleManager setMyAlias:] (generated)
@@ -94,7 +94,7 @@ public:
     void setEnemyAlias(const std::string& v)
     {
         _enemyAlias = v;
-    }                                                        // PORT: -[OnlineBattleManager setEnemyAlias:] (generated)
+    }  // PORT: -[OnlineBattleManager setEnemyAlias:] (generated)
     std::string& enemyPlayerID() { return _enemyPlayerID; }  // PORT: -[OnlineBattleManager enemyPlayerID] (generated)
     const std::string& enemyPlayerID() const { return _enemyPlayerID; }
     void setEnemyPlayerID(const std::string& v)
@@ -122,9 +122,9 @@ public:
     void setEnemyBattlePoints(int v)
     {
         _enemyBattlePoints = v;
-    }                                             // PORT: -[OnlineBattleManager setEnemyBattlePoints:] (generated)
-    int myBattles() const { return _myBattles; }  // PORT: -[OnlineBattleManager myBattles] (generated)
-    void setMyBattles(int v) { _myBattles = v; }  // PORT: -[OnlineBattleManager setMyBattles:] (generated)
+    }  // PORT: -[OnlineBattleManager setEnemyBattlePoints:] (generated)
+    int myBattles() const { return _myBattles; }            // PORT: -[OnlineBattleManager myBattles] (generated)
+    void setMyBattles(int v) { _myBattles = v; }            // PORT: -[OnlineBattleManager setMyBattles:] (generated)
     int enemyBattles() const { return _enemyBattles; }      // PORT: -[OnlineBattleManager enemyBattles] (generated)
     void setEnemyBattles(int v) { _enemyBattles = v; }      // PORT: -[OnlineBattleManager setEnemyBattles:] (generated)
     int myVictories() const { return _myVictories; }        // PORT: -[OnlineBattleManager myVictories] (generated)
@@ -164,7 +164,7 @@ public:
     void setCameFromBackground(bool v)
     {
         _cameFromBackground = v;
-    }                                             // PORT: -[OnlineBattleManager setCameFromBackground:] (generated)
+    }  // PORT: -[OnlineBattleManager setCameFromBackground:] (generated)
     static OnlineBattleManager* sharedManager();  // +[OnlineBattleManager sharedManager]
     static ax::Object* alloc();                   // +[OnlineBattleManager alloc]
 
