@@ -299,80 +299,80 @@ protected:
     ax::ValueMap _battleInformation{};                 // 0x104
     ax::ValueVector* _localPlayerPartyData = nullptr;  // 0x108, GameData's PlayerMobimon, or _multiplayerPartyCopy
     ax::ValueVector _multiplayerPartyCopy{};
-    PROBattleBackground* _background{nullptr};               // 0x10c
-    ax::Layer* _base{nullptr};                               // 0x110
-    ax::Layer* _statusBase{nullptr};                         // 0x114
-    PROBattleMonster* _backMonster{nullptr};                 // 0x118
-    PROBattleMonster* _frontMonster{nullptr};                // 0x11c
-    PROBattleMonster* _originalMonsterEvolution{nullptr};    // 0x120
-    PROBattleMonster* _targetMonsterEvolution{nullptr};      // 0x124
-    PROBattleStatus* _backStatus{nullptr};                   // 0x128
-    PROBattleStatus* _frontStatus{nullptr};                  // 0x12c
-    PROBattlePartyIndicator* _frontPartyIndicator{nullptr};  // 0x130
-    PROBattleAI* _enemyAI{nullptr};                          // 0x134
-    PROBattleTurnManager* _turnManager{nullptr};             // 0x138
-    void* /*PRODebugWindow*/ _debugWindow{};                 // 0x13c
-    PROBattleMenu* _battleMenu{nullptr};                     // 0x140
-    PROBattleStatDistribution* _statScreen{nullptr};         // 0x144
-    PROBattleScore* _scoreScreen{nullptr};                   // 0x148
-    PROBattleLoot* _lootScreen{nullptr};                     // 0x14c
-    ax::ValueMap _tempInfo{};                                // 0x150
-    ax::ValueMap _tempItemUsageInfo{};                       // 0x154
-    float _lastAttackElementEfficiency{};                    // 0x158
-    bool _lastAttackCritical{};                              // 0x15c
-    bool _lastAttackMissed{};                                // 0x15d
-    bool _lastAttackDumb{};                                  // 0x15e
-    float _tempHPPercentageRecoveredWhenRevived{};           // 0x160
-    float _tempStaminaPercentageRecoveredWhenRevived{};      // 0x164
-    std::string _tempRevivalItemBeingUsed{};                 // 0x168
-    ax::ValueVector _queuedMonstersToEvolve{};               // 0x16c
-    ax::ValueVector _queuedMonstersToDistributeStats{};      // 0x170
-    PROBar* _staminaBar{nullptr};                            // 0x174
-    ax::Label* _staminaLabel{nullptr};                       // 0x178
-    ax::Sprite* _staminaBarBackground{nullptr};              // 0x17c
-    ax::Sprite* _commentary{nullptr};                        // 0x180
-    PROBattlePostScreen* _postScreen{nullptr};               // 0x184
-    ax::ValueVector _partyIndexesUsed{};                     // 0x188
-    ax::ValueMap _capturedMonsterData{};                     // 0x18c
-    bool _capturedMicromonIsInParty{};                       // 0x190
-    bool _captuedAMicromon{};                                // 0x191
-    PROBattleBuffers* _buffers{nullptr};                     // 0x194
-    PROBattleTutorial* _tutorial{nullptr};                   // 0x198
-    int _timesUsedGreed{};                                   // 0x19c
-    ax::Sprite* _captureBase{nullptr};                       // 0x1a0
-    ax::MenuItemImage* _captureButton{nullptr};              // 0x1a4
-    PROBattleChips* _chipsSelector{nullptr};                 // 0x1a8
-    bool _alreadyAttemptedToCapture{};                       // 0x1ac
-    bool _vaitheBattle{};                                    // 0x1ad
-    bool _pebbleMandrillBattle{};                            // 0x1ae
-    LootLayer* _lootLayer{nullptr};                          // 0x1b0
-    int _testIndex{};                                        // 0x1b4
-    void* /*BattleTester*/ _tester{};                        // 0x1b8
-    ax::MenuItemImage* _testButton{nullptr};                 // 0x1bc
-    bool _showingBattleTester{};                             // 0x1c0
-    ax::ValueMap _testData{};                                // 0x1c4
-    ax::Label* _passiveLabel{nullptr};                       // 0x1c8
-    int _backPersonalTurns{};                                // 0x1cc
-    int _frontPersonalTurns{};                               // 0x1d0
-    int _accumulatedLootReward{};                            // 0x1d4
-    int _currentBackStaminaConsumed{};                       // 0x1d8
-    bool _multiplayerBattle{};                               // 0x1dc
-    bool _isMultiplayerHost{};                               // 0x1dd
-    ax::ValueMap _tempPrecalculatedData{};                   // 0x1e0
-    OnlineTimer* _onlineTimer{nullptr};                      // 0x1e4
-    int _currentChanceForReboot{};                           // 0x1e8
-    bool _leavingBattle{};                                   // 0x1ec
-    bool _enteredOnce{};                                     // 0x1ed
-    bool _usingIPad{};                                       // 0x1ee
-    bool _startingBattle{};                                  // 0x1ef
-    int _captureAttempts{};                                  // 0x1f0
-    ax::ValueMap* _delayedSummonMonsterData = nullptr;       // 0x1f4
-    std::string _delayedSummonMonsterDirection{};            // 0x1f8
-    int _lastTimerSubject{};                                 // 0x1fc
-    bool _lastTimerFullyAnimated{};                          // 0x200
-    bool _shouldBegoneInstantly{};                           // 0x201
-    ax::Vector<ax::Node*> _existingTimers;                   // 0x204 (OnlineTimer nodes)
-    int _tempDelayedMaxStamina{};                            // 0x208
-    int _tempDelayedCurrentStamina{};                        // 0x20c
+    PROBattleBackground* _background{nullptr};                      // 0x10c
+    ax::Layer* _base{nullptr};                                      // 0x110
+    ax::Layer* _statusBase{nullptr};                                // 0x114
+    PROBattleMonster* _backMonster{nullptr};                        // 0x118
+    PROBattleMonster* _frontMonster{nullptr};                       // 0x11c
+    PROBattleMonster* _originalMonsterEvolution{nullptr};           // 0x120
+    PROBattleMonster* _targetMonsterEvolution{nullptr};             // 0x124
+    PROBattleStatus* _backStatus{nullptr};                          // 0x128
+    PROBattleStatus* _frontStatus{nullptr};                         // 0x12c
+    PROBattlePartyIndicator* _frontPartyIndicator{nullptr};         // 0x130
+    PROBattleAI* _enemyAI{nullptr};                                 // 0x134
+    PROBattleTurnManager* _turnManager{nullptr};                    // 0x138
+    void* /*PRODebugWindow*/ _debugWindow{};                        // 0x13c
+    PROBattleMenu* _battleMenu{nullptr};                            // 0x140
+    PROBattleStatDistribution* _statScreen{nullptr};                // 0x144
+    PROBattleScore* _scoreScreen{nullptr};                          // 0x148
+    PROBattleLoot* _lootScreen{nullptr};                            // 0x14c
+    ax::ValueMap _tempInfo{};                                       // 0x150
+    ax::ValueMap _tempItemUsageInfo{};                              // 0x154
+    float _lastAttackElementEfficiency{};                           // 0x158
+    bool _lastAttackCritical{};                                     // 0x15c
+    bool _lastAttackMissed{};                                       // 0x15d
+    bool _lastAttackDumb{};                                         // 0x15e
+    float _tempHPPercentageRecoveredWhenRevived{};                  // 0x160
+    float _tempStaminaPercentageRecoveredWhenRevived{};             // 0x164
+    std::string _tempRevivalItemBeingUsed{};                        // 0x168
+    std::vector<ax::ValueMap*> _queuedMonstersToEvolve{};           // 0x16c, entries of the battle party
+    std::vector<ax::ValueMap*> _queuedMonstersToDistributeStats{};  // 0x170, entries of the battle party
+    PROBar* _staminaBar{nullptr};                                   // 0x174
+    ax::Label* _staminaLabel{nullptr};                              // 0x178
+    ax::Sprite* _staminaBarBackground{nullptr};                     // 0x17c
+    ax::Sprite* _commentary{nullptr};                               // 0x180
+    PROBattlePostScreen* _postScreen{nullptr};                      // 0x184
+    ax::ValueVector _partyIndexesUsed{};                            // 0x188
+    ax::ValueMap _capturedMonsterData{};                            // 0x18c
+    bool _capturedMicromonIsInParty{};                              // 0x190
+    bool _captuedAMicromon{};                                       // 0x191
+    PROBattleBuffers* _buffers{nullptr};                            // 0x194
+    PROBattleTutorial* _tutorial{nullptr};                          // 0x198
+    int _timesUsedGreed{};                                          // 0x19c
+    ax::Sprite* _captureBase{nullptr};                              // 0x1a0
+    ax::MenuItemImage* _captureButton{nullptr};                     // 0x1a4
+    PROBattleChips* _chipsSelector{nullptr};                        // 0x1a8
+    bool _alreadyAttemptedToCapture{};                              // 0x1ac
+    bool _vaitheBattle{};                                           // 0x1ad
+    bool _pebbleMandrillBattle{};                                   // 0x1ae
+    LootLayer* _lootLayer{nullptr};                                 // 0x1b0
+    int _testIndex{};                                               // 0x1b4
+    void* /*BattleTester*/ _tester{};                               // 0x1b8
+    ax::MenuItemImage* _testButton{nullptr};                        // 0x1bc
+    bool _showingBattleTester{};                                    // 0x1c0
+    ax::ValueMap _testData{};                                       // 0x1c4
+    ax::Label* _passiveLabel{nullptr};                              // 0x1c8
+    int _backPersonalTurns{};                                       // 0x1cc
+    int _frontPersonalTurns{};                                      // 0x1d0
+    int _accumulatedLootReward{};                                   // 0x1d4
+    int _currentBackStaminaConsumed{};                              // 0x1d8
+    bool _multiplayerBattle{};                                      // 0x1dc
+    bool _isMultiplayerHost{};                                      // 0x1dd
+    ax::ValueMap _tempPrecalculatedData{};                          // 0x1e0
+    OnlineTimer* _onlineTimer{nullptr};                             // 0x1e4
+    int _currentChanceForReboot{};                                  // 0x1e8
+    bool _leavingBattle{};                                          // 0x1ec
+    bool _enteredOnce{};                                            // 0x1ed
+    bool _usingIPad{};                                              // 0x1ee
+    bool _startingBattle{};                                         // 0x1ef
+    int _captureAttempts{};                                         // 0x1f0
+    ax::ValueMap* _delayedSummonMonsterData = nullptr;              // 0x1f4
+    std::string _delayedSummonMonsterDirection{};                   // 0x1f8
+    int _lastTimerSubject{};                                        // 0x1fc
+    bool _lastTimerFullyAnimated{};                                 // 0x200
+    bool _shouldBegoneInstantly{};                                  // 0x201
+    ax::Vector<ax::Node*> _existingTimers;                          // 0x204 (OnlineTimer nodes)
+    int _tempDelayedMaxStamina{};                                   // 0x208
+    int _tempDelayedCurrentStamina{};                               // 0x20c
 };
 }  // namespace mm

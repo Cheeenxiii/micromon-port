@@ -12,7 +12,7 @@ bool PROBattleStatDistribution::init()
 }
 
 // PORT: -[PROBattleStatDistribution loadWithMonsters:]  @ 0x0012380c
-void PROBattleStatDistribution::loadWithMonsters(const ax::ValueVector& monsters0)
+void PROBattleStatDistribution::loadWithMonsters(const std::vector<ax::ValueMap*>& monsters0)
 {
     TODO_PORT();
 }
