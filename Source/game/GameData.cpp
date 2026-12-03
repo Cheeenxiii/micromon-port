@@ -237,11 +237,6 @@ ValueVector piecesToValues(const std::vector<T>& v)
         out.push_back(Value((float)f));
     return out;
 }
-ValueVector piecesToValues(ax::Object*)
-{
-    AXLOGW("GameData: Treasure pieces are not available (Treasure not ported yet)");
-    return {};
-}
 
 // Sum of the decoded "gg"/"dd" pieces, truncated like the original float->int.
 int sumOfDecodedPieces(GameData* gd, const ValueVector& pieces, int taintingLevel)

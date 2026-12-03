@@ -28,9 +28,9 @@ public:
     static ax::Object* alloc();  // +[Guardian alloc]
 
 protected:
-    int _goldPieces{};  // [10f] @+236
-    int _mirrorGoldPieces{};  // [10f] @+276
-    int _diamondPieces{};  // [20f] @+316
-    int _mirrorDiamondPieces{};  // [20f] @+396
+    float _goldPieces[10]{};  // [10f] @+236
+    float _mirrorGoldPieces[10]{};  // [10f] @+276
+    float _diamondPieces[20]{};  // [20f] @+316
+    float _mirrorDiamondPieces[20]{};  // [20f] @+396
 };
 }  // namespace mm

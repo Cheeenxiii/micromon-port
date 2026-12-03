@@ -21,15 +21,15 @@ public:
     int getDiamonds();  // -[Treasure getDiamonds]
     void addGold(int gold0);  // -[Treasure addGold:]
     void addDiamonds(int diamonds0);  // -[Treasure addDiamonds:]
-    ax::Object* getGoldPieces();  // -[Treasure getGoldPieces]
-    ax::Object* getDiamondPieces();  // -[Treasure getDiamondPieces]
+    std::vector<float> getGoldPieces();  // -[Treasure getGoldPieces]
+    std::vector<float> getDiamondPieces();  // -[Treasure getDiamondPieces]
     static bool ready();  // +[Treasure ready]
     static bool arePricesOK();  // +[Treasure arePricesOK]
     static Treasure* sharedTreasure();  // +[Treasure sharedTreasure]
     static ax::Object* alloc();  // +[Treasure alloc]
 
 protected:
-    int _goldPieces{};  // [10f] @+4
-    int _diamondPieces{};  // [10f] @+44
+    float _goldPieces[10]{};  // [10f] @+4
+    float _diamondPieces[10]{};  // [10f] @+44
 };
 }  // namespace mm
