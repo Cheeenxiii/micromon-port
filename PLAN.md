@@ -124,7 +124,7 @@ Done:
 - Tooling: converter, reverse-engineering pipeline, generated skeleton (all classes compile), transpiler, porting guide, screenshot helper (core/Screenshot).
 - Translated: GameData, the event system (interpreter plus all action handlers), all of Game (movement, collisions, camera, grass and encounters, maps and transfers, puzzles, HUD, ambient effects), Player, Treasure/Guardian (gold and diamonds), the title screen and new-game flow (GameTitle, DataScreen, StoryTeller, IntroToGame, InitialMicromonSelection), and ~50 overworld support classes (grass, agujas, pet, minimap, clouds, darkness, HUD widgets, notifications, particles).
 - In game (desktop build): the start map, NPCs and the opening cutscene run without crashes, with clouds and the original camera.
-- Progress: about 1850/3184 game methods (58%).
+- Progress: 1812/3184 game methods (57%), 60/165 classes complete.
 
 Open items:
 - Not run on an Android device yet.
