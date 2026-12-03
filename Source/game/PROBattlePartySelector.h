@@ -38,14 +38,14 @@ public:
                                     bool value1);  // -[PROBattlePartySelector modifyMenu:withEnabledValue:]
 
 protected:
-    ax::Sprite* _background{nullptr};    // 0xec
-    ax::Menu* _menu{nullptr};            // 0xf0
-    std::string _mode{};                 // 0xf4
-    ax::ValueVector _monsters{};         // 0xf8
-    ax::Sprite* _msg{nullptr};           // 0xfc
-    std::string _itemName{};             // 0x100
-    ax::Sprite* _confirmation{nullptr};  // 0x104
-    bool _usingIPad{};                   // 0x108
-    bool _loadedOnce{};                  // 0x109
+    ax::Sprite* _background{nullptr};     // 0xec
+    ax::Menu* _menu{nullptr};             // 0xf0
+    std::string _mode{};                  // 0xf4
+    ax::ValueVector* _monsters{nullptr};  // 0xf8, the battle scene's party list (shared, not copied)
+    ax::Sprite* _msg{nullptr};            // 0xfc
+    std::string _itemName{};              // 0x100
+    ax::Sprite* _confirmation{nullptr};   // 0x104
+    bool _usingIPad{};                    // 0x108
+    bool _loadedOnce{};                   // 0x109
 };
 }  // namespace mm
