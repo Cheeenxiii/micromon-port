@@ -37,6 +37,7 @@ from pathlib import Path
 
 KNOWN_IPA_SHA256 = {
     "1c945d3e739b5fb7df054912ecbad4deea9fc95427c5c738747e385132663fd8": "Micromon 1.3",
+    "9df55e949622dbeb4a7e2ad00e36a73adfd92e144393cc1a77421b61ce1991c4": "Micromon 1.5.1",
 }
 APP_DIR_RE = re.compile(r"^Payload/[^/]+\.app/")
 ASSET_EXTS = {".png", ".plist", ".tmx", ".fnt", ".ttf", ".wav", ".mp3"}
@@ -44,6 +45,7 @@ SKIP_NAMES = {"Info.plist"}          # iOS bundle metadata, not a game asset
 ASSET_ROOT_IN_APK = "assets/game/"   # where the port looks for assets
 MANIFEST_NAME = "micromon_assets.json"
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
+JPEG_SIG = b"\xff\xd8\xff"
 
 # Files stored uncompressed in the APK (already compressed, or read by mmap).
 STORE_EXTS = {".png", ".ogg", ".mp3", ".ttf"}
@@ -213,11 +215,9 @@ def convert_tmx(data: bytes) -> bytes:
 
 
 def convert_wav_to_ogg(data: bytes, out: Path) -> None:
-    with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
-        tmp.write(data)
-        tmp.flush()
-        cmd = ["ffmpeg", "-v", "error", "-y", "-i", tmp.name, "-c:a", "libvorbis", "-q:a", "5", str(out)]
-        p = subprocess.run(cmd, capture_output=True)
+    # Pipe the WAV through stdin: an open temp file can't be reopened by ffmpeg on Windows.
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "wav", "-i", "-", "-c:a", "libvorbis", "-q:a", "5", str(out)]
+    p = subprocess.run(cmd, input=data, capture_output=True)
     if p.returncode != 0:
         raise RuntimeError(f"ffmpeg failed on {out.name}: {p.stderr.decode(errors='replace')[:400]}")
 
@@ -328,7 +328,7 @@ def extract(ipa: Path, out_dir: Path, jobs: int, ogg: bool) -> dict:
     if known:
         log(f"  recognised: {known}")
     else:
-        log(f"  warning: unknown IPA (sha256 {digest[:16]}...). Continuing, but only Micromon 1.3 is tested.")
+        log(f"  warning: unknown IPA (sha256 {digest[:16]}...). Continuing, but only Micromon 1.3 and 1.5.1 are known.")
     try:
         z = zipfile.ZipFile(ipa)
     except zipfile.BadZipFile:
@@ -424,18 +424,20 @@ ICON_RE = re.compile(r"^res/mipmap-[a-z]+(?:-v\d+)?/ic_launcher(?:_round)?\.png$
 
 
 def read_game_icon(ipa: Path) -> bytes | None:
-    """The game's own App Store icon (iTunesArtwork, a standard PNG at the IPA root)."""
+    """The game's own App Store icon (iTunesArtwork at the IPA root: a PNG in 1.3, a JPEG in 1.5.1)."""
     with zipfile.ZipFile(ipa) as z:
         for name in ("iTunesArtwork", "iTunesArtwork@2x"):
             if name in z.namelist():
                 data = z.read(name)
-                if data[:8] == PNG_SIG:
+                if data[:8] == PNG_SIG or data[:3] == JPEG_SIG:
                     return data
     return None
 
 
 def scaled_icon(icon: bytes, size: int) -> bytes:
-    p = subprocess.run(["ffmpeg", "-v", "error", "-f", "png_pipe", "-i", "-", "-vf",
+    """Scale the icon (PNG or JPEG) to size x size and return it as a PNG."""
+    fmt = "png_pipe" if icon[:8] == PNG_SIG else "jpeg_pipe"
+    p = subprocess.run(["ffmpeg", "-v", "error", "-f", fmt, "-i", "-", "-vf",
                         f"scale={size}:{size}:flags=lanczos", "-frames:v", "1", "-f", "image2pipe",
                         "-vcodec", "png", "-"], input=icon, capture_output=True)
     if p.returncode != 0:

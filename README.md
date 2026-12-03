@@ -11,9 +11,9 @@ See [PLAN.md](PLAN.md) for the plan, findings and decisions.
 | File | Version | SHA-256 | Status |
 |---|---|---|---|
 | `com.mogainteractive.micromon_1.3_ios-6.1_micromon_c2a3988f.ipa` | 1.3 | `1c945d3e739b5fb7df054912ecbad4deea9fc95427c5c738747e385132663fd8` | **Reference.** The port is translated from this binary and tested with these assets. |
-| `com.mogainteractive.micromon_1.5.1_ios-6.1_micromon_a87387e9.ipa` | 1.5.1 | `9df55e949622dbeb4a7e2ad00e36a73adfd92e144393cc1a77421b61ce1991c4` | **Not supported yet.** Assets are almost identical to 1.3, but it's untested and `ipa2apk.py` reports it as unknown. See the differences below. |
+| `com.mogainteractive.micromon_1.5.1_ios-6.1_micromon_a87387e9.ipa` | 1.5.1 | `9df55e949622dbeb4a7e2ad00e36a73adfd92e144393cc1a77421b61ce1991c4` | **Supported.** `ipa2apk.py` recognises it and converts it. The port's code still follows the 1.3 binary, so the 1.5.1 code changes below are not ported. |
 
-Check a file with `sha256sum <file>` (or `Get-FileHash <file>` in PowerShell). Any other IPA is untested.
+Check a file with `sha256sum <file>` (or `Get-FileHash <file>` in PowerShell). `ipa2apk.py` also checks the hash and warns on any other IPA.
 
 ### Differences between 1.3 and 1.5.1
 
@@ -21,7 +21,7 @@ Both IPAs are `Payload/Mobimon.app`, armv7 only, already decrypted (`cryptid=0`)
 
 - **Version:** `CFBundleShortVersionString` is `1.5` and `CFBundleVersion` is `1.5.1`. Built with Xcode 6.1 / iOS 8.1 SDK (1.3: Xcode 6.0 / iOS 8.0 SDK).
 - **Map data:** `town_aera_1-hd.tmx` has different `RECTCOLLISIONS`: about 20 rectangles moved or resized, one removed and one added. No other map, plist, image or sound changed.
-- **Icon:** `iTunesArtwork` is a 1024×1024 JPEG instead of a PNG. `ipa2apk.py` only accepts a PNG there, so the APK's launcher icon stays blank.
+- **Icon:** `iTunesArtwork` is a 1024×1024 JPEG instead of a PNG. `ipa2apk.py` accepts both and writes PNG launcher icons.
 - **Binary (`Mobimon`):** same 540 classes, same ivars and method signatures. `-[RootViewController willRotateToInterfaceOrientation:duration:]` was removed. The code changed in about 20 methods, mostly small:
   - `AppDelegate applicationDidFinishLaunching:` (new 32-bit / iPad Retina checks and logs), `GameTitle init`.
   - `GameData createPartyBackup` / `restorePartyBackup` / `setupMobsStats`.

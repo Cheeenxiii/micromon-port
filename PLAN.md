@@ -60,7 +60,7 @@ python3 tools/ipa2apk.py build Micromon.ipa --shell micromon-shell.apk -o Microm
 ```
 
 Steps:
-1. Check the IPA: it must be a zip with `Payload/Mobimon.app` inside. Warn when the SHA-256 isn't a known IPA (only 1.3 is known), but continue.
+1. Check the IPA: it must be a zip with `Payload/Mobimon.app` inside. Warn when the SHA-256 isn't a known IPA (1.3 and 1.5.1 are known), but continue.
 2. Extract the asset files only: png, plist, tmx, fnt, ttf, wav, mp3. The binary, `_CodeSignature` and SDK docs are skipped.
 3. Convert:
    - CgBI PNG → standard PNG: drop the CgBI chunk, inflate the raw deflate, swap BGRA→RGBA, un-premultiply, write a new PNG. Uses multiprocessing.
