@@ -1,6 +1,8 @@
 # Micromon → Android port plan
 
-## 1. What the IPA contains (findings, `31240-Micromon-v1-3.ipa`)
+## 1. What the IPA contains (findings, Micromon 1.3)
+
+Supported IPAs, their checksums and the differences in 1.5.1 are listed in [README.md](README.md#supported-game-files).
 
 | Item | Finding | Consequence |
 |---|---|---|
@@ -13,8 +15,6 @@
 | ⚠ PNG | **2,899 PNGs are Apple "CgBI" crushed PNGs** (BGRA, premultiplied, raw deflate) | The converter has to rebuild them as standard PNGs, because Android can't decode CgBI |
 | ⚠ TMX | Tilesets point to `../../Official_Tilesets/...` | The converter rewrites these paths to flat file names |
 | Third-party / online | Flurry, AppsFlyer, TestFlight, ads (`CPAd`), Game Center, StoreKit IAP, cocoslive, `micromongame.com`, online arena (`MLinker`) | These services are dead or unwanted, so they get dropped or stubbed (see decisions) |
-
-SHA-256 of the reference IPA: `1c945d3e739b5fb7df054912ecbad4deea9fc95427c5c738747e385132663fd8`
 
 ## 2. Approach
 
@@ -56,11 +56,11 @@ Two alternatives were considered and rejected:
 ## 3. Deliverable A: `tools/ipa2apk.py` (CLI, Python 3 stdlib + Android build-tools)
 
 ```
-python3 ipa2apk.py Micromon.ipa -o Micromon.apk [--shell micromon-shell.apk] [--keystore …] [--no-ogg]
+python3 tools/ipa2apk.py build Micromon.ipa --shell micromon-shell.apk -o Micromon.apk [--keystore …] [--no-ogg]
 ```
 
 Steps:
-1. Check the IPA: it must be a zip with `Payload/Mobimon.app` inside. Warn on a SHA-256 mismatch, because other versions may still work.
+1. Check the IPA: it must be a zip with `Payload/Mobimon.app` inside. Warn when the SHA-256 isn't a known IPA (only 1.3 is known), but continue.
 2. Extract the asset files only: png, plist, tmx, fnt, ttf, wav, mp3. The binary, `_CodeSignature` and SDK docs are skipped.
 3. Convert:
    - CgBI PNG → standard PNG: drop the CgBI chunk, inflate the raw deflate, swap BGRA→RGBA, un-premultiply, write a new PNG. Uses multiprocessing.
@@ -88,24 +88,7 @@ The shell APK is checked in as a release artifact, or built by `./gradlew assemb
 
 The repo starts with P0+P1 and `ipa2apk` together, because the tool is needed to get assets onto a device at all. The phases after that run in order.
 
-## 5. What's missing on this machine
-
-| Needed | Status | Purpose |
-|---|---|---|
-| JDK 17+ | ✅ OpenJDK 21 | Gradle / AGP |
-| Python 3, ffmpeg, cmake, ninja, clang, git, adb, keytool | ✅ present | Tooling |
-| **Android SDK cmdline-tools** (`sdkmanager`) | ❌ | Installs everything below |
-| **Android build-tools 35** (`aapt2`, `zipalign`, `apksigner`) | ❌ | Building and signing APKs, and `ipa2apk` |
-| **Android platform 35** + platform-tools | ❌ (adb exists only from the distro) | Compile SDK |
-| **Android NDK** (the version Axmol pins, r23c–r27) | ❌ | C++ build |
-| **Axmol** source (git clone) | ❌ | Engine |
-| **PowerShell 7 (`pwsh`)** | ❌ | Axmol's `setup.ps1` / `axmol build` scripts. Plain CMake + Gradle can be used instead. |
-| **Ghidra 12.2** + **JDK 25** (Temurin, in `~/tools`, used only by Ghidra) | ✅ installed | Disassembling the armv7 binary |
-| Disk | 54 GB free (88% used) | Enough: SDK+NDK+Axmol ≈ 10–15 GB, extracted assets ≈ 2 GB |
-| **Android test device** (arm64, USB debugging) or emulator image | ? | Running the port |
-| **A way to run the original as reference**: 32-bit iOS device (iOS ≤ 10), recordings, or touchHLE | ? | Checking that behaviour matches |
-
-## 6. Decisions (2026-12-02)
+## 5. Decisions (2026-12-02)
 
 1. **IAP / premium currency.** The currency system stays as in the original. Every item that was a real-money purchase in the shop costs nothing: the purchase succeeds immediately and grants what it normally would. No store SDK.
 2. **Online features** (online arena, MLinker, leaderboards, Game Center, cocoslive). They are not implemented. Each one gets only the stub needed for the game to boot and for menus not to crash (hidden or "unavailable" entry). vs-AI modes may come later, once the main game is complete.
@@ -115,25 +98,9 @@ The repo starts with P0+P1 and `ipa2apk` together, because the tool is needed to
    - Input goes through an abstract action layer (`Move`, `Confirm`, `Cancel`, `Menu`…), fed by touch now and by gamepad and keyboard later. No game logic reads raw touches.
    - Asset access and save paths go through one interface, so they can be swapped per platform.
    - PC comes almost for free: Axmol builds for Linux and Windows natively, and a Linux desktop build will already exist as the dev loop.
-6. **No original art.** Every visual and audio element comes from the game's own assets, extracted from the user's IPA. We don't draw, generate or add art, fonts or sounds. Engine template assets are removed. App icons are generated at build time from the game's own icon (`iTunesArtwork`). Debug overlays (collision boxes) are plain lines, off by default.
-5. **Android NDK.** r27d (27.3.13750724). Axmol's default r23d is only on Google's CI and no longer downloadable, and r27+ also covers the 16 KB page-size requirement of Android 15+.
+5. **No original art.** Every visual and audio element comes from the game's own assets, extracted from the user's IPA. We don't draw, generate or add art, fonts or sounds. Engine template assets are removed. App icons are generated at build time from the game's own icon (`iTunesArtwork`). Debug overlays (collision boxes) are plain lines, off by default.
+6. **Android NDK.** r27d (27.3.13750724). Axmol's default r23d is only on Google's CI and no longer downloadable, and r27+ also covers the 16 KB page-size requirement of Android 15+.
 
-## 7. Status and next steps (2026-12-03)
+## 6. Status and next steps
 
-Done:
-- Tooling: converter, reverse-engineering pipeline, generated skeleton (all classes compile), transpiler, porting guide, screenshot helper (core/Screenshot).
-- Translated: GameData, the event system (interpreter plus all action handlers), all of Game (movement, collisions, camera, grass and encounters, maps and transfers, puzzles, HUD, ambient effects), Player, Treasure/Guardian (gold and diamonds), the title screen and new-game flow (GameTitle, DataScreen, StoryTeller, IntroToGame, InitialMicromonSelection), and ~50 overworld support classes (grass, agujas, pet, minimap, clouds, darkness, HUD widgets, notifications, particles).
-- In game (desktop build): the start map, NPCs and the opening cutscene run without crashes, with clouds and the original camera.
-- Progress: 1812/3184 game methods (57%), 60/165 classes complete.
-
-Open items:
-- Not run on an Android device yet.
-- Grass helpers in GameGrass.cpp still use local wrappers (ValueBox, index lists) where Game.h signatures are loosely typed; tidy when touching that file.
-- Classes reach Game through dynamic_cast<Game*>(getParent()), so those nodes must stay direct children of Game.
-- PremiumShop, MicroWheel, Hatchery, Agora, Backpack and the other menu scenes return nullptr from scene() until ported; callers skip them.
-
-Next steps:
-1. The battle system (PROBattleScene, split like Game, plus PROBattle*, AnimationEngine).
-2. Menus and meta screens (Backpack, album/MicroDex, Hatchery, quests, shop, MicroWheel, Agora, SkillTree, FastTravel, RewardBoard, credits).
-3. Review pass over PORT-AUTO methods.
-4. Android device test.
+The README holds the current status.
