@@ -96,13 +96,10 @@ void applyPerfectCamera(OMap* mapNode, Player* player, const Vec2& cameraOffset,
         {
             // Player left of centre: scroll right, stop when the left edge reaches 0.
             dx = half - (px + mapNode->getPosition().x);
+            // Stop when the left edge reaches 0. (The decompile reads as if dx were kept when
+            // the map x is already >= 0, which would lift the map off the edge: a misreading.)
             if (0.0f <= dx + mapNode->getPosition().x)
-            {
-                // QUIRK kept: when the map x is already >= 0 the original leaves dx as is.
-                const float mx = mapNode->getPosition().x;
-                if (!(0.0f <= mx))
-                    dx = static_cast<float>(std::abs(static_cast<int>(mx)));
-            }
+                dx = static_cast<float>(std::abs(static_cast<int>(std::min(0.0f, mapNode->getPosition().x))));
         }
     }
 
@@ -125,11 +122,7 @@ void applyPerfectCamera(OMap* mapNode, Player* player, const Vec2& cameraOffset,
         {
             dy = half - (py + mapNode->getPosition().y);
             if (0.0f <= dy + mapNode->getPosition().y)
-            {
-                const float my = mapNode->getPosition().y;
-                if (!(0.0f <= my))
-                    dy = static_cast<float>(std::abs(static_cast<int>(my)));
-            }
+                dy = static_cast<float>(std::abs(static_cast<int>(std::min(0.0f, mapNode->getPosition().y))));
         }
     }
 

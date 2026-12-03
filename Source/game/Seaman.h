@@ -12,7 +12,7 @@ class Seaman : public ax::Layer
 {
 public:
     Seaman() = default;
-    ~Seaman() override = default;
+    ~Seaman() override;
 
     bool init() override;  // -[Seaman init]
     void loadOcean();  // -[Seaman loadOcean]
@@ -20,7 +20,7 @@ public:
     void loadWheel();  // -[Seaman loadWheel]
     void spawnSmoke();  // -[Seaman spawnSmoke]
     void spawnSplashes();  // -[Seaman spawnSplashes]
-    void killSmoke(ax::Object* smoke0);  // -[Seaman killSmoke:]
+    void killSmoke(ax::Node* smoke0);  // -[Seaman killSmoke:]
     void playSound();  // -[Seaman playSound]
 
 protected:

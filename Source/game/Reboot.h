@@ -15,7 +15,7 @@ public:
     ~Reboot() override = default;
 
     bool init() override;  // -[Reboot init]
-    void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[Reboot ccTouchesEnded:withEvent:]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& touches, ax::Event* event);  // -[Reboot ccTouchesEnded:withEvent:]
     void doStuff();  // -[Reboot doStuff]
     void finish();  // -[Reboot finish]
     void allowTap();  // -[Reboot allowTap]

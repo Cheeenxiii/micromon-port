@@ -14,7 +14,7 @@ public:
     HitRock() = default;
     ~HitRock() override = default;
 
-    bool initWithGameScene(ax::Object* scene0);  // -[HitRock initWithGameScene:]
+    bool initWithGameScene(Game* scene0);  // -[HitRock initWithGameScene:]
     void loadButton();  // -[HitRock loadButton]
     void buttonPressed();  // -[HitRock buttonPressed]
 

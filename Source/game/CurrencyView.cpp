@@ -34,7 +34,8 @@ void CurrencyView::onEnter()
     ax::Layer::onEnter();
     _pressAble = true;
     _displayingDiamonds = GameData::sharedData()->diamonds();
-    _specialCurrencyLabel->setString(nsformat("%d", _displayingDiamonds));
+    if (_specialCurrencyLabel)
+        _specialCurrencyLabel->setString(nsformat("%d", _displayingDiamonds));
 }
 
 // PORT: -[CurrencyView loadMenu]  @ 0x00127e2c
@@ -144,17 +145,22 @@ void CurrencyView::updateCurrencyLabels()
                 _displayingDiamonds = diamonds;
         }
     }
-    _specialCurrencyLabel->setString(nsformat("%d", _displayingDiamonds));
+    if (_specialCurrencyLabel)
+        _specialCurrencyLabel->setString(nsformat("%d", _displayingDiamonds));
     int eggs = gd->silverEggs() + gd->goldenEggs();
     if (eggs < 1)
     {
         // The lifted call is garbled; the indicator is hidden when there are no eggs.
-        _eggsIndicatorSprite->setVisible(false);
+        // (init runs this before loadEggsIndicator: nil messages in the original.)
+        if (_eggsIndicatorSprite)
+            _eggsIndicatorSprite->setVisible(false);
     }
     else
     {
-        _eggsIndicatorSprite->setVisible(true);
-        _eggsIndicatorLabel->setString(nsformat("%d", eggs));
+        if (_eggsIndicatorSprite)
+            _eggsIndicatorSprite->setVisible(true);
+        if (_eggsIndicatorLabel)
+            _eggsIndicatorLabel->setString(nsformat("%d", eggs));
     }
 }
 

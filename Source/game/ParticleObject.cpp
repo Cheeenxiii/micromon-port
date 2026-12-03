@@ -11,31 +11,45 @@ namespace mm
 // PORT: -[ParticleObject initWithFile:]  @ 0x000b9428
 bool ParticleObject::initWithFile(const std::string& file0)
 {
-    TODO_PORT(); return {};
+    if (!ax::Layer::init())
+        return false;
+    _file   = file0;
+    _active = false;
+    return true;
 }
 
 // PORT: -[ParticleObject enable]  @ 0x000b9478
 void ParticleObject::enable()
 {
-    TODO_PORT();
+    if (_active)
+        return;
+    _active  = true;
+    _emitter = ax::ParticleSystemQuad::create(_file);
+    if (!_emitter)
+        return;  // the original would crash on a missing plist
+    _emitter->setPositionType(ax::ParticleSystem::PositionType::RELATIVE);  // kCCPositionTypeRelative (1)
+    _emitter->setPosition(Vec2::ZERO);
+    addChild(_emitter, 0);
 }
 
-// PORT: -[ParticleObject disable]
-// PORT-AUTO: tools/codegen/transpile.py (review)
+// PORT: -[ParticleObject disable]  @ 0x000b9520
 void ParticleObject::disable()
 {
-  if (_active == '\0') {
-    return;
-  }
-  _active = 0;
-  this->removeChild(_emitter, 1);
-  return;
+    if (!_active)
+        return;
+    _active = false;
+    if (_emitter)
+        removeChild(_emitter, true);
 }
 
 // PORT: -[ParticleObject createEmitter]  @ 0x000b9558
 void ParticleObject::createEmitter()
 {
-    TODO_PORT();
+    _emitter = ax::ParticleSystemQuad::create(_file);
+    if (!_emitter)
+        return;
+    _emitter->setPosition(Vec2::ZERO);
+    addChild(_emitter, 0);
 }
 
 }  // namespace mm

@@ -121,20 +121,19 @@ The repo starts with P0+P1 and `ipa2apk` together, because the tool is needed to
 ## 7. Status and next steps (2026-12-03)
 
 Done:
-- Tooling: converter, reverse-engineering pipeline, generated skeleton (all classes compile), transpiler (289 methods), porting guide.
-- Translated: GameData (complete), the event system (interpreter framework plus all 101 action handlers), Event, the dialog and message boxes, bubbles and emotions, overworld movement and collisions.
-- In game (desktop build): the start map, NPCs and B002's opening cutscene with dialogs, effects and animations.
-- Progress: 1177/3184 game methods (37%). The event handlers count as parts of one original method (-[Game interpretEvent:]).
+- Tooling: converter, reverse-engineering pipeline, generated skeleton (all classes compile), transpiler, porting guide, screenshot helper (core/Screenshot).
+- Translated: GameData, the event system (interpreter plus all action handlers), all of Game (movement, collisions, camera, grass and encounters, maps and transfers, puzzles, HUD, ambient effects), Player, Treasure/Guardian (gold and diamonds), the title screen and new-game flow (GameTitle, DataScreen, StoryTeller, IntroToGame, InitialMicromonSelection), and ~50 overworld support classes (grass, agujas, pet, minimap, clouds, darkness, HUD widgets, notifications, particles).
+- In game (desktop build): the start map, NPCs and the opening cutscene run without crashes, with clouds and the original camera.
+- Progress: about 1850/3184 game methods (58%).
 
-Open integration items:
-- Game container ivars hold nodes in the original: retype `_grasses` to `ax::Vector<Grass*>`, `_agujas` to `ax::Vector<Aguja*>`, `_particles` to a node vector and `_bubblexes` to `ax::Map<std::string, Bubblex*>` (EventActions keeps bubblexes in side storage for now).
-- Getters that return ax::Object* but should be typed: `Sunburst::getBase` (Node*), `SpawnAnimation::getBody` (Sprite*), `Bubble::getSprite` (Sprite*), `MicroWheel::sceneWithEggType` (Scene*), `Game::eventCollidesWith`/`eventOverlapsWith` (Event*), `EagleView::getEvents` (mutable container).
-- `Treasure` (gold/diamond storage) and `Guardian` are stubs: gold and diamonds read as 0.
-- A screenshot-to-texture helper for Hatchery/Shop (`AWScreenshot takeAsTexture`).
-- `perfectCamera` and the camera, `checkJoystick:` (corner push, stamina, grass), `Player::getFrontRect` and the title screen (`GameTitle`, which also does the new-game flow) are not translated yet.
+Open items:
+- Not run on an Android device yet.
+- Grass helpers in GameGrass.cpp still use local wrappers (ValueBox, index lists) where Game.h signatures are loosely typed; tidy when touching that file.
+- Classes reach Game through dynamic_cast<Game*>(getParent()), so those nodes must stay direct children of Game.
+- PremiumShop, MicroWheel, Hatchery, Agora, Backpack and the other menu scenes return nullptr from scene() until ported; callers skip them.
 
 Next steps:
-1. The rest of Game: the themed files GameGrass, GameVisuals, GameMap, GamePuzzles, GameInterface and Game.cpp (one file at a time).
-2. The battle system (PROBattle*, split PROBattleScene like Game), plus AnimationEngine.
-3. Menus and meta screens (title, backpack, album, hatchery, quests, shop, MicroWheel).
-4. Review pass over PORT-AUTO methods; run the transpiler again after the type fixes.
+1. The battle system (PROBattleScene, split like Game, plus PROBattle*, AnimationEngine).
+2. Menus and meta screens (Backpack, album/MicroDex, Hatchery, quests, shop, MicroWheel, Agora, SkillTree, FastTravel, RewardBoard, credits).
+3. Review pass over PORT-AUTO methods.
+4. Android device test.
