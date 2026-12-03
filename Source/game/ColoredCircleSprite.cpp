@@ -11,57 +11,102 @@ namespace mm
 // PORT: -[ColoredCircleSprite initWithColor:radius:]  @ 0x000b0ea4
 bool ColoredCircleSprite::initWithColorRadius(const ax::Color4B& color0, float radius1)
 {
-    TODO_PORT();
-    return {};
+    if (!this->init())
+        return false;
+    setRadius(radius1);
+    _color_   = Color3B(color0.r, color0.g, color0.b);
+    _opacity_ = color0.a;
+    redraw();
+    return true;
 }
 
 // PORT: -[ColoredCircleSprite init]  @ 0x000b0f48
 bool ColoredCircleSprite::init()
 {
-    TODO_PORT();
-    return ax::Node::init();
+    if (!ax::Node::init())
+        return false;
+    _radius_          = 10.0f;
+    _numberOfSegments = 36;
+    _blendFunc_       = BlendFunc::ALPHA_PREMULTIPLIED;  // GL_ONE, GL_ONE_MINUS_SRC_ALPHA
+    _color_           = Color3B(0, 0, 0);
+    _opacity_         = 255;
+    // Axmol: the original fills a triangle fan inside -draw; a DrawNode child does the same here.
+    _canvas = DrawNode::create();
+    addChild(_canvas, 0);
+    setRadius(_radius_);
+    return true;
+}
+
+// PORT: -[ColoredCircleSprite setRadius:]  @ 0x000b1048
+void ColoredCircleSprite::setRadius(float v)
+{
+    _radius_ = v;
+    updateContentSize();
+    redraw();
 }
 
 // PORT: -[ColoredCircleSprite setContentSize:]  @ 0x000b1154
 void ColoredCircleSprite::setContentSize(const ax::Size& size0)
 {
-    TODO_PORT();
+    setRadius(size0.width * 0.5f);
 }
 
 // PORT: -[ColoredCircleSprite updateContentSize]  @ 0x000b1174
 void ColoredCircleSprite::updateContentSize()
 {
-    TODO_PORT();
+    ax::Node::setContentSize(Size(_radius_ + _radius_, _radius_ + _radius_));
 }
 
 // PORT: -[ColoredCircleSprite setColor:]  @ 0x000b12d8
 void ColoredCircleSprite::setColor(const ax::Color3B& color)
 {
-    TODO_PORT();
+    _color_ = color;
     ax::Node::setColor(color);
+    redraw();
 }
 
-// PORT: -[ColoredCircleSprite setOpacity:]
-// PORT-AUTO
+// PORT: -[ColoredCircleSprite setOpacity:]  @ 0x000b12f0
 void ColoredCircleSprite::setOpacity(uint8_t opacity)
 {
     _opacity_ = opacity;
-    this->updateColor();
-    return;
+    ax::Node::setOpacity(opacity);
+    redraw();
 }
 
 // PORT: -[ColoredCircleSprite containsPoint:]  @ 0x000b1310
 bool ColoredCircleSprite::containsPoint(const ax::Vec2& point0)
 {
-    TODO_PORT();
-    return {};
+    return point0.x * point0.x + point0.y * point0.y <= _radius_ * _radius_;
+}
+
+// PORT: -[ColoredCircleSprite setBlendFunc:]  @ 0x000b144c
+void ColoredCircleSprite::setBlendFunc(const ax::BlendFunc& v)
+{
+    _blendFunc_ = v;
+    redraw();
 }
 
 // PORT: +[ColoredCircleSprite circleWithColor:radius:]  @ 0x000b0e64
 ColoredCircleSprite* ColoredCircleSprite::circleWithColorRadius(const ax::Color4B& color0, float radius1)
 {
-    TODO_PORT();
-    return nullptr;
+    return mm::create<ColoredCircleSprite>(
+        [&](ColoredCircleSprite* o) { return o->initWithColorRadius(color0, radius1); });
+}
+
+// Redraws the filled circle (36-segment fan around the node origin) with straight colour and alpha. With the default
+// blend function the original drew with GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA (or no blending when fully opaque).
+void ColoredCircleSprite::redraw()
+{
+    if (!_canvas)
+        return;
+    _canvas->clear();
+    bool defaultBlend =
+        _blendFunc_.src == BlendFunc::ALPHA_PREMULTIPLIED.src && _blendFunc_.dst == BlendFunc::ALPHA_PREMULTIPLIED.dst;
+    _canvas->setBlendFunc(defaultBlend ? BlendFunc::ALPHA_NON_PREMULTIPLIED : _blendFunc_);
+    if (_radius_ <= 0.0f)
+        return;
+    _canvas->drawSolidCircle(Vec2::ZERO, _radius_, 0.0f, _numberOfSegments,
+                             Color4F(_color_.r / 255.0f, _color_.g / 255.0f, _color_.b / 255.0f, _opacity_ / 255.0f));
 }
 
 }  // namespace mm

@@ -23,6 +23,9 @@ public:
     void attachInstructionToLastSprite();  // -[PROBattleTutorial attachInstructionToLastSprite]
     void killLastSprite();                 // -[PROBattleTutorial killLastSprite]
     PROBattleScene* battleScene();         // -[PROBattleTutorial battleScene]
+    // [tutorial schedule:@selector(nextStep) interval:t], as the battle menu and item selector do.
+    // nextStep unschedules itself under the same key.
+    void scheduleNextStep(float interval);
     void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
                                  ax::Event* event1);  // -[PROBattleTutorial ccTouchesEnded:withEvent:]
     int step() const { return _step; }                // PORT: -[PROBattleTutorial step] (generated)
