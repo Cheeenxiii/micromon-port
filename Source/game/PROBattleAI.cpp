@@ -364,21 +364,26 @@ std::string PROBattleAI::randomStaminaItem()
 // PORT: -[PROBattleAI healParty]  @ 0x0010ee5c
 void PROBattleAI::healParty()
 {
-    // The decompiled keys were garbled (HP written back to HP); the maximums are what a heal restores.
-    auto restore = [](ax::ValueMap& monster) {
-        int maxHP = stat(monster, "MAXHP");
-        int maxEP = stat(monster, "MAXEP");
-        setStat(monster, "HP", maxHP);
-        setStat(monster, "EP", maxEP);
-    };
     if (_type == 1)
     {
+        // A trainer's party is written back with its current HP and EP, so nothing is healed.
+        // The original does this too (it reads HP and EP, not MAXHP and MAXEP).
         for (ax::Value& monster : _localData["Party"].asValueVector())
-            restore(monster.asValueMap());
+        {
+            ax::ValueMap& m = monster.asValueMap();
+            int hp          = stat(m, "HP");
+            int ep          = stat(m, "EP");
+            setStat(m, "HP", hp);
+            setStat(m, "EP", ep);
+        }
     }
     else if (_type == 0)
     {
-        restore(_localData["MonsterInstanceData"].asValueMap());
+        ax::ValueMap& m = _localData["MonsterInstanceData"].asValueMap();
+        int maxHP       = stat(m, "MAXHP");
+        int maxEP       = stat(m, "MAXEP");
+        setStat(m, "HP", maxHP);
+        setStat(m, "EP", maxEP);
     }
 }
 
