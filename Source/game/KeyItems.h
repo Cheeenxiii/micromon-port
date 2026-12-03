@@ -12,7 +12,7 @@ class KeyItems : public ax::Node
 {
 public:
     KeyItems() = default;
-    ~KeyItems() override = default;
+    ~KeyItems() override { AX_SAFE_RELEASE(_backgroundTexture); }
 
     bool init() override;  // -[KeyItems init]
     void loadBackground();  // -[KeyItems loadBackground]

@@ -19,6 +19,6 @@ public:
     void kill();  // -[EncounterLeaves kill]
 
 protected:
-    ax::ValueVector _sprites{};  // @"NSMutableArray" @+232
+    ax::Vector<ax::Sprite*> _sprites{};  // @"NSMutableArray" @+232
 };
 }  // namespace mm

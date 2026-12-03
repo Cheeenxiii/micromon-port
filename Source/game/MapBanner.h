@@ -16,7 +16,7 @@ public:
 
     bool initWithFile(const std::string& file0);  // -[MapBanner initWithFile:]
     void loadSprite();  // -[MapBanner loadSprite]
-    ax::Object* getSprite();  // -[MapBanner getSprite]
+    ax::Sprite* getSprite();  // -[MapBanner getSprite]
     void killSprite();  // -[MapBanner killSprite]
 
 protected:

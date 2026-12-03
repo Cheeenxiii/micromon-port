@@ -92,12 +92,6 @@ ax::Action* forever(ax::ActionInterval* a)
     return ax::RepeatForever::create(a);
 }
 
-// Token returned by Game::currentStair (the original returns the stair dictionary,
-// callers only test it against nil).
-struct StairToken : ax::Object
-{
-};
-
 // Sprite effects of the SPRITES / SPRITESBOTTOM object groups (-[Game createMapSprites]).
 // `sprite` is already positioned. Returns the node to add to the parent when the
 // effect wraps the sprite (nullptr: add the sprite itself).
@@ -347,21 +341,15 @@ void Game::loadStairs()
 }
 
 // PORT: -[Game currentStair]  @ 0x0006e9d8
-ax::Object* Game::currentStair()
+const ax::ValueMap* Game::currentStair()
 {
-    // The original returns the stair dictionary whose RECT contains the player's
-    // position (nil if none); the only caller tests it against nil. A token object
-    // stands in for the dictionary.
-    static StairToken* token = [] {
-        auto* t = new StairToken();
-        return t;
-    }();
+    // The stair dictionary whose RECT contains the player's position (nullptr if none).
     const Vec2 pos = _player ? _player->getPosition() : Vec2::ZERO;
     for (const auto& s : _stairs)
     {
         const Rect r = valueToRect(at(asMap(s), "RECT"));
         if (r.containsPoint(pos))
-            return token;
+            return &asMap(s);
     }
     return nullptr;
 }
@@ -418,20 +406,20 @@ void Game::loadBackpackBar()
 }
 
 // PORT: -[Game dayTransition:]  @ 0x00077f28
-void Game::dayTransition(ax::Object* transition0)
+void Game::dayTransition(const std::string& transition0)
 {
-    // TODO_PORT: the parameter is an NSString ("Day" / "Night") but is declared ax::Object*;
-    // needs `void dayTransition(const std::string& transition0)` in Game.h. Translation:
-    //   _dayTransitionActive = true; checkAutoBGM();
-    //   if (!getChildByTag(0x38)) {
-    //       if (transition == "Day")        Audio::shared().playEffect("DayTransition.mp3");
-    //       else if (transition == "Night") Audio::shared().playEffect("NightTransition.mp3");
-    //   }
-    //   runAction(Sequence::create(DelayTime::create(1.0f), CallFunc::create([this]{ executeDayChange(); }),
-    //                              DelayTime::create(1.7f), CallFunc::create([this]{ recoverFromDayTransition(); }),
-    //                              nullptr));
-    (void)transition0;
-    TODO_PORT();
+    _dayTransitionActive = true;
+    checkAutoBGM();
+    if (!getChildByTag(0x38))
+    {
+        if (transition0 == "Day")
+            Audio::shared().playEffect("DayTransition.mp3");
+        else if (transition0 == "Night")
+            Audio::shared().playEffect("NightTransition.mp3");
+    }
+    runAction(Sequence::create(DelayTime::create(1.0f), CallFunc::create([this] { executeDayChange(); }),
+                               DelayTime::create(1.7f), CallFunc::create([this] { recoverFromDayTransition(); }),
+                               nullptr));
 }
 
 // PORT: -[Game recoverFromDayTransition]  @ 0x000780e4
@@ -658,7 +646,8 @@ void Game::transitionToBattle()
     }
     schedule([this](float) { battleLoading(); }, 0.75f, "battleLoading");
     schedule([this](float) { enterBattle(); }, 1.05f, "enterBattle");
-    // The original vibrates here when GameData canVibrate (system sound 0xfff): no haptics on this port.
+    if (GameData::sharedData()->canVibrate())
+        Device::vibrate(0.4f);  // AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
     if (_actionButton)
         _actionButton->setVisible(false);
     if (_keyItems)

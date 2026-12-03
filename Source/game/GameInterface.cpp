@@ -1,6 +1,7 @@
 #include "game/Game.h"
 
 #include "core/Audio.h"
+#include "core/Screenshot.h"
 #include "core/Input.h"
 #include "core/ObjC.h"
 #include "game/Apostoli.h"
@@ -244,9 +245,7 @@ void Game::enterMicroDex()
             gd->setPlayerDirection(_player->sprite()->direction());
             gd->setExtraPostion(Vec2::ZERO);
             gd->setPartyMenuSource("MAP");
-            gd->setTempScreenshot(nullptr);
-            // PORT: [gd setTempScreenshot:[AWScreenshot takeAsTexture]] not done: no synchronous screen
-            // capture helper exists in the port yet (tempScreenshot stays nil, as in EventActions_Misc).
+            gd->setTempScreenshot(takeScreenshotTexture());
             savePlayerPosition();
             pushSceneIfAny(MLinker::scene());
         }
@@ -261,8 +260,7 @@ void Game::openInventory()
     {
         Audio::shared().playEffect("UI Open Menu.wav");
         auto* gd = GameData::sharedData();
-        gd->setTempScreenshot(nullptr);
-        // PORT: [gd setTempScreenshot:[AWScreenshot takeAsTexture]] not done (see enterMicroDex).
+        gd->setTempScreenshot(takeScreenshotTexture());
         gd->setInventorySceneSource("map");
         savePlayerPosition();
         pushSceneIfAny(Backpack::scene());
@@ -422,15 +420,24 @@ void Game::createQuestButton()
 }
 
 // PORT: -[Game movePet:andDirection:andTime:]  @ 0x0008fbb4
-void Game::movePetAndDirectionAndTime(ax::Object* pet0, const ax::Vec2& direction1, float time2)
+void Game::movePetAndDirectionAndTime(const std::string& direction0, const ax::Vec2& amount1, float time2)
 {
-    // TODO_PORT: blocked by wrong generated types. The original is (NSString* direction, CGPoint amount,
-    // float time): for "Right"/"Left" (x) and "Up"/"Down" (y) it takes step = _queuedPetSteps[0],
-    // dist = |amount.axis * time|, calls [pet executeMove:step[0] withDistance:(step.count < 2 ? dist : step[1])],
-    // removes step 0, appends @[direction, dist], then plays "Walk"/"Run" (running ? Run : Walk; Up/Down
-    // always "Run") on pet.sprite. Needs Game::movePet...(const std::string& direction, ...) and
-    // Pet::executeMoveWithDistance(const std::string& move, float).
-    TODO_PORT();
+    // The pet replays the player's moves with a delay: _queuedPetSteps is a FIFO of
+    // [direction, distance] (initially 32 x ["Wait"]).
+    const bool horizontal = direction0 == "Right" || direction0 == "Left";
+    const bool vertical   = direction0 == "Up" || direction0 == "Down";
+    if ((!horizontal && !vertical) || _queuedPetSteps.empty())
+        return;
+    const float dist        = std::abs((horizontal ? amount1.x : amount1.y) * time2);
+    const ValueVector& step = asList(_queuedPetSteps.front());
+    const float stepDist    = step.size() < 2 ? dist : step[1].asFloat();
+    Pet* pt                 = pet();
+    if (pt)
+        pt->executeMoveWithDistance(step.empty() ? std::string() : step[0].asString(), stepDist);
+    _queuedPetSteps.erase(_queuedPetSteps.begin());
+    _queuedPetSteps.push_back(Value(ValueVector{Value(direction0), Value(dist)}));
+    if (pt && pt->sprite())
+        pt->sprite()->playAnimationAndForced(horizontal && !_playerRunning ? "Walk" : "Run", false);
 }
 
 // PORT: -[Game triggerRareBattle]  @ 0x0009c604

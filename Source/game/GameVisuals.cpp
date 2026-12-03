@@ -36,30 +36,6 @@ namespace mm
 {
 namespace
 {
-// Port: the original keeps several object arrays (waterGlows, foams, aeraClouds)
-// in NSMutableArray ivars. Game.h types them as ValueVector, which cannot hold
-// nodes, so they live here, attached to the Game node (released with it).
-class VisualState : public ax::Object
-{
-public:
-    ax::Vector<WaterGlow*> waterGlows;
-    ax::Vector<Foam*> foams;
-    bool foamsExist = false;  // self->foams is nil until the "FOAM" group is found
-    ax::Vector<ax::Node*> aeraClouds;
-};
-
-VisualState& visualState(ax::Node* game)
-{
-    auto* st = dynamic_cast<VisualState*>(game->getUserObject());
-    if (!st)
-    {
-        st = new VisualState();
-        game->setUserObject(st);
-        st->release();
-    }
-    return *st;
-}
-
 // [CCTexture2D setDefaultAlphaPixelFormat:n] with the cocos2d 1.x enum (6 = RGBA4444, 1 = RGBA8888, 7 = RGB5A1).
 void setAlphaFormat(int n)
 {
@@ -222,8 +198,7 @@ void Game::spawnTopGreenParticlesAt(const ax::Vec2& at0)
 // PORT: -[Game loadWaterGlows]  @ 0x00071230
 void Game::loadWaterGlows()
 {
-    auto& st = visualState(this);
-    st.waterGlows.clear();
+    _waterGlows.clear();
     auto* gd = GameData::sharedData();
     if (gd->lowQualityMode())
         setAlphaFormat(6);
@@ -242,7 +217,7 @@ void Game::loadWaterGlows()
             const float y    = at(data, "y").asFloat();
             glow->setPosition(Vec2((x * 0.015625f * 32.0f + 16.0f) * s, (y * 0.015625f * 32.0f + 16.0f) * s));
             addChild(glow);
-            st.waterGlows.pushBack(glow);
+            _waterGlows.pushBack(glow);
             glow->loadInitialGlows();
         }
     }
@@ -431,7 +406,6 @@ void Game::checkForSkyLighting()
 // PORT: -[Game checkForFoam]  @ 0x0009e678
 void Game::checkForFoam()
 {
-    auto& st      = visualState(this);
     auto* tmx     = _map->map();
     auto* gd      = GameData::sharedData();
     const float s = _usingIPad ? 2.0f : 1.0f;
@@ -446,8 +420,8 @@ void Game::checkForFoam()
 
     if (auto* group = tmx->getObjectGroup("FOAM"))
     {
-        st.foams.clear();
-        st.foamsExist = true;
+        _foams.clear();
+        _foamsExist = true;
         if (gd->lowQualityMode())
             setAlphaFormat(6);
         SpriteFrameCache::getInstance()->addSpriteFramesWithFile("Espumas.plist");
@@ -462,7 +436,7 @@ void Game::checkForFoam()
             auto* foam = mm::create<Foam>([&](Foam* f) { return f->initWithName(at(data, "_file").asString()); });
             place(foam, data);
             addChild(foam, -5);
-            st.foams.pushBack(foam);
+            _foams.pushBack(foam);
         }
         if (!isScheduled("updateFoam"))
             schedule([this](float) { updateFoam(); }, 0.5f, "updateFoam");
@@ -481,8 +455,8 @@ void Game::checkForFoam()
             foam->setTop(true);
             addChild(foam, 0);
             // QUIRK kept: self->foams is nil when there is no "FOAM" group, so these are not tracked.
-            if (st.foamsExist)
-                st.foams.pushBack(foam);
+            if (_foamsExist)
+                _foams.pushBack(foam);
         }
         if (!isScheduled("updateFoam"))
             schedule([this](float) { updateFoam(); }, 0.5f, "updateFoam");
@@ -492,8 +466,7 @@ void Game::checkForFoam()
 // PORT: -[Game updateFoam]  @ 0x0009ee00
 void Game::updateFoam()
 {
-    auto& st = visualState(this);
-    for (auto* foam : st.foams)
+    for (auto* foam : _foams)
     {
         if (isPointInsideScreen(foam->getPosition()))
             foam->appear();
@@ -552,9 +525,8 @@ void Game::updateAeraClouds()
 {
     if (_movingToMap)
         return;
-    auto& st        = visualState(this);
     auto* tmx       = _map->map();
-    for (auto* cloud : st.aeraClouds)
+    for (auto* cloud : _aeraClouds)
     {
         const Vec2 cp = cloud->getPosition();
         cloud->setPosition(Vec2(static_cast<float>(static_cast<double>(cp.x) + 0.3), cp.y));
@@ -698,10 +670,17 @@ void Game::killSmokeSprite(ax::Object* sprite0)
 void Game::loadEagleMap()
 {
     _eagleMap = mm::create<EagleViewController>();
-    // TODO_PORT: -[EagleViewController loadMapWithRectangles:andMapWidth:andMapHeight:andMapName:andEvents:andEntradas:]
-    // takes (rectCollisions, mapSize.width (int), mapSize.height (int), mapName, events, entradas); the port's
-    // generated signature (string rectangles, ValueVector events, Object* entradas) cannot take Game's data yet.
-    TODO_PORT();
+    // rectCollisions: the port keeps them in _collisions (Source/world/Collisions.h);
+    // EagleView reads rect maps {x, y, width, height}.
+    ValueVector rects;
+    for (const Rect& r : _collisions.rectCollisions())
+        rects.push_back(Value(ValueMap{{"x", Value(r.origin.x)},
+                                       {"y", Value(r.origin.y)},
+                                       {"width", Value(r.size.width)},
+                                       {"height", Value(r.size.height)}}));
+    const Size ms = (_map && _map->map()) ? _map->map()->getMapSize() : Size::ZERO;
+    _eagleMap->loadMapWithRectanglesAndMapWidthAndMapHeightAndMapNameAndEventsAndEntradas(
+        rects, static_cast<int>(ms.width), static_cast<int>(ms.height), _mapName, _eventNodes, _entradas);
     addChild(_eagleMap, 0x7530);
     if (_eagleMap->map())
         _eagleMap->map()->updateWithPlayerPosition(_player ? _player->getPosition() : Vec2::ZERO);

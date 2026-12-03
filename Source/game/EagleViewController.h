@@ -17,7 +17,7 @@ public:
     bool init() override;  // -[EagleViewController init]
     void loadButton();  // -[EagleViewController loadButton]
     void loadArrow();  // -[EagleViewController loadArrow]
-    void loadMapWithRectanglesAndMapWidthAndMapHeightAndMapNameAndEventsAndEntradas(const std::string& rectangles0, int width1, int height2, const std::string& name3, const ax::ValueVector& events4, ax::Object* entradas5);  // -[EagleViewController loadMapWithRectangles:andMapWidth:andMapHeight:andMapName:andEvents:andEntradas:]
+    void loadMapWithRectanglesAndMapWidthAndMapHeightAndMapNameAndEventsAndEntradas(const ax::ValueVector& rectangles0, int width1, int height2, const std::string& name3, const ax::Vector<Event*>& events4, const ax::ValueVector& entradas5);  // -[EagleViewController loadMapWithRectangles:andMapWidth:andMapHeight:andMapName:andEvents:andEntradas:]
     void loadPixel();  // -[EagleViewController loadPixel]
     void loadRemoveButton();  // -[EagleViewController loadRemoveButton]
     void loadNoDataSprite();  // -[EagleViewController loadNoDataSprite]
@@ -30,7 +30,7 @@ public:
     void displayMap();  // -[EagleViewController displayMap]
     void hideMap();  // -[EagleViewController hideMap]
     void hideBorder();  // -[EagleViewController hideBorder]
-    void removeNodeFromParent(ax::Object* parent0);  // -[EagleViewController removeNodeFromParent:]
+    void removeNodeFromParent(ax::Node* node0);  // -[EagleViewController removeNodeFromParent:]
     void setPixelBlack();  // -[EagleViewController setPixelBlack]
     void setPixelWhite();  // -[EagleViewController setPixelWhite]
     EagleView* map() const { return _map; }  // PORT: -[EagleViewController map] (generated)

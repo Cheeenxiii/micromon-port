@@ -81,9 +81,9 @@ void StarterScene::continuePressed()
 }
 
 // PORT: +[StarterScene sceneWithName:]  @ 0x001df588
-std::string StarterScene::sceneWithName(const std::string& name0)
+ax::Scene* StarterScene::sceneWithName(const std::string& name0)
 {
-    TODO_PORT(); return {};
+    TODO_PORT(); return nullptr;
 }
 
 }  // namespace mm

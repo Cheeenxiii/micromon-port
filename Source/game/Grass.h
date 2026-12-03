@@ -23,8 +23,8 @@ public:
     void stopActions();  // -[Grass stopActions]
     void resumeActions();  // -[Grass resumeActions]
     void resetSkew();  // -[Grass resetSkew]
-    void stillAnimation(const std::string& animation0);  // -[Grass stillAnimation:]
-    void vibrateAnimation(const std::string& animation0);  // -[Grass vibrateAnimation:]
+    void stillAnimation(ax::Node* animation0);  // -[Grass stillAnimation:]
+    void vibrateAnimation(ax::Node* animation0);  // -[Grass vibrateAnimation:]
     void resetAnimation();  // -[Grass resetAnimation]
     void sleep();  // -[Grass sleep]
     void wake();  // -[Grass wake]
@@ -32,12 +32,12 @@ public:
     void unglow();  // -[Grass unglow]
     void spawnGlows();  // -[Grass spawnGlows]
     void giveItems(const ax::ValueVector& items0);  // -[Grass giveItems:]
-    ax::ValueVector getRandomItem();  // -[Grass getRandomItem]
+    std::string getRandomItem();  // -[Grass getRandomItem]
     void setToSleep();  // -[Grass setToSleep]
     void setToWake();  // -[Grass setToWake]
     void spawnSleep();  // -[Grass spawnSleep]
-    void killSleep(ax::Object* sleep0);  // -[Grass killSleep:]
-    void killGlow(ax::Object* glow0);  // -[Grass killGlow:]
+    void killSleep(ax::Node* sleep0);  // -[Grass killSleep:]
+    void killGlow(ax::Node* glow0);  // -[Grass killGlow:]
     int width();  // -[Grass width]
     int height();  // -[Grass height]
     bool hasItems();  // -[Grass hasItems]
@@ -62,14 +62,14 @@ public:
 
 protected:
     bool _shadow{};  // B @+232
-    ax::ValueVector _sprites{};  // @"NSMutableArray" @+236
+    ax::Vector<ax::Sprite*> _sprites{};  // @"NSMutableArray" @+236
     std::string _file{};  // @"NSString" @+240
     float _randomWait{};  // f @+244
     bool _vibrating{};  // B @+248
     bool _glowing{};  // B @+249
     int _mobID{};  // i @+252
     int _grassBlockIndex{};  // i @+256
-    ax::ValueVector _glowingSprites{};  // @"NSMutableArray" @+260
+    ax::Vector<ax::Sprite*> _glowingSprites{};  // @"NSMutableArray" @+260
     ax::SpriteBatchNode* _glowBatch{nullptr};  // @"CCSpriteBatchNode" @+264
     ax::SpriteBatchNode* _sleepBatch{nullptr};  // @"CCSpriteBatchNode" @+268
     ax::ValueVector _items{};  // @"NSMutableArray" @+272

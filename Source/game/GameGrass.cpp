@@ -63,15 +63,15 @@ Value rectValue(const Rect& r)
     ValueMap m;
     m["x"] = Value(r.origin.x);
     m["y"] = Value(r.origin.y);
-    m["w"] = Value(r.size.width);
-    m["h"] = Value(r.size.height);
+    m["width"] = Value(r.size.width);
+    m["height"] = Value(r.size.height);
     return Value(std::move(m));
 }
 Rect rectOf(const Value& v)
 {
     const auto& m = asMap(v);
-    return Rect(objc::floatValue(at(m, "x")), objc::floatValue(at(m, "y")), objc::floatValue(at(m, "w")),
-                objc::floatValue(at(m, "h")));
+    return Rect(objc::floatValue(at(m, "x")), objc::floatValue(at(m, "y")), objc::floatValue(at(m, "width")),
+                objc::floatValue(at(m, "height")));
 }
 // A TMX object's rectangle (Axmol units, see header comment).
 Rect objectRect(const ValueMap& o)

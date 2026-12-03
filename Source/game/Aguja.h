@@ -14,7 +14,7 @@ public:
     Aguja() = default;
     ~Aguja() override = default;
 
-    bool initWithSpriteAndAxisAndID(ax::Object* sprite0, ax::Object* axis1, int id2);  // -[Aguja initWithSprite:andAxis:andID:]
+    bool initWithSpriteAndAxisAndID(const std::string& file, const std::string& axis, int id);  // -[Aguja initWithSprite:andAxis:andID:]
     void setAnchor();  // -[Aguja setAnchor]
     void rise();  // -[Aguja rise]
     void lower();  // -[Aguja lower]

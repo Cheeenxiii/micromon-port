@@ -28,14 +28,14 @@ public:
     void showMessage();  // -[IntroToGame showMessage]
     void goToGame();  // -[IntroToGame goToGame]
     void flash();  // -[IntroToGame flash]
-    void killSprite(ax::Object* sprite0);  // -[IntroToGame killSprite:]
+    void killSprite(ax::Node* sprite0);  // -[IntroToGame killSprite:]
     void dismissDialog();  // -[IntroToGame dismissDialog]
     static ax::Scene* scene();  // +[IntroToGame scene]
 
 protected:
     ax::Node* _playerBase{nullptr};  // @"CCNode" @+236
-    ax::ValueVector _particles{};  // @"NSMutableArray" @+240
-    ax::ValueVector _flares{};  // @"NSMutableArray" @+244
+    ax::Vector<ax::Node*> _particles;  // @"NSMutableArray" @+240
+    ax::Vector<ax::Node*> _flares;  // @"NSMutableArray" @+244
     DialogManager* _dialog{nullptr};  // @"DialogManager" @+248
 };
 }  // namespace mm

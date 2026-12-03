@@ -46,10 +46,10 @@ public:
     void closeMessageDialog();  // -[PremiumShop closeMessageDialog]
     ax::ValueMap getPromoData();  // -[PremiumShop getPromoData]
     static ax::Scene* scene();  // +[PremiumShop scene]
-    static ax::Object* sceneForBuyingDiamonds();  // +[PremiumShop sceneForBuyingDiamonds]
-    static ax::Object* sceneForBuyingGold();  // +[PremiumShop sceneForBuyingGold]
-    static ax::Object* sceneForBuyingSilverEggs();  // +[PremiumShop sceneForBuyingSilverEggs]
-    static ax::Object* sceneForBuyingGoldenEggs();  // +[PremiumShop sceneForBuyingGoldenEggs]
+    static ax::Scene* sceneForBuyingDiamonds();  // +[PremiumShop sceneForBuyingDiamonds]
+    static ax::Scene* sceneForBuyingGold();  // +[PremiumShop sceneForBuyingGold]
+    static ax::Scene* sceneForBuyingSilverEggs();  // +[PremiumShop sceneForBuyingSilverEggs]
+    static ax::Scene* sceneForBuyingGoldenEggs();  // +[PremiumShop sceneForBuyingGoldenEggs]
     static ax::Object* sceneWithPromoOffer(ax::Object* offer0);  // +[PremiumShop sceneWithPromoOffer:]
 
 protected:

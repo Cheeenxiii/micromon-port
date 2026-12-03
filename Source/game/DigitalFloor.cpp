@@ -26,43 +26,82 @@ bool DigitalFloor::init()
 // PORT: -[DigitalFloor flipStatic]  @ 0x001b0658
 void DigitalFloor::flipStatic()
 {
-    TODO_PORT();
+    if (_staticScreen)  // never created in the original either (nil-safe messaging)
+        _staticScreen->setFlippedX(!_staticScreen->isFlippedX());
 }
 
 // PORT: -[DigitalFloor showStatic]  @ 0x001b06a0
 void DigitalFloor::showStatic()
 {
-    TODO_PORT();
+    unschedule("showStatic");
+    if (_staticScreen)
+        _staticScreen->setVisible(true);
+    schedule([this](float) { hideStatic(); }, (float)((double)randomUniform(10) * 0.05 + 0.5), "hideStatic");
 }
 
 // PORT: -[DigitalFloor hideStatic]  @ 0x001b0750
 void DigitalFloor::hideStatic()
 {
-    TODO_PORT();
+    unschedule("hideStatic");
+    if (_staticScreen)
+        _staticScreen->setVisible(false);
+    schedule([this](float) { showStatic(); }, (float)((double)randomUniform(20) * 0.05 + 2.4), "showStatic");
 }
 
 // PORT: -[DigitalFloor loadBackground]  @ 0x001b0808
 void DigitalFloor::loadBackground()
 {
-    TODO_PORT();
+    Sprite* bg = Sprite::create("DigitalFloorTexture.png");
+    bg->setAnchorPoint(Vec2::ZERO);
+    bg->setPosition(Vec2::ZERO);
+    addChild(bg, -1);
+    if (_usingIPad)
+        bg->setScale(1.3f);
 }
 
 // PORT: -[DigitalFloor spawnTriangles]  @ 0x001b08ac
 void DigitalFloor::spawnTriangles()
 {
-    TODO_PORT();
+    Size ws = winSize();
+    int rows = (int)(ws.height + 25.0f);
+    int y = 0;
+    for (; rows > 0; rows -= 25, y += 25)
+    {
+        int cols = (int)ws.width;
+        int x = 0;  // lifted code does not visibly reset x per row; assumed
+        for (; cols > 0; cols -= 25, x += 25)
+            spawnTriangleAt(Vec2((float)x, (float)y));
+    }
 }
 
 // PORT: -[DigitalFloor spawnTriangleAt:]  @ 0x001b09b8
 void DigitalFloor::spawnTriangleAt(const ax::Vec2& at0)
 {
-    TODO_PORT();
+    Sprite* tri = Sprite::createWithSpriteFrameName("DigitalTriangle1.png");
+    tri->setPosition(at0);
+    if (_batch)  // never created in the original either (nil-safe messaging)
+        _batch->addChild(tri, 0);
+    tri->setScale((float)((double)randomUniform(20) * 0.05 + 0.6));
+    tri->setRotation((float)randomUniform(0x168));
+    tri->setSkewX((float)((double)randomUniform(20) * 0.1 + -1.0));
+    tri->setSkewY((float)((double)randomUniform(20) * 0.1 + -1.0));
+    tri->setOpacity((uint8_t)(randomUniform(100) + 70));
+    refreshActionsForTriangle(tri);
 }
 
 // PORT: -[DigitalFloor refreshActionsForTriangle:]  @ 0x001b0ba0
-void DigitalFloor::refreshActionsForTriangle(ax::Object* triangle0)
+void DigitalFloor::refreshActionsForTriangle(ax::Node* triangle0)
 {
-    TODO_PORT();
+    uint32_t r1 = randomUniform(0x50);
+    triangle0->stopAllActions();
+    uint32_t r2 = randomUniform(0x50);
+    uint32_t r3 = randomUniform(0x50);
+    float dur = (float)((double)r1 * 0.05 + 0.7);
+    triangle0->runAction(ScaleTo::create(dur, (float)((double)r2 * 0.05 + -2.0), (float)((double)r3 * 0.05 + -2.0)));
+    triangle0->runAction(RotateTo::create(dur, (float)randomUniform(0x168)));
+    triangle0->runAction(Sequence::create(DelayTime::create(dur),
+                                          CallFuncN::create([this](Node* n) { refreshActionsForTriangle(n); }),
+                                          nullptr));
 }
 
 // PORT: -[DigitalFloor loadCache]

@@ -12,14 +12,14 @@ class MatrixFragments : public ax::Layer
 {
 public:
     MatrixFragments() = default;
-    ~MatrixFragments() override = default;
+    ~MatrixFragments() override { unloadCache(); }  // -[MatrixFragments dealloc]
 
     bool init() override;  // -[MatrixFragments init]
     void loadCache();  // -[MatrixFragments loadCache]
     void unloadCache();  // -[MatrixFragments unloadCache]
     void spawnRandomFragment();  // -[MatrixFragments spawnRandomFragment]
     void spawnFragmentAt(const ax::Vec2& at0);  // -[MatrixFragments spawnFragmentAt:]
-    void killSprite(ax::Object* sprite0);  // -[MatrixFragments killSprite:]
+    void killSprite(ax::Node* sprite0);  // -[MatrixFragments killSprite:]
 
 protected:
     ax::SpriteBatchNode* _batch{nullptr};  // @"CCSpriteBatchNode" @+236

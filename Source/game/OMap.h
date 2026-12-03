@@ -30,7 +30,16 @@ public:
 protected:
     int _playerZ = 1;
     ax::TMXTiledMap* _map{nullptr};  // @"CCTMXTiledMap" @+236
-    ax::ValueVector _animations{};  // @"NSMutableArray" @+240
-    ax::ValueVector _animationFramesDataCache{};  // @"NSMutableArray" @+244
+    // One entry per animated tile (the original kept NSMutableDictionaries with SPRITE/FRAMES/TIMER/FRAME/INTERVAL).
+    struct TileAnimation
+    {
+        ax::Sprite* sprite{nullptr};  // SPRITE (owned by the tile layer)
+        std::vector<std::string> frames;  // FRAMES: "x,y" tile-sheet cell of each frame
+        float timer{0.0f};  // TIMER
+        int frame{0};  // FRAME
+        float interval{0.0f};  // INTERVAL
+    };
+    std::vector<TileAnimation> _animations{};  // @"NSMutableArray" @+240
+    std::vector<std::vector<std::string>> _animationFramesDataCache{};  // @"NSMutableArray" @+244 (only used for de-duplication)
 };
 }  // namespace mm

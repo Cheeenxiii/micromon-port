@@ -24,8 +24,8 @@ public:
     void emptyBasicBar();  // -[CanisterTracker emptyBasicBar]
     void refresh();  // -[CanisterTracker refresh]
     void doEcho();  // -[CanisterTracker doEcho]
-    void echoFromSprite(ax::Object* sprite0);  // -[CanisterTracker echoFromSprite:]
-    void killNode(ax::Object* node0);  // -[CanisterTracker killNode:]
+    void echoFromSprite(ax::Sprite* sprite);  // -[CanisterTracker echoFromSprite:]
+    void killNode(ax::Node* node);  // -[CanisterTracker killNode:]
 
 protected:
     ax::Sprite* _background{nullptr};  // @"CCSprite" @+236

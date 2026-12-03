@@ -11,8 +11,15 @@ namespace mm
 // PORT: -[LoadingScreen init]  @ 0x0019c7e0
 bool LoadingScreen::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+    if (!ax::Layer::init())
+        return false;
+    auto* gd = GameData::sharedData();
+    gd->setWillLoadSavedData(false);
+    Audio::shared().stopBackgroundMusic();
+    loadBackground();
+    GameData::sharedData()->loadGame();
+    GameData::sharedData()->setTempBGMBeingPlayed("");
+    return true;
 }
 
 // PORT: -[LoadingScreen onEnter]
@@ -40,13 +47,19 @@ void LoadingScreen::startLoading()
 // PORT: -[LoadingScreen loadBackground]  @ 0x0019c99c
 void LoadingScreen::loadBackground()
 {
-    TODO_PORT();
+    auto* sprite = Sprite::create("General_Loading.png");
+    sprite->setAnchorPoint(Vec2(1.0f, 0.0f));
+    sprite->setPosition(Vec2(winSize().width, 0.0f));
+    addChild(sprite, 0);
 }
 
 // PORT: +[LoadingScreen scene]  @ 0x0019c790
 ax::Scene* LoadingScreen::scene()
 {
-    TODO_PORT(); return nullptr;
+    auto* scene = Scene::create();
+    auto* layer = mm::create<LoadingScreen>();
+    scene->addChild(layer);
+    return scene;
 }
 
 }  // namespace mm

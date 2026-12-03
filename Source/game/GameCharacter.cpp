@@ -25,13 +25,20 @@ bool GameCharacter::initWithFileAndDirection(const std::string& file0, const std
 // PORT: -[GameCharacter changeDirection:]  @ 0x000b984c
 void GameCharacter::changeDirection(const std::string& direction0)
 {
-    TODO_PORT();
+    if (_direction != direction0)
+    {
+        _direction = direction0;
+        _sprite->changeDirection(direction0);
+    }
 }
 
 // PORT: -[GameCharacter loadSprite]  @ 0x000b98a0
 void GameCharacter::loadSprite()
 {
-    TODO_PORT();
+    // The sprite is owned by the child list (original: alloc/initWith.../addChild/release).
+    _sprite = mm::create<CharacterSprite>([&](CharacterSprite* o) { return o->initWithFileAndDirection(_file, _direction); });
+    _sprite->setPosition(Vec2::ZERO);
+    addChild(_sprite, 0);
 }
 
 }  // namespace mm

@@ -17,9 +17,9 @@ public:
     bool initWithFile(const std::string& file0);  // -[Pet initWithFile:]
     void loadPetWithFile(const std::string& file0);  // -[Pet loadPetWithFile:]
     void changedFile(const std::string& file0);  // -[Pet changedFile:]
-    void executeMoveWithDistance(ax::Object* move0, float distance1);  // -[Pet executeMove:withDistance:]
+    void executeMoveWithDistance(const std::string& move0, float distance1);  // -[Pet executeMove:withDistance:]
     void playSound();  // -[Pet playSound]
-    void removeBubble(ax::Object* bubble0);  // -[Pet removeBubble:]
+    void removeBubble(ax::Node* bubble0);  // -[Pet removeBubble:]
     SpriteCharacter* sprite() const { return _sprite; }  // PORT: -[Pet sprite] (generated)
     void setSprite(SpriteCharacter* v) { _sprite = v; }  // PORT: -[Pet setSprite:] (generated)
 

@@ -21,9 +21,9 @@ public:
     void loadSlots();  // -[InitialMicromonSelection loadSlots]
     void loadInfo();  // -[InitialMicromonSelection loadInfo]
     void loadConfirmation();  // -[InitialMicromonSelection loadConfirmation]
-    void slotPressed(ax::Object* pressed0);  // -[InitialMicromonSelection slotPressed:]
-    void takeButton(ax::Object* button0);  // -[InitialMicromonSelection takeButton:]
-    void backButton(ax::Object* button0);  // -[InitialMicromonSelection backButton:]
+    void slotPressed(ax::Node* pressed0);  // -[InitialMicromonSelection slotPressed:]
+    void takeButton(ax::Node* button0);  // -[InitialMicromonSelection takeButton:]
+    void backButton(ax::Node* button0);  // -[InitialMicromonSelection backButton:]
     void yesButton();  // -[InitialMicromonSelection yesButton]
     void noButton();  // -[InitialMicromonSelection noButton]
     void checkForSlotPress();  // -[InitialMicromonSelection checkForSlotPress]
@@ -33,7 +33,7 @@ public:
 
 protected:
     int _index{};  // i @+236
-    ax::ValueVector _monsters{};  // @"NSArray" @+240
+    std::vector<std::string> _monsters{};  // @"NSArray" @+240 (names of the starters)
     ax::Sprite* _background{nullptr};  // @"CCSprite" @+244
     ax::Sprite* _dialog{nullptr};  // @"CCSprite" @+248
     ax::Menu* _slotsMenu{nullptr};  // @"CCMenu" @+252

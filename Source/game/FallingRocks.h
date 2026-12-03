@@ -12,11 +12,11 @@ class FallingRocks : public ax::Layer
 {
 public:
     FallingRocks() = default;
-    ~FallingRocks() override = default;
+    ~FallingRocks() override { unloadCache(); }  // -[FallingRocks dealloc]
 
     bool init() override;  // -[FallingRocks init]
     void spawnRockAt(const ax::Vec2& at0);  // -[FallingRocks spawnRockAt:]
-    void killRock(ax::Object* rock0);  // -[FallingRocks killRock:]
+    void killRock(ax::Node* rock0);  // -[FallingRocks killRock:]
     void loadCache();  // -[FallingRocks loadCache]
     void unloadCache();  // -[FallingRocks unloadCache]
 

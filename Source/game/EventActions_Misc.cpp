@@ -5,6 +5,7 @@
 #include "game/EventActions.h"
 
 #include "core/Audio.h"
+#include "core/Screenshot.h"
 #include "game/Agora.h"
 #include "game/CreditsScene.h"
 #include "game/CurrencyView.h"
@@ -171,10 +172,7 @@ EventActions::Flow EventActions::Hatchery(Game& game, Event* event, const ax::Va
     GameData* gd = GameData::sharedData();
     gd->setComingFromShop(true);
     gd->setPlayerDirection(playerDirection(game._player));
-    gd->setTempScreenshot(nullptr);
-    // PORT: [GameData setTempScreenshot:[AWScreenshot takeAsTexture]] not done: no synchronous
-    // screen capture helper exists in the port yet (tempScreenshot stays nil).
-    TODO_PORT();
+    gd->setTempScreenshot(takeScreenshotTexture());
     game.savePlayerPosition();
     pushSceneIfAny(mm::Hatchery::scene());
     return Flow::Continue;  // quirk kept: the original goes on with the next action (LAB_0007bf2e)
@@ -547,10 +545,7 @@ EventActions::Flow EventActions::Shop(Game& game, Event* event, const ax::ValueM
     (void)event;
     GameData* gd = GameData::sharedData();
     gd->setPlayerDirection(playerDirection(game._player));
-    gd->setTempScreenshot(nullptr);
-    // PORT: [GameData setTempScreenshot:[AWScreenshot takeAsTexture]] not done: no synchronous
-    // screen capture helper exists in the port yet (tempScreenshot stays nil).
-    TODO_PORT();
+    gd->setTempScreenshot(takeScreenshotTexture());
     gd->setInventorySceneSource("map");
     Audio::shared().playEffect("UI Open Menu.wav");
     gd->setTempShopType("Normal");

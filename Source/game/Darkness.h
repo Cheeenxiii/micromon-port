@@ -18,7 +18,7 @@ public:
     void loadCircle();  // -[Darkness loadCircle]
     void beginCircleAnimation();  // -[Darkness beginCircleAnimation]
     void updateDisplayWithPlayerPositionOnScreen(const ax::Vec2& screen0);  // -[Darkness updateDisplayWithPlayerPositionOnScreen:]
-    ax::Object* maskedTextureWithSpriteMaskSprite(ax::Object* sprite0, ax::Object* sprite1);  // -[Darkness maskedTextureWithSprite:maskSprite:]
+    ax::Texture2D* maskedTextureWithSpriteMaskSprite(ax::Sprite* sprite0, ax::Sprite* sprite1);  // -[Darkness maskedTextureWithSprite:maskSprite:]
 
 protected:
     ax::Sprite* _circle{nullptr};  // @"CCSprite" @+236

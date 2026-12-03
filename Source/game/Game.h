@@ -8,7 +8,9 @@
 #include "world/Collisions.h"
 #include "game/Aguja.h"
 #include "game/Bubblex.h"
+#include "game/Foam.h"
 #include "game/Grass.h"
+#include "game/WaterGlow.h"
 
 namespace mm
 {
@@ -64,7 +66,7 @@ public:
     void loadStairs();  // -[Game loadStairs]
     void showShoppingArrowAt(const ax::Vec2& at0);  // -[Game showShoppingArrowAt:]
     void killShoppingArrow();  // -[Game killShoppingArrow]
-    ax::Object* currentStair();  // -[Game currentStair]
+    const ax::ValueMap* currentStair();  // -[Game currentStair]
     void e();  // -[Game e]
     void checkForInventoryCapacity();  // -[Game checkForInventoryCapacity]
     void requestReview();  // -[Game requestReview]
@@ -100,7 +102,7 @@ public:
     void toBattle();  // -[Game toBattle]
     void hideMeta();  // -[Game hideMeta]
     void createCollisions();  // -[Game createCollisions]
-    void dayTransition(ax::Object* transition0);  // -[Game dayTransition:]
+    void dayTransition(const std::string& transition0);  // -[Game dayTransition:]
     void recoverFromDayTransition();  // -[Game recoverFromDayTransition]
     void executeDayChange();  // -[Game executeDayChange]
     void createActionButton();  // -[Game createActionButton]
@@ -130,7 +132,7 @@ public:
     void perfectCameraForIpad();  // -[Game perfectCameraForIpad]
     void checkJoystick(float joystick0);  // -[Game checkJoystick:]
     void killNode(ax::Object* node0);  // -[Game killNode:]
-    void movePetAndDirectionAndTime(ax::Object* pet0, const ax::Vec2& direction1, float time2);  // -[Game movePet:andDirection:andTime:]
+    void movePetAndDirectionAndTime(const std::string& direction0, const ax::Vec2& amount1, float time2);  // -[Game movePet:andDirection:andTime:]
     void allowGrassBattles();  // -[Game allowGrassBattles]
     void createEventIconAt(const std::string& icon0, const ax::Vec2& at1);  // -[Game createEventIcon:at:]
     bool playerCollidesWithCollision();  // -[Game playerCollidesWithCollision]
@@ -144,7 +146,7 @@ public:
     void transferToMapWithPositionAndDirection(const std::string& map0, const ax::Vec2& position1, const std::string& direction2);  // -[Game transferToMap:withPosition:andDirection:]
     void sendPlayerBack(const ax::Vec2& back0);  // -[Game sendPlayerBack:]
     Event* eventCollidesWith(const ax::Rect& with0);  // -[Game eventCollidesWith:]
-    ax::Object* signCollidesWith(const ax::Rect& with0);  // -[Game signCollidesWith:]
+    Event* signCollidesWith(const ax::Rect& with0);  // -[Game signCollidesWith:]
     Event* eventOverlapsWith(const ax::Rect& with0);  // -[Game eventOverlapsWith:]
     ax::Rect getFrontOfPlayer();  // -[Game getFrontOfPlayer]
     bool checkOutsideBounds(const ax::Vec2& bounds0);  // -[Game checkOutsideBounds:]
@@ -165,7 +167,7 @@ public:
     void ccTouchesBeganWithEvent(ax::Object* began0, const ax::ValueVector& event1);  // -[Game ccTouchesBegan:withEvent:]
     void ccTouchesMovedWithEvent(ax::Object* moved0, const ax::ValueVector& event1);  // -[Game ccTouchesMoved:withEvent:]
     void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[Game ccTouchesEnded:withEvent:]
-    void checkForFloorSwitchesWithEvent(const ax::ValueVector& event0);  // -[Game checkForFloorSwitchesWithEvent:]
+    void checkForFloorSwitchesWithEvent(Event* event0);  // -[Game checkForFloorSwitchesWithEvent:]
     void checkForBoxPuzzleCompletion();  // -[Game checkForBoxPuzzleCompletion]
     bool boxTrackCollidesWith(const ax::Rect& with0);  // -[Game boxTrackCollidesWith:]
     void enterMapBlackTransition();  // -[Game enterMapBlackTransition]
@@ -470,8 +472,9 @@ protected:
     ax::ValueVector _footprintAreas{};  // @"NSMutableArray" @+404
     ax::SpriteBatchNode* _foamBatch{nullptr};  // @"CCSpriteBatchNode" @+408
     ax::SpriteBatchNode* _foamBatchTOP{nullptr};  // @"CCSpriteBatchNode" @+412
-    ax::ValueVector _foams{};  // @"NSMutableArray" @+416
-    ax::ValueVector _aeraClouds{};  // @"NSMutableArray" @+420
+    ax::Vector<Foam*> _foams;
+    bool _foamsExist{};  // port: the original's foams array is nil until a FOAM group is found  // @"NSMutableArray" @+416
+    ax::Vector<ax::Node*> _aeraClouds;  // @"NSMutableArray" @+420
     CloudEngine* _cloudEngine{nullptr};  // @"CloudEngine" @+424
     ax::ParticleSystemQuad* _skyEmitter{nullptr};  // @"CCParticleSystemQuad" @+428
     bool _movingToMap{};  // B @+432
@@ -529,14 +532,14 @@ protected:
     bool _balanceLost{};  // B @+604
     ax::Vec2 _balanceCheckPoint{};  // {CGPoint="x"f"y"f} @+608
     bool _balanceAccelerometerLocked{};  // B @+616
-    ax::ValueVector _floorCracks{};  // @"NSMutableArray" @+620
+    ax::Vector<ax::Sprite*> _floorCracks;  // @"NSMutableArray" @+620
     int _lastFloorCrackTag{};  // i @+624
     bool _floorCrackFallScheduled{};  // B @+628
     bool _fallingFromFloorCrack{};  // B @+629
     float _nextCrackVibrationValue{};  // f @+632
     bool _crackVibrationRight{};  // B @+636
     ax::SpriteBatchNode* _waterGlowBatchNode{nullptr};  // @"CCSpriteBatchNode" @+640
-    ax::ValueVector _waterGlows{};  // @"NSMutableArray" @+644
+    ax::Vector<WaterGlow*> _waterGlows;  // @"NSMutableArray" @+644
     ax::Menu* _teleportMenu{nullptr};  // @"CCMenu" @+648
     ax::ValueVector _crackCheckpoints{};  // @"NSMutableArray" @+652
     bool _petOnTop{};  // c @+656

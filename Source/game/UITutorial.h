@@ -17,8 +17,8 @@ public:
     bool initWithMode(const std::string& mode0);  // -[UITutorial initWithMode:]
     void displayArrow();  // -[UITutorial displayArrow]
     ax::Vec2 arrowPosition();  // -[UITutorial arrowPosition]
-    ax::Object* repeatAction();  // -[UITutorial repeatAction]
-    void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[UITutorial ccTouchesEnded:withEvent:]
+    ax::Action* repeatAction();  // -[UITutorial repeatAction]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1);  // -[UITutorial ccTouchesEnded:withEvent:]
     void dismiss();  // -[UITutorial dismiss]
 
 protected:

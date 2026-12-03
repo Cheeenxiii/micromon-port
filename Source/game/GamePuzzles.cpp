@@ -49,16 +49,6 @@ void setExtraTagOf(ax::Node* n, int v)
     n->setUserData(reinterpret_cast<void*>(static_cast<intptr_t>(v)));
 }
 
-// PORT: the original Game ivar "floorCracks" (NSMutableArray of CCSprite). Game.h declares
-// _floorCracks as a ValueVector, which cannot hold sprites, so the sprites live here.
-// Cleared by createFloorCracks (the original array was created empty in -[Game init]).
-// Intentionally leaked (never destroyed) so no release happens during static teardown.
-ax::Vector<ax::Sprite*>& floorCracksStore()
-{
-    static auto* v = new ax::Vector<ax::Sprite*>();
-    return *v;
-}
-
 // CGRect stored in a plist-shaped value (NSValue valueWithCGRect: in the original).
 ax::Rect rectFromValue(const ax::Value& v)
 {
@@ -90,21 +80,9 @@ ax::Vec2 dottedPoint(const std::string& s)
     return ax::Vec2(x, y);
 }
 
-// -[Aguja initWithSprite:andAxis:andID:] takes (file, axis, id). The generated header still
-// declares the first two as ax::Object*; until Aguja is ported with string parameters the
-// Aguja cannot be built.
-template <class A>
-bool initAguja(A* a, const std::string& file, const std::string& axis, int id)
-{
-    if constexpr (requires { a->initWithSpriteAndAxisAndID(file, axis, id); })
-        return a->initWithSpriteAndAxisAndID(file, axis, id);
-    else
-        return false;
-}
-
 // Body of -[Game checkForFloorSwitchesWithEvent:] (everything except the final
 // checkForBoxPuzzleCompletion call). `sw` is the event the CCCallFuncN passes in.
-[[maybe_unused]] void floorSwitchCheck(const ax::Vector<Event*>& events, Event* sw)
+void floorSwitchCheck(const ax::Vector<Event*>& events, Event* sw)
 {
     // CGRectMake(pos - 8, 16, 16) for both rectangles.
     const ax::Rect swRect = sw ? ax::Rect(sw->getPosition().x - 8.0f, sw->getPosition().y - 8.0f, 16.0f, 16.0f)
@@ -249,15 +227,10 @@ void Game::updateAgujaZ()
 }
 
 // PORT: -[Game checkForFloorSwitchesWithEvent:]  @ 0x00098cd0
-void Game::checkForFloorSwitchesWithEvent(const ax::ValueVector& event0)
+void Game::checkForFloorSwitchesWithEvent(Event* event0)
 {
-    // The generated parameter type is wrong: the original receives the switch Event* (it is
-    // the target of a CCCallFuncN). The logic is translated in floorSwitchCheck() above; once
-    // Game.h declares this as checkForFloorSwitchesWithEvent(Event* event), the body is:
-    //     floorSwitchCheck(_eventNodes, event0);
-    //     checkForBoxPuzzleCompletion();
-    (void)event0;
-    TODO_PORT();
+    floorSwitchCheck(_eventNodes, event0);
+    checkForBoxPuzzleCompletion();
 }
 
 // PORT: -[Game checkForBoxPuzzleCompletion]  @ 0x00098f38
@@ -317,7 +290,7 @@ void Game::checkForAgujas()
         if (type == "SPRITE")
         {
             auto* aguja = mm::create<Aguja>([&](Aguja* a) {
-                return initAguja(a, at(o, "_file").asString(), at(o, "_axis").asString(), at(o, "_id").asInt());
+                return a->initWithSpriteAndAxisAndID(at(o, "_file").asString(), at(o, "_axis").asString(), at(o, "_id").asInt());
             });
             if (!aguja)
                 continue;
@@ -610,7 +583,7 @@ void Game::unlockBalanceAcceleration()
 void Game::createFloorCracks()
 {
     auto* group = _map->map()->getObjectGroup("CRACKS");
-    floorCracksStore().clear();
+    _floorCracks.clear();
     if (group)
     {
         schedule([this](float) { updateFloorCrackLogic(); }, 0.025f, "updateFloorCrackLogic");
@@ -635,7 +608,7 @@ void Game::createFloorCracks()
             crack->setPosition(Vec2(x + crack->getContentSize().width * 0.5f, y + crack->getContentSize().height * 0.5f));
             crack->setTag(10 + index);
             batch->addChild(crack, 0);
-            floorCracksStore().pushBack(crack);
+            _floorCracks.pushBack(crack);
             // extraTag: index into the CRACKS group, or -100 when the crack has no "_event".
             setExtraTagOf(crack, o.count("_event") ? index : -100);
             ++index;
@@ -701,7 +674,7 @@ int Game::playerOnWhatCrack()
     const Rect playerRect(p.x - 12.0f, p.y - 20.0f, 24.0f, 20.0f);
     int found = 0;
     // No early exit in the original: the last crack that overlaps wins.
-    for (ax::Sprite* crack : floorCracksStore())
+    for (ax::Sprite* crack : _floorCracks)
     {
         const Vec2 c = crack->getPosition();
         const Rect crackRect(c.x - 5.0f, c.y - 5.0f, 10.0f, 10.0f);
@@ -717,7 +690,7 @@ void Game::breakCurrentFloorCrack()
     const int tag = playerOnWhatCrack();
     // The original keeps the last sprite it looked at when none matches.
     ax::Sprite* crack = nullptr;
-    for (ax::Sprite* s : floorCracksStore())
+    for (ax::Sprite* s : _floorCracks)
     {
         crack = s;
         if (s->getTag() == tag)
@@ -787,7 +760,7 @@ void Game::resetAllFloorCracks()
     unschedule("resetAllFloorCracks");
     auto* proto = Sprite::createWithSpriteFrameName("FloorCrack1.png");
     const Rect rect = proto ? proto->getTextureRect() : Rect::ZERO;
-    for (ax::Sprite* crack : floorCracksStore())
+    for (ax::Sprite* crack : _floorCracks)
         crack->setTextureRect(rect);
 }
 

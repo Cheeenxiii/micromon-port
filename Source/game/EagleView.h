@@ -15,7 +15,10 @@ public:
     EagleView() = default;
     ~EagleView() override = default;
 
-    bool initWithRectanglesAndMapWidthAndMapHeightAndMapNameAndEventsAndEntradas(ax::Object* rectangles0, int width1, int height2, const std::string& name3, const ax::ValueVector& events4, ax::Object* entradas5);  // -[EagleView initWithRectangles:andMapWidth:andMapHeight:andMapName:andEvents:andEntradas:]
+    bool initWithRectanglesAndMapWidthAndMapHeightAndMapNameAndEventsAndEntradas(const ax::ValueVector& rectangles0, int width1, int height2, const std::string& name3, const ax::Vector<Event*>& events4, const ax::ValueVector& entradas5);  // -[EagleView initWithRectangles:andMapWidth:andMapHeight:andMapName:andEvents:andEntradas:]
+    // The original overrides -draw (immediate-mode GL). Axmol draws the rectangles through a DrawNode child.
+    void draw(ax::Renderer* renderer, const ax::Mat4& transform, uint32_t flags) override;  // -[EagleView draw]
+    void drawForIPhone();  // the iPhone branch of -[EagleView draw]
     void drawForIPad();  // -[EagleView drawForIPad]
     ax::Vector<Event*>& getEvents();  // -[EagleView getEvents]
     ax::Rect fixRect(const ax::Rect& rect0);  // -[EagleView fixRect:]
@@ -31,7 +34,8 @@ protected:
     ax::ValueVector _rectangles{};  // @"NSMutableArray" @+236
     ax::Vector<Event*> _events;  // @"NSMutableArray" @+240
     ax::ValueVector _entradas{};  // @"NSMutableArray" @+244
-    ax::ValueMap _signals{};  // @"NSMutableDictionary" @+248
+    ax::Map<int, ax::Sprite*> _signals;  // @"NSMutableDictionary" @+248 (event uniqueID -> quest signal sprite)
+    ax::DrawNode* _canvas{nullptr};  // Axmol: stands in for the ccDrawFilledRect calls
     std::string _mapName{};  // @"NSString" @+252
     ax::Vec2 _playerPosition{};  // {CGPoint="x"f"y"f} @+256
     int _mapWidth{};  // i @+264

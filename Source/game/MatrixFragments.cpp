@@ -11,8 +11,18 @@ namespace mm
 // PORT: -[MatrixFragments init]  @ 0x001b0e50
 bool MatrixFragments::init()
 {
-    TODO_PORT();
-    return ax::Layer::init();
+    if (!ax::Layer::init())
+        return false;
+    // FPToFixed: float -> int truncation.
+    _width  = (int)winSize().width;
+    _height = (int)winSize().height;
+    loadCache();
+    _batch = SpriteBatchNode::create("MatrixFragments.png");
+    _batch->setPosition(Vec2::ZERO);
+    addChild(_batch, 0);
+    for (int i = 10; i != 0; --i)
+        spawnRandomFragment();
+    return true;
 }
 
 // PORT: -[MatrixFragments loadCache]
@@ -36,19 +46,33 @@ void MatrixFragments::unloadCache()
 // PORT: -[MatrixFragments spawnRandomFragment]  @ 0x001b1034
 void MatrixFragments::spawnRandomFragment()
 {
-    TODO_PORT();
+    float x = (float)randomUniform((uint32_t)_width);
+    float y = (float)randomUniform((uint32_t)_height);
+    spawnFragmentAt(Vec2(x, y));
 }
 
 // PORT: -[MatrixFragments spawnFragmentAt:]  @ 0x001b10a0
 void MatrixFragments::spawnFragmentAt(const ax::Vec2& at0)
 {
-    TODO_PORT();
+    auto* sprite = Sprite::createWithSpriteFrameName("MatrixFragment.png");
+    sprite->setPosition(at0);
+    _batch->addChild(sprite, 0);
+    auto* flip = Sequence::create(ScaleTo::create(0.2f, -1.0f, 1.0f), ScaleTo::create(0.4f, 1.0f, 1.0f),
+                                  ScaleTo::create(0.2f, -1.0f, 1.0f), nullptr);
+    sprite->runAction(RepeatForever::create(flip));
+    float duration = (float)((double)randomUniform(30) * 0.05 + 0.7);
+    sprite->runAction(MoveBy::create(duration, Vec2(0.0f, 100.0f)));
+    sprite->runAction(Sequence::create(FadeOut::create(duration),
+                                       CallFuncN::create([this](Node* n) { killSprite(n); }), nullptr));
+    sprite->setColor(Color3B(0, 0, 1));  // (_ccColor3B)0x10000
+    sprite->runAction(TintTo::create(duration, 0, 0, 1));
 }
 
 // PORT: -[MatrixFragments killSprite:]  @ 0x001b1320
-void MatrixFragments::killSprite(ax::Object* sprite0)
+void MatrixFragments::killSprite(ax::Node* sprite0)
 {
-    TODO_PORT();
+    sprite0->removeFromParentAndCleanup(true);
+    spawnRandomFragment();
 }
 
 }  // namespace mm

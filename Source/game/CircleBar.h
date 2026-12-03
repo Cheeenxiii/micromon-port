@@ -12,11 +12,11 @@ class CircleBar : public ax::Node
 {
 public:
     CircleBar() = default;
-    ~CircleBar() override = default;
+    ~CircleBar() override { AX_SAFE_RELEASE(_mask); }
 
     bool init() override;  // -[CircleBar init]
     void updateDisplay();  // -[CircleBar updateDisplay]
-    ax::Object* maskedTextureWithSpriteMaskSprite(ax::Object* sprite0, ax::Object* sprite1);  // -[CircleBar maskedTextureWithSprite:maskSprite:]
+    ax::Texture2D* maskedTextureWithSpriteMaskSprite(ax::Sprite* sprite, ax::Sprite* maskSprite);  // -[CircleBar maskedTextureWithSprite:maskSprite:]
     CircleBarSprite* barSprite() const { return _barSprite; }  // PORT: -[CircleBar barSprite] (generated)
     void setBarSprite(CircleBarSprite* v) { _barSprite = v; }  // PORT: -[CircleBar setBarSprite:] (generated)
 

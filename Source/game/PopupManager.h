@@ -17,7 +17,7 @@ public:
     bool init() override;  // -[PopupManager init]
     void addWithText(const std::string& text0);  // -[PopupManager addWithText:]
     void showNextPopup();  // -[PopupManager showNextPopup]
-    void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[PopupManager ccTouchesEnded:withEvent:]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1);  // -[PopupManager ccTouchesEnded:withEvent:]
     bool active() const { return _active; }  // PORT: -[PopupManager active] (generated)
     void setActive(bool v) { _active = v; }  // PORT: -[PopupManager setActive:] (generated)
 

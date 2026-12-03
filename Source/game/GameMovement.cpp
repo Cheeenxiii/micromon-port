@@ -555,7 +555,7 @@ void Game::checkJoystick(float joystick0)
 
     if (vehicle)
         spawnWalkSmoke();
-    // TODO(other class): playerOnWhatCrack returns the crack object in the original; non-zero = on a crack.
+    // playerOnWhatCrack returns the crack's tag (10 + index), 0 when none.
     const bool onCrack = playerOnWhatCrack() != 0;
     _playerRunning     = false;
     const bool overburdened = _overburdenIcon || _overburdenSmallIcon;
@@ -617,26 +617,9 @@ void Game::checkJoystick(float joystick0)
     }
     _canInteract = false;
 
-    // -[Game currentStair]: the stair dictionary whose RECT contains the player.
-    // TODO(other class): Game::currentStair() returns ax::Object*; the same lookup is done here
-    // until it returns the dictionary.
-    const ValueMap* stair = nullptr;
-    for (const auto& v : _stairs)
-    {
-        if (v.getType() != Value::Type::MAP)
-            continue;
-        if (cgContains(rectFromValue(at(v.asValueMap(), "RECT")), _player->getPosition()))
-        {
-            stair = &v.asValueMap();
-            break;
-        }
-    }
+    const ValueMap* stair = currentStair();
     if (!stair)
-    {
-        // TODO(other class): the original passes the direction string (movePet:andDirection:andTime:);
-        // the generated signature takes ax::Object*.
-        movePetAndDirectionAndTime(nullptr, Vec2(speedX, speedY), static_cast<float>(dt));
-    }
+        movePetAndDirectionAndTime(direction, Vec2(speedX, speedY), static_cast<float>(dt));
     _canSpawnGrassEffect = true;
 
     if (_randomBattlesActive && !_movieMode)
@@ -904,7 +887,7 @@ void Game::sendPlayerBack(const ax::Vec2& back0)
 }
 
 // PORT: -[Game signCollidesWith:]  @ 0x000927f4
-ax::Object* Game::signCollidesWith(const ax::Rect& with0)
+Event* Game::signCollidesWith(const ax::Rect& with0)
 {
     // Returns the first letrero (sign) event whose collision rect intersects.
     // (The lifted code returns the last enumerated event when none matches;
@@ -1068,11 +1051,9 @@ void Game::ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& ev
         const int jx         = std::abs(static_cast<int>(dx));
         if (jx <= ix)
             dir = jx < ix ? vt : "NONE";
-        // TODO(other class): checkForFloorSwitchesWithEvent: receives the moved event (CCCallFuncN);
-        // the generated signature takes a ValueVector.
         auto push = [this](const Vec2& by) {
             _touchingEvent->runAction(Sequence::create(
-                MoveBy::create(0.2f, by), CallFuncN::create([this](Node*) { checkForFloorSwitchesWithEvent({}); }),
+                MoveBy::create(0.2f, by), CallFuncN::create([this](Node* n) { checkForFloorSwitchesWithEvent(dynamic_cast<Event*>(n)); }),
                 nullptr));
         };
         if (dir == "Up")

@@ -19,10 +19,10 @@ public:
     void addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(const ax::ValueVector& lines0, const std::string& icon1, const std::string& sound2, float duration3, const std::string& background4, const std::string& header5, float delay6);  // -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:withDelay:]
     void executeNotification();  // -[NotificationManager executeNotification]
     void playSavedSound();  // -[NotificationManager playSavedSound]
-    void toggleVisibility(ax::Object* visibility0);  // -[NotificationManager toggleVisibility:]
-    void fadeOutNotification(ax::Object* notification0);  // -[NotificationManager fadeOutNotification:]
-    void setPaddingForLabelTo(const std::string& label0, float to1);  // -[NotificationManager setPaddingForLabel:to:]
-    void notificationDone(ax::Object* done0);  // -[NotificationManager notificationDone:]
+    void toggleVisibility(ax::Node* node);  // -[NotificationManager toggleVisibility:]
+    void fadeOutNotification(ax::Node* notification);  // -[NotificationManager fadeOutNotification:]
+    void setPaddingForLabelTo(ax::Node* label, float to);  // -[NotificationManager setPaddingForLabel:to:]
+    void notificationDone(ax::Node* node);  // -[NotificationManager notificationDone:]
     void clearAllNotifications();  // -[NotificationManager clearAllNotifications]
 
 protected:

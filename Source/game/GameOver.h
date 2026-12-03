@@ -19,7 +19,7 @@ public:
     void loadSprite();  // -[GameOver loadSprite]
     void playMusic();  // -[GameOver playMusic]
     void allowTap();  // -[GameOver allowTap]
-    void ccTouchesEndedWithEvent(ax::Object* ended0, const ax::ValueVector& event1);  // -[GameOver ccTouchesEnded:withEvent:]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1);  // -[GameOver ccTouchesEnded:withEvent:]
     static ax::Scene* scene();  // +[GameOver scene]
 
 protected:

@@ -25,7 +25,7 @@ public:
     void voodoo(ax::Object* voodoo0);  // -[StarterScene voodoo:]
     void spawnMenu();  // -[StarterScene spawnMenu]
     void continuePressed();  // -[StarterScene continuePressed]
-    static std::string sceneWithName(const std::string& name0);  // +[StarterScene sceneWithName:]
+    static ax::Scene* sceneWithName(const std::string& name0);  // +[StarterScene sceneWithName:]
 
 protected:
     std::string _monsterName{};  // @"NSString" @+236

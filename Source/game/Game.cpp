@@ -1,6 +1,7 @@
 #include "game/Game.h"
 
 #include "core/Audio.h"
+#include "core/Screenshot.h"
 #include "core/Input.h"
 #include "game/Apostoli.h"
 #include "game/CanisterTracker.h"
@@ -625,10 +626,7 @@ void Game::e()
     hideInterface();
     auto* gd = GameData::sharedData();
     gd->setExtraPostion(Vec2::ZERO);
-    gd->setTempScreenshot(nullptr);
-    // PORT: [gd setTempScreenshot:[AWScreenshot takeAsTexture]] not done: no synchronous screen
-    // capture helper exists in the port yet (tempScreenshot stays nil).
-    TODO_PORT();
+    gd->setTempScreenshot(takeScreenshotTexture());
     _questView = mm::create<Apostoli>();
     _questView->setPosition(Vec2::ZERO);
     addChild(_questView, 99999999);
@@ -1489,10 +1487,7 @@ void Game::goToInitialMicromonSelection()
     hideInterface();
     saveMapData();
     auto* gd = GameData::sharedData();
-    gd->setTempScreenshot(nullptr);
-    // PORT: [director drawScene] + [gd setTempScreenshot:[AWScreenshot takeAsTexture]] not done: no
-    // synchronous screen capture helper exists in the port yet (tempScreenshot stays nil).
-    TODO_PORT();
+    gd->setTempScreenshot(takeScreenshotTexture());
     if (auto* scene = InitialMicromonSelection::scene())
         Director::getInstance()->pushScene(scene);
 }

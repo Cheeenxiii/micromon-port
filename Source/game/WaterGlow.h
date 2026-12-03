@@ -17,8 +17,8 @@ public:
     bool init() override;  // -[WaterGlow init]
     void loadInitialGlows();  // -[WaterGlow loadInitialGlows]
     void spawnGlow();  // -[WaterGlow spawnGlow]
-    void removeGlow(ax::Object* glow0);  // -[WaterGlow removeGlow:]
-    ax::Object* batchNode();  // -[WaterGlow batchNode]
+    void removeGlow(ax::Node* glow0);  // -[WaterGlow removeGlow:]
+    ax::SpriteBatchNode* batchNode();  // -[WaterGlow batchNode]
     bool canSpawn();  // -[WaterGlow canSpawn]
 
 protected:

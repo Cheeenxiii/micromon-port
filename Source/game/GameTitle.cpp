@@ -1,6 +1,7 @@
 #include "game/GameTitle.h"
 
 #include "core/Audio.h"
+#include "core/Screenshot.h"
 #include "core/ObjC.h"
 #include "game/All.h"
 
@@ -256,9 +257,7 @@ void GameTitle::multiplayerPressed(ax::Object* pressed0)
 void GameTitle::goToSingleplayer()
 {
     unschedule("goToSingleplayer");
-    // [GameData setTempScreenshot:[AWScreenshot takeAsTexture]]: no synchronous
-    // screenshot helper in the port (same as the other scenes).
-    GameData::sharedData()->setTempScreenshot(nullptr);
+    GameData::sharedData()->setTempScreenshot(takeScreenshotTexture());
     pause();  // pauseSchedulerAndActions
     // [CCTextureCache stopDisposalPoolNamed:@"title"] / [CCDirector drawScene]: no equivalent.
     Scene* next = DataScreen::scene();
@@ -346,8 +345,7 @@ void GameTitle::onEnter()
     ax::Layer::onEnter();
     auto* gd = GameData::sharedData();
     gd->setGameState(0);
-    gd->setTempScreenshot(nullptr);
-    // [GameData setTempScreenshot:[AWScreenshot takeAsTexture]]: not available, see goToSingleplayer.
+    gd->setTempScreenshot(takeScreenshotTexture());
     if (_iPadRetina)
     {
         for (auto* child : getChildren())

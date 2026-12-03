@@ -21,7 +21,7 @@ public:
     void loadBackground();  // -[DigitalFloor loadBackground]
     void spawnTriangles();  // -[DigitalFloor spawnTriangles]
     void spawnTriangleAt(const ax::Vec2& at0);  // -[DigitalFloor spawnTriangleAt:]
-    void refreshActionsForTriangle(ax::Object* triangle0);  // -[DigitalFloor refreshActionsForTriangle:]
+    void refreshActionsForTriangle(ax::Node* triangle0);  // -[DigitalFloor refreshActionsForTriangle:]
     void loadCache();  // -[DigitalFloor loadCache]
     void unloadCache();  // -[DigitalFloor unloadCache]
 

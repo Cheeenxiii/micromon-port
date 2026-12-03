@@ -24,7 +24,8 @@ public:
     bool isFinished();  // -[SpawnAnimation isFinished]
 
 protected:
-    ax::ValueVector _textures{};  // @"NSMutableArray" @+236
+    // The original retains GameData's shared array (so loadTextures also mutates it); GameData outlives this layer.
+    ax::Vector<ax::Texture2D*>* _textures{nullptr};  // @"NSMutableArray" @+236
     ax::Sprite* _body{nullptr};  // @"CCSprite" @+240
     int _frameIndex{};  // i @+244
     bool _finished{};  // c @+248

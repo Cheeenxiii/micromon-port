@@ -226,25 +226,25 @@ ax::Scene* PremiumShop::scene()
 }
 
 // PORT: +[PremiumShop sceneForBuyingDiamonds]  @ 0x001cf034
-ax::Object* PremiumShop::sceneForBuyingDiamonds()
+ax::Scene* PremiumShop::sceneForBuyingDiamonds()
 {
     TODO_PORT(); return nullptr;
 }
 
 // PORT: +[PremiumShop sceneForBuyingGold]  @ 0x001cf0e0
-ax::Object* PremiumShop::sceneForBuyingGold()
+ax::Scene* PremiumShop::sceneForBuyingGold()
 {
     TODO_PORT(); return nullptr;
 }
 
 // PORT: +[PremiumShop sceneForBuyingSilverEggs]  @ 0x001cf18c
-ax::Object* PremiumShop::sceneForBuyingSilverEggs()
+ax::Scene* PremiumShop::sceneForBuyingSilverEggs()
 {
     TODO_PORT(); return nullptr;
 }
 
 // PORT: +[PremiumShop sceneForBuyingGoldenEggs]  @ 0x001cf238
-ax::Object* PremiumShop::sceneForBuyingGoldenEggs()
+ax::Scene* PremiumShop::sceneForBuyingGoldenEggs()
 {
     TODO_PORT(); return nullptr;
 }
