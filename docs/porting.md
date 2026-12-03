@@ -39,6 +39,14 @@ Read numeric constants from the binary when the lifted code shows a data address
 python3 -c "import sys,struct;sys.path.insert(0,'tools/re');from objc_dump import MachO32;m=MachO32(open('work/bin/Mobimon','rb').read());v=m.u32(0x8db6c);print(struct.unpack('<f',struct.pack('<I',v))[0])"
 ```
 
+When the decompiled code looks wrong (a key written back to itself, a lost argument, a value that comes from nowhere), check the method's ARM code before deciding what it does. `disasm.py` resolves the strings, selectors and float literals each instruction loads (needs `llvm-objdump`):
+
+```bash
+python3 tools/re/disasm.py work/bin/Mobimon "-[PROBattleAI healParty]"
+```
+
+A strange behaviour that the ARM code confirms is the original's: keep it.
+
 ## 2. Rules
 
 1. **Faithful translation.** Same logic, same constants, same order of operations, same strings and file names. Don't simplify, "improve", rebalance or invent behaviour. If the original has a quirk or bug, keep it, with a comment.
