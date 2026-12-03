@@ -113,6 +113,11 @@ public:
     void cleanCache();                                  // -[AnimationEngine cleanCache]
 
 protected:
+    // Loads a frame sheet once per engine; cleanCache() unloads what was loaded here.
+    void cacheFrames(const std::string& plist);
+    // [self schedule:@selector(finish) interval:t]
+    void scheduleFinish(float interval);
+
     int _type{};                                 // 0xec
     int _targetDirection{};                      // 0xf0
     ax::ValueVector _cachedFiles{};              // 0xf4
