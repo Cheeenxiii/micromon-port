@@ -8,8 +8,8 @@ namespace mm
 class PROBattleScene : public ax::Layer
 {
 public:
-    PROBattleScene()           = default;
-    ~PROBattleScene() override = default;
+    PROBattleScene() = default;
+    ~PROBattleScene() override;
 
     void setPassiveLabelTextTo(const std::string& to0);     // -[PROBattleScene setPassiveLabelTextTo:]
     bool init() override;                                   // -[PROBattleScene init]
