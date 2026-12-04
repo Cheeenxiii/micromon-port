@@ -26,18 +26,31 @@ IMM_RE = re.compile(r"(\w+), #(0x[0-9a-f]+|\d+)$")
 PCREL_RE = re.compile(r"\[pc, #(-?0x[0-9a-f]+|-?\d+)\]")
 
 
-def method_lines(objdump: str, binary: str, name: str) -> list[str]:
+def all_methods(objdump: str, binary: str) -> dict[str, list[str]]:
+    """Disassembly lines of every Objective-C method of the binary, keyed by "-[Class sel]"."""
     out = subprocess.run([objdump, "--macho", "-d", binary], capture_output=True, text=True, check=True).stdout
-    lines, inside = [], False
+    methods: dict[str, list[str]] = {}
+    current = None
     for line in out.splitlines():
-        if line.startswith(name + ":"):
-            inside = True
-            continue
-        if inside and re.match(r"^[-+]\[", line):
-            break
-        if inside:
-            lines.append(line)
-    return lines
+        if re.match(r"^[-+]\[.*\]:$", line):
+            current = methods.setdefault(line[:-1], [])
+        elif re.match(r"^\S.*:$", line):
+            current = None  # a C function or stub: not part of the previous method
+        elif current is not None:
+            current.append(line)
+    return methods
+
+
+def method_lines(objdump: str, binary: str, name: str) -> list[str]:
+    return all_methods(objdump, binary).get(name, [])
+
+
+def f32(m: MachO32, addr: int) -> float:
+    return struct.unpack("<f", struct.pack("<I", m.u32(addr)))[0]
+
+
+def f64(m: MachO32, addr: int) -> float:
+    return struct.unpack("<d", struct.pack("<II", m.u32(addr), m.u32(addr + 4)))[0]
 
 
 def main() -> None:
@@ -51,12 +64,6 @@ def main() -> None:
     cstring = m.sections.get(("__TEXT", "__cstring"))
     methname = m.sections.get(("__TEXT", "__objc_methname"))
     in_sect = lambda s, v: s is not None and s[0] <= v < s[0] + s[1]
-
-    def f32(addr: int) -> float:
-        return struct.unpack("<f", struct.pack("<I", m.u32(addr)))[0]
-
-    def f64(addr: int) -> float:
-        return struct.unpack("<d", struct.pack("<II", m.u32(addr), m.u32(addr + 4)))[0]
 
     def describe(lit: int) -> str:
         if in_sect(cstring, m.u32(lit + 8)):  # CFString: isa, flags, chars, length
@@ -89,7 +96,7 @@ def main() -> None:
         pc = PCREL_RE.search(ops)
         if pc:
             lit = ((addr + 4) & ~3) + int(pc[1], 0)
-            note = f"lit {m.u32(lit):#x} f={f32(lit):g} d={f64(lit):g}"
+            note = f"lit {m.u32(lit):#x} f={f32(m, lit):g} d={f64(m, lit):g}"
         print(f"{addr:x} {op:<8} {ops[:40]:<40} {note}")
 
 

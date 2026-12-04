@@ -53,6 +53,12 @@ After translating a class, compare the strings each method loads in the original
 python3 tools/re/cmpstrings.py work/bin/Mobimon Source/game/PROBattleAI.cpp
 ```
 
+`cmpnums.py` does the same for numbers (factors, thresholds and their comparison, durations, tags); `--help` lists what it reads and what it ignores:
+
+```bash
+python3 tools/re/cmpnums.py work/bin/Mobimon Source/game/PROBattleAI.cpp
+```
+
 ## 2. Rules
 
 1. **Faithful translation.** Same logic, same constants, same order of operations, same strings and file names. Don't simplify, "improve", rebalance or invent behaviour. If the original has a quirk or bug, keep it, with a comment.
