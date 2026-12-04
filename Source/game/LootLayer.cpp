@@ -496,14 +496,14 @@ void LootLayer::coinSplashAt(const ax::Vec2& at0)
 // PORT: -[LootLayer wantToBuyDiamonds]  @ 0x001d84b8
 void LootLayer::wantToBuyDiamonds()
 {
-    if (auto* scene = PremiumShop::sceneForBuyingDiamonds())  // nullptr until PremiumShop is ported
+    if (auto* scene = PremiumShop::sceneForBuyingDiamonds())
         Director::getInstance()->pushScene(scene);
 }
 
 // PORT: -[LootLayer wantToBuyGold]  @ 0x001d8510
 void LootLayer::wantToBuyGold()
 {
-    if (auto* scene = PremiumShop::sceneForBuyingGold())  // nullptr until PremiumShop is ported
+    if (auto* scene = PremiumShop::sceneForBuyingGold())
         Director::getInstance()->pushScene(scene);
 }
 

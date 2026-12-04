@@ -8,11 +8,11 @@ namespace mm
 class PremiumShop : public ax::Layer
 {
 public:
-    PremiumShop()           = default;
-    ~PremiumShop() override = default;
+    PremiumShop() = default;
+    ~PremiumShop() override;
 
     bool init() override;                                  // -[PremiumShop init]
-    bool initWithPromoOffer(ax::Object* offer0);           // -[PremiumShop initWithPromoOffer:]
+    bool initWithPromoOffer(const ax::ValueMap& offer0);   // -[PremiumShop initWithPromoOffer:]
     void updateTrainerTimers();                            // -[PremiumShop updateTrainerTimers]
     void onEnter() override;                               // -[PremiumShop onEnter]
     void onExit() override;                                // -[PremiumShop onExit]
@@ -29,26 +29,26 @@ public:
     void loadBars();                                       // -[PremiumShop loadBars]
     void loadMenu();                                       // -[PremiumShop loadMenu]
     void loadViewForButtonTagAtPage(int tag0, int page1);  // -[PremiumShop loadViewForButtonTag:atPage:]
-    void categoryPressed(const std::string& pressed0);     // -[PremiumShop categoryPressed:]
+    void categoryPressed(ax::Object* pressed0);            // -[PremiumShop categoryPressed:]
     void repositionScrollingTexture();                     // -[PremiumShop repositionScrollingTexture]
     void barsCloseButtonPressed();                         // -[PremiumShop barsCloseButtonPressed]
     void barsWantToBuyDiamonds();                          // -[PremiumShop barsWantToBuyDiamonds]
     void barsWantToBuyGold();                              // -[PremiumShop barsWantToBuyGold]
-    ax::Object* getBars();                                 // -[PremiumShop getBars]
+    ShoppingBars* getBars();                               // -[PremiumShop getBars]
     void showDialogForCurrentShoppingTutorialStage();      // -[PremiumShop showDialogForCurrentShoppingTutorialStage]
-    void ccTouchesEndedWithEvent(ax::Object* ended0,
-                                 const ax::ValueVector& event1);  // -[PremiumShop ccTouchesEnded:withEvent:]
-    void showShoppingArrowAt(const ax::Vec2& at0);                // -[PremiumShop showShoppingArrowAt:]
-    void killShoppingArrow();                                     // -[PremiumShop killShoppingArrow]
-    void loadMessageWithText(const std::string& text0);           // -[PremiumShop loadMessageWithText:]
-    void closeMessageDialog();                                    // -[PremiumShop closeMessageDialog]
-    ax::ValueMap getPromoData();                                  // -[PremiumShop getPromoData]
-    static ax::Scene* scene();                                    // +[PremiumShop scene]
-    static ax::Scene* sceneForBuyingDiamonds();                   // +[PremiumShop sceneForBuyingDiamonds]
-    static ax::Scene* sceneForBuyingGold();                       // +[PremiumShop sceneForBuyingGold]
-    static ax::Scene* sceneForBuyingSilverEggs();                 // +[PremiumShop sceneForBuyingSilverEggs]
-    static ax::Scene* sceneForBuyingGoldenEggs();                 // +[PremiumShop sceneForBuyingGoldenEggs]
-    static ax::Object* sceneWithPromoOffer(ax::Object* offer0);   // +[PremiumShop sceneWithPromoOffer:]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
+                                 ax::Event* event1);                    // -[PremiumShop ccTouchesEnded:withEvent:]
+    void showShoppingArrowAt(const ax::Vec2& at0);                      // -[PremiumShop showShoppingArrowAt:]
+    void killShoppingArrow();                                           // -[PremiumShop killShoppingArrow]
+    void loadMessageWithText(const std::string& text0);                 // -[PremiumShop loadMessageWithText:]
+    void closeMessageDialog();                                          // -[PremiumShop closeMessageDialog]
+    ax::ValueMap getPromoData();                                        // -[PremiumShop getPromoData]
+    static ax::Scene* scene();                                          // +[PremiumShop scene]
+    static ax::Scene* sceneForBuyingDiamonds();                         // +[PremiumShop sceneForBuyingDiamonds]
+    static ax::Scene* sceneForBuyingGold();                             // +[PremiumShop sceneForBuyingGold]
+    static ax::Scene* sceneForBuyingSilverEggs();                       // +[PremiumShop sceneForBuyingSilverEggs]
+    static ax::Scene* sceneForBuyingGoldenEggs();                       // +[PremiumShop sceneForBuyingGoldenEggs]
+    static ax::Scene* sceneWithPromoOffer(const ax::ValueMap& offer0);  // +[PremiumShop sceneWithPromoOffer:]
 
 protected:
     ax::Sprite* _scrollingTexture{nullptr};   // 0xec

@@ -211,7 +211,7 @@ void CurrencyView::goldButtonPressed()
     if (auto game = dynamic_cast<Game*>(getParent()))
         game->savePlayerPosition();
     Audio::shared().playEffect("UI Select Option.wav");
-    if (auto* scene = PremiumShop::sceneForBuyingGold())  // nullptr until PremiumShop is ported
+    if (auto* scene = PremiumShop::sceneForBuyingGold())
         ax::Director::getInstance()->pushScene(scene);
 }
 
@@ -228,7 +228,7 @@ void CurrencyView::diamondsButtonPressed()
     if (auto game = dynamic_cast<Game*>(getParent()))
         game->savePlayerPosition();
     Audio::shared().playEffect("UI Select Option.wav");
-    if (auto* scene = PremiumShop::sceneForBuyingDiamonds())  // nullptr until PremiumShop is ported
+    if (auto* scene = PremiumShop::sceneForBuyingDiamonds())
         ax::Director::getInstance()->pushScene(scene);
 }
 

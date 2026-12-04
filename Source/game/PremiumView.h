@@ -31,13 +31,14 @@ public:
     void updateArrowAvailability();                                  // -[PremiumView updateArrowAvailability]
     void updateDots();                                               // -[PremiumView updateDots]
     std::string categoryName();                                      // -[PremiumView categoryName]
-    ax::Object* scene();                                             // -[PremiumView scene]
+    PremiumShop* scene();                                            // -[PremiumView scene]
+    // The original is given two selectors; here the caller passes what the Yes and No buttons do.
     void loadPromptWithTextAndYesSelectorAndNoSelector(
         const std::string& text0,
-        SEL_NAME selector1,
-        SEL_NAME selector2);  // -[PremiumView loadPromptWithText:andYesSelector:andNoSelector:]
-    void disable();           // -[PremiumView disable]
-    void enable();            // -[PremiumView enable]
+        std::function<void()> yes1,
+        std::function<void()> no2);  // -[PremiumView loadPromptWithText:andYesSelector:andNoSelector:]
+    void disable();                  // -[PremiumView disable]
+    void enable();                   // -[PremiumView enable]
     void performInappPurchaseForProductID(const std::string& id0);  // -[PremiumView performInappPurchaseForProductID:]
     void closeInappBuyer();                                         // -[PremiumView closeInappBuyer]
 
@@ -47,7 +48,7 @@ protected:
     int _pageIndex{};                         // 0xf4
     int _lastSelectedItemIndex{};             // 0xf8
     ax::ValueVector _itemData{};              // 0xfc
-    ax::ValueVector _dots{};                  // 0x100
+    ax::Vector<ax::Sprite*> _dots{};          // 0x100
     ax::Menu* _menu{nullptr};                 // 0x104
     ax::Menu* _arrowsMenu{nullptr};           // 0x108
     ax::MenuItemImage* _leftArrow{nullptr};   // 0x10c
