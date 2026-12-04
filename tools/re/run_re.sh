@@ -49,11 +49,12 @@ echo "== 3c   unique labels for CFStrings that print alike (no-op once done)"
   -scriptPath "$HERE" -postScript RenameCFStrings.java > "$RE/rename.log" 2>&1
 grep -h 'RenameCFStrings:' "$RE/rename.log" || true
 
-echo "== 4/6 decompile all methods"
+echo "== 4/6 decompile all methods (variadic calls given their real arguments for this run)"
 rm -rf "$RE/decomp"
 "$HEADLESS" "$WORK/ghidra" Micromon -process "$(basename "$BIN")" -noanalysis -readOnly \
-  -scriptPath "$HERE" -postScript DecompileList.java "$RE/all_list.tsv" "$RE/decomp" > "$RE/decomp.log" 2>&1
-grep -h 'DecompileList:' "$RE/decomp.log" || true
+  -scriptPath "$HERE" -postScript SetVarArgs.java -postScript SetVarArgCalls.java \
+  -postScript DecompileList.java "$RE/all_list.tsv" "$RE/decomp" 1800 > "$RE/decomp.log" 2>&1
+grep -h 'SetVarArgs: [0-9]\|SetVarArgCalls:\|DecompileList:' "$RE/decomp.log" || true
 
 echo "== 5/6 CFString constants"
 "$HEADLESS" "$WORK/ghidra" Micromon -process "$(basename "$BIN")" -noanalysis -readOnly \

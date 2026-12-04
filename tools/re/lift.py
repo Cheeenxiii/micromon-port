@@ -12,6 +12,7 @@ Rewrites:
   &cf_Hello                               -> @"Hello"
   param_1 / param_2                       -> self / _cmd
   0x42c80000 (float-looking constants)    -> 0x42c80000 /*100.0f*/
+  [CCSequence actions:a,b,0] (variadic)    -> [CCSequence actions:a, b, nil]
 """
 from __future__ import annotations
 
@@ -171,7 +172,95 @@ def group_args(sel: str, args: list[str]) -> list[str] | None:
     return None
 
 
+# Variadic selectors: "nil" lists end with a nil argument, "format" calls take
+# one argument per conversion in their format string (the last fixed argument).
+VARIADIC_NIL = {
+    "actions:", "menuWithItems:", "arrayWithObjects:", "initWithObjects:", "setWithObjects:",
+    "dictionaryWithObjectsAndKeys:", "initWithObjectsAndKeys:", "layerWithLayers:", "initWithLayers:",
+    "itemWithTarget:selector:items:", "initWithTarget:selector:items:",
+    "alignItemsInColumns:", "alignItemsInRows:",
+}
+VARIADIC_FORMAT = {
+    "stringWithFormat:", "initWithFormat:", "appendFormat:", "stringByAppendingFormat:",
+    "localizedStringWithFormat:", "predicateWithFormat:", "raise:format:",
+}
+FORMAT_SPEC_RE = re.compile(r"%(?:%|[-+ #0-9.]*(?:\*[-+ #0-9.]*)?(?:hh|h|ll|l|q|L|z|t|j)?[@diouxXeEfgGcsSpaAC])")
+# softfp passes a double vararg in r2:r3 as two words; the decompiler shows both halves.
+SPLIT_DOUBLE_RE = re.compile(r"SUB84\((.+),0\)")
+VARARG_STATS = {"nil": 0, "nil_open": 0, "format": 0, "format_short": 0, "format_unknown": 0}
+
+
+def join_split_doubles(args: list[str]) -> list[str]:
+    out, k = [], 0
+    while k < len(args):
+        m = SPLIT_DOUBLE_RE.fullmatch(args[k])
+        if m and k + 1 < len(args) and m.group(1) in args[k + 1] and ">> 0x20" in args[k + 1]:
+            out.append(m.group(1)); k += 2
+        else:
+            out.append(args[k]); k += 1
+    return out
+
+
+def format_text(arg: str) -> str | None:
+    m = re.fullmatch(r"&(cf_\w+)", arg)
+    if m:
+        cands = CF_BY_SANITIZED.get(m.group(1)) or ([CFSTRINGS[m.group(1)]] if m.group(1) in CFSTRINGS else [])
+        return cands[0] if len(cands) == 1 else None
+    m = re.fullmatch(r"(?:\(\w+ \*?\))?(0x[0-9a-f]{5,8})", arg)
+    if m:
+        return CFSTRINGS.get(f"@0x{int(m.group(1), 16):x}")
+    return None
+
+
+NIL_ARG_RE = re.compile(r"(?:\([\w\s*]+\)\s*)?(?:0|0x0|nil)")
+
+
+def variadic_tail(sel: str, fixed: list[str], extra: list[str]) -> str:
+    """Rebuild the variadic part of a call: ", a, b, nil" (or a marker when it is incomplete)."""
+    if sel in VARIADIC_NIL:
+        known = None
+        if extra and NIL_COUNT_RE.fullmatch(extra[-1]):
+            known = int(NIL_COUNT_RE.fullmatch(extra.pop()).group(1)) - len(fixed)
+        if fixed and NIL_ARG_RE.fullmatch(fixed[-1]):  # the list is empty
+            VARARG_STATS["nil"] += 1
+            return ""
+        for k, a in enumerate(extra):
+            if NIL_ARG_RE.fullmatch(a):
+                VARARG_STATS["nil"] += 1
+                return "".join(f", {x}" for x in extra[:k]) + ", nil"
+        if known is not None and len(extra) >= known:
+            VARARG_STATS["nil"] += 1
+            return "".join(f", {x}" for x in extra[:known]) + ", nil"
+        VARARG_STATS["nil_open"] += 1
+        return "".join(f", {x}" for x in extra) + ", /*? no nil*/"
+    extra = join_split_doubles(extra)
+    fmt = format_text(fixed[-1]) if fixed else None
+    if fmt is None:
+        VARARG_STATS["format_unknown"] += 1
+        return "".join(f", {x}" for x in extra)
+    want = sum(1 + m.group(0).count("*") for m in FORMAT_SPEC_RE.finditer(fmt) if m.group(0) != "%%")
+    if len(extra) < want:
+        VARARG_STATS["format_short"] += 1
+        return "".join(f", {x}" for x in extra) + f", /*? {want - len(extra)} missing*/"
+    VARARG_STATS["format"] += 1
+    return "".join(f", {x}" for x in extra[:want])
+
+
 def selector_call(sel: str, recv: str, args: list[str]) -> str | None:
+    parts = sel.split(":")
+    ncolon = sel.count(":")
+    if sel in VARIADIC_NIL or sel in VARIADIC_FORMAT:
+        fixed, extra = args[:ncolon], args[ncolon:]
+        if len(fixed) == ncolon:
+            if sel in VARIADIC_NIL and NIL_ARG_RE.fullmatch(fixed[-1]):
+                fixed[-1] = "nil"
+            call = selector_call_fixed(sel, recv, fixed)
+            if call is not None:
+                return call[:-1] + variadic_tail(sel, fixed, extra) + "]"
+    return selector_call_fixed(sel, recv, args)
+
+
+def selector_call_fixed(sel: str, recv: str, args: list[str]) -> str | None:
     parts = sel.split(":")
     ncolon = sel.count(":")
     if ncolon != len(args) or SELECTOR_LAYOUTS.get(sel):
@@ -283,7 +372,37 @@ def cfstring(label: str) -> str:
     return "&" + label  # unknown: keep Ghidra's label rather than guess
 
 
+# SetVarArgCalls.java leaves this comment before a nil-terminated list whose end the
+# decompiler lost: the message has that many arguments before its nil (read from the
+# ARM code). It is passed on to selector_call as a last pseudo-argument.
+NIL_MARK_RE = re.compile(r"[ \t]*/\* varargs: (\d+) arguments before the nil \*/\n")
+NIL_COUNT_RE = re.compile(r"__nil_after_(\d+)")
+
+
+def mark_nil_ends(body: str) -> str:
+    while (m := NIL_MARK_RE.search(body)):
+        count = int(m.group(1))
+        body = body[:m.start()] + body[m.end():]
+        stmt_end = body.find(";", m.start())
+        for c in IDENT_CALL_RE.finditer(body, m.start()):
+            if c.start() > stmt_end:
+                break
+            parsed = split_args(body, c.end())
+            if not parsed or not is_msgsend_name(c.group(1)):
+                continue
+            args, end = parsed
+            if len(args) > 2 and args[1].strip('"') in VARIADIC_NIL:
+                old = [a for a in args if NIL_COUNT_RE.fullmatch(a)]
+                if old:  # two branches share the call: keep the longer list
+                    count = max(count, int(NIL_COUNT_RE.fullmatch(old[0]).group(1)))
+                    args = [a for a in args if not NIL_COUNT_RE.fullmatch(a)]
+                body = body[:c.start()] + f"{c.group(1)}({','.join(args + [f'__nil_after_{count}'])})" + body[end:]
+                break
+    return body
+
+
 def lift_method(body: str) -> str:
+    body = mark_nil_ends(body)
     # Locals holding a selector, assigned exactly once in this method.
     assigns = re.findall(r"\b(\w+) = \"([A-Za-z_][\w:]*)\";", body)
     counts: dict[str, int] = {}
@@ -349,6 +468,10 @@ def main() -> None:
         (dst / (f.stem + ".m")).write_text(lift_file(f.read_text(errors="replace")))
         n += 1
     print(f"lifted {n} files -> {dst}")
+    st = VARARG_STATS
+    print(f"variadic calls: {st['nil']} nil-terminated lists complete, {st['nil_open']} without nil; "
+          f"{st['format']} format calls complete, {st['format_short']} short, "
+          f"{st['format_unknown']} with an unknown format")
 
 
 if __name__ == "__main__":

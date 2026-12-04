@@ -74,6 +74,7 @@ The lifted code is Ghidra's decompiler output with the ObjC runtime resolved. It
 
 - `self`, `_cmd`: the method's receiver and selector. `param_3`, `param_4`... are the arguments in order.
 - `[recv sel:arg]` is a message send. `/*?*/` means the argument was set outside the visible code; recover it from context (often it's the method's own parameter, e.g. `param_3`).
+- Variadic messages show their whole list: `[CCSequence actions:a, b, c, nil]`, `[NSString stringWithFormat:@"%d/%d", x, y]`. `SetVarArgs.java` marks the variadic methods (`actions:`, `menuWithItems:`, `_TFLog`...) as varargs, `SetVarArgCalls.java` gives each format call one argument per conversion and counts the lists the decompiler cut short from the ARM code, and `lift.py` ends each list at its nil. `/*? no nil*/` means the end of the list is still unknown, usually because the compiler merged the calls of several branches (a `switch` whose cases jump to one call): read each branch in the ARM code. `/*? N missing*/` means a format call has fewer arguments than conversions.
 - `self->ivar` is an ivar; `*(ID *)(self + iVar5)` is the same ivar through a variable set earlier as `iVar5 = Class::ivar`.
 - Floats: values returned by `floatValue`, `position`, etc. are often typed `ID`/`int` by mistake. `FloatVectorMult(a, b, 2, 0x20)` / `FloatVectorAdd` are 2-lane float multiply/add (CGPoint math); `0x4200000042000000` is the float pair (32.0, 32.0). `CONCAT44(hi, lo)` packs two 32-bit values. `(int)uVar` on such a value usually reinterprets float bits rather than converting. Hex constants with a `/*12.5f*/` comment are floats.
 - `uVar = 0` / `local_xx = 0` blocks after a nil check are just ObjC's "messaging nil returns zero".
@@ -208,5 +209,5 @@ bool Player::init()
 - **Parent access:** several classes reach Game through `dynamic_cast<Game*>(getParent())`, so those nodes must stay direct children of Game.
 - **Engine hooks:** overrides of `onEnter` and the like must chain to the base class.
 - **Scheduler keys** must match between `schedule` and `unschedule` calls.
-- **Decompiler pitfalls:** Ghidra drops variadic arguments (`CCSequence actions:`, `menuWithItems:`) and values held in reused registers. Constants shown as `DAT_...` are read from the binary (see section 1).
+- **Decompiler pitfalls:** Ghidra loses values held in reused registers. Variadic calls are rebuilt by the pipeline (see §3); a list marked `/*? no nil*/` or `/*? N missing*/` still needs the ARM code. Constants shown as `DAT_...` are read from the binary (see section 1).
 - **Quirks:** a "quirk kept" comment deserves suspicion when the behaviour is visibly wrong; the camera clamp was one.
