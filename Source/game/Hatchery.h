@@ -11,31 +11,31 @@ public:
     Hatchery()           = default;
     ~Hatchery() override = default;
 
-    bool init() override;                               // -[Hatchery init]
-    void onEnter() override;                            // -[Hatchery onEnter]
-    void loadBackground();                              // -[Hatchery loadBackground]
-    void loadBackIcons();                               // -[Hatchery loadBackIcons]
-    void repositionScrollingTexture();                  // -[Hatchery repositionScrollingTexture]
-    void loadBars();                                    // -[Hatchery loadBars]
-    void loadNavigation();                              // -[Hatchery loadNavigation]
-    void loadListWithMode(const std::string& mode0);    // -[Hatchery loadListWithMode:]
-    void loadMainScene();                               // -[Hatchery loadMainScene]
-    void loadCurrencyView();                            // -[Hatchery loadCurrencyView]
-    void showDialogWithText(const std::string& text0);  // -[Hatchery showDialogWithText:]
-    void showConfirmationDialog(ax::Object* dialog0);   // -[Hatchery showConfirmationDialog:]
+    bool init() override;                                     // -[Hatchery init]
+    void onEnter() override;                                  // -[Hatchery onEnter]
+    void loadBackground();                                    // -[Hatchery loadBackground]
+    void loadBackIcons();                                     // -[Hatchery loadBackIcons]
+    void repositionScrollingTexture();                        // -[Hatchery repositionScrollingTexture]
+    void loadBars();                                          // -[Hatchery loadBars]
+    void loadNavigation();                                    // -[Hatchery loadNavigation]
+    void loadListWithMode(const std::string& mode0);          // -[Hatchery loadListWithMode:]
+    void loadMainScene();                                     // -[Hatchery loadMainScene]
+    void loadCurrencyView();                                  // -[Hatchery loadCurrencyView]
+    void showDialogWithText(const std::string& text0);        // -[Hatchery showDialogWithText:]
+    void showConfirmationDialog(const std::string& dialog0);  // -[Hatchery showConfirmationDialog:]
     void askForHatchingEggItemNamedWithTimeString(
-        ax::Object* named0,
-        const std::string& string1);               // -[Hatchery askForHatchingEggItemNamed:withTimeString:]
-    void hatchDialogYes();                         // -[Hatchery hatchDialogYes]
-    void hatchDialogNo();                          // -[Hatchery hatchDialogNo]
-    void confirmationButton(ax::Object* button0);  // -[Hatchery confirmationButton:]
-    void removeMessageDialog();                    // -[Hatchery removeMessageDialog]
-    void removeConfirmationDialog();               // -[Hatchery removeConfirmationDialog]
-    void updateHatchingEggs();                     // -[Hatchery updateHatchingEggs]
-    void hideUIForPartySelection();                // -[Hatchery hideUIForPartySelection]
-    void recoverUIFromPartySelection();            // -[Hatchery recoverUIFromPartySelection]
-    void ccTouchesEndedWithEvent(ax::Object* ended0,
-                                 const ax::ValueVector& event1);    // -[Hatchery ccTouchesEnded:withEvent:]
+        const std::string& named0,
+        const std::string& string1);             // -[Hatchery askForHatchingEggItemNamed:withTimeString:]
+    void hatchDialogYes();                       // -[Hatchery hatchDialogYes]
+    void hatchDialogNo();                        // -[Hatchery hatchDialogNo]
+    void confirmationButton(ax::Node* button0);  // -[Hatchery confirmationButton:]
+    void removeMessageDialog();                  // -[Hatchery removeMessageDialog]
+    void removeConfirmationDialog();             // -[Hatchery removeConfirmationDialog]
+    void updateHatchingEggs();                   // -[Hatchery updateHatchingEggs]
+    void hideUIForPartySelection();              // -[Hatchery hideUIForPartySelection]
+    void recoverUIFromPartySelection();          // -[Hatchery recoverUIFromPartySelection]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
+                                 ax::Event* event1);                // -[Hatchery ccTouchesEnded:withEvent:]
     void barsCloseButtonPressed();                                  // -[Hatchery barsCloseButtonPressed]
     void barsWantToBuyDiamonds();                                   // -[Hatchery barsWantToBuyDiamonds]
     void barsWantToBuyGold();                                       // -[Hatchery barsWantToBuyGold]
@@ -57,7 +57,7 @@ public:
     void setCurrencyView(HatcheryCurrencyView* v)
     {
         _currencyView = v;
-    }                           // PORT: -[Hatchery setCurrencyView:] (generated)
+    }  // PORT: -[Hatchery setCurrencyView:] (generated)
     static ax::Scene* scene();  // +[Hatchery scene]
 
 protected:

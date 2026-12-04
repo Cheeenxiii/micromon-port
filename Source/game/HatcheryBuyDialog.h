@@ -17,7 +17,7 @@ public:
     void loadLabels();                            // -[HatcheryBuyDialog loadLabels]
     void loadMenu();                              // -[HatcheryBuyDialog loadMenu]
     int getCurrentPrice();                        // -[HatcheryBuyDialog getCurrentPrice]
-    void buttonPressed(ax::Object* pressed0);     // -[HatcheryBuyDialog buttonPressed:]
+    void buttonPressed(ax::Node* pressed0);       // -[HatcheryBuyDialog buttonPressed:]
     void buyButtonPressed();                      // -[HatcheryBuyDialog buyButtonPressed]
     void cancelButtonPressed();                   // -[HatcheryBuyDialog cancelButtonPressed]
 

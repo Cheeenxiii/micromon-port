@@ -11,7 +11,7 @@ public:
     HatcheryHatchDialog()           = default;
     ~HatcheryHatchDialog() override = default;
 
-    bool initWithItemAndTimeString(const ax::ValueVector& item0,
+    bool initWithItemAndTimeString(const std::string& item0,
                                    const std::string& string1);  // -[HatcheryHatchDialog initWithItem:andTimeString:]
     void loadBackground();                                       // -[HatcheryHatchDialog loadBackground]
     void loadButtons();                                          // -[HatcheryHatchDialog loadButtons]
