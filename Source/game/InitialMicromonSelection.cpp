@@ -255,11 +255,9 @@ void InitialMicromonSelection::loadInfo()
     numberLabel->setPosition(Vec2(120.0f * k, 198.0f * k));
     _info->addChild(numberLabel, 0);
 
-    // Description, wrapped at 40 characters.
-    // Quirk kept: the original splits on a run of 38 spaces, which the shipped descriptions do not contain,
-    // so the whole text normally ends up on a single line.
+    // Description, word-wrapped at 40 characters.
     const ValueMap& micromon       = asMap(at(gd->mobimon(), name));
-    std::vector<std::string> parts = split(at(micromon, "Description").asString(), std::string(38, ' '));
+    std::vector<std::string> parts = split(at(micromon, "Description").asString(), " ");
     std::vector<std::string> lines{""};
     for (const auto& part : parts)
     {
@@ -281,7 +279,8 @@ void InitialMicromonSelection::loadInfo()
     const std::string element = at(micromon, "Element").asString();
     auto* elementLabel        = Label::createWithBMFont("KarnivoreBlack22.fnt", element);
     elementLabel->setAnchorPoint(Vec2::ZERO);
-    elementLabel->setPosition(Vec2(monster->getPosition().x, _usingIPad ? 308.0f : 154.0f));
+    // Lined up with the name, after the dialog's "Type:".
+    elementLabel->setPosition(Vec2(nameLabel->getPosition().x, _usingIPad ? 308.0f : 154.0f));
     _info->addChild(elementLabel, 2);
 
     auto* icon = Sprite::create(nsformat("%@_ElementIcon.png", element));
