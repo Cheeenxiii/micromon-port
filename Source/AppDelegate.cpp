@@ -10,6 +10,7 @@
 #include "game/Game.h"
 #include "game/GameData.h"
 #include "game/GameTitle.h"
+#include "game/SplashScreen.h"
 
 #if _AX_TESTS
 #    include "doctest/doctest.h"
@@ -61,16 +62,21 @@ bool AppDelegate::applicationDidFinishLaunching()
         return false;
     // -[AppDelegate applicationDidFinishLaunching:]: saving needs the password file.
     mm::GameData::sharedData()->createEncryptionPassword();
-    // New game, as the title screen would start one (title screen not ported yet).
+    // Fresh data; the title screen's Continue loads the save over it.
     mm::GameData::sharedData()->resetAllData();
     // Developer autopilot (MICROMON_START / MICROMON_SWITCHES / MICROMON_ROUTE); inert when unset.
     mm::debugroute::applyStartState();
-    // The title screen's one-time preload (title screen not ported yet).
-    mm::GameTitle::initialLoad();
 
 #if !_AX_TESTS
-    director->runWithScene(mm::Game::scene());
-    mm::debugroute::startRoute();
+    if (mm::debugroute::requested())
+    {
+        // Test runs skip the splash and title screens and start on the map.
+        mm::GameTitle::initialLoad();
+        director->runWithScene(mm::Game::scene());
+        mm::debugroute::startRoute();
+    }
+    else
+        director->runWithScene(mm::SplashScreen::scene());
 #endif
     return true;
 }

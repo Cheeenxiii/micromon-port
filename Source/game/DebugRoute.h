@@ -27,6 +27,8 @@
 
 namespace mm::debugroute
 {
+// True when any of the variables above is set: the game then boots straight onto the map.
+bool requested();
 // Applies MICROMON_START / MICROMON_SWITCHES to GameData. Call after GameData is reset.
 void applyStartState();
 // Starts the MICROMON_ROUTE runner on the director's scheduler. Safe to call when unset.

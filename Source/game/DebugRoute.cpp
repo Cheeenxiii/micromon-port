@@ -499,6 +499,12 @@ struct Runner
 };
 }  // namespace
 
+bool requested()
+{
+    return env("MICROMON_ROUTE") || env("MICROMON_ROUTE_LIVE") || env("MICROMON_LOAD") || env("MICROMON_START") ||
+           env("MICROMON_SWITCHES");
+}
+
 void applyStartState()
 {
     auto* gd = GameData::sharedData();
