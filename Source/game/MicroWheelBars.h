@@ -30,7 +30,7 @@ public:
     void updateDisplay();                          // -[MicroWheelBars updateDisplay]
     void disable();                                // -[MicroWheelBars disable]
     void enable();                                 // -[MicroWheelBars enable]
-    ax::Object* getCloseButton();                  // -[MicroWheelBars getCloseButton]
+    ax::MenuItemImage* getCloseButton();           // -[MicroWheelBars getCloseButton]
 
 protected:
     ax::Sprite* _bars{nullptr};                        // 0xec
