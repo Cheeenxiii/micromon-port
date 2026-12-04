@@ -2,6 +2,7 @@
 
 #include <cmath>
 #include <cstdlib>
+#include <fstream>
 
 #include "axmol.h"
 #include "core/Compat.h"
@@ -10,6 +11,14 @@
 #include "game/Game.h"
 #include "game/GameData.h"
 #include "game/Grass.h"
+#include "game/NameSelection.h"
+#include "game/PROBattleItemSelector.h"
+#include "game/PROBattleMenu.h"
+#include "game/PROBattlePartySelector.h"
+#include "game/PROBattlePostScreen.h"
+#include "game/PROBattleScene.h"
+#include "game/PROVerticalScroller.h"
+#include "game/PROBattleTutorial.h"
 #include "game/Player.h"
 
 using namespace ax;
@@ -50,6 +59,52 @@ void tapCenter()
     view->handleTouchesEnd(1, &id, &x, &y);
 }
 
+// Taps a point given in world (design) coordinates, through the same path as a real finger.
+void tapWorld(const Vec2& world)
+{
+    auto* view    = Director::getInstance()->getRenderView();
+    const Vec2 ui = Director::getInstance()->convertToUI(world);
+    const Rect vp = view->getViewPortRect();
+    intptr_t id   = 0;
+    float x = ui.x * view->getScaleX() + vp.origin.x, y = ui.y * view->getScaleY() + vp.origin.y;
+    view->handleTouchesBegin(1, &id, &x, &y);
+    view->handleTouchesEnd(1, &id, &x, &y);
+}
+
+PROBattleScene* runningBattle()
+{
+    auto* scene = Director::getInstance()->getRunningScene();
+    if (!scene)
+        return nullptr;
+    for (auto* child : scene->getChildren())
+        if (auto* b = dynamic_cast<PROBattleScene*>(child))
+            return b;
+    return nullptr;
+}
+
+bool shown(Node* n)
+{
+    for (; n; n = n->getParent())
+        if (!n->isVisible())
+            return false;
+    return true;
+}
+
+// Menu items a player could press right now: visible, enabled, in an enabled menu.
+void pressable(Node* n, std::vector<MenuItem*>& out)
+{
+    for (auto* child : n->getChildren())
+    {
+        if (auto* item = dynamic_cast<MenuItem*>(child))
+        {
+            auto* menu = dynamic_cast<Menu*>(item->getParent());
+            if (item->isEnabled() && menu && menu->isEnabled() && shown(item))
+                out.push_back(item);
+        }
+        pressable(child, out);
+    }
+}
+
 struct Runner
 {
     std::vector<std::string> steps;
@@ -77,11 +132,40 @@ struct Runner
         AXLOGW("ROUTE [{}] {} ABORTED: {}", index, steps[index], why);
         Input::shared().setTouchStick(false, 0);
         index = steps.size();
-        Director::getInstance()->end();  // don't leave an unattended run idling
+        if (liveFile.empty())
+            Director::getInstance()->end();  // don't leave an unattended run idling
+    }
+
+    // MICROMON_ROUTE_LIVE: a file the runner keeps reading once the route is used up, so steps can be
+    // sent to a running game (one or more ';'-separated steps per line).
+    std::string liveFile;
+    size_t liveLines = 0;
+    float livePoll   = 0.0f;
+
+    void readLive()
+    {
+        std::ifstream in(liveFile);
+        std::string line;
+        size_t n = 0;
+        while (std::getline(in, line))
+        {
+            if (n++ < liveLines || line.empty())
+                continue;
+            for (auto& step : split(line, ";"))
+                if (!step.empty())
+                    steps.push_back(step);
+            AXLOGW("ROUTE live: {}", line);
+        }
+        liveLines = std::max(liveLines, n);
     }
 
     void tick(float dt)
     {
+        if (index >= steps.size() && !liveFile.empty() && (livePoll -= dt) <= 0.0f)
+        {
+            livePoll = 0.5f;
+            readLive();
+        }
         if (index >= steps.size())
             return;
         stepTime += dt;
@@ -110,6 +194,14 @@ struct Runner
             index = steps.size();
             return;
         }
+        if (op == "tapat")
+        {
+            const auto xy = split(arg, ",");
+            if (xy.size() == 2)
+                tapWorld(Vec2(ax::Value(xy[0]).asFloat(), ax::Value(xy[1]).asFloat()));
+            next("tapped");
+            return;
+        }
         if (op == "tap")
         {
             tapCenter();
@@ -123,6 +215,127 @@ struct Runner
             utils::captureScreen(
                 [file](bool ok, std::string_view) { AXLOGW("ROUTE shot {} {}", file, ok ? "saved" : "FAILED"); }, file);
             next("capturing");
+            return;
+        }
+        if (op == "battle")
+        {
+            // Plays a battle: taps through the tutorial pages and, when the tutorial (or the battle)
+            // waits for a button, presses the first one that can be pressed.
+            tapCooldown -= dt;
+            if (stepTime > 900.0f)
+            {
+                abort("battle still running after 900 s");
+                return;
+            }
+            PROBattleScene* bs = runningBattle();
+            if (!bs)
+            {
+                if (started && g)  // the map is back (its post-battle dialog is the next step's job)
+                    next("back on the map");
+                return;
+            }
+            started = true;
+            if (tapCooldown > 0.0f)
+                return;
+            tapCooldown = 1.0f;
+            // After the battle: the post screen moves on with taps; the naming box is confirmed with the
+            // name it was given.
+            for (auto* child : bs->getChildren())
+                if (auto* post = dynamic_cast<PROBattlePostScreen*>(child))
+                {
+                    for (auto* node : post->getChildren())
+                        if (auto* naming = dynamic_cast<NameSelection*>(node))
+                        {
+                            std::vector<MenuItem*> confirm;
+                            pressable(naming, confirm);
+                            if (!confirm.empty())
+                            {
+                                const Rect box = confirm.front()->getBoundingBox();
+                                AXLOGW("ROUTE battle: confirm the name \"{}\"", naming->textField()->text());
+                                tapWorld(confirm.front()->getParent()->convertToWorldSpace(
+                                    Vec2(box.getMidX(), box.getMidY())));
+                                return;
+                            }
+                        }
+                    AXLOGW("ROUTE battle: post screen, tap");
+                    tapCenter();
+                    return;
+                }
+            PROBattleTutorial* tutorial = nullptr;
+            for (auto* child : bs->getChildren())
+                if ((tutorial = dynamic_cast<PROBattleTutorial*>(child)))
+                    break;
+            constexpr unsigned kWaitingSteps = 0x8cdc9000u;  // as PROBattleTutorial::ccTouchesEnded
+            const int ts                     = tutorial ? tutorial->step() : -1;
+            if (tutorial && !(ts < 32 && ((1u << ts) & kWaitingSteps)))
+            {
+                AXLOGW("ROUTE battle: tutorial step {}, tap", ts);
+                tapCenter();
+                return;
+            }
+            std::vector<MenuItem*> items;
+            pressable(bs, items);
+            if (items.empty())
+            {
+                AXLOGW("ROUTE battle: tutorial step {}, nothing to press", ts);
+                return;
+            }
+            // What to press, from what the battle code accepts: in an open item selector, the item the
+            // tutorial explains (potion at step 19, standard chip at step 23); in an open party selector,
+            // the monster to use the item on (or, when switching, another monster), except at step 27 where the
+            // tutorial ignores the slots and wants Team again;
+            // otherwise the one button the tutorial left enabled.
+            PROBattleMenu* menu          = bs->getBattleMenu();
+            PROBattleItemSelector* isel  = menu ? menu->getItemSelector() : nullptr;
+            PROBattlePartySelector* psel = menu ? menu->getPartySelector() : nullptr;
+            MenuItem* pick               = nullptr;
+            if (isel)
+            {
+                const std::string want = ts == 19 ? "potion" : ts == 23 ? "standard chip" : "";
+                for (auto* item : items)
+                {
+                    const auto& list = isel->itemsToDisplay();
+                    const int tag    = item->getTag();
+                    if (item->getParent() != isel->slotsMenu() || tag < 0 || tag >= static_cast<int>(list.size()))
+                        continue;
+                    if (want.empty() || lowercase(list[static_cast<size_t>(tag)].asString()) == want)
+                    {
+                        pick = item;
+                        break;
+                    }
+                }
+            }
+            else if (psel && ts != 27)
+            {
+                for (auto* item : items)
+                    if (item->getParent() == psel->getMenu() &&
+                        (psel->mode() != "Freedom" || item->getTag() != bs->getPartyMonsterIndex()))
+                    {
+                        pick = item;
+                        break;
+                    }
+            }
+            if (!pick)
+                for (auto* item : items)
+                {
+                    Node* parent = item->getParent();
+                    if ((isel && parent == isel->slotsMenu()) || (psel && parent == psel->getMenu()))
+                        continue;
+                    if (dynamic_cast<PROVerticalScroller*>(parent->getParent()))
+                        continue;  // scroll arrows
+                    pick = item;
+                    break;
+                }
+            if (!pick)
+            {
+                AXLOGW("ROUTE battle: tutorial step {}, no useful button among {}", ts, items.size());
+                return;
+            }
+            const Rect box = pick->getBoundingBox();  // the centre, whatever the anchor
+            const Vec2 at  = pick->getParent()->convertToWorldSpace(Vec2(box.getMidX(), box.getMidY()));
+            AXLOGW("ROUTE battle: tutorial step {}, press item tag {} at ({:.0f},{:.0f}) of {}", ts, pick->getTag(),
+                   at.x, at.y, items.size());
+            tapWorld(at);
             return;
         }
         if (op == "dialogs")
@@ -315,10 +528,19 @@ void applyStartState()
 void startRoute()
 {
     const char* route = env("MICROMON_ROUTE");
-    if (!route)
+    const char* live  = env("MICROMON_ROUTE_LIVE");
+    if (!route && !live)
         return;
     static Runner runner;
-    runner.steps = split(route, ";");
+    if (route)
+        runner.steps = split(route, ";");
+    if (live)
+    {
+        runner.liveFile = live;
+        std::ifstream in(live);  // lines already in the file are old commands
+        for (std::string line; std::getline(in, line);)
+            ++runner.liveLines;
+    }
     AXLOGW("ROUTE {} steps", runner.steps.size());
     Director::getInstance()->getScheduler()->schedule([](float dt) { runner.tick(dt); }, &runner, 0.0f, false,
                                                       "debugroute");

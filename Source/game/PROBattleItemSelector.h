@@ -23,6 +23,9 @@ public:
     void downButton();                             // -[PROBattleItemSelector downButton]
     void tryToUseCurrentItem();                    // -[PROBattleItemSelector tryToUseCurrentItem]
 
+    const ax::ValueVector& itemsToDisplay() const { return _itemsToDisplay; }
+    ax::Menu* slotsMenu() const { return _slotsMenu; }
+
 protected:
     ax::ValueVector _itemsToDisplay{};        // 0xec
     ax::Sprite* _background{nullptr};         // 0xf0

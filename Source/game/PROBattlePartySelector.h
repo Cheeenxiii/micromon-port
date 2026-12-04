@@ -32,6 +32,7 @@ public:
     void confirmationNoPressed();                                 // -[PROBattlePartySelector confirmationNoPressed]
     void closeConfirmationBox();                                  // -[PROBattlePartySelector closeConfirmationBox]
     ax::Menu* getMenu();                                          // -[PROBattlePartySelector getMenu]
+    const std::string& mode() const { return _mode; }
     void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
                                  ax::Event* event1);  // -[PROBattlePartySelector ccTouchesEnded:withEvent:]
     void modifyMenuWithEnabledValue(ax::Menu* menu0,
