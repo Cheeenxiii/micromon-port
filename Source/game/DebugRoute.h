@@ -2,6 +2,7 @@
 // Developer autopilot for playtesting (desktop). Off unless the environment asks for it;
 // adds no art and changes no game logic.
 //
+//   MICROMON_LOAD=file            start from this save (a copy of the DATA file the game writes)
 //   MICROMON_START=map,x,y        boot on this map at tile (x, y) (1-based, y from the bottom)
 //   MICROMON_SWITCHES=A=YES,B=NO  set story switches before the first scene
 //   MICROMON_ROUTE=step;step;...  run these steps, in order:

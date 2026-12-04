@@ -502,6 +502,19 @@ struct Runner
 void applyStartState()
 {
     auto* gd = GameData::sharedData();
+    // A copy of a save (the DATA file the game writes) to start from, as the title screen's Continue does.
+    if (const char* save = env("MICROMON_LOAD"))
+    {
+        auto* fu        = FileUtils::getInstance();
+        const auto data = fu->getDataFromFile(save);
+        if (!data.isNull() && fu->writeDataToFile(data, gd->dataFilePath()))
+        {
+            gd->loadGame();
+            AXLOGW("ROUTE loaded {} (map {})", save, gd->mapName());
+        }
+        else
+            AXLOGW("ROUTE could not load {}", save);
+    }
     if (const char* sw = env("MICROMON_SWITCHES"))
     {
         for (const auto& pair : split(sw, ","))
