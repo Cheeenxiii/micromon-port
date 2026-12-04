@@ -1338,7 +1338,10 @@ void PROBattlePostScreen::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>&
             removeSelf();
             return;
         }
-        schedule([this](float) { popScene(); }, 1.0f, "popScene");
+        // Rescheduling a scheduled selector only updated its interval in cocos2d 1.x; Axmol restarts the timer,
+        // so taps less than a second apart would keep the screen up forever.
+        if (!isScheduled("popScene"))
+            schedule([this](float) { popScene(); }, 1.0f, "popScene");
         return;
     }
 

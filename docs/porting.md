@@ -210,5 +210,6 @@ bool Player::init()
 - **Parent access:** several classes reach Game through `dynamic_cast<Game*>(getParent())`, so those nodes must stay direct children of Game.
 - **Engine hooks:** overrides of `onEnter` and the like must chain to the base class.
 - **Scheduler keys** must match between `schedule` and `unschedule` calls.
+- **Rescheduling.** In cocos2d 1.x, scheduling a selector that is already scheduled only changes its interval. Axmol restarts the timer. Where the original can reschedule a running timer (for example from a touch handler), guard the call with `if (!isScheduled("m"))`.
 - **Decompiler pitfalls:** Ghidra loses values held in reused registers. Variadic calls are rebuilt by the pipeline (see §3); a list marked `/*? no nil*/` or `/*? N missing*/` still needs the ARM code. Constants shown as `DAT_...` are read from the binary (see section 1).
 - **Quirks:** a "quirk kept" comment deserves suspicion when the behaviour is visibly wrong; the camera clamp was one.
