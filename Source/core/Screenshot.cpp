@@ -2,6 +2,21 @@
 
 namespace mm
 {
+namespace
+{
+// Axmol sets the camera being visited only inside Scene::render; nodes that cull by it (the map's
+// tile layers) need one when the scene is drawn into the screenshot.
+struct VisitingCamera : ax::Camera
+{
+    static ax::Camera* swap(ax::Camera* camera)
+    {
+        ax::Camera* previous = _visitingCamera;
+        _visitingCamera      = camera;
+        return previous;
+    }
+};
+}  // namespace
+
 ax::Texture2D* takeScreenshotTexture()
 {
     static ax::RenderTexture* s_last = nullptr;  // keeps the latest texture alive
@@ -27,9 +42,11 @@ ax::Texture2D* takeScreenshotTexture()
         // marks the scene dirty, so the next frame recomputes every transform.
         const float scaleY = scene->getScaleY();
         scene->setScaleY(-scaleY);
+        ax::Camera* previous = VisitingCamera::swap(scene->getDefaultCamera());
         rt->beginWithClear(0, 0, 0, 1);
         scene->visit(director->getRenderer(), ax::Mat4::IDENTITY, 0);
         rt->end();
+        VisitingCamera::swap(previous);
         scene->setScaleY(scaleY);
         scene->retain();
         if (s_drawn)
