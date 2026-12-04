@@ -1,5 +1,6 @@
 #include "game/DebugRoute.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <fstream>
@@ -502,7 +503,7 @@ struct Runner
 bool requested()
 {
     return env("MICROMON_ROUTE") || env("MICROMON_ROUTE_LIVE") || env("MICROMON_LOAD") || env("MICROMON_START") ||
-           env("MICROMON_SWITCHES");
+           env("MICROMON_SWITCHES") || env("MICROMON_HURT");
 }
 
 void applyStartState()
@@ -530,6 +531,24 @@ void applyStartState()
                 gd->switches()[kv[0]] = ax::Value(kv[1]);
         }
         AXLOGW("ROUTE switches {}", sw);
+    }
+    if (const char* hurt = env("MICROMON_HURT"))
+    {
+        // Lowers every party monster's HP, to test healing items outside a battle.
+        auto it = gd->playerData().find("PlayerMobimon");
+        if (it != gd->playerData().end() && it->second.getType() == ax::Value::Type::VECTOR)
+            for (auto& monster : it->second.asValueVector())
+            {
+                if (monster.getType() != ax::Value::Type::MAP)
+                    continue;
+                auto stats = monster.asValueMap().find("Stats");
+                if (stats == monster.asValueMap().end() || stats->second.getType() != ax::Value::Type::MAP)
+                    continue;
+                auto& map       = stats->second.asValueMap();
+                const int maxHP = map["MAXHP"].asInt();
+                map["HP"]       = ax::Value(std::max(0, std::min(ax::Value(hurt).asInt(), maxHP - 1)));
+            }
+        AXLOGW("ROUTE hurt {}", hurt);
     }
     if (const char* start = env("MICROMON_START"))
     {

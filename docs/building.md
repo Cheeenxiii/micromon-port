@@ -59,6 +59,7 @@ The package is `org.micromonport.game`. Runtime log lines `TODO_PORT: <method>` 
 | `MICROMON_DEBUG=1` | Start with the collision overlay on. |
 | `MICROMON_START=map,x,y` | Start on a map at a tile (1-based, y from the bottom). |
 | `MICROMON_SWITCHES=A=YES,B=NO` | Set story switches before the first scene. |
+| `MICROMON_HURT=n` | Set the HP of every party monster to n (below its maximum), to try healing items. |
 | `MICROMON_LOAD=file` | Start from a save: a copy of the `DATA` file the game writes in its data folder. |
 | `MICROMON_ROUTE=step;step;...` | Play a scripted route for testing. The steps are documented in `Source/game/DebugRoute.h`. |
 | `MICROMON_ROUTE_LIVE=file` | Keep reading route steps appended to this file once the route is done. |
