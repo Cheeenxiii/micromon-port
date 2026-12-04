@@ -23,10 +23,10 @@ public:
     void addJackpotNamesOfQualityWithFever(
         int names0,
         int quality1,
-        bool fever2);               // -[MicroWheelRewardTable addJackpotNames:OfQuality:withFever:]
-    ax::Object* getJackpotNames();  // -[MicroWheelRewardTable getJackpotNames]
-    ax::ValueVector getReward();    // -[MicroWheelRewardTable getReward]
-    ax::Object* getUniqueNames();   // -[MicroWheelRewardTable getUniqueNames]
+        bool fever2);                   // -[MicroWheelRewardTable addJackpotNames:OfQuality:withFever:]
+    ax::ValueVector getJackpotNames();  // -[MicroWheelRewardTable getJackpotNames]
+    std::string getReward();            // -[MicroWheelRewardTable getReward]
+    ax::ValueVector getUniqueNames();   // -[MicroWheelRewardTable getUniqueNames]
 
 protected:
     int _type{};                            // 0x4

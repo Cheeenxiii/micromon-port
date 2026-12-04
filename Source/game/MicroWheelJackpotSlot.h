@@ -12,7 +12,7 @@ public:
     ~MicroWheelJackpotSlot() override = default;
 
     bool initWithMonsterAndIndexWithLevelAndGrowth(
-        const ax::ValueVector& monster0,
+        const std::string& monster0,
         int index1,
         int level2,
         int growth3);           // -[MicroWheelJackpotSlot initWithMonster:andIndex:withLevel:andGrowth:]

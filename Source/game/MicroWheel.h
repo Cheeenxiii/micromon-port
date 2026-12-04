@@ -8,8 +8,8 @@ namespace mm
 class MicroWheel : public ax::Layer
 {
 public:
-    MicroWheel()           = default;
-    ~MicroWheel() override = default;
+    MicroWheel() = default;
+    ~MicroWheel() override;  // -[MicroWheel dealloc]
 
     bool initWithEggType(int type0);  // -[MicroWheel initWithEggType:]
     void updateTrainerTimers();       // -[MicroWheel updateTrainerTimers]
@@ -24,41 +24,41 @@ public:
     void loadButton();                // -[MicroWheel loadButton]
     void loadBars();                  // -[MicroWheel loadBars]
     void showFinishDialogWithMicromonAndSentToStorage(
-        ax::Object* micromon0,
-        bool storage1);              // -[MicroWheel showFinishDialogWithMicromon:andSentToStorage:]
-    void buttonPressed();            // -[MicroWheel buttonPressed]
-    void attemptToReSpin();          // -[MicroWheel attemptToReSpin]
-    void yesBuyEggWithDiamonds();    // -[MicroWheel yesBuyEggWithDiamonds]
-    void noBuyEggWithDiamonds();     // -[MicroWheel noBuyEggWithDiamonds]
-    void yesBuyMoreDiamonds();       // -[MicroWheel yesBuyMoreDiamonds]
-    void noBuyMoreDiamonds();        // -[MicroWheel noBuyMoreDiamonds]
-    void prepareForReSpin();         // -[MicroWheel prepareForReSpin]
-    void reSpinReady();              // -[MicroWheel reSpinReady]
-    void chargeEgg();                // -[MicroWheel chargeEgg]
-    void barsCloseButtonPressed();   // -[MicroWheel barsCloseButtonPressed]
-    void startSpin();                // -[MicroWheel startSpin]
-    void stopSpin();                 // -[MicroWheel stopSpin]
-    void showReward();               // -[MicroWheel showReward]
-    void finish();                   // -[MicroWheel finish]
-    void generateSpinRewards();      // -[MicroWheel generateSpinRewards]
-    ax::ValueVector chooseReward();  // -[MicroWheel chooseReward]
-    int highestQualityRewardIndexFrom(ax::Object* from0);  // -[MicroWheel highestQualityRewardIndexFrom:]
-    void removeSpinner();                                  // -[MicroWheel removeSpinner]
-    void barsWantToBuyDiamonds();                          // -[MicroWheel barsWantToBuyDiamonds]
-    void barsWantToBuyGold();                              // -[MicroWheel barsWantToBuyGold]
-    void barsWantToBuyGoldenEgg();                         // -[MicroWheel barsWantToBuyGoldenEgg]
-    void barsWantToBuySilverEgg();                         // -[MicroWheel barsWantToBuySilverEgg]
-    void allowStopSpin();                                  // -[MicroWheel allowStopSpin]
-    void repositionScrollingTexture();                     // -[MicroWheel repositionScrollingTexture]
+        const std::string& micromon0,
+        bool storage1);             // -[MicroWheel showFinishDialogWithMicromon:andSentToStorage:]
+    void buttonPressed();           // -[MicroWheel buttonPressed]
+    void attemptToReSpin();         // -[MicroWheel attemptToReSpin]
+    void yesBuyEggWithDiamonds();   // -[MicroWheel yesBuyEggWithDiamonds]
+    void noBuyEggWithDiamonds();    // -[MicroWheel noBuyEggWithDiamonds]
+    void yesBuyMoreDiamonds();      // -[MicroWheel yesBuyMoreDiamonds]
+    void noBuyMoreDiamonds();       // -[MicroWheel noBuyMoreDiamonds]
+    void prepareForReSpin();        // -[MicroWheel prepareForReSpin]
+    void reSpinReady();             // -[MicroWheel reSpinReady]
+    void chargeEgg();               // -[MicroWheel chargeEgg]
+    void barsCloseButtonPressed();  // -[MicroWheel barsCloseButtonPressed]
+    void startSpin();               // -[MicroWheel startSpin]
+    void stopSpin();                // -[MicroWheel stopSpin]
+    void showReward();              // -[MicroWheel showReward]
+    void finish();                  // -[MicroWheel finish]
+    void generateSpinRewards();     // -[MicroWheel generateSpinRewards]
+    std::string chooseReward();     // -[MicroWheel chooseReward]
+    int highestQualityRewardIndexFrom(const ax::ValueVector& from0);  // -[MicroWheel highestQualityRewardIndexFrom:]
+    void removeSpinner();                                             // -[MicroWheel removeSpinner]
+    void barsWantToBuyDiamonds();                                     // -[MicroWheel barsWantToBuyDiamonds]
+    void barsWantToBuyGold();                                         // -[MicroWheel barsWantToBuyGold]
+    void barsWantToBuyGoldenEgg();                                    // -[MicroWheel barsWantToBuyGoldenEgg]
+    void barsWantToBuySilverEgg();                                    // -[MicroWheel barsWantToBuySilverEgg]
+    void allowStopSpin();                                             // -[MicroWheel allowStopSpin]
+    void repositionScrollingTexture();                                // -[MicroWheel repositionScrollingTexture]
     void loadPromptWithTextAndYesSelectorAndNoSelector(
         const std::string& text0,
-        SEL_NAME selector1,
-        SEL_NAME selector2);  // -[MicroWheel loadPromptWithText:andYesSelector:andNoSelector:]
-    int levelForMonster(const ax::ValueVector& monster0);   // -[MicroWheel levelForMonster:]
-    int growthForMonster(const ax::ValueVector& monster0);  // -[MicroWheel growthForMonster:]
-    void exitScene();                                       // -[MicroWheel exitScene]
-    void ccTouchesEndedWithEvent(ax::Object* ended0,
-                                 const ax::ValueVector& event1);  // -[MicroWheel ccTouchesEnded:withEvent:]
+        std::function<void()> yes1,
+        std::function<void()> no2);                    // -[MicroWheel loadPromptWithText:andYesSelector:andNoSelector:]
+    int levelForMonster(const std::string& monster0);  // -[MicroWheel levelForMonster:]
+    int growthForMonster(const std::string& monster0);  // -[MicroWheel growthForMonster:]
+    void exitScene();                                   // -[MicroWheel exitScene]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
+                                 ax::Event* event1);   // -[MicroWheel ccTouchesEnded:withEvent:]
     void showDialogForCurrentShoppingTutorialStage();  // -[MicroWheel showDialogForCurrentShoppingTutorialStage]
     void showShoppingArrowAt(const ax::Vec2& at0);     // -[MicroWheel showShoppingArrowAt:]
     void killShoppingArrow();                          // -[MicroWheel killShoppingArrow]

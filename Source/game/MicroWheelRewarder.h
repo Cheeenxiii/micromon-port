@@ -11,7 +11,7 @@ public:
     MicroWheelRewarder()           = default;
     ~MicroWheelRewarder() override = default;
 
-    bool initWithRewardAndData(const ax::ValueVector& reward0,
+    bool initWithRewardAndData(const std::string& reward0,
                                const ax::ValueMap& data1);  // -[MicroWheelRewarder initWithReward:andData:]
     void onEnter() override;                                // -[MicroWheelRewarder onEnter]
     void loadPlatform();                                    // -[MicroWheelRewarder loadPlatform]
@@ -33,5 +33,7 @@ protected:
     bool _sentToStorage{};                // 0xfc
     ax::ValueMap _rewardedMonsterData{};  // 0x100
     bool _usingIPad{};                    // 0x104
+    // The battle monster keeps a pointer to its data, so the generated level-1 data lives here.
+    ax::ValueMap _displayMonsterData{};
 };
 }  // namespace mm
