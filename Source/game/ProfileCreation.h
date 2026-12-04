@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/Compat.h"
+#include "core/TextField.h"
 #include "game/Forward.h"
 
 namespace mm
@@ -44,7 +45,7 @@ protected:
     ax::Sprite* _scrollingTexture{nullptr};    // 0xf0
     SpriteCharacter* _bot{nullptr};            // 0xf4
     DialogManager* _dialog{nullptr};           // 0xf8
-    ax::Node* /*CCTextField*/ _textField{};    // 0xfc
+    TextField* _textField{nullptr};            // 0xfc
     ax::Sprite* _textDialog{nullptr};          // 0x100
     ax::Sprite* _textBox{nullptr};             // 0x104
     ax::Sprite* _genderDialog{nullptr};        // 0x108
@@ -62,8 +63,8 @@ protected:
     bool _confirmed{};                         // 0x138
     ax::Node* _details{nullptr};               // 0x13c
     float _originalBotX{};                     // 0x140
-    ax::ValueVector _dots{};                   // 0x144
-    ax::ValueVector _dots2{};                  // 0x148
+    ax::Vector<ax::Sprite*> _dots{};           // 0x144
+    ax::Vector<ax::Sprite*> _dots2{};          // 0x148
     bool _introMode{};                         // 0x14c
     int _introStep{};                          // 0x150
     ax::Label* _ghostName{nullptr};            // 0x154
