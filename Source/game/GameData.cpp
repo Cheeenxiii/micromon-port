@@ -2208,8 +2208,9 @@ int GameData::averageLevelOfThreeStrongestMicromon()
     float average = sum / 5.0f;
     if (average <= 1.0f)
         average = 1.0f;
-    (void)(int)ceilf(average);
-    return 99;
+    // Capped at the maximum level.
+    float level = ceilf(average);
+    return level <= 99.0f ? static_cast<int>(level) : 99;
 }
 
 // PORT: -[GameData indexOfHighestLevelMicromonFromArray:]  @ 0x000cbe78
