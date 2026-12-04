@@ -133,6 +133,9 @@ struct Runner
         AXLOGW("ROUTE [{}] {} ABORTED: {}", index, steps[index], why);
         Input::shared().setTouchStick(false, 0);
         index = steps.size();
+        // Live steps added later start fresh.
+        started  = false;
+        stepTime = idleTime = stoodTime = tapCooldown = 0.0f;
         if (liveFile.empty())
             Director::getInstance()->end();  // don't leave an unattended run idling
     }
@@ -443,6 +446,9 @@ struct Runner
                     }
                 if (!found)
                 {
+                    // Every 5 s the map stills all grass and shakes new tufts a second later: wait that out.
+                    if (stepTime < 10.0f)
+                        return;
                     abort("no shaking grass with a monster on this map");
                     return;
                 }
@@ -503,7 +509,7 @@ struct Runner
 bool requested()
 {
     return env("MICROMON_ROUTE") || env("MICROMON_ROUTE_LIVE") || env("MICROMON_LOAD") || env("MICROMON_START") ||
-           env("MICROMON_SWITCHES") || env("MICROMON_HURT");
+           env("MICROMON_SWITCHES") || env("MICROMON_HURT") || env("MICROMON_ITEMS");
 }
 
 void applyStartState()
@@ -549,6 +555,20 @@ void applyStartState()
                 map["HP"]       = ax::Value(std::max(0, std::min(ax::Value(hurt).asInt(), maxHP - 1)));
             }
         AXLOGW("ROUTE hurt {}", hurt);
+    }
+    if (const char* items = env("MICROMON_ITEMS"))
+    {
+        // Sets backpack amounts, e.g. to catch monsters for a save state with the best chips.
+        for (const auto& pair : split(items, ","))
+        {
+            const auto kv = split(pair, "=");
+            auto it       = gd->itemsData().find(kv[0]);
+            if (kv.size() == 2 && it != gd->itemsData().end() && it->second.getType() == ax::Value::Type::MAP)
+                it->second.asValueMap()["Amount"] = ax::Value(ax::Value(kv[1]).asInt());
+            else
+                AXLOGW("ROUTE no item {}", pair);
+        }
+        AXLOGW("ROUTE items {}", items);
     }
     if (const char* start = env("MICROMON_START"))
     {

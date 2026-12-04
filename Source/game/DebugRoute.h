@@ -5,6 +5,7 @@
 //   MICROMON_LOAD=file            start from this save (a copy of the DATA file the game writes)
 //   MICROMON_START=map,x,y        boot on this map at tile (x, y) (1-based, y from the bottom)
 //   MICROMON_SWITCHES=A=YES,B=NO  set story switches before the first scene
+//   MICROMON_ITEMS=A=n,B=m        set backpack amounts (item names as in the game, e.g. Golden Chip=20)
 //   MICROMON_HURT=n               set the HP of every party monster to n (below its maximum)
 //   MICROMON_ROUTE=step;step;...  run these steps, in order:
 //     goto:x,y     walk to map point (x, y) in points, steering by the player's live position
