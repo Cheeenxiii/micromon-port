@@ -1691,7 +1691,8 @@ bool GameData::iphone5()
     auto* director = Director::getInstance();
     if (!director)
         return false;
-    float w = director->getWinSize().width;
+    // The stage width, so that a battle on a wide window takes the original's 4-inch iPhone branches.
+    float w = winSize().width;
     return w > 565.0f && w < 570.0f;
 }
 
@@ -1701,7 +1702,7 @@ bool GameData::ipad()
     auto* director = Director::getInstance();
     if (!director)
         return false;
-    float w = director->getWinSize().width;
+    float w = winSize().width;
     return w > 1020.0f && w < 1030.0f;
 }
 

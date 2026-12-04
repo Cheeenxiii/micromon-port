@@ -95,6 +95,12 @@ float randomMinus1To1();
 // [[CCDirector sharedDirector] winSize]. The original was 480x320; wider
 // screens report a larger width (see AppDelegate).
 ax::Size winSize();
+// Width of the stage the running scene lays itself out on, in points; 0 means the whole window. The
+// battle uses the 4-inch iPhone layout (568 pt), centred in wider windows, and sets this so that
+// winSize(), screenCenter() and the iPhone 5 check describe that stage.
+void setStageWidth(float width);
+// The battle stage width: the original's widest iPhone screen.
+constexpr float kStageWidth = 568.0f;
 // Middle of the visible area. Full-screen pictures that the original pinned to a screen edge are
 // centred with it, so they sit evenly between the side fills on wide screens.
 ax::Vec2 screenCenter();

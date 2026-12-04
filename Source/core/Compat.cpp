@@ -192,9 +192,20 @@ float randomMinus1To1()
     return random01() * 2.0f - 1.0f;
 }
 
+namespace
+{
+float g_stageWidth = 0.0f;
+}
+void setStageWidth(float width)
+{
+    g_stageWidth = width;
+}
 Size winSize()
 {
-    return Director::getInstance()->getVisibleSize();
+    const Size visible = Director::getInstance()->getVisibleSize();
+    if (g_stageWidth > 0.0f && g_stageWidth < visible.width)
+        return Size(g_stageWidth, visible.height);
+    return visible;
 }
 Vec2 screenCenter()
 {
