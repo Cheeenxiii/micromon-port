@@ -30,20 +30,20 @@ public:
     void showMessageDialogWithText(const std::string& text0);     // -[Agora showMessageDialogWithText:]
     void removeMessageDialog();                                   // -[Agora removeMessageDialog]
     void closeItemViewer();                                       // -[Agora closeItemViewer]
-    ax::Object* getBackButton();                                  // -[Agora getBackButton]
-    ax::Object* getBuyButton();                                   // -[Agora getBuyButton]
-    ax::Object* getSellButton();                                  // -[Agora getSellButton]
-    ax::Object* getCurrencyView();                                // -[Agora getCurrencyView]
+    ax::MenuItem* getBackButton();                                // -[Agora getBackButton]
+    ax::MenuItemImage* getBuyButton();                            // -[Agora getBuyButton]
+    ax::MenuItemImage* getSellButton();                           // -[Agora getSellButton]
+    HatcheryCurrencyView* getCurrencyView();                      // -[Agora getCurrencyView]
     void barsCloseButtonPressed();                                // -[Agora barsCloseButtonPressed]
     void barsWantToBuyDiamonds();                                 // -[Agora barsWantToBuyDiamonds]
     void barsWantToBuyGold();                                     // -[Agora barsWantToBuyGold]
-    ax::Object* getBars();                                        // -[Agora getBars]
+    ShoppingBars* getBars();                                      // -[Agora getBars]
     void loadPromptWithTextAndYesSelectorAndNoSelector(
         const std::string& text0,
-        SEL_NAME selector1,
-        SEL_NAME selector2);  // -[Agora loadPromptWithText:andYesSelector:andNoSelector:]
-    void yesBuyMoreGold();    // -[Agora yesBuyMoreGold]
-    void noBuyMoreGold();     // -[Agora noBuyMoreGold]
+        std::function<void()> yes1,
+        std::function<void()> no2);  // -[Agora loadPromptWithText:andYesSelector:andNoSelector:]
+    void yesBuyMoreGold();           // -[Agora yesBuyMoreGold]
+    void noBuyMoreGold();            // -[Agora noBuyMoreGold]
     void ccTouchesEndedWithEvent(ax::Object* ended0,
                                  const ax::ValueVector& event1);  // -[Agora ccTouchesEnded:withEvent:]
     static ax::Scene* scene();                                    // +[Agora scene]
