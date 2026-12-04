@@ -1494,24 +1494,29 @@ void PROBattleScene::updateBuffers()
 void PROBattleScene::checkSpeedBuffers()
 {
     // Heavy feet and wind tunnel slow a monster that is faster than the base speed; acceleration
-    // speeds it up.
-    const ax::ValueMap& back = _backMonster->getInstanceData();
-    if (_buffers->bufferExistsForMicromon("heavyfeet", back) || _buffers->bufferExistsForMicromon("windtunnel", back))
+    // speeds it up. The first monster is summoned before the turn manager and the opponent exist; the
+    // original's messages to them did nothing, and a missing monster has no buffers.
+    if (!_turnManager)
+        return;
+    auto has = [&](const char* name, PROBattleMonster* monster) {
+        return monster && _buffers && _buffers->bufferExistsForMicromon(name, monster->getInstanceData());
+    };
+
+    if (has("heavyfeet", _backMonster) || has("windtunnel", _backMonster))
     {
         if (_turnManager->backSpeed() > 2.0f)
             _turnManager->setBackExtra(-3.0f);
     }
     else
-        _turnManager->setBackExtra(_buffers->bufferExistsForMicromon("acceleration", back) ? 3.0f : 0.0f);
+        _turnManager->setBackExtra(has("acceleration", _backMonster) ? 3.0f : 0.0f);
 
-    const ax::ValueMap& front = _frontMonster->getInstanceData();
-    if (_buffers->bufferExistsForMicromon("heavyfeet", front) || _buffers->bufferExistsForMicromon("windtunnel", front))
+    if (has("heavyfeet", _frontMonster) || has("windtunnel", _frontMonster))
     {
         if (_turnManager->frontSpeed() > 2.0f)
             _turnManager->setFrontExtra(-3.0f);
     }
     else
-        _turnManager->setFrontExtra(_buffers->bufferExistsForMicromon("acceleration", front) ? 3.0f : 0.0f);
+        _turnManager->setFrontExtra(has("acceleration", _frontMonster) ? 3.0f : 0.0f);
 }
 
 // PORT: -[PROBattleScene getDamageModifierForSourceElement:againstTargetElement:]  @ 0x00105e8c
