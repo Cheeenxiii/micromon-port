@@ -20,8 +20,8 @@ public:
     void repositionCursor();                                     // -[QuestViewScroller repositionCursor]
     void upButton();                                             // -[QuestViewScroller upButton]
     void downButton();                                           // -[QuestViewScroller downButton]
-    ax::Object* getQuestView();                                  // -[QuestViewScroller getQuestView]
-    ax::ValueVector getHatcheryList();                           // -[QuestViewScroller getHatcheryList]
+    QuestView* getQuestView();                                   // -[QuestViewScroller getQuestView]
+    ax::Node* getHatcheryList();                                 // -[QuestViewScroller getHatcheryList]
     ax::Menu* getMenu();                                         // -[QuestViewScroller getMenu]
 
 protected:

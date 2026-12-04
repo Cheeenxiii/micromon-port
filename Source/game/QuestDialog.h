@@ -11,15 +11,15 @@ public:
     QuestDialog()           = default;
     ~QuestDialog() override = default;
 
-    bool initWithQuest(const ax::ValueVector& quest0);  // -[QuestDialog initWithQuest:]
-    void loadDialog();                                  // -[QuestDialog loadDialog]
-    void loadTitle();                                   // -[QuestDialog loadTitle]
-    void loadDescription();                             // -[QuestDialog loadDescription]
-    void loadStars();                                   // -[QuestDialog loadStars]
-    void loadRewards();                                 // -[QuestDialog loadRewards]
-    void loadStatus();                                  // -[QuestDialog loadStatus]
-    void loadQuestGiverName();                          // -[QuestDialog loadQuestGiverName]
-    void loadQuestGiverSprite();                        // -[QuestDialog loadQuestGiverSprite]
+    bool initWithQuest(const ax::ValueMap& quest0);  // -[QuestDialog initWithQuest:]
+    void loadDialog();                               // -[QuestDialog loadDialog]
+    void loadTitle();                                // -[QuestDialog loadTitle]
+    void loadDescription();                          // -[QuestDialog loadDescription]
+    void loadStars();                                // -[QuestDialog loadStars]
+    void loadRewards();                              // -[QuestDialog loadRewards]
+    void loadStatus();                               // -[QuestDialog loadStatus]
+    void loadQuestGiverName();                       // -[QuestDialog loadQuestGiverName]
+    void loadQuestGiverSprite();                     // -[QuestDialog loadQuestGiverSprite]
 
 protected:
     ax::ValueMap _questData{};     // 0xec

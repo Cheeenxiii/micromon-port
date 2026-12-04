@@ -11,32 +11,32 @@ public:
     QuestView()           = default;
     ~QuestView() override = default;
 
-    bool initWithQuests(const ax::ValueVector& quests0);          // -[QuestView initWithQuests:]
-    void sortQuests(const ax::ValueVector& quests0);              // -[QuestView sortQuests:]
-    void loadQuestMenu();                                         // -[QuestView loadQuestMenu]
-    void loadQuestSelector();                                     // -[QuestView loadQuestSelector]
-    void loadScroller();                                          // -[QuestView loadScroller]
-    void loadQuestDialogForQuest(const ax::ValueVector& quest0);  // -[QuestView loadQuestDialogForQuest:]
-    void loadBackButton();                                        // -[QuestView loadBackButton]
-    void loadNoQuestsMessage();                                   // -[QuestView loadNoQuestsMessage]
-    void loadMoreArrows();                                        // -[QuestView loadMoreArrows]
-    void updateMoreArrows();                                      // -[QuestView updateMoreArrows]
-    void upButton();                                              // -[QuestView upButton]
-    void downButton();                                            // -[QuestView downButton]
-    void moveMenuUp();                                            // -[QuestView moveMenuUp]
-    void moveMenuDown();                                          // -[QuestView moveMenuDown]
-    void moveCursorUp();                                          // -[QuestView moveCursorUp]
-    void moveCursorDown();                                        // -[QuestView moveCursorDown]
-    void slotPressed(ax::Object* pressed0);                       // -[QuestView slotPressed:]
-    void setButtonsTo(bool to0);                                  // -[QuestView setButtonsTo:]
-    void allowScroll();                                           // -[QuestView allowScroll]
-    void goBack();                                                // -[QuestView goBack]
-    ax::Object* firstVisibleQuestButton();                        // -[QuestView firstVisibleQuestButton]
-    ax::Object* lastInvisibleQuestButton();                       // -[QuestView lastInvisibleQuestButton]
-    void makeVisible(ax::Object* visible0);                       // -[QuestView makeVisible:]
-    void makeInvisible(ax::Object* invisible0);                   // -[QuestView makeInvisible:]
-    bool canScroll() const { return _canScroll; }                 // PORT: -[QuestView canScroll] (generated)
-    void setCanScroll(bool v) { _canScroll = v; }                 // PORT: -[QuestView setCanScroll:] (generated)
+    bool initWithQuests(const ax::ValueVector& quests0);       // -[QuestView initWithQuests:]
+    void sortQuests(const ax::ValueVector& quests0);           // -[QuestView sortQuests:]
+    void loadQuestMenu();                                      // -[QuestView loadQuestMenu]
+    void loadQuestSelector();                                  // -[QuestView loadQuestSelector]
+    void loadScroller();                                       // -[QuestView loadScroller]
+    void loadQuestDialogForQuest(const ax::ValueMap& quest0);  // -[QuestView loadQuestDialogForQuest:]
+    void loadBackButton();                                     // -[QuestView loadBackButton]
+    void loadNoQuestsMessage();                                // -[QuestView loadNoQuestsMessage]
+    void loadMoreArrows();                                     // -[QuestView loadMoreArrows]
+    void updateMoreArrows();                                   // -[QuestView updateMoreArrows]
+    void upButton();                                           // -[QuestView upButton]
+    void downButton();                                         // -[QuestView downButton]
+    void moveMenuUp();                                         // -[QuestView moveMenuUp]
+    void moveMenuDown();                                       // -[QuestView moveMenuDown]
+    void moveCursorUp();                                       // -[QuestView moveCursorUp]
+    void moveCursorDown();                                     // -[QuestView moveCursorDown]
+    void slotPressed(ax::Object* pressed0);                    // -[QuestView slotPressed:]
+    void setButtonsTo(bool to0);                               // -[QuestView setButtonsTo:]
+    void allowScroll();                                        // -[QuestView allowScroll]
+    void goBack();                                             // -[QuestView goBack]
+    ax::Node* firstVisibleQuestButton();                       // -[QuestView firstVisibleQuestButton]
+    ax::Node* lastInvisibleQuestButton();                      // -[QuestView lastInvisibleQuestButton]
+    void makeVisible(ax::Node* visible0);                      // -[QuestView makeVisible:]
+    void makeInvisible(ax::Node* invisible0);                  // -[QuestView makeInvisible:]
+    bool canScroll() const { return _canScroll; }              // PORT: -[QuestView canScroll] (generated)
+    void setCanScroll(bool v) { _canScroll = v; }              // PORT: -[QuestView setCanScroll:] (generated)
 
 protected:
     ax::ValueVector _questsToDisplay{};     // 0xec
