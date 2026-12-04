@@ -14,9 +14,9 @@ public:
     bool init() override;                                      // -[BackpackItemDescription init]
     void loadBackground();                                     // -[BackpackItemDescription loadBackground]
     void loadLabel();                                          // -[BackpackItemDescription loadLabel]
-    void setDescriptionForItem(const ax::ValueVector& item0);  // -[BackpackItemDescription setDescriptionForItem:]
+    void setDescriptionForItem(const std::string& item0);      // -[BackpackItemDescription setDescriptionForItem:]
     void setText(const std::string& text0);                    // -[BackpackItemDescription setText:]
-    ax::ValueVector descriptionForItem(const ax::ValueVector& item0);  // -[BackpackItemDescription descriptionForItem:]
+    std::string descriptionForItem(const std::string& item0);  // -[BackpackItemDescription descriptionForItem:]
 
 protected:
     ax::Sprite* _background{nullptr};  // 0xe8

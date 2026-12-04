@@ -18,14 +18,14 @@ public:
     void buttonPressed(ax::Object* pressed0);           // -[ItemPage buttonPressed:]
     void rightArrowPressed();                           // -[ItemPage rightArrowPressed]
     void leftArrowPressed();                            // -[ItemPage leftArrowPressed]
-    ax::ValueVector itemButtonForItemWithTag(const ax::ValueVector& item0,
-                                             int tag1);  // -[ItemPage itemButtonForItem:withTag:]
-    void setMenuActive(bool active0);                    // -[ItemPage setMenuActive:]
-    ax::Object* backpackScene();                         // -[ItemPage backpackScene]
-    std::string getFirstItemName();                      // -[ItemPage getFirstItemName]
-    std::string getCurrentItemName();                    // -[ItemPage getCurrentItemName]
-    ax::Object* getRightArrow();                         // -[ItemPage getRightArrow]
-    ax::Object* getLeftArrow();                          // -[ItemPage getLeftArrow]
+    ax::MenuItemImage* itemButtonForItemWithTag(const std::string& item0,
+                                                int tag1);  // -[ItemPage itemButtonForItem:withTag:]
+    void setMenuActive(bool active0);                       // -[ItemPage setMenuActive:]
+    ax::Node* backpackScene();                              // -[ItemPage backpackScene]
+    std::string getFirstItemName();                         // -[ItemPage getFirstItemName]
+    std::string getCurrentItemName();                       // -[ItemPage getCurrentItemName]
+    ax::Object* getRightArrow();                            // -[ItemPage getRightArrow]
+    ax::Object* getLeftArrow();                             // -[ItemPage getLeftArrow]
 
 protected:
     ax::Sprite* _background{nullptr};         // 0xe8

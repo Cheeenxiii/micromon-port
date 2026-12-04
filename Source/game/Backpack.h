@@ -2,6 +2,7 @@
 
 #include "core/Compat.h"
 #include "game/Forward.h"
+#include "game/ItemPage.h"
 
 namespace mm
 {
@@ -11,40 +12,40 @@ public:
     Backpack()           = default;
     ~Backpack() override = default;
 
-    bool init() override;                                         // -[Backpack init]
-    void updateTrainerTimers();                                   // -[Backpack updateTrainerTimers]
-    void onEnter() override;                                      // -[Backpack onEnter]
-    void onExit() override;                                       // -[Backpack onExit]
-    void loadBars();                                              // -[Backpack loadBars]
-    void loadBackground();                                        // -[Backpack loadBackground]
-    void loadDescriptionBar();                                    // -[Backpack loadDescriptionBar]
-    void loadMenu();                                              // -[Backpack loadMenu]
-    void loadBackButton();                                        // -[Backpack loadBackButton]
-    void loadItemPagesForCategory(const std::string& category0);  // -[Backpack loadItemPagesForCategory:]
-    void loadPageIndicator();                                     // -[Backpack loadPageIndicator]
-    void loadItemDialogForItem(const ax::ValueVector& item0);     // -[Backpack loadItemDialogForItem:]
-    void categoryButtonPressed(const std::string& pressed0);      // -[Backpack categoryButtonPressed:]
-    void cancelItemDialog();                                      // -[Backpack cancelItemDialog]
-    void loadBlackScreen();                                       // -[Backpack loadBlackScreen]
-    void movePages(const ax::Vec2& pages0);                       // -[Backpack movePages:]
-    void arrowButtonPressed(ax::Object* pressed0);                // -[Backpack arrowButtonPressed:]
-    void updateArrowButtonAvailability();                         // -[Backpack updateArrowButtonAvailability]
-    void finishedMovingPages();                                   // -[Backpack finishedMovingPages]
-    void itemConfirmed(ax::Object* confirmed0);                   // -[Backpack itemConfirmed:]
-    void itemSelected(ax::Object* selected0);                     // -[Backpack itemSelected:]
-    void refreshCategoryPages();                                  // -[Backpack refreshCategoryPages]
-    std::string itemsForCategory(const std::string& category0);   // -[Backpack itemsForCategory:]
-    std::string itemPageDistributionForCategory(
-        const std::string& category0);                                // -[Backpack itemPageDistributionForCategory:]
-    void backButtonPressed();                                         // -[Backpack backButtonPressed]
-    void disableMenu();                                               // -[Backpack disableMenu]
-    void enableMenu();                                                // -[Backpack enableMenu]
-    void itemWasUsed();                                               // -[Backpack itemWasUsed]
-    void modifyMenuWithEnabledValue(ax::Object* menu0, bool value1);  // -[Backpack modifyMenu:withEnabledValue:]
-    void mlinkerPartyCancel();                                        // -[Backpack mlinkerPartyCancel]
-    BackpackItemDialog* itemDialog() const { return _itemDialog; }    // PORT: -[Backpack itemDialog] (generated)
-    void setItemDialog(BackpackItemDialog* v) { _itemDialog = v; }    // PORT: -[Backpack setItemDialog:] (generated)
-    static ax::Scene* scene();                                        // +[Backpack scene]
+    bool init() override;                                            // -[Backpack init]
+    void updateTrainerTimers();                                      // -[Backpack updateTrainerTimers]
+    void onEnter() override;                                         // -[Backpack onEnter]
+    void onExit() override;                                          // -[Backpack onExit]
+    void loadBars();                                                 // -[Backpack loadBars]
+    void loadBackground();                                           // -[Backpack loadBackground]
+    void loadDescriptionBar();                                       // -[Backpack loadDescriptionBar]
+    void loadMenu();                                                 // -[Backpack loadMenu]
+    void loadBackButton();                                           // -[Backpack loadBackButton]
+    void loadItemPagesForCategory(const std::string& category0);     // -[Backpack loadItemPagesForCategory:]
+    void loadPageIndicator();                                        // -[Backpack loadPageIndicator]
+    void loadItemDialogForItem(const std::string& item0);            // -[Backpack loadItemDialogForItem:]
+    void categoryButtonPressed(ax::Object* pressed0);                // -[Backpack categoryButtonPressed:]
+    void cancelItemDialog();                                         // -[Backpack cancelItemDialog]
+    void loadBlackScreen();                                          // -[Backpack loadBlackScreen]
+    void movePages(const ax::Vec2& pages0);                          // -[Backpack movePages:]
+    void arrowButtonPressed(ax::Object* pressed0);                   // -[Backpack arrowButtonPressed:]
+    void updateArrowButtonAvailability();                            // -[Backpack updateArrowButtonAvailability]
+    void finishedMovingPages();                                      // -[Backpack finishedMovingPages]
+    void itemConfirmed(const std::string& confirmed0);               // -[Backpack itemConfirmed:]
+    void itemSelected(const std::string& selected0);                 // -[Backpack itemSelected:]
+    void refreshCategoryPages();                                     // -[Backpack refreshCategoryPages]
+    ax::ValueVector itemsForCategory(const std::string& category0);  // -[Backpack itemsForCategory:]
+    ax::ValueVector itemPageDistributionForCategory(
+        const std::string& category0);                              // -[Backpack itemPageDistributionForCategory:]
+    void backButtonPressed();                                       // -[Backpack backButtonPressed]
+    void disableMenu();                                             // -[Backpack disableMenu]
+    void enableMenu();                                              // -[Backpack enableMenu]
+    void itemWasUsed();                                             // -[Backpack itemWasUsed]
+    void modifyMenuWithEnabledValue(ax::Node* menu0, bool value1);  // -[Backpack modifyMenu:withEnabledValue:]
+    void mlinkerPartyCancel();                                      // -[Backpack mlinkerPartyCancel]
+    BackpackItemDialog* itemDialog() const { return _itemDialog; }  // PORT: -[Backpack itemDialog] (generated)
+    void setItemDialog(BackpackItemDialog* v) { _itemDialog = v; }  // PORT: -[Backpack setItemDialog:] (generated)
+    static ax::Scene* scene();                                      // +[Backpack scene]
 
 protected:
     int _categoryIndex{};                                 // 0xec
@@ -54,7 +55,7 @@ protected:
     ItemDexViewerPageIndicator* _pageIndicator{nullptr};  // 0xfc
     BackpackItemDialog* _itemDialog{nullptr};             // 0x100
     ax::Sprite* _blackScreen{nullptr};                    // 0x104
-    ax::ValueVector _itemPages{};                         // 0x108
+    ax::Vector<ItemPage*> _itemPages{};                   // 0x108
     ax::ValueVector _systemCategoryNames{};               // 0x10c
     std::string _lastCategoryName{};                      // 0x110
     std::string _source{};                                // 0x114
