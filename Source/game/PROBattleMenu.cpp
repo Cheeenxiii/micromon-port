@@ -587,7 +587,7 @@ void PROBattleMenu::monsterChosen(int chosen0)
 {
     this->closePartySelector();
     this->hidePrimaryMenu();
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < 3; i++)
         if (getChildByTag(0x4bc))
             removeChildByTag(0x4bc, true);
     auto* scene = battleScene();
@@ -674,7 +674,7 @@ void PROBattleMenu::closePartySelector()
     if (_partySelector)
         _partySelector->removeFromParentAndCleanup(true);
     _partySelector = nullptr;
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < 3; i++)
         if (getChildByTag(0x4bc))
             removeChildByTag(0x4bc, true);
 }

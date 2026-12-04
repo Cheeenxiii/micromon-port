@@ -62,7 +62,7 @@ void PROVerticalScroller::drawMenuWithFile(const std::string& file0)
     _menu->setPosition(Vec2::ZERO);
     _bar->addChild(_menu, 2);
 
-    const float inset  = _usingIPad ? 50.0f : 25.0f;
+    const float inset  = _usingIPad ? 60.0f : 30.0f;
     const Size barSize = _bar ? _bar->getContentSize() : Size::ZERO;
 
     auto up = MenuItemImage::create(nsformat("%@1.png", file0), nsformat("%@2.png", file0),

@@ -52,7 +52,7 @@ void addSparkle(PROBattlePartySelector* selector,
     auto* particle = Sprite::create("WhiteParticle.png");
     particle->setPosition(position);
     parent->addChild(particle, 1000);
-    particle->setOpacity(static_cast<uint8_t>(static_cast<int>(randomUniform(56)) - 56));
+    particle->setOpacity(static_cast<uint8_t>(200 + randomUniform(56)));
     const float rise = static_cast<float>((ipad ? 2 : 1) * static_cast<int>(randomUniform(60)) + (ipad ? 120 : 60));
     particle->runAction(MoveBy::create(1.5f, Vec2(0.0f, rise)));
     particle->runAction(
