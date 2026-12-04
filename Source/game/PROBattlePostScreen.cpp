@@ -1471,9 +1471,9 @@ void PROBattlePostScreen::loadNameSelector()
     _nameSelector = mm::create<NameSelection>();
     _nameSelector->setPosition(Vec2::ZERO);
     addChild(_nameSelector, 100);
-    // The text field starts with the caught monster's name: [[nameSelector textField] setText:name].
-    // TODO_PORT: NameSelection has no way to set its text field yet.
-    TODO_PORT();
+    // Confirming without typing keeps the species name.
+    if (PROBattleScene* scene = sceneOf(this))
+        _nameSelector->textField()->setText(objc::str(at(scene->frontMonster()->getInstanceData(), "Name")));
 }
 
 // PORT: -[PROBattlePostScreen nameChosen:]  @ 0x0015d8b0

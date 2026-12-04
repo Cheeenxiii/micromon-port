@@ -155,6 +155,7 @@ The lifted code is Ghidra's decompiler output with the ObjC runtime resolved. It
 | `[CCParticleSystemQuad particleWithFile:@"p.plist"]` | `ax::ParticleSystemQuad::create("p.plist")` |
 | `self.isTouchEnabled = YES` + `ccTouchesBegan:withEvent:` | an `ax::EventListenerTouchAllAtOnce` registered in `init`/`onEnter`, whose callbacks call your translated `ccTouchesBegan(...)` etc. |
 | `[self convertTouchToNodeSpace:touch]` | `convertToNodeSpace(touch->getLocation())` |
+| `[CCTextField textFieldWithFieldSize:s fontName:f andFontSize:z]` | `mm::TextField::create(s, f, z)` (`core/TextField.h`: `setMaxLength`, `setText`, `text`, `resign`) |
 | `UIAlertView`, `UIView` overlays | build the same thing from the game's sprites in a cocos layer (no system UI) |
 
 Always write `ax::Event` and `ax::Touch` in full: the game has its own class named `Event`.
