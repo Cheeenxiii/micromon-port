@@ -47,8 +47,9 @@ void LoadingScreen::startLoading()
 // PORT: -[LoadingScreen loadBackground]  @ 0x0019c99c
 void LoadingScreen::loadBackground()
 {
-    auto* sprite = fullScreenSprite("General_Loading.png");
-    sprite->setPosition(screenCenter());
+    auto* sprite = Sprite::create("General_Loading.png");
+    sprite->setAnchorPoint(Vec2(1.0f, 0.0f));
+    sprite->setPosition(Vec2(winSize().width, 0.0f));
     addChild(sprite, 0);
 }
 

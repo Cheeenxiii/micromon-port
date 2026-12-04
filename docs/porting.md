@@ -200,7 +200,7 @@ bool Player::init()
 
 ## 7. Conventions and pitfalls
 
-- **Layout:** design resolution 480x320, fixed height, content scale 2; iPhone layout only.
+- **Layout:** design resolution 568x320 (4-inch iPhone), shown whole with black bars, content scale 2; iPhone layout only.
 - **TMX in Axmol:** `getTileSize()` is in pixels, so use `OMap::tileSizeInPoints`. Object coordinates are already points with a bottom-left origin, so drop the original's `*0.5`.
 - **Data encodings:** rects in ValueVectors and ValueMaps are `ValueMap{x, y, width, height}`; points are `{x, y}`. Collisions live in `Game::_collisions` (`Source/world/Collisions.h`).
 - **Shared dictionaries (battle monsters):** in the original, one dictionary per monster is shared by reference: `PROBattleScene`'s player party is the save data's own `PlayerMobimon` array (a deep copy only in multiplayer), `-[PROBattleAI getParty]` returns the AI's own dictionaries, `PROBattleMonster` keeps the dictionary it was given, and `PROBattleBuffers` keys its table by the dictionary's address (`%p`). Battle damage, stamina and status therefore land directly in the save data. In the port the owning `ValueVector`/`ValueMap` stays where the original kept it (GameData's player data, the AI's local data), and everything else holds an `ax::ValueMap*` to the entry (`std::vector<ax::ValueMap*>` for a party). Axmol keeps a nested map on the heap and moves only its pointer, so these pointers survive the owning vector growing or shrinking, but not a copy of it: never copy a party vector during a battle. `PROBattleBuffers` keys by the same address.

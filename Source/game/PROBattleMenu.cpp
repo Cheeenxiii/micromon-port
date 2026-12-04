@@ -526,7 +526,7 @@ void PROBattleMenu::removeButtonGlow()
 void PROBattleMenu::showBlackScreen()
 {
     const Size ws = winSize();
-    _blackScreen  = fullScreenSprite("BlackScreen.png");
+    _blackScreen  = Sprite::create("BlackScreen.png");
     _blackScreen->setPosition(Vec2(ws.width * 0.5f, ws.height * 0.5f));
     addChild(_blackScreen, 5);
     _blackScreen->setOpacity(0);

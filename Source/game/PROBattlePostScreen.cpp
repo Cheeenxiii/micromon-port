@@ -209,7 +209,7 @@ void PROBattlePostScreen::spawnEvolutionBalls()
 void PROBattlePostScreen::loadBlackScreen()
 {
     const Size ws = winSize();
-    auto* black   = fullScreenSprite("BlackScreen.png");
+    auto* black   = Sprite::create("BlackScreen.png");
     black->setPosition(Vec2(ws.width * 0.5f, ws.height * 0.5f));
     black->setOpacity(40);
     addChild(black, 0);

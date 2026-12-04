@@ -192,57 +192,13 @@ float randomMinus1To1()
     return random01() * 2.0f - 1.0f;
 }
 
-namespace
-{
-float g_stageWidth = 0.0f;
-}
-void setStageWidth(float width)
-{
-    g_stageWidth = width;
-}
 Size winSize()
 {
-    const Size visible = Director::getInstance()->getVisibleSize();
-    if (g_stageWidth > 0.0f && g_stageWidth < visible.width)
-        return Size(g_stageWidth, visible.height);
-    return visible;
+    return Director::getInstance()->getWinSize();
 }
 Vec2 screenCenter()
 {
     const Size win = winSize();
     return Vec2(win.width * 0.5f, win.height * 0.5f);
-}
-namespace
-{
-// One black rectangle with its bottom-left corner at (x, y).
-LayerColor* blackRect(float x, float y, float width, float height)
-{
-    auto* fill = LayerColor::create(Color4B::BLACK, width, height);
-    fill->setPosition(Vec2(x, y));
-    return fill;
-}
-}  // namespace
-
-ax::Sprite* fullScreenSprite(const std::string& file, const ax::Vec2& anchor)
-{
-    auto* sprite = ax::Sprite::create(file);
-    if (!sprite)
-        return nullptr;
-    sprite->setAnchorPoint(anchor);
-    const ax::Size cs  = sprite->getContentSize();
-    const ax::Size win = winSize();
-    // Generous on every side, so any position or scale the caller picks stays covered.
-    const float marginX = win.width * 2.0f;
-    const float marginY = win.height * 2.0f;
-    // Edges of the picture in the sprite's own space.
-    const float left = -anchor.x * cs.width, bottom = -anchor.y * cs.height;
-    const float right = left + cs.width, top = bottom + cs.height;
-    const float fullHeight = cs.height + marginY * 2.0f;
-    sprite->addChild(blackRect(left - marginX, bottom - marginY, marginX, fullHeight), -1);  // left
-    sprite->addChild(blackRect(right, bottom - marginY, marginX, fullHeight), -1);           // right
-    sprite->addChild(blackRect(left, bottom - marginY, cs.width, marginY), -1);              // below
-    sprite->addChild(blackRect(left, top, cs.width, marginY), -1);                           // above
-    sprite->setCascadeOpacityEnabled(true);
-    return sprite;
 }
 }  // namespace mm

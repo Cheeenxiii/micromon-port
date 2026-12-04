@@ -179,7 +179,7 @@ void IntroToGame::killStuff()
 void IntroToGame::blackOut()
 {
     unschedule("blackOut");
-    auto* black = fullScreenSprite("BlackScreen.png");
+    auto* black = Sprite::create("BlackScreen.png");
     black->setPosition(center());
     addChild(black, 10);
     black->setOpacity(0);
@@ -239,8 +239,9 @@ void IntroToGame::dismissDialog()
     if (_dialog && _dialog->isActive())
     {
         _dialog->clearExistingDialogs();
-        auto* loading = fullScreenSprite("General_Loading.png");
-        loading->setPosition(screenCenter());
+        auto* loading = Sprite::create("General_Loading.png");
+        loading->setAnchorPoint(Vec2(1.0f, 0.0f));
+        loading->setPosition(Vec2(winSize().width, 0.0f));
         addChild(loading, 10);
         // [CCDirector drawScene]: no equivalent.
         goToGame();

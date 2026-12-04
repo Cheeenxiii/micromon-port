@@ -24,5 +24,4 @@ Android is the target. The Linux desktop build is used for development, and desk
 
 - Game code never calls Android or JNI directly.
 - Asset access and save paths go through one interface.
-- The layout is the original's iPhone layout: 480×320 design resolution, fixed height, the `-hd` assets at scale 2. On wider screens the sides are filled with black, and full-screen pictures are centred in the visible area.
-- Battles use the 4-inch iPhone layout (568 pt wide) on wider screens, centred, with black bands on both sides. Their backgrounds, zoom shots and panels were made for that width at most.
+- The screen is the original's 4-inch iPhone screen: 568×320 points, the `-hd` assets at scale 2. Other screens show it whole, scaled to fit, with black bars; nothing is stretched or widened, because the full-screen art, battle backgrounds and menus were made for that size.

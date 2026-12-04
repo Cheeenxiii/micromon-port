@@ -10,7 +10,6 @@ class PROBattleScene : public ax::Layer
 public:
     PROBattleScene() = default;
     ~PROBattleScene() override;
-    void onExit() override;
 
     void setPassiveLabelTextTo(const std::string& to0);     // -[PROBattleScene setPassiveLabelTextTo:]
     bool init() override;                                   // -[PROBattleScene init]
@@ -364,7 +363,6 @@ protected:
     int _currentChanceForReboot{};                                  // 0x1e8
     bool _leavingBattle{};                                          // 0x1ec
     bool _enteredOnce{};                                            // 0x1ed
-    bool _onStage{};                                                // centred battle stage
     bool _usingIPad{};                                              // 0x1ee
     bool _startingBattle{};                                         // 0x1ef
     int _captureAttempts{};                                         // 0x1f0

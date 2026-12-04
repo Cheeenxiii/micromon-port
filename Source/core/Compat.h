@@ -92,23 +92,8 @@ float random01();
 float randomMinus1To1();
 
 // ---- Screen ------------------------------------------------------------------
-// [[CCDirector sharedDirector] winSize]. The original was 480x320; wider
-// screens report a larger width (see AppDelegate).
+// [[CCDirector sharedDirector] winSize]: the original's 4-inch iPhone screen, 568x320 points.
 ax::Size winSize();
-// Width of the stage the running scene lays itself out on, in points; 0 means the whole window. The
-// battle uses the 4-inch iPhone layout (568 pt), centred in wider windows, and sets this so that
-// winSize(), screenCenter() and the iPhone 5 check describe that stage.
-void setStageWidth(float width);
-// The battle stage width: the original's widest iPhone screen.
-constexpr float kStageWidth = 568.0f;
-// Middle of the visible area. Full-screen pictures that the original pinned to a screen edge are
-// centred with it, so they sit evenly between the side fills on wide screens.
+// Middle of the screen.
 ax::Vec2 screenCenter();
-
-// Sprite::create(file) for a full-screen loading or black image, with the given anchor point (set
-// here, so don't change it afterwards). The game's images are sized for 4-inch iPhones (568 pt) or
-// a bit wider (681 pt); black rectangles beside the picture, as children that follow its opacity,
-// cover the rest of wider screens like a letterbox would. They never sit under the picture, so a
-// fade darkens the whole screen at one rate.
-ax::Sprite* fullScreenSprite(const std::string& file, const ax::Vec2& anchor = ax::Vec2(0.5f, 0.5f));
 }  // namespace mm

@@ -38,7 +38,7 @@ void PROBattleLoot::reportTimesUsedGreed(int greed0)
 void PROBattleLoot::loadBackground()
 {
     const Size ws = winSize();
-    auto* black   = fullScreenSprite("BlackScreen.png");
+    auto* black   = Sprite::create("BlackScreen.png");
     black->setPosition(Vec2(ws.width * 0.5f, ws.height * 0.5f));
     addChild(black, 0);
     black->setOpacity(0);

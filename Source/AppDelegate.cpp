@@ -20,9 +20,9 @@ using namespace ax;
 
 namespace
 {
-// The original's iPhone screen in points. Height stays fixed; wider screens
-// show more of the world horizontally.
-constexpr float kDesignWidth  = 480.0f;
+// The original's 4-inch iPhone screen in points, the widest it laid out for (its full-screen art is
+// 1136x640). Other screens show it whole, scaled to fit, with black bars.
+constexpr float kDesignWidth  = 568.0f;
 constexpr float kDesignHeight = 320.0f;
 // Assets are the original Retina (-hd) files: 2 pixels per point.
 constexpr float kContentScale = 2.0f;
@@ -45,8 +45,8 @@ bool AppDelegate::applicationDidFinishLaunching()
     if (!renderView)
     {
 #if (AX_TARGET_PLATFORM != AX_PLATFORM_ANDROID) && (AX_TARGET_PLATFORM != AX_PLATFORM_IOS)
-        // Desktop window: the original resolution at 2x, in a modern aspect ratio.
-        renderView = RenderViewImpl::createWithRect("Micromon", Rect(0, 0, 1386, 640));
+        // Desktop window: the original screen at 2x.
+        renderView = RenderViewImpl::createWithRect("Micromon", Rect(0, 0, 1136, 640));
 #else
         renderView = RenderViewImpl::create("Micromon");
 #endif
@@ -55,7 +55,7 @@ bool AppDelegate::applicationDidFinishLaunching()
 
     director->setStatsDisplay(false);
     director->setAnimationInterval(1.0f / 60);
-    renderView->setDesignResolutionSize(kDesignWidth, kDesignHeight, ResolutionPolicy::FIXED_HEIGHT);
+    renderView->setDesignResolutionSize(kDesignWidth, kDesignHeight, ResolutionPolicy::SHOW_ALL);
     director->setContentScaleFactor(kContentScale);
 
     if (!mm::assets::init() || !mm::GameData::sharedData())

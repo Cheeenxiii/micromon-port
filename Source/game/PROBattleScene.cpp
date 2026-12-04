@@ -315,8 +315,6 @@ void PROBattleScene::postIntro()
 // PORT: -[PROBattleScene onEnter]  @ 0x000f2018
 void PROBattleScene::onEnter()
 {
-    // Back from a scene pushed over the battle: the battle stage applies again.
-    setStageWidth(_onStage ? kStageWidth : 0.0f);
     ax::Layer::onEnter();
     auto gd = GameData::sharedData();
     if (gd->guardianActivated())
@@ -1393,42 +1391,9 @@ PROBattleScene::~PROBattleScene()
 // PORT: +[PROBattleScene scene]  @ 0x000f06f0
 ax::Scene* PROBattleScene::scene()
 {
-    // On windows wider than the 4-inch iPhone, the battle is laid out as on that phone (its background,
-    // zoom shots and panels were made for 568 pt) and centred, with black bands on both sides.
-    const float window = Director::getInstance()->getVisibleSize().width;
-    const bool onStage = window > kStageWidth;
-    setStageWidth(onStage ? kStageWidth : 0.0f);
-
-    auto* scene  = ax::Scene::create();
-    auto* battle = mm::create<PROBattleScene>();
-    if (!battle)
-    {
-        setStageWidth(0.0f);
-        return scene;
-    }
-    battle->_onStage = onStage;
-    scene->addChild(battle);
-    if (onStage)
-    {
-        const float side   = (window - kStageWidth) * 0.5f;
-        const float height = winSize().height;
-        battle->setPosition(Vec2(side, 0.0f));
-        // Above everything the battle draws, so zoomed backgrounds and slide-ins stop at the stage edge.
-        auto* left = LayerColor::create(Color4B::BLACK, side, height);
-        left->setPosition(Vec2::ZERO);
-        scene->addChild(left, 100000);
-        auto* right = LayerColor::create(Color4B::BLACK, window - side - kStageWidth, height);
-        right->setPosition(Vec2(side + kStageWidth, 0.0f));
-        scene->addChild(right, 100000);
-    }
+    auto* scene = ax::Scene::create();
+    scene->addChild(mm::create<PROBattleScene>());
     return scene;
-}
-
-void PROBattleScene::onExit()
-{
-    // Other scenes use the whole window.
-    setStageWidth(0.0f);
-    ax::Layer::onExit();
 }
 
 }  // namespace mm

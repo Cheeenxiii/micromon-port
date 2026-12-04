@@ -967,7 +967,8 @@ void Game::onEnter()
         if (lowercase(_mapName) == "world_mineralia_1" && gd->boolForSwitch("BeatDiggers") &&
             !gd->boolForSwitch("RescuedJade"))
         {
-            _blackOverlay = fullScreenSprite("BlackScreen.png", Vec2::ZERO);
+            _blackOverlay = Sprite::create("BlackScreen.png");
+            _blackOverlay->setAnchorPoint(Vec2::ZERO);
             _blackOverlay->setPosition(Vec2(0.0f, 0.0f));
             addChild(_blackOverlay, 1000);
         }
@@ -1363,7 +1364,7 @@ void Game::teleportInterface()
     menu2->setPosition(Vec2(360.0f, 160.0f));
     addChild(menu1, 0x7d1);
     addChild(menu2, 0x7d1);
-    auto* shade = fullScreenSprite("BlackScreen.png");
+    auto* shade = Sprite::create("BlackScreen.png");
     shade->setPosition(Vec2(240.0f, 160.0f));
     addChild(shade, 2000);
     shade->setOpacity(0);

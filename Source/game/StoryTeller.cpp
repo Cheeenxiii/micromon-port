@@ -289,8 +289,9 @@ void StoryTeller::goToProfileCreation()
 void StoryTeller::tiledAnimation()
 {
     unschedule("tiledAnimation");
-    auto* sprite = fullScreenSprite("General_Loading.png");
-    sprite->setPosition(screenCenter());
+    auto* sprite = Sprite::create("General_Loading.png");
+    sprite->setAnchorPoint(Vec2(1.0f, 0.0f));
+    sprite->setPosition(Vec2(winSize().width, 0.0f));
     addChild(sprite, 100);
     sprite->setOpacity(0);
     sprite->runAction(FadeIn::create(1.0f));

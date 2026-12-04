@@ -596,8 +596,9 @@ void Game::exitMapBlackTransition()
     }
     const bool green = gd->greenTransferAnimation() && !gd->ultraLowQualityMode();
     gd->setGreenTransferAnimation(false);
-    auto* loading = fullScreenSprite("General_Loading.png");
-    loading->setPosition(screenCenter());
+    auto* loading = Sprite::create("General_Loading.png");
+    loading->setAnchorPoint(Vec2(1.0f, 0.0f));
+    loading->setPosition(Vec2(winSize().width, 0.0f));
     addChild(loading, 999999999);
     loading->setOpacity(0);
     float interval;
@@ -661,7 +662,7 @@ void Game::transitionToBattle()
         _vehicleMenu->setVisible(false);
     runAction(Sequence::create(DelayTime::create(0.01f), RotateBy::create(0.7f, 800.0f), nullptr));
     runAction(Sequence::create(DelayTime::create(0.01f), ScaleTo::create(0.7f, 12.0f), nullptr));
-    _blackScreen = fullScreenSprite("BlackScreen.png");
+    _blackScreen = Sprite::create("BlackScreen.png");
     _blackScreen->setPosition(Vec2(winSize().width * 0.5f, 160.0f));
     addChild(_blackScreen, 99999998);
     _blackScreen->setOpacity(0);
@@ -678,8 +679,9 @@ void Game::battleLoading()
         return;
     }
     stopAllActions();
-    _loading = fullScreenSprite("General_Loading.png");
-    _loading->setPosition(screenCenter());
+    _loading = Sprite::create("General_Loading.png");
+    _loading->setAnchorPoint(Vec2(1.0f, 0.0f));
+    _loading->setPosition(Vec2(winSize().width, 0.0f));
     addChild(_loading, 999999999);
     setScale(1.0f);
     setRotation(0.0f);
