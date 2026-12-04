@@ -14,7 +14,7 @@
 
 ## Online and store features
 
-- Online features (online arena, MLinker, leaderboards, Game Center, cocoslive) are not implemented. Each has only the stub needed for the game to boot and for its menus not to crash. Battles against the AI may come later.
+- Online features (online arena, the pause menu's Arena screen, leaderboards, Game Center, cocoslive) are not implemented. Each has only the stub needed for the game to boot and for its menus not to crash. Battles against the AI may come later.
 - Real-money purchases in the shop succeed for free and grant what they normally would. The in-game currency works as in the original. There is no store SDK.
 - Analytics, ads and crash reporters (Flurry, AppsFlyer, TestFlight, `CPAd`) are dropped.
 

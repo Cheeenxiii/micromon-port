@@ -20,8 +20,8 @@ public:
     void loadChangerMenu();                              // -[MLinkerProfile loadChangerMenu]
     void badgePressed(ax::Object* pressed0);             // -[MLinkerProfile badgePressed:]
     void changeMenuButtonPressed(ax::Object* pressed0);  // -[MLinkerProfile changeMenuButtonPressed:]
-    ax::Object* mlinker();                               // -[MLinkerProfile mlinker]
-    std::string labelWithTextAtAndSizeAndColorAndAnchor(
+    MLinker* mlinker();                                  // -[MLinkerProfile mlinker]
+    ax::Label* labelWithTextAtAndSizeAndColorAndAnchor(
         const std::string& text0,
         const ax::Vec2& at1,
         float size2,
@@ -29,11 +29,11 @@ public:
         const ax::Vec2& anchor4);  // -[MLinkerProfile labelWithText:at:andSize:andColor:andAnchor:]
     bool changerIsActive();        // -[MLinkerProfile changerIsActive]
     void closeChanger();           // -[MLinkerProfile closeChanger]
-    ax::Object* getErrorDialog();  // -[MLinkerProfile getErrorDialog]
+    ax::Sprite* getErrorDialog();  // -[MLinkerProfile getErrorDialog]
     void showErrorDialogWithText(const std::string& text0);  // -[MLinkerProfile showErrorDialogWithText:]
     void dismissErrorDialog();                               // -[MLinkerProfile dismissErrorDialog]
-    void ccTouchesEndedWithEvent(ax::Object* ended0,
-                                 const ax::ValueVector& event1);  // -[MLinkerProfile ccTouchesEnded:withEvent:]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
+                                 ax::Event* event1);  // -[MLinkerProfile ccTouchesEnded:withEvent:]
 
 protected:
     ax::Sprite* _background{nullptr};            // 0xec

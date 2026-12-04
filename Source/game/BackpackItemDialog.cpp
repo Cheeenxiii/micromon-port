@@ -321,9 +321,8 @@ bool BackpackItemDialog::canItemBeUsedOnParty()
 // PORT: -[BackpackItemDialog openPartyDialog]  @ 0x00134d54
 void BackpackItemDialog::openPartyDialog()
 {
-    // The party chooser is MLinker, which is an online-feature stub: initForItem fails, so no
-    // chooser appears and the item cannot be used on a monster.
-    _mLinker = mm::create<MLinker>([&](MLinker* o) { return o->initForItem(ValueVector{Value(_item)}); });
+    // The party chooser is MLinker's party screen, opened for this item.
+    _mLinker = mm::create<MLinker>([&](MLinker* o) { return o->initForItem(_item); });
     if (!_mLinker)
         return;
     _mLinker->setPosition(Vec2::ZERO);

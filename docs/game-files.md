@@ -35,7 +35,7 @@ Findings from 1.3.
 | Engine | cocos2d-iphone 1.x (OpenGL ES 1), CocosDenshion `SimpleAudioEngine`, SneakyJoystick. |
 | Data | Mostly plists: `EventActionsData` (event scripts), `Mobimon`, `SkillsData`, `Items`, `QuestData2`, `TrainerData`, `MobsData`, `MapPropertyData`, `Switches`... The real data are the `*_SYSTEM.plist` files: `NSKeyedArchiver` archives wrapping a base64 nested archive. |
 | Assets | 3,337 PNG (3,254 `-hd`), 788 plists (sprite sheets, particles, data), 117 TMX maps, 59 BMFonts, 84 WAV and 56 MP3, 1 TTF. |
-| Third-party | Flurry, AppsFlyer, TestFlight, ads (`CPAd`), Game Center, StoreKit, cocoslive, an online arena (`MLinker`). |
+| Third-party | Flurry, AppsFlyer, TestFlight, ads (`CPAd`), Game Center, StoreKit, cocoslive, an online arena (`OnlineArena`, `MLinkerArena`). |
 
 Known gaps in the original data:
 

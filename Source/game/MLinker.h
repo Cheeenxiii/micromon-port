@@ -8,47 +8,47 @@ namespace mm
 class MLinker : public ax::Layer
 {
 public:
-    MLinker()           = default;
-    ~MLinker() override = default;
+    MLinker() = default;
+    ~MLinker() override;
 
-    void updateTrainerTimers();                      // -[MLinker updateTrainerTimers]
-    void checkForSupport();                          // -[MLinker checkForSupport]
-    bool init() override;                            // -[MLinker init]
-    bool initForItem(const ax::ValueVector& item0);  // -[MLinker initForItem:]
-    bool initForDeposit();                           // -[MLinker initForDeposit]
-    bool initForRetrieveSwitch();                    // -[MLinker initForRetrieveSwitch]
-    void onEnter() override;                         // -[MLinker onEnter]
-    void onExit() override;                          // -[MLinker onExit]
-    void loadBars();                                 // -[MLinker loadBars]
-    void loadBackground();                           // -[MLinker loadBackground]
-    void loadMenu();                                 // -[MLinker loadMenu]
-    void loadBackButton();                           // -[MLinker loadBackButton]
-    void loadProfileDialog();                        // -[MLinker loadProfileDialog]
-    void loadDatabaseDialog();                       // -[MLinker loadDatabaseDialog]
-    void loadSettingsDialog();                       // -[MLinker loadSettingsDialog]
-    void loadArenaDialog();                          // -[MLinker loadArenaDialog]
-    void loadDataDialog();                           // -[MLinker loadDataDialog]
+    void updateTrainerTimers();                  // -[MLinker updateTrainerTimers]
+    void checkForSupport();                      // -[MLinker checkForSupport]
+    bool init() override;                        // -[MLinker init]
+    bool initForItem(const std::string& item0);  // -[MLinker initForItem:]
+    bool initForDeposit();                       // -[MLinker initForDeposit]
+    bool initForRetrieveSwitch();                // -[MLinker initForRetrieveSwitch]
+    void onEnter() override;                     // -[MLinker onEnter]
+    void onExit() override;                      // -[MLinker onExit]
+    void loadBars();                             // -[MLinker loadBars]
+    void loadBackground();                       // -[MLinker loadBackground]
+    void loadMenu();                             // -[MLinker loadMenu]
+    void loadBackButton();                       // -[MLinker loadBackButton]
+    void loadProfileDialog();                    // -[MLinker loadProfileDialog]
+    void loadDatabaseDialog();                   // -[MLinker loadDatabaseDialog]
+    void loadSettingsDialog();                   // -[MLinker loadSettingsDialog]
+    void loadArenaDialog();                      // -[MLinker loadArenaDialog]
+    void loadDataDialog();                       // -[MLinker loadDataDialog]
     void loadPartyDialogWithModeAndItem(const std::string& mode0,
-                                        const ax::ValueVector& item1);  // -[MLinker loadPartyDialogWithMode:andItem:]
-    void menuButtonPressed(ax::Object* pressed0);                       // -[MLinker menuButtonPressed:]
-    void loadButtonOverlayOnButton(ax::Object* button0);                // -[MLinker loadButtonOverlayOnButton:]
-    void backButtonPressed();                                           // -[MLinker backButtonPressed]
-    void modifyMenuWithEnabledValue(ax::Object* menu0, bool value1);    // -[MLinker modifyMenu:withEnabledValue:]
-    void setComment(ax::Object* comment0);                              // -[MLinker setComment:]
-    void activateMenu();                                                // -[MLinker activateMenu]
-    void deactivateMenu();                                              // -[MLinker deactivateMenu]
-    void activateBackMenu();                                            // -[MLinker activateBackMenu]
-    void deactivateBackMenu();                                          // -[MLinker deactivateBackMenu]
-    void closePartyInfoDialog();                                        // -[MLinker closePartyInfoDialog]
-    void loadMessageWithText(const std::string& text0);                 // -[MLinker loadMessageWithText:]
-    void closeMessageDialog();                                          // -[MLinker closeMessageDialog]
-    ax::Object* getBackButton();                                        // -[MLinker getBackButton]
-    ax::Object* getMenu();                                              // -[MLinker getMenu]
-    void showSavedConfirmationDialog();                                 // -[MLinker showSavedConfirmationDialog]
-    void closeSaveConfirmationDialog();                                 // -[MLinker closeSaveConfirmationDialog]
-    ax::Object* getBars();                                              // -[MLinker getBars]
-    void ccTouchesEndedWithEvent(ax::Object* ended0,
-                                 const ax::ValueVector& event1);  // -[MLinker ccTouchesEnded:withEvent:]
+                                        const std::string& item1);  // -[MLinker loadPartyDialogWithMode:andItem:]
+    void menuButtonPressed(ax::Object* pressed0);                   // -[MLinker menuButtonPressed:]
+    void loadButtonOverlayOnButton(ax::Node* button0);              // -[MLinker loadButtonOverlayOnButton:]
+    void backButtonPressed();                                       // -[MLinker backButtonPressed]
+    void modifyMenuWithEnabledValue(ax::Node* menu0, bool value1);  // -[MLinker modifyMenu:withEnabledValue:]
+    void setComment(const std::string& comment0);                   // -[MLinker setComment:]
+    void activateMenu();                                            // -[MLinker activateMenu]
+    void deactivateMenu();                                          // -[MLinker deactivateMenu]
+    void activateBackMenu();                                        // -[MLinker activateBackMenu]
+    void deactivateBackMenu();                                      // -[MLinker deactivateBackMenu]
+    void closePartyInfoDialog();                                    // -[MLinker closePartyInfoDialog]
+    void loadMessageWithText(const std::string& text0);             // -[MLinker loadMessageWithText:]
+    void closeMessageDialog();                                      // -[MLinker closeMessageDialog]
+    ax::MenuItemImage* getBackButton();                             // -[MLinker getBackButton]
+    ax::Menu* getMenu();                                            // -[MLinker getMenu]
+    void showSavedConfirmationDialog();                             // -[MLinker showSavedConfirmationDialog]
+    void closeSaveConfirmationDialog();                             // -[MLinker closeSaveConfirmationDialog]
+    ShoppingBars* getBars();                                        // -[MLinker getBars]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
+                                 ax::Event* event1);  // -[MLinker ccTouchesEnded:withEvent:]
     ax::Sprite* savedConfirmationDialog() const
     {
         return _savedConfirmationDialog;
@@ -56,10 +56,12 @@ public:
     void setSavedConfirmationDialog(ax::Sprite* v)
     {
         _savedConfirmationDialog = v;
-    }                           // PORT: -[MLinker setSavedConfirmationDialog:] (generated)
+    }  // PORT: -[MLinker setSavedConfirmationDialog:] (generated)
     static ax::Scene* scene();  // +[MLinker scene]
 
 protected:
+    void enableTouches();
+
     ax::MenuItemImage* _backButton{nullptr};        // 0xec
     ax::Menu* _menu{nullptr};                       // 0xf0
     MLinkerProfile* _profileDialog{nullptr};        // 0xf4

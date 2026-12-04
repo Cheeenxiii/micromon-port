@@ -8,8 +8,8 @@ namespace mm
 class MLinkerSettings : public ax::Layer
 {
 public:
-    MLinkerSettings()           = default;
-    ~MLinkerSettings() override = default;
+    MLinkerSettings() = default;
+    ~MLinkerSettings() override;
 
     bool init() override;        // -[MLinkerSettings init]
     void onEnter() override;     // -[MLinkerSettings onEnter]
@@ -22,17 +22,17 @@ public:
     void musicLeft();            // -[MLinkerSettings musicLeft]
     void musicRight();           // -[MLinkerSettings musicRight]
     void vibrationBoxPressed();  // -[MLinkerSettings vibrationBoxPressed]
-    ax::ValueVector lastVisibleDotFromArray(
-        const ax::ValueVector& array0);  // -[MLinkerSettings lastVisibleDotFromArray:]
-    ax::ValueVector firstInvisibleDotFromArray(
-        const ax::ValueVector& array0);  // -[MLinkerSettings firstInvisibleDotFromArray:]
+    ax::Sprite* lastVisibleDotFromArray(
+        const ax::Vector<ax::Sprite*>& array0);  // -[MLinkerSettings lastVisibleDotFromArray:]
+    ax::Sprite* firstInvisibleDotFromArray(
+        const ax::Vector<ax::Sprite*>& array0);  // -[MLinkerSettings firstInvisibleDotFromArray:]
 
 protected:
     ax::Sprite* _background{nullptr};      // 0xec
     ax::Sprite* _soundBar{nullptr};        // 0xf0
     ax::Sprite* _musicBar{nullptr};        // 0xf4
-    ax::ValueVector _soundDots{};          // 0xf8
-    ax::ValueVector _musicDots{};          // 0xfc
+    ax::Vector<ax::Sprite*> _soundDots{};  // 0xf8
+    ax::Vector<ax::Sprite*> _musicDots{};  // 0xfc
     ax::Menu* _soundMenu{nullptr};         // 0x100
     ax::Menu* _musicMenu{nullptr};         // 0x104
     ax::Menu* _vibrationMenu{nullptr};     // 0x108

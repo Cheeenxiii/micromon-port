@@ -23,5 +23,6 @@ protected:
     std::string _name{};               // 0xec
     ax::Sprite* _background{nullptr};  // 0xf0
     bool _usingIPad{};                 // 0xf4
+    ax::ValueMap _monsterData{};       // the specimen's data, which its node points to
 };
 }  // namespace mm

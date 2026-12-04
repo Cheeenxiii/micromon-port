@@ -8,22 +8,22 @@ namespace mm
 class MLinkerDatabase : public ax::Layer
 {
 public:
-    MLinkerDatabase()           = default;
-    ~MLinkerDatabase() override = default;
+    MLinkerDatabase() = default;
+    ~MLinkerDatabase() override;
 
-    bool init() override;                                  // -[MLinkerDatabase init]
-    void onEnter() override;                               // -[MLinkerDatabase onEnter]
-    void loadBackground();                                 // -[MLinkerDatabase loadBackground]
-    void loadScroller();                                   // -[MLinkerDatabase loadScroller]
-    void loadSlots();                                      // -[MLinkerDatabase loadSlots]
-    void loadArrows();                                     // -[MLinkerDatabase loadArrows]
-    void loadOverlayOnSlot(const ax::ValueVector& slot0);  // -[MLinkerDatabase loadOverlayOnSlot:]
-    void slotPressed(ax::Object* pressed0);                // -[MLinkerDatabase slotPressed:]
-    void upButton();                                       // -[MLinkerDatabase upButton]
-    void downButton();                                     // -[MLinkerDatabase downButton]
-    int numberOfScrollerSteps();                           // -[MLinkerDatabase numberOfScrollerSteps]
-    void updateArrows();                                   // -[MLinkerDatabase updateArrows]
-    void closeInfoDialog();                                // -[MLinkerDatabase closeInfoDialog]
+    bool init() override;                     // -[MLinkerDatabase init]
+    void onEnter() override;                  // -[MLinkerDatabase onEnter]
+    void loadBackground();                    // -[MLinkerDatabase loadBackground]
+    void loadScroller();                      // -[MLinkerDatabase loadScroller]
+    void loadSlots();                         // -[MLinkerDatabase loadSlots]
+    void loadArrows();                        // -[MLinkerDatabase loadArrows]
+    void loadOverlayOnSlot(ax::Node* slot0);  // -[MLinkerDatabase loadOverlayOnSlot:]
+    void slotPressed(ax::Object* pressed0);   // -[MLinkerDatabase slotPressed:]
+    void upButton();                          // -[MLinkerDatabase upButton]
+    void downButton();                        // -[MLinkerDatabase downButton]
+    int numberOfScrollerSteps();              // -[MLinkerDatabase numberOfScrollerSteps]
+    void updateArrows();                      // -[MLinkerDatabase updateArrows]
+    void closeInfoDialog();                   // -[MLinkerDatabase closeInfoDialog]
 
 protected:
     ax::Sprite* _background{nullptr};                 // 0xec

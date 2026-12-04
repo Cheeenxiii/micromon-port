@@ -16,7 +16,7 @@
 #include "game/Pet.h"
 #include "game/PopupManager.h"
 #include "game/UITutorial.h"
-#include "stubs/MLinker.h"
+#include "game/MLinker.h"
 #include "game/Event.h"
 #include "game/GameData.h"
 #include "game/OMap.h"

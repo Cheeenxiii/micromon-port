@@ -65,7 +65,7 @@ python3 tools/re/cmpnums.py work/bin/Mobimon Source/game/PROBattleAI.cpp
 2. **No original art, fonts or sounds.** Use only the game's own assets, by the names the original code uses (the converter stripped `-hd`, so `@"Foo.png"` loads `Foo.png`).
 3. **Public signatures are a contract.** Other classes call them. Change one only when the generated type is clearly wrong (the generator guesses object types from selector words), and update its callers. Private members (`_ivars`) can be retyped, renamed or added as needed.
 4. **Keep the `// PORT: -[Class sel]` line** above each method. Delete `TODO_PORT();` only when the method is completely translated. If something is left out (e.g. it depends on an unported system), keep `TODO_PORT();` and add a comment saying exactly what's missing.
-5. **Online features are not implemented** (Game Center, online arena, MLinker, leaderboards, IAP servers). Calls into `Source/stubs/` classes are fine (they do nothing). Real-money shop purchases succeed for free; in-game currency works as in the original.
+5. **Online features are not implemented** (Game Center, online arena and the MLinker Arena screen, leaderboards, IAP servers). Calls into `Source/stubs/` classes are fine (they do nothing). Real-money shop purchases succeed for free; in-game currency works as in the original.
 6. **Drop** analytics (Flurry, AppsFlyer, TestFlight), ads (`CP*`), crash handlers, `TFLog`/`NSLog` (or turn useful ones into `AXLOGD`).
 
 ## 3. Reading the lifted code
