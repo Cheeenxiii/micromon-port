@@ -77,9 +77,12 @@ ax::Object* OnlineBattleManager::currentMatch()
 }
 
 // STUB (online feature): +[OnlineBattleManager sharedManager]
+// The original's manager always exists and every battle reports to it (setAmIReadyForBattle:), single
+// player included, so this returns an idle manager instead of nullptr. Its network calls do nothing.
 OnlineBattleManager* OnlineBattleManager::sharedManager()
 {
-    return nullptr;
+    static OnlineBattleManager manager;
+    return &manager;
 }
 
 // STUB (online feature): +[OnlineBattleManager alloc]

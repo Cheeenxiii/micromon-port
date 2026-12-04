@@ -270,11 +270,15 @@ void PROBattleMenu::loadSkillsMenuWithSkillsAndPassive(const ax::ValueVector& sk
             icon->setTag(0xf);
             if (mm::lowercase(at(skills0, i).asString()) == "piercing drill")
             {
-                // Piercing drill is dimmed below half stamina.
-                const double maxStamina = battleScene()->backMaxStamina();
-                const double stamina    = battleScene()->backStamina();
-                if ((100.0 / maxStamina) * stamina < 50.0)
-                    icon->setOpacity(0x1e);
+                // Piercing drill is dimmed below half stamina. The first menu is built before it joins the
+                // scene: the original then read 0 / 0 from nil, and the drill stays lit.
+                if (PROBattleScene* scene = battleScene())
+                {
+                    const double maxStamina = scene->backMaxStamina();
+                    const double stamina    = scene->backStamina();
+                    if ((100.0 / maxStamina) * stamina < 50.0)
+                        icon->setOpacity(0x1e);
+                }
             }
         }
         if (i == 4)
@@ -453,7 +457,10 @@ void PROBattleMenu::showPrimaryMenu()
     _primaryMenu->runAction(MoveTo::create(0.0f, Vec2(pos.x, _usingIPad ? 84.0f : 42.0f)));
     GameData::sharedData()->setMenuToEnabledValue(_skillsMenu, true);
     GameData::sharedData()->setMenuToEnabledValue(_primaryMenu, true);
-    if (!battleScene()->multiplayerBattle())
+    // The first call comes from init, before the menu is in the scene; the original asked nil, which
+    // answered NO.
+    PROBattleScene* scene = battleScene();
+    if (!scene || !scene->multiplayerBattle())
         _itemsButton->setNormalImage(Sprite::create("PROBattleMenuBagNormal.png"));
     _partyButton->setNormalImage(Sprite::create("PROBattleMenuTeamNormal.png"));
     _runButton->setNormalImage(Sprite::create("PROBattleMenuRunNormal.png"));
