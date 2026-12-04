@@ -12,10 +12,15 @@
 //     face:Dir     push the stick that way for 0.15 s (Up, Down, Left, Right)
 //     action       press and release the action button (talk, examine)
 //     tap          tap the middle of the screen once
+//     tapat:x,y    tap the point (x, y) in design coordinates
+//     battle       play the battle: tutorial pages, the button each tutorial step waits for, the
+//                  post-battle screens (ends when the map is back)
 //     dialogs      tap until no dialog or cutscene has been running for 1.5 s
 //     wait:s       wait s seconds
 //     shot:name    save a screenshot as name.png (in MICROMON_SHOTS, default the working dir)
 //     quit         end the program
+//   MICROMON_ROUTE_LIVE=file      once the route is done, keep reading steps appended to this file
+//                                 (one or more ';'-separated steps per line), for a game left running
 //
 // Each step logs a "ROUTE" line (position on arrival, or why it stopped).
 

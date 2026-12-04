@@ -60,6 +60,7 @@ The package is `org.micromonport.game`. Runtime log lines `TODO_PORT: <method>` 
 | `MICROMON_START=map,x,y` | Start on a map at a tile (1-based, y from the bottom). |
 | `MICROMON_SWITCHES=A=YES,B=NO` | Set story switches before the first scene. |
 | `MICROMON_ROUTE=step;step;...` | Play a scripted route for testing. The steps are documented in `Source/game/DebugRoute.h`. |
+| `MICROMON_ROUTE_LIVE=file` | Keep reading route steps appended to this file once the route is done. |
 | `MICROMON_SHOTS` | Folder for the route's screenshots. |
 
 The debug variables have no effect when unset.
