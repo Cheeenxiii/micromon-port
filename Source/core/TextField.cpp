@@ -37,8 +37,9 @@ bool TextField::init(const Size& fieldSize, std::string_view fontName, float fon
     _label->setTextColor(Color4B::BLACK);
     _label->setCursorEnabled(true);
     _label->setDelegate(this);
-    setContentSize(_label->getContentSize());
-    _label->setPosition(Vec2(getContentSize().width * 0.5f, getContentSize().height * 0.5f));
+    // The touch area is the field size the game asked for; an empty label reports no size.
+    setContentSize(fieldSize);
+    _label->setPosition(Vec2(fieldSize.width * 0.5f, fieldSize.height * 0.5f));
     addChild(_label);
     return true;
 }
