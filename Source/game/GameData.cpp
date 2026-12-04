@@ -3088,7 +3088,7 @@ void GameData::alertViewCancel(ax::Object* cancel0) {}
 // PORT: -[GameData healAnimation]  @ 0x000cfcac
 ax::Sprite* GameData::healAnimation()
 {
-    auto* sprite = Sprite::createWithSpriteFrameName("HealAnimation_1.png");
+    auto* sprite = spriteWithFrameName("HealAnimation_1.png");
     if (!sprite)
         return nullptr;
     auto* animation = Animation::createWithSpriteFrames(GameData::sharedData()->getHealAnimationFrames(), 0.03f);

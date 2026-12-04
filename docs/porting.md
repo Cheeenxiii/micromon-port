@@ -130,7 +130,7 @@ The lifted code is Ghidra's decompiler output with the ObjC runtime resolved. It
 | cocos2d 1.x | Axmol |
 |---|---|
 | `[CCSprite spriteWithFile:@"a.png"]` | `ax::Sprite::create("a.png")` |
-| `[CCSprite spriteWithSpriteFrameName:@"f.png"]` | `ax::Sprite::createWithSpriteFrameName("f.png")` |
+| `[CCSprite spriteWithSpriteFrameName:@"f.png"]` | `mm::spriteWithFrameName("f.png")` (an empty sprite when the frame is missing, as in cocos2d 1.x) |
 | `[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"s.plist"]` | `ax::SpriteFrameCache::getInstance()->addSpriteFramesWithFile("s.plist")` |
 | `[CCLabelBMFont labelWithString:t fntFile:@"f.fnt"]` | `ax::Label::createWithBMFont("f.fnt", t)` (`setString`, `getString`) |
 | `[CCLabelTTF labelWithString:t fontName:f fontSize:s]` | `ax::Label::createWithTTF(t, f + ".ttf", s)` (only the game's TTF) |

@@ -598,7 +598,7 @@ void Game::createFloorCracks()
         for (const auto& obj : group->getObjects())
         {
             const auto& o = obj.asValueMap();
-            auto* crack   = Sprite::createWithSpriteFrameName(at(o, "_file").asString());
+            auto* crack   = spriteWithFrameName(at(o, "_file").asString());
             if (!crack)
             {
                 ++index;
@@ -699,7 +699,7 @@ void Game::breakCurrentFloorCrack()
         crack = s;
         if (s->getTag() == tag)
         {
-            if (auto* hole = Sprite::createWithSpriteFrameName("FloorHole1.png"))
+            if (auto* hole = spriteWithFrameName("FloorHole1.png"))
                 s->setTextureRect(hole->getTextureRect());
             break;
         }
@@ -762,7 +762,7 @@ void Game::recoverFromFloorCrackFall()
 void Game::resetAllFloorCracks()
 {
     unschedule("resetAllFloorCracks");
-    auto* proto     = Sprite::createWithSpriteFrameName("FloorCrack1.png");
+    auto* proto     = spriteWithFrameName("FloorCrack1.png");
     const Rect rect = proto ? proto->getTextureRect() : Rect::ZERO;
     for (ax::Sprite* crack : _floorCracks)
         crack->setTextureRect(rect);
@@ -814,7 +814,7 @@ void Game::spawnBalanceWind()
         frames.pushBack(cache->getSpriteFrameByName(nsformat("WindA%d.png", i)));
     auto* animate = Animate::create(Animation::createWithSpriteFrames(frames, 0.1f));
 
-    auto* wind = Sprite::createWithSpriteFrameName("WindA1.png");
+    auto* wind = spriteWithFrameName("WindA1.png");
     wind->setPosition(Vec2(240.0f, static_cast<float>(randomUniform(0x140))));
     auto* fadeIn  = FadeTo::create(0.01f, 255);
     auto* fadeOut = FadeTo::create(0.01f, 0);

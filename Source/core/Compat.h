@@ -96,4 +96,9 @@ float randomMinus1To1();
 ax::Size winSize();
 // Middle of the screen.
 ax::Vec2 screenCenter();
+
+// [CCSprite spriteWithSpriteFrameName:]. In cocos2d 1.x release builds a missing frame gives an empty
+// sprite, not nil; the game relies on it after purging the frame cache (an animation run on the sprite
+// still shows the frames it holds). Axmol returns null instead.
+ax::Sprite* spriteWithFrameName(std::string_view name);
 }  // namespace mm

@@ -38,7 +38,7 @@ void Bubble::loadSprite()
         for (int i = 1; i != 4; ++i)
             frames.pushBack(ax::SpriteFrameCache::getInstance()->getSpriteFrameByName(nsformat("BubbleTalk%d.png", i)));
         auto action = ax::Animate::create(ax::Animation::createWithSpriteFrames(frames, 0.37f));
-        _sprite     = ax::Sprite::createWithSpriteFrameName("BubbleTalk1.png");
+        _sprite     = spriteWithFrameName("BubbleTalk1.png");
         _sprite->setPosition(Vec2::ZERO);
         addChild(_sprite, 0);
         _sprite->runAction(ax::RepeatForever::create(action));
@@ -50,7 +50,7 @@ void Bubble::loadSprite()
         for (int i = 1; i != 4; ++i)
             frames.pushBack(ax::SpriteFrameCache::getInstance()->getSpriteFrameByName(nsformat("BubbleDoor%d.png", i)));
         auto action = ax::Animate::create(ax::Animation::createWithSpriteFrames(frames, 0.37f));
-        _sprite     = ax::Sprite::createWithSpriteFrameName("BubbleDoor1.png");
+        _sprite     = spriteWithFrameName("BubbleDoor1.png");
         _sprite->setPosition(Vec2::ZERO);
         addChild(_sprite, 0);
         _sprite->runAction(ax::RepeatForever::create(action));

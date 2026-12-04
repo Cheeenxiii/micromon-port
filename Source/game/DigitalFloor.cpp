@@ -77,7 +77,7 @@ void DigitalFloor::spawnTriangles()
 // PORT: -[DigitalFloor spawnTriangleAt:]  @ 0x001b09b8
 void DigitalFloor::spawnTriangleAt(const ax::Vec2& at0)
 {
-    Sprite* tri = Sprite::createWithSpriteFrameName("DigitalTriangle1.png");
+    Sprite* tri = spriteWithFrameName("DigitalTriangle1.png");
     tri->setPosition(at0);
     if (_batch)  // never created in the original either (nil-safe messaging)
         _batch->addChild(tri, 0);

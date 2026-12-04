@@ -413,7 +413,7 @@ void Game::checkForFoam()
         const float x = at(data, "x").asFloat() * AX_CONTENT_SCALE_FACTOR();
         const float y = at(data, "y").asFloat() * AX_CONTENT_SCALE_FACTOR();
         foam->setPosition(Vec2(static_cast<float>(static_cast<double>(x) * 0.015625 * s) * 32.0f + o,
-                               static_cast<float>(static_cast<double>(y) * 0.015625 * s) * 32.0f + o));
+                                  static_cast<float>(static_cast<double>(y) * 0.015625 * s) * 32.0f + o));
     };
 
     if (auto* group = tmx->getObjectGroup("FOAM"))
@@ -635,7 +635,7 @@ void Game::spawnWalkSmoke()
     schedule([this](float) { allowWalkSmoke(); }, 0.065f, "allowWalkSmoke");
     for (int i = 0; i < 2; ++i)
     {
-        auto* sprite  = Sprite::createWithSpriteFrameName("WalkSmoke.png");
+        auto* sprite  = spriteWithFrameName("WalkSmoke.png");
         const Vec2 pp = _player ? _player->getPosition() : Vec2::ZERO;
         sprite->setPosition(Vec2(pp.x, pp.y + -23.0f));
         const std::string dir =

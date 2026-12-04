@@ -280,7 +280,7 @@ void GameTitle::goToMultiplayer()
 // PORT: -[GameTitle spawnRandomParticle]  @ 0x00152ad8
 void GameTitle::spawnRandomParticle()
 {
-    auto* sprite = Sprite::createWithSpriteFrameName("DigitalParticle.png");
+    auto* sprite = spriteWithFrameName("DigitalParticle.png");
     float x, y;
     if (randomUniform(100) < 0x55)
     {

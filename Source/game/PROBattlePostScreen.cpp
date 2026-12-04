@@ -1623,7 +1623,7 @@ void PROBattlePostScreen::spawnFirework()
         const int x = (_usingIPad ? 140 : 70) - sc * 140 +
                       static_cast<int>(randomUniform(static_cast<uint32_t>(winSize().width)));
         const int y  = static_cast<int>(randomUniform(_usingIPad ? 360 : 180)) - sc * 120;
-        auto* rocket = Sprite::createWithSpriteFrameName("FireworkBase.png");
+        auto* rocket = spriteWithFrameName("FireworkBase.png");
         rocket->setPosition(Vec2(static_cast<float>(x), static_cast<float>(y)));
         _fireworksBatch->addChild(rocket, 0);
         rocket->runAction(Sequence::create(MoveBy::create(0.3f, Vec2(0.0f, _usingIPad ? 500.0f : 250.0f)),

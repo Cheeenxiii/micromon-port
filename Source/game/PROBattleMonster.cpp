@@ -32,7 +32,7 @@ ax::Sprite* PROBattleMonster::spawnGhostSprite()
         frame = nsformat("%@_%@_Idle1.png", _coreName, _direction);
     else
         frame = nsformat("RawSprite_%@_%@.png", _direction, _coreName);
-    auto* ghost = Sprite::createWithSpriteFrameName(frame);
+    auto* ghost = spriteWithFrameName(frame);
     if (_sprite)
         ghost->setPosition(_sprite->getPosition());
     addChild(ghost, 0);
@@ -159,7 +159,7 @@ void PROBattleMonster::loadSprite()
     if (!ultraLow)
     {
         const std::string prefix = _initialMicromonSelectionScreen ? "X" : "";
-        _sprite = Sprite::createWithSpriteFrameName(nsformat("%@%@_%@_Idle1.png", prefix, _coreName, _direction));
+        _sprite                  = spriteWithFrameName(nsformat("%@%@_%@_Idle1.png", prefix, _coreName, _direction));
         _sprite->setPosition(battlePosition());
     }
     else
@@ -268,7 +268,7 @@ void PROBattleMonster::spawnShadow()
         frame = nsformat("%@_%@_Idle1.png", _coreName, _direction);
     else
         frame = nsformat("RawSprite_%@_%@.png", _direction, _coreName);
-    auto* shadow = Sprite::createWithSpriteFrameName(frame);
+    auto* shadow = spriteWithFrameName(frame);
     if (_sprite)
         shadow->setPosition(_sprite->getPosition());
     addChild(shadow, 0);
@@ -489,7 +489,7 @@ void PROBattleMonster::doRecallAnimation()
         return;
     }
     _sprite->runAction(Sequence::create(DelayTime::create(0.5f), FadeTo::create(0.05f, 0), nullptr));
-    auto* teleport = Sprite::createWithSpriteFrameName("TeleportAnimation1.png");
+    auto* teleport = spriteWithFrameName("TeleportAnimation1.png");
     addChild(teleport, 10000);
     auto* animation = Animation::createWithSpriteFrames(gd->getRecallAnimationFrames(), 0.045f);
     animation->setRestoreOriginalFrame(false);
@@ -526,7 +526,7 @@ void PROBattleMonster::doRecallAnimationForEvolution()
     auto* gd = GameData::sharedData();
     if (gd->ultraLowQualityMode())
         return;
-    auto* teleport  = Sprite::createWithSpriteFrameName("TeleportAnimation1.png");
+    auto* teleport  = spriteWithFrameName("TeleportAnimation1.png");
     auto* animation = Animation::createWithSpriteFrames(gd->getRecallAnimationFrames(), 0.04f);
     animation->setRestoreOriginalFrame(false);
     teleport->runAction(
@@ -548,7 +548,7 @@ void PROBattleMonster::doHitEffectAnimation()
     auto* gd = GameData::sharedData();
     if (gd->ultraLowQualityMode())
         return;
-    auto* effect = Sprite::createWithSpriteFrameName("HitEffect1.png");
+    auto* effect = spriteWithFrameName("HitEffect1.png");
     addChild(effect, 10000);
     auto* animation = Animation::createWithSpriteFrames(gd->getHitAnimationFrames(), 0.045f);
     animation->setRestoreOriginalFrame(false);
@@ -575,7 +575,7 @@ void PROBattleMonster::doHealEffectAnimation()
     unschedule("doHealEffectAnimation");
     Audio::shared().playEffect("Recover2.wav");
     auto* gd     = GameData::sharedData();
-    auto* effect = Sprite::createWithSpriteFrameName("HealAnimation_1.png");
+    auto* effect = spriteWithFrameName("HealAnimation_1.png");
     addChild(effect, 10000);
     auto* animation = Animation::createWithSpriteFrames(gd->getHealAnimationFrames(), 0.02f);
     animation->setRestoreOriginalFrame(false);
@@ -609,7 +609,7 @@ void PROBattleMonster::doBlueRecallAnimation()
         _sprite->runAction(Sequence::create(DelayTime::create(0.2f), FadeTo::create(0.05f, 0), nullptr));
         return;
     }
-    auto* teleport = Sprite::createWithSpriteFrameName("TeleportAnimation1.png");
+    auto* teleport = spriteWithFrameName("TeleportAnimation1.png");
     addChild(teleport, 10000);
     auto* animation = Animation::createWithSpriteFrames(gd->getRecallAnimationFrames(), 0.045f);
     animation->setRestoreOriginalFrame(false);

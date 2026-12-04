@@ -41,7 +41,7 @@ float padScale(bool usingIPad)
 // Returns the sprite (position and scale are set by the caller, in the original's order).
 ax::Sprite* spawnRecallSprite(Game& game)
 {
-    ax::Sprite* sprite = ax::Sprite::createWithSpriteFrameName("TeleportAnimation1.png");
+    ax::Sprite* sprite = spriteWithFrameName("TeleportAnimation1.png");
     game.interactiveLayer()->addChild(sprite, 10000);
     ax::Animate* animate = ax::Animate::create(
         ax::Animation::createWithSpriteFrames(GameData::sharedData()->getRecallAnimationFrames(), 0.045f));
@@ -215,7 +215,7 @@ EventActions::Flow EventActions::HitAnimation(Game& game, Event* event, const ax
         const float iy = static_cast<float>(intAt(action, "Y") * (game._usingIPad ? 2 : 1));
         const float sc = at(action, "Scale").asFloat() * k;
 
-        ax::Sprite* sprite = ax::Sprite::createWithSpriteFrameName("HitEffect1.png");
+        ax::Sprite* sprite = spriteWithFrameName("HitEffect1.png");
         const bool top     = action.find("Top") != action.end() && boolValue(at(action, "Top"));
         if (!top)
         {

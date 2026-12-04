@@ -82,7 +82,7 @@ void AnimationEngine::animation_waterdrill()
         x = (float)(s * -110);
         y = (float)(s * 100);
     }
-    auto* drill = Sprite::createWithSpriteFrameName("WaterDrill_1.png");
+    auto* drill = spriteWithFrameName("WaterDrill_1.png");
     drill->setAnchorPoint(Vec2(0.5f, 0.5f));
     drill->setPosition(Vec2(x, y));
     drill->setOpacity(0);
@@ -113,7 +113,7 @@ void AnimationEngine::animation_retribution()
 {
     scheduleSoundWithFileWithDelay("Recover2.wav", 0.1f);
     cacheFrames("anim_Retribution.plist");
-    auto* sprite = Sprite::createWithSpriteFrameName("Retribution_1.png");
+    auto* sprite = spriteWithFrameName("Retribution_1.png");
     sprite->setPosition(Vec2::ZERO);
     sprite->setScale(_targetDirection == 0 ? 3.3f : 2.8f);
     sprite->runAction(Sequence::create(animateActionWithNameAndFramesAndDelay("Retribution", 13, 0.04f),
@@ -235,7 +235,7 @@ void AnimationEngine::animation_powerray()
         }
         for (int i = 0; i < 2; ++i)
         {
-            auto* ray = Sprite::createWithSpriteFrameName("PowerRay_1.png");
+            auto* ray = spriteWithFrameName("PowerRay_1.png");
             ray->setPosition(Vec2(x, y));
             ray->setScale(_targetDirection == 0 ? 2.8f : 2.3f);
             ray->runAction(animateActionWithNameAndFramesAndDelay("PowerRay", 10, 0.04f));
@@ -255,7 +255,7 @@ void AnimationEngine::animation_tsunami()
     float y = 0.0f;
     if (_targetDirection == 0)
         y = _usingIPad ? 30.0f : 15.0f;
-    auto* surge = Sprite::createWithSpriteFrameName("Tsunami_1.png");
+    auto* surge = spriteWithFrameName("Tsunami_1.png");
     surge->setPosition(Vec2(0.0f, y));
     surge->setScale(_targetDirection == 0 ? 2.8f : 2.3f);
     surge->runAction(animateActionWithNameAndFramesAndDelay("Tsunami", 11, 0.05f));
@@ -380,7 +380,7 @@ void AnimationEngine::animation_tornado()
     scheduleSoundWithFileWithDelay("Wind2.wav", 0.4f);
     cacheFrames("anim_Tornado.plist");
     const int s   = _usingIPad ? 2 : 1;
-    auto* tornado = Sprite::createWithSpriteFrameName("Tornado_1.png");
+    auto* tornado = spriteWithFrameName("Tornado_1.png");
     tornado->setPosition(Vec2((float)(s * -30), (float)(s * -70)));
     tornado->setAnchorPoint(kBottomCenter);
     tornado->setScale(_targetDirection == 0 ? 2.2f : 1.8f);
@@ -401,7 +401,7 @@ void AnimationEngine::animation_windtunnel()
     scheduleSoundWithFileWithDelay("Wind3.wav", 0.1f);
     scheduleSoundWithFileWithDelay("Wind1.wav", 0.5f);
     cacheFrames("anim_WindTunnel.plist");
-    auto* tunnel = Sprite::createWithSpriteFrameName("WindTunnel_1.png");
+    auto* tunnel = spriteWithFrameName("WindTunnel_1.png");
     tunnel->setPosition(Vec2::ZERO);
     tunnel->setScale(_targetDirection == 0 ? 4.7f : 3.8f);
     tunnel->runAction(RepeatForever::create(animateActionWithNameAndFramesAndDelay("WindTunnel", 8, 0.02f)));
@@ -452,7 +452,7 @@ void AnimationEngine::animation_piercingdrill()
         x = (float)(s * -110);
         y = (float)(s * 100);
     }
-    auto* drill = Sprite::createWithSpriteFrameName("PiercingDrill_1.png");
+    auto* drill = spriteWithFrameName("PiercingDrill_1.png");
     drill->setAnchorPoint(Vec2(0.5f, 0.5f));
     drill->setPosition(Vec2(x, y));
     drill->setOpacity(0);
@@ -491,7 +491,7 @@ void AnimationEngine::animation_slash()
         x           = (float)(s * -25);
         y           = (float)(s * 10);
     }
-    auto* slash = Sprite::createWithSpriteFrameName("Slash_1.png");
+    auto* slash = spriteWithFrameName("Slash_1.png");
     slash->setPosition(Vec2(x, y));
     slash->setScale(_targetDirection == 0 ? 1.8f : 1.6f);
     slash->runAction(animateActionWithNameAndFramesAndDelay("Slash", 5, 0.03f));
@@ -624,7 +624,7 @@ void AnimationEngine::animation_megaslash()
         at          = Vec2((float)(s * -25), (float)(s * 10));
     }
     const float scale = _targetDirection == 0 ? 1.8f : 1.6f;
-    auto* first       = Sprite::createWithSpriteFrameName("MegaSlash_1.png");
+    auto* first       = spriteWithFrameName("MegaSlash_1.png");
     first->setPosition(at);
     first->setScale(scale);
     first->runAction(animateActionWithNameAndFramesAndDelay("MegaSlash", 5, 0.03f));
@@ -632,7 +632,7 @@ void AnimationEngine::animation_megaslash()
     addChild(first, 0);
     first->setFlippedX(_targetDirection == 0);
     // The second stroke follows after a pause, mirrored the other way.
-    auto* second = Sprite::createWithSpriteFrameName("MegaSlash_1.png");
+    auto* second = spriteWithFrameName("MegaSlash_1.png");
     second->setPosition(at);
     second->setOpacity(0);
     second->setScale(scale);
@@ -715,7 +715,7 @@ void AnimationEngine::animation_stimpack()
         x = (float)(s * -110);
         y = (float)(s * 90);
     }
-    auto* pack = Sprite::createWithSpriteFrameName("StimPack_1.png");
+    auto* pack = spriteWithFrameName("StimPack_1.png");
     pack->setPosition(Vec2(x, y));
     pack->setOpacity(0);
     pack->setScale(_targetDirection == 0 ? 1.7f : 1.4f);
@@ -747,7 +747,7 @@ void AnimationEngine::animation_taunt()
     float y = 0.0f;
     if (_targetDirection == 0)
         y = _usingIPad ? 100.0f : 50.0f;
-    auto* taunt = Sprite::createWithSpriteFrameName("Taunt_1.png");
+    auto* taunt = spriteWithFrameName("Taunt_1.png");
     taunt->setPosition(Vec2(0.0f, y));
     taunt->setOpacity(0);
     taunt->setScale(0.01f);
@@ -831,7 +831,7 @@ void AnimationEngine::animation_meditate()
     const int step  = _usingIPad ? 100 : 50;
     for (int i = 0; i < 3; ++i)
     {
-        auto* figure = Sprite::createWithSpriteFrameName("Meditate_1.png");
+        auto* figure = spriteWithFrameName("Meditate_1.png");
         // The three figures stand in a column: the first in the middle, the others to either side.
         int x = 0;
         if (i == 1)
@@ -890,7 +890,7 @@ void AnimationEngine::animation_waterslash()
         const int s = _usingIPad ? 2 : 1;
         at          = Vec2((float)(s * -25), (float)(s * 10));
     }
-    auto* slash = Sprite::createWithSpriteFrameName("WaterSlash_1.png");
+    auto* slash = spriteWithFrameName("WaterSlash_1.png");
     slash->setPosition(at);
     slash->setScale(_targetDirection == 0 ? 1.8f : 1.6f);
     slash->runAction(animateActionWithNameAndFramesAndDelay("WaterSlash", 6, 0.03f));
@@ -1141,7 +1141,7 @@ void AnimationEngine::animation_statusconfused()
 {
     scheduleSoundWithFileWithDelay("Drop-Debuff2.wav", 0.1f);
     cacheFrames("anim_Confused.plist");
-    auto* stars = Sprite::createWithSpriteFrameName("Confused_1.png");
+    auto* stars = spriteWithFrameName("Confused_1.png");
     stars->setPosition(Vec2(0.0f, _usingIPad ? 90.0f : 45.0f));
     stars->setScale(0.0f);
     stars->setOpacity(0);

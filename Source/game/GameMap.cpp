@@ -956,7 +956,7 @@ bool Game::checkForTransferCollisionWithFrontRect(const ax::Rect& rect0)
             _player->sprite()->sprite()->stopAllActions();
             const float tx = static_cast<float>(static_cast<int>(_player->getPosition().x));
             const float ty = static_cast<float>(static_cast<int>(_player->getPosition().y));
-            auto* fx       = Sprite::createWithSpriteFrameName("TeleportAnimation1.png");
+            auto* fx       = spriteWithFrameName("TeleportAnimation1.png");
             _interactiveLayer->addChild(fx, 10000);
             auto& frames  = gd->getRecallAnimationFrames();
             auto* anim    = Animation::createWithSpriteFrames(frames, 0.038f);

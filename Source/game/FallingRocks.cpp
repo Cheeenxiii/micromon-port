@@ -32,7 +32,7 @@ bool FallingRocks::init()
 // PORT: -[FallingRocks spawnRockAt:]  @ 0x001c6908
 void FallingRocks::spawnRockAt(const ax::Vec2& at0)
 {
-    auto* rock = Sprite::createWithSpriteFrameName("FallingRock1.png");
+    auto* rock = spriteWithFrameName("FallingRock1.png");
     rock->setPosition(at0);
     rock->setScale((float)((double)randomUniform(5) * 0.1 + 0.4));
     rock->setRotation((float)randomUniform(360));

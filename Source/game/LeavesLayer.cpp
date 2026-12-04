@@ -28,7 +28,7 @@ void LeavesLayer::spawnLeaves()
     uint32_t count = 0;
     do
     {
-        auto* leaf = Sprite::createWithSpriteFrameName(nsformat("Leaf%d.png", (int)randomUniform(3) + 1));
+        auto* leaf = spriteWithFrameName(nsformat("Leaf%d.png", (int)randomUniform(3) + 1));
         // Original draws x then y (both also depend on the iPad flag).
         int px = (int)randomUniform((uint32_t)(k * 180)) + (_usingIPad ? -100 : -50);
         int py = (int)randomUniform(_usingIPad ? 620 : 310) + k * 120;

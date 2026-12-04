@@ -112,7 +112,7 @@ void Seaman::spawnSplashes()
     // Sequence of random draws follows the original order.
     for (int i = 0; i < 3; ++i)
     {
-        auto* s = Sprite::createWithSpriteFrameName("OceanSplash.png");
+        auto* s = spriteWithFrameName("OceanSplash.png");
         s->setOpacity((uint8_t)(randomUniform(0x50) + 100));
         s->setScale((float)randomUniform(10) * 0.05f + 0.4f);
         float cx = winSize().width * 0.5f;
@@ -130,7 +130,7 @@ void Seaman::spawnSplashes()
     }
     for (int i = 0; i < 7; ++i)
     {
-        auto* s = Sprite::createWithSpriteFrameName("OceanSplash.png");
+        auto* s = spriteWithFrameName("OceanSplash.png");
         s->setOpacity((uint8_t)(randomUniform(0x50) + 100));
         s->setScale((float)randomUniform(5) * 0.05f + 0.35f);
         float cx = winSize().width * 0.5f;

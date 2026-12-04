@@ -343,7 +343,7 @@ ax::Sprite* AnimationEngine::frameByFrameAnimationWithNameAndFramesAndDelayAt(co
     auto* animation = Animation::createWithSpriteFrames(frames, delay2);
     animation->setRestoreOriginalFrame(false);
     auto* animate = Animate::create(animation);
-    auto* sprite  = Sprite::createWithSpriteFrameName(nsformat("%@_1.png", name0));
+    auto* sprite  = spriteWithFrameName(nsformat("%@_1.png", name0));
     sprite->setPosition(at3);
     sprite->runAction(animate);
     return sprite;
@@ -383,7 +383,7 @@ void AnimationEngine::scheduleSoundWithFileWithDelay(const std::string& file0, f
 // PORT: -[AnimationEngine generalHitAt:flipX:flipY:andScale:]  @ 0x0015faec
 void AnimationEngine::generalHitAtFlipXFlipYAndScale(const ax::Vec2& at0, bool x1, bool y2, float scale3)
 {
-    auto* hit = Sprite::createWithSpriteFrameName("HitEffect1.png");
+    auto* hit = spriteWithFrameName("HitEffect1.png");
     hit->setPosition(at0);
     hit->setFlippedX(x1);
     hit->setFlippedY(y2);
@@ -432,7 +432,7 @@ void AnimationEngine::animation_flame()
         float delay = (float)((double)ring * 0.08);
         for (int i = 0; i < 2; ++i)
         {
-            auto* flame = Sprite::createWithSpriteFrameName("Flame_1.png");
+            auto* flame = spriteWithFrameName("Flame_1.png");
             flame->setAnchorPoint(kBottomCenter);
             float x = (float)(0 - radius) + (float)randomUniform(radius * 2);
             float y = (float)(base - radius) + (float)randomUniform(radius * 2);
@@ -474,7 +474,7 @@ void AnimationEngine::animation_firecolumn()
         y = s * -60;
         x = (float)(s * 10);
     }
-    auto* column = Sprite::createWithSpriteFrameName("FireColumn_1.png");
+    auto* column = spriteWithFrameName("FireColumn_1.png");
     column->setAnchorPoint(kBottomCenter);
     column->setPosition(Vec2(x, (float)y));
     column->setScaleX(_targetDirection == 0 ? 2.3f : 2.0f);
@@ -595,7 +595,7 @@ void AnimationEngine::animation_berserker()
     if (!GameData::sharedData()->ultraLowQualityMode())
     {
         cacheFrames("RedHealAnimation.plist");
-        auto* aura = Sprite::createWithSpriteFrameName("RedHealAnimation_1.png");
+        auto* aura = spriteWithFrameName("RedHealAnimation_1.png");
         aura->setPosition(Vec2::ZERO);
         aura->setScale(_targetDirection == 0 ? 2.9f : 2.3f);
         aura->runAction(animateActionWithNameAndFramesAndDelay("RedHealAnimation", 30, 0.03f));
@@ -619,7 +619,7 @@ void AnimationEngine::animation_berserker()
             x = 0.0f;
             y = s * -85;
         }
-        auto* aura = Sprite::createWithSpriteFrameName("Berserker_1.png");
+        auto* aura = spriteWithFrameName("Berserker_1.png");
         aura->setOpacity(170);
         aura->setAnchorPoint(kBottomCenter);
         aura->setPosition(Vec2(x, (float)y));
@@ -678,7 +678,7 @@ void AnimationEngine::animation_heal()
     if (GameData::sharedData()->ultraLowQualityMode())
         cacheFrames("HealAnimation.plist");
     scheduleSoundWithFileWithDelay("Recover2.wav", 0.1f);
-    auto* heal = Sprite::createWithSpriteFrameName("HealAnimation_1.png");
+    auto* heal = spriteWithFrameName("HealAnimation_1.png");
     heal->setPosition(Vec2::ZERO);
     heal->setScale(_targetDirection == 0 ? 2.9f : 2.3f);
     if (!GameData::sharedData()->ultraLowQualityMode())
@@ -822,7 +822,7 @@ void AnimationEngine::animation_fissure()
         x = s * -15;
         y = s * -45;
     }
-    auto* fissure = Sprite::createWithSpriteFrameName("Fissure_1.png");
+    auto* fissure = spriteWithFrameName("Fissure_1.png");
     fissure->setPosition(Vec2((float)x, (float)y));
     fissure->setScale(_targetDirection == 0 ? 1.8f : 1.3f);
     fissure->runAction(animateActionWithNameAndFramesAndDelay("Fissure", 3, 0.04f));
@@ -987,7 +987,7 @@ void AnimationEngine::animation_focusattack()
         x = 0.0f;
         y = s * -85;
     }
-    auto* focus = Sprite::createWithSpriteFrameName("FocusAttack_1.png");
+    auto* focus = spriteWithFrameName("FocusAttack_1.png");
     focus->setOpacity(255);
     focus->setAnchorPoint(kBottomCenter);
     focus->setPosition(Vec2(x, (float)y));
@@ -1012,7 +1012,7 @@ void AnimationEngine::animation_excessiveforce()
         scheduleSoundWithFileWithDelay("Wind4.wav", 0.1f);
         scheduleSoundWithFileWithDelay("Recover4.wav", 0.4f);
         cacheFrames("YellowHealAnimation.plist");
-        auto* aura = Sprite::createWithSpriteFrameName("YellowHealAnimation_1.png");
+        auto* aura = spriteWithFrameName("YellowHealAnimation_1.png");
         aura->setPosition(Vec2::ZERO);
         aura->setScale(_targetDirection == 0 ? 2.9f : 2.3f);
         aura->runAction(animateActionWithNameAndFramesAndDelay("YellowHealAnimation", 30, 0.03f));
@@ -1027,7 +1027,7 @@ void AnimationEngine::animation_excessiveforce()
         cacheFrames("anim_ExcessiveForce.plist");
         const int s = _usingIPad ? 2 : 1;
         int y       = _targetDirection == 0 ? -70 : -75;
-        auto* force = Sprite::createWithSpriteFrameName("ExcessiveForce_1.png");
+        auto* force = spriteWithFrameName("ExcessiveForce_1.png");
         force->setOpacity(255);
         force->setAnchorPoint(kBottomCenter);
         force->setPosition(Vec2(0.0f, (float)(s * y)));
@@ -1052,7 +1052,7 @@ void AnimationEngine::animation_lifeguard()
     scheduleSoundWithFileWithDelay("Wind4.wav", 0.1f);
     scheduleSoundWithFileWithDelay("Recover2.wav", 0.3f);
     cacheFrames("anim_LifeGuard.plist");
-    auto* guard = Sprite::createWithSpriteFrameName("LifeGuard_1.png");
+    auto* guard = spriteWithFrameName("LifeGuard_1.png");
     guard->setPosition(Vec2::ZERO);
     guard->setScale(_targetDirection == 0 ? 2.4f : 2.0f);
     guard->runAction(Sequence::create(DelayTime::create(1.3f), FadeOut::create(0.2f), nullptr));
@@ -1201,7 +1201,7 @@ void AnimationEngine::animation_laser()
     cacheFrames("anim_Laser.plist");
     const int s = _usingIPad ? 2 : 1;
     int y       = _targetDirection == 0 ? s * 40 : s * 20;
-    auto* laser = Sprite::createWithSpriteFrameName("Laser_1.png");
+    auto* laser = spriteWithFrameName("Laser_1.png");
     laser->setPosition(Vec2(0.0f, (float)y));
     laser->setOpacity(0);
     laser->setScale(_targetDirection == 0 ? 3.0f : 2.4f);
@@ -1220,7 +1220,7 @@ void AnimationEngine::animation_clamp()
     scheduleSoundWithFileWithDelay("Run.wav", 0.2f);
     scheduleSoundWithFileWithDelay("Recover4.wav", 0.4f);
     cacheFrames("anim_Clamp.plist");
-    auto* clamp = Sprite::createWithSpriteFrameName("Clamp_1.png");
+    auto* clamp = spriteWithFrameName("Clamp_1.png");
     clamp->setPosition(Vec2::ZERO);
     clamp->setScale(_targetDirection == 0 ? 1.5f : 1.3f);
     clamp->runAction(RepeatForever::create(animateActionWithNameAndFramesAndDelay("Clamp", 3, 0.06f)));
@@ -1262,7 +1262,7 @@ void AnimationEngine::animation_blizzard()
     cacheFrames("anim_Blizzard.plist");
     for (int i = 0; i < 2; ++i)
     {
-        auto* blizzard = Sprite::createWithSpriteFrameName("Blizzard_1.png");
+        auto* blizzard = spriteWithFrameName("Blizzard_1.png");
         blizzard->setPosition(Vec2::ZERO);
         blizzard->setScale(_targetDirection == 0 ? 7.0f : 6.5f);
         blizzard->runAction(RepeatForever::create(animateActionWithNameAndFramesAndDelay("Blizzard", 12, 0.04f)));
@@ -1503,7 +1503,7 @@ void AnimationEngine::animation_incinerate()
     }
     for (int i = 0; i < 3; ++i)
     {
-        auto* column = Sprite::createWithSpriteFrameName("FireColumn_1.png");
+        auto* column = spriteWithFrameName("FireColumn_1.png");
         column->setAnchorPoint(kBottomCenter);
         column->setPosition(Vec2((float)baseX + (float)(i * 60 * s), (float)y));
         column->setScaleX(_targetDirection == 0 ? 2.3f : 2.0f);
@@ -1531,7 +1531,7 @@ void AnimationEngine::animation_firerage()
     cacheFrames("anim_Flame.plist");
     const int s = _usingIPad ? 2 : 1;
     int y       = _targetDirection == 0 ? s * -35 : s * -40;
-    auto* flame = Sprite::createWithSpriteFrameName("Flame_1.png");
+    auto* flame = spriteWithFrameName("Flame_1.png");
     flame->setAnchorPoint(kBottomCenter);
     flame->setPosition(Vec2(0.0f, (float)y));
     flame->setScale(0.0f);

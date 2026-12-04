@@ -446,7 +446,7 @@ void Event::spawnRandomFlowerGlitter()
 void Event::spawnFlowerGlitterAt(const ax::Vec2& at0)
 {
     // (arc4random() & 3) + 1
-    auto* glitter = Sprite::createWithSpriteFrameName(nsformat("FlowerGlitter%d.png", (int)randomUniform(4) + 1));
+    auto* glitter = spriteWithFrameName(nsformat("FlowerGlitter%d.png", (int)randomUniform(4) + 1));
     if (!glitter)
         return;
     glitter->setPosition(at0);

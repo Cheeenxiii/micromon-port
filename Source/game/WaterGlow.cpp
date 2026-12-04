@@ -31,7 +31,7 @@ void WaterGlow::spawnGlow()
 {
     if (!canSpawn())
         return;
-    Sprite* glow = Sprite::createWithSpriteFrameName("WaterGlow1.png");
+    Sprite* glow = spriteWithFrameName("WaterGlow1.png");
     Vec2 p       = getPosition();
     float x      = p.x - (_usingIPad ? 30.0f : 15.0f) + (float)randomUniform(_usingIPad ? 60 : 30);
     float y      = p.y - (_usingIPad ? 80.0f : 40.0f) + (float)randomUniform(_usingIPad ? 160 : 80);

@@ -383,7 +383,7 @@ void Game::loadFlorcitas()
     for (const auto& obj : group->getObjects())
     {
         const auto& o = obj.asValueMap();
-        auto* sprite  = Sprite::createWithSpriteFrameName(at(o, "_file").asString());
+        auto* sprite  = spriteWithFrameName(at(o, "_file").asString());
         sprite->setPosition(tileCenter(o));
         batch->addChild(sprite, 0);
         // ((~(r1 << 1) & 2) - 1) * ((r2 & 1) | 2): +-1 times 2 or 3
@@ -418,7 +418,7 @@ void Game::loadHypnos()
     {
         const auto& o = obj.asValueMap();
         float scale   = o.count("_scale") ? objc::floatValue(at(o, "_scale")) : 1.0f;
-        auto* sprite  = Sprite::createWithSpriteFrameName("Hypno1.png");
+        auto* sprite  = spriteWithFrameName("Hypno1.png");
         sprite->setPosition(tileCenter(o));
         sprite->setTag(tag);
         batch->addChild(sprite, 0);
@@ -1692,7 +1692,7 @@ void Game::grassesMovedLongAgo()
 void Game::spawnGrassEffectAt(const ax::Vec2& at0)
 {
     auto* cache  = SpriteFrameCache::getInstance();
-    auto* sprite = Sprite::createWithSpriteFrameName("GrassEffect1.png");
+    auto* sprite = spriteWithFrameName("GrassEffect1.png");
     Vector<SpriteFrame*> frames;
     frames.pushBack(cache->getSpriteFrameByName("GrassEffect1.png"));
     frames.pushBack(cache->getSpriteFrameByName("GrassEffect2.png"));

@@ -54,7 +54,7 @@ void MatrixFragments::spawnRandomFragment()
 // PORT: -[MatrixFragments spawnFragmentAt:]  @ 0x001b10a0
 void MatrixFragments::spawnFragmentAt(const ax::Vec2& at0)
 {
-    auto* sprite = Sprite::createWithSpriteFrameName("MatrixFragment.png");
+    auto* sprite = spriteWithFrameName("MatrixFragment.png");
     sprite->setPosition(at0);
     _batch->addChild(sprite, 0);
     auto* flip = Sequence::create(ScaleTo::create(0.2f, -1.0f, 1.0f), ScaleTo::create(0.4f, 1.0f, 1.0f),

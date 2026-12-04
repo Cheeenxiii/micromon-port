@@ -1130,7 +1130,7 @@ void Game::spawnFootprintAtWithDirection(const ax::Vec2& at0, const std::string&
     if (GameData::sharedData()->usingVehicle())
         name += "Vehicle";
     name += ".png";
-    auto* print = Sprite::createWithSpriteFrameName(name);
+    auto* print = spriteWithFrameName(name);
     if (!print)
         return;
     print->setPosition(at0);

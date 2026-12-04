@@ -162,7 +162,7 @@ void CloudEngine::createCloudAtPositionWithTag(const ax::Vec2& position0, int ta
         name = files[0];
     if (lowercase(name) == "cloud4.png")
         name = "Cloud1.png";
-    auto* cloud = Sprite::createWithSpriteFrameName(name);
+    auto* cloud = spriteWithFrameName(name);
     cloud->setPosition(position0);
     cloud->setTag(tag1);
     setExtraTag(cloud, 4);

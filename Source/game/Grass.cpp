@@ -32,7 +32,7 @@ void Grass::loadSpriteWithShadow(bool shadow0)
 {
     _shadow        = shadow0;
     Game* game     = static_cast<Game*>(getParent());
-    Sprite* sprite = Sprite::createWithSpriteFrameName(_file);
+    Sprite* sprite = spriteWithFrameName(_file);
     Vec2 p         = getPosition();
     Size cs        = sprite->getContentSize();
     sprite->setPosition(Vec2(p.x, p.y - cs.height * 0.5f));
@@ -243,7 +243,7 @@ void Grass::spawnGlows()
     uint32_t n;
     do
     {
-        Sprite* g = Sprite::createWithSpriteFrameName("GrassGlow.png");
+        Sprite* g = spriteWithFrameName("GrassGlow.png");
         g->setPosition(Vec2(off + (sp.x + -5.0f), sp.y + 10.0f));
         _glowBatch->addChild(g, 0);
         g->runAction(
@@ -294,7 +294,7 @@ void Grass::setToWake()
 // PORT: -[Grass spawnSleep]  @ 0x000d6fdc
 void Grass::spawnSleep()
 {
-    Sprite* z = Sprite::createWithSpriteFrameName("GrassSleeping.png");
+    Sprite* z = spriteWithFrameName("GrassSleeping.png");
     Vec2 pos(-5.0f, 15.0f);
     if (!_sprites.empty())
     {

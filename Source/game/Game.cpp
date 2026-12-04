@@ -1080,7 +1080,7 @@ void Game::badgeExplosionSound()
     auto* gd = GameData::sharedData();
     if (!gd->ultraLowQualityMode())
     {
-        auto* hit = Sprite::createWithSpriteFrameName("HitEffect1.png");
+        auto* hit = spriteWithFrameName("HitEffect1.png");
         _interactiveLayer->addChild(hit, 10000);
         auto* anim = Animation::createWithSpriteFrames(gd->getHitAnimationFrames(), 0.04f);
         anim->setRestoreOriginalFrame(false);

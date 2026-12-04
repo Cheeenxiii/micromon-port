@@ -38,7 +38,7 @@ void Foam::appear()
 {
     if (_sprite != nullptr)
         return;
-    _sprite = Sprite::createWithSpriteFrameName(_name);
+    _sprite = spriteWithFrameName(_name);
     _sprite->setPosition(getPosition());
     Game* game             = static_cast<Game*>(getParent());
     SpriteBatchNode* batch = _top ? game->foamBatchTOP() : game->foamBatch();

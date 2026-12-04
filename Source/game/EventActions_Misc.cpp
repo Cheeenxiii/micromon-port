@@ -369,7 +369,7 @@ EventActions::Flow EventActions::Custom(Game& game, Event* event, const ax::Valu
         ax::Animation* anim  = ax::Animation::createWithSpriteFrames(frames, 0.03f);
         ax::Animate* animate = ax::Animate::create(anim);
         animate->getAnimation()->setRestoreOriginalFrame(false);
-        ax::Sprite* boom = ax::Sprite::createWithSpriteFrameName("Boom1.png");
+        ax::Sprite* boom = spriteWithFrameName("Boom1.png");
         if (boom)
         {
             boom->setPosition(game._player ? game._player->getPosition() : ax::Vec2::ZERO);

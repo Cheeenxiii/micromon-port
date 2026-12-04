@@ -82,7 +82,7 @@ void Game::checkForWind()
     if (w == "WindA")
         for (int i = 1; i <= 7; ++i)
             frames.pushBack(SpriteFrameCache::getInstance()->getSpriteFrameByName(nsformat("%@%d.png", w, i)));
-    auto* sprite = Sprite::createWithSpriteFrameName(nsformat("%@1.png", w));
+    auto* sprite = spriteWithFrameName(nsformat("%@1.png", w));
     if (!sprite)
         return;
     sprite->setPosition(Vec2(240.0f, 160.0f));
@@ -164,7 +164,7 @@ void Game::spawnSeagull()
     schedule([this](float) { spawnSeagull(); }, static_cast<float>(a * 0.2 + 4.0 + b * 0.25), "spawnSeagull");
     const float k    = _usingIPad ? 2.0f : 1.0f;
     const float y    = pp.y - 160.0f * k + 35.0f * k + static_cast<float>(raw);
-    auto* gull       = Sprite::createWithSpriteFrameName("Gaviota1.png");
+    auto* gull       = spriteWithFrameName("Gaviota1.png");
     const float half = winSize().width * 0.5f;
     const float m    = _usingIPad ? 80.0f : 40.0f;
     if (side == 1)
@@ -205,8 +205,7 @@ void Game::spawnMagmaSparkAtRandom(bool random0)
     if (_movingToMap || g_magmaSparks >= g_maxMagmaSparks)
         return;
     ++g_magmaSparks;
-    auto* spark =
-        Sprite::createWithSpriteFrameName(nsformat("MagmaSpark%d.png", static_cast<int>(randomUniform(3)) + 1));
+    auto* spark = spriteWithFrameName(nsformat("MagmaSpark%d.png", static_cast<int>(randomUniform(3)) + 1));
     float x, y;
     if (random0)
     {

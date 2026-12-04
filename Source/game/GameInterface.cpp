@@ -135,7 +135,7 @@ void Game::vehicleButtonPressed()
         }
         if (!gd->ultraLowQualityMode())
         {
-            auto* tp = Sprite::createWithSpriteFrameName("TeleportAnimation1.png");
+            auto* tp = spriteWithFrameName("TeleportAnimation1.png");
             addChild(tp, 100);
             auto* anim = Animate::create(Animation::createWithSpriteFrames(gd->getRecallAnimationFrames(), 0.03f));
             tp->runAction(Sequence::create(anim, CallFuncN::create([this](Node* n) { killSprite(n); }), nullptr));

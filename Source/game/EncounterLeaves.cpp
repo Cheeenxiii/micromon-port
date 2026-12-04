@@ -25,7 +25,7 @@ void EncounterLeaves::loadSprites()
     {
         int ox       = (int)randomUniform(0x18) - 0xc;
         int oy       = (int)randomUniform(0x18) - 0xc;
-        Sprite* leaf = Sprite::createWithSpriteFrameName("EncounterLeaf1.png");
+        Sprite* leaf = spriteWithFrameName("EncounterLeaf1.png");
         Vec2 p       = game->getPosition();
         leaf->setPosition(Vec2((float)ox + p.x, (float)oy + p.y));
         game->encounterLeavesBatch()->addChild(leaf, 0);

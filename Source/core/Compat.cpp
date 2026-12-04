@@ -201,4 +201,10 @@ Vec2 screenCenter()
     const Size win = winSize();
     return Vec2(win.width * 0.5f, win.height * 0.5f);
 }
+Sprite* spriteWithFrameName(std::string_view name)
+{
+    if (auto* frame = SpriteFrameCache::getInstance()->findFrame(name))
+        return Sprite::createWithSpriteFrame(frame);
+    return Sprite::create();
+}
 }  // namespace mm
