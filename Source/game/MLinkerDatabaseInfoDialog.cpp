@@ -205,8 +205,11 @@ std::string MLinkerDatabaseInfoDialog::numberString()
 void MLinkerDatabaseInfoDialog::back()
 {
     Audio::shared().playEffect("UI Back.wav");
+    // Both screens that show this dialog close it themselves.
     if (auto* database = dynamic_cast<MLinkerDatabase*>(getParent()))
         database->closeInfoDialog();
+    else if (auto* album = dynamic_cast<Album*>(getParent()))
+        album->closeInfoDialog();
 }
 
 }  // namespace mm
