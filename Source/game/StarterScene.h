@@ -8,8 +8,8 @@ namespace mm
 class StarterScene : public ax::Layer
 {
 public:
-    StarterScene()           = default;
-    ~StarterScene() override = default;
+    StarterScene() = default;
+    ~StarterScene() override;
 
     bool initWithName(const std::string& name0);                // -[StarterScene initWithName:]
     void load();                                                // -[StarterScene load]
@@ -29,5 +29,6 @@ protected:
     ax::Sprite* _monsterSprite{nullptr};     // 0xf0
     ax::Sprite* _scrollingTexture{nullptr};  // 0xf4
     std::string _savedBGM{};                 // 0xf8
+    ax::ValueMap _monsterData{};
 };
 }  // namespace mm
