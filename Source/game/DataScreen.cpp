@@ -136,7 +136,7 @@ void DataScreen::loadButtons()
         // Map title
         const std::string mapName = nsformat("%@", at(saved, "MAPNAME").asString());
         const Value& title        = at(asMap(at(gd->mapPropertyData(), mapName)), "Title");
-        std::string titleText = title.getType() == Value::Type::NONE ? std::string("<NAMEMISSING>") : title.asString();
+        std::string titleText = title.getType() == Value::Type::NONE ? std::string("<NAME MISSING>") : title.asString();
         _dialog->addChild(infoLabel(titleText, ipad() ? 190.0f : 90.0f, ipad() ? 220.0f : 114.0f), 0);
 
         _dialog->addChild(
