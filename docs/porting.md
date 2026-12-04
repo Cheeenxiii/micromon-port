@@ -153,6 +153,7 @@ The lifted code is Ghidra's decompiler output with the ObjC runtime resolved. It
 | `[x removeFromParentAndCleanup:YES]` | `x->removeFromParentAndCleanup(true)` |
 | `[x setZOrder:z]` / `[p reorderChild:x z:z]` | `x->setLocalZOrder(z)` / `p->reorderChild(x, z)` |
 | `x.position = p`, `x.visible = NO`, `x.opacity = 125` | `x->setPosition(p)`, `x->setVisible(false)`, `x->setOpacity(125)` |
+| `menuItem.opacity = 0` (an item with children) | `mm::setItemImagesOpacity(item, 0)`: Axmol cascades a menu item's opacity to its children, cocos2d 1.x did not |
 | `[CCParticleSystemQuad particleWithFile:@"p.plist"]` | `ax::ParticleSystemQuad::create("p.plist")` |
 | `self.isTouchEnabled = YES` + `ccTouchesBegan:withEvent:` | an `ax::EventListenerTouchAllAtOnce` registered in `init`/`onEnter`, whose callbacks call your translated `ccTouchesBegan(...)` etc. |
 | `[self convertTouchToNodeSpace:touch]` | `convertToNodeSpace(touch->getLocation())` |

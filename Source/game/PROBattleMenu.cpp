@@ -266,7 +266,7 @@ void PROBattleMenu::loadSkillsMenuWithSkillsAndPassive(const ax::ValueVector& sk
             icon->setScale(0.93f);
             slot->addChild(icon, 0);
             // The slot art itself stays invisible; the icon is what shows.
-            slot->setOpacity(0);
+            setItemImagesOpacity(slot, 0);
             icon->setTag(0xf);
             if (mm::lowercase(at(skills0, i).asString()) == "piercing drill")
             {

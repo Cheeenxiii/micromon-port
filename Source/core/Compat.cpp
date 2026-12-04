@@ -207,4 +207,10 @@ Sprite* spriteWithFrameName(std::string_view name)
         return Sprite::createWithSpriteFrame(frame);
     return Sprite::create();
 }
+void setItemImagesOpacity(MenuItemSprite* item, uint8_t opacity)
+{
+    for (Node* image : {item->getNormalImage(), item->getSelectedImage(), item->getDisabledImage()})
+        if (image)
+            image->setOpacity(opacity);
+}
 }  // namespace mm

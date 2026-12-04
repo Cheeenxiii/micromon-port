@@ -101,4 +101,8 @@ ax::Vec2 screenCenter();
 // sprite, not nil; the game relies on it after purging the frame cache (an animation run on the sprite
 // still shows the frames it holds). Axmol returns null instead.
 ax::Sprite* spriteWithFrameName(std::string_view name);
+
+// [CCMenuItemSprite setOpacity:]. In cocos2d 1.x it changes only the item's own images; Axmol cascades the
+// opacity to every child, so an icon added on top of an item hidden this way would vanish with it.
+void setItemImagesOpacity(ax::MenuItemSprite* item, uint8_t opacity);
 }  // namespace mm
