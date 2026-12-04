@@ -299,6 +299,9 @@ protected:
     ax::ValueMap _battleInformation{};                 // 0x104
     ax::ValueVector* _localPlayerPartyData = nullptr;  // 0x108, GameData's PlayerMobimon, or _multiplayerPartyCopy
     ax::ValueVector _multiplayerPartyCopy{};
+    // The party saveBattleData replaced: the battle's monsters still point into it, as the original's
+    // still held their (retained) dictionaries.
+    ax::ValueVector _replacedParty{};
     PROBattleBackground* _background{nullptr};                      // 0x10c
     ax::Layer* _base{nullptr};                                      // 0x110
     ax::Layer* _statusBase{nullptr};                                // 0x114

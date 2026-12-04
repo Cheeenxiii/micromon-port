@@ -947,7 +947,12 @@ void PROBattleScene::saveBattleData()
     ax::Value& saved = gd->playerData()["PlayerMobimon"];
     const bool same  = saved.getType() == ax::Value::Type::VECTOR && &saved.asValueVector() == _localPlayerPartyData;
     if (!same)
+    {
+        // Moving the old party keeps its entries in place for the monsters still on screen.
+        if (saved.getType() == ax::Value::Type::VECTOR)
+            _replacedParty = std::move(saved.asValueVector());
         saved = ax::Value(*_localPlayerPartyData);
+    }
 
     gd->removeAllStatusEffectsFromParty();
     gd->removeParticipationListsFromParty();
