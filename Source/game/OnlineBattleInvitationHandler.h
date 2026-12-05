@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/Compat.h"
+#include "core/GameKit.h"
 #include "game/Forward.h"
 
 namespace mm
@@ -21,9 +22,10 @@ public:
     void yesPressed();         // -[OnlineBattleInvitationHandler yesPressed]
     void noPressed();          // -[OnlineBattleInvitationHandler noPressed]
     void goBack();             // -[OnlineBattleInvitationHandler goBack]
-    static ax::Object* sceneWithAcceptedInviteOrPlayersToInvite(
-        ax::Object* invite0,
-        ax::Object* invite1);  // +[OnlineBattleInvitationHandler sceneWithAcceptedInvite:orPlayersToInvite:]
+    static ax::Scene* sceneWithAcceptedInviteOrPlayersToInvite(
+        gamekit::Invite* acceptedInvite,
+        const ax::ValueVector&
+            playersToInvite);  // +[OnlineBattleInvitationHandler sceneWithAcceptedInvite:orPlayersToInvite:]
 
 protected:
     void* /*GKInvite*/ _acceptedInvite{};  // 0xec

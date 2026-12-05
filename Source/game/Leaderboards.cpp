@@ -12,10 +12,10 @@ bool Leaderboards::init()
 }
 
 // STUB (online feature): -[Leaderboards request:finishedWithData:]
-void Leaderboards::requestFinishedWithData(ax::Object* request0, const ax::ValueMap& data1) {}
+void Leaderboards::requestFinishedWithData(WebRequest* request0, const std::string& data1) {}
 
 // STUB (online feature): -[Leaderboards request:failedWithError:]
-void Leaderboards::requestFailedWithError(ax::Object* request0, ax::Object* error1) {}
+void Leaderboards::requestFailedWithError(WebRequest* request0, offline::Error* error1) {}
 
 // STUB (online feature): -[Leaderboards startRequests]
 void Leaderboards::startRequests() {}

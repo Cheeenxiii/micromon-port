@@ -5,46 +5,51 @@
 
 namespace mm
 {
+class WebRequestDelegate;
+
+// Client of the game's own online leaderboard server (Zeus). A profile is plain text, one field per
+// line: player ID, alias, score (battle points), victories, defeats, key base, time.
 class MicroBoards : public ax::Object
 {
 public:
     MicroBoards()           = default;
     ~MicroBoards() override = default;
 
-    static ax::Object* getProfileForPlayerWithDelegate(
-        ax::Object* player0,
-        ax::Object* delegate1);  // +[MicroBoards getProfileForPlayer:withDelegate:]
-    static ax::Object* getPositionForPlayerWithDelegate(
-        ax::Object* player0,
-        ax::Object* delegate1);  // +[MicroBoards getPositionForPlayer:withDelegate:]
-    static ax::Object* getTopPlayersWithLimitAndDelegate(
-        int limit0,
-        ax::Object* delegate1);  // +[MicroBoards getTopPlayersWithLimit:andDelegate:]
-    static ax::Object* reportPlayerVictoryAndKeyWithDelegate(
-        ax::Object* victory0,
-        const std::string& key1,
-        ax::Object* delegate2);  // +[MicroBoards reportPlayerVictory:andKey:withDelegate:]
-    static ax::Object* reportPlayerDefeatAndKeyWithDelegate(
-        ax::Object* defeat0,
-        const std::string& key1,
-        ax::Object* delegate2);  // +[MicroBoards reportPlayerDefeat:andKey:withDelegate:]
-    static ax::Object* reportPlayerAliasForPlayerAndKeyWithDelegate(
-        ax::Object* alias0,
-        ax::Object* player1,
-        const std::string& key2,
-        ax::Object* delegate3);  // +[MicroBoards reportPlayerAlias:forPlayer:andKey:withDelegate:]
-    static std::string parseForPlayerID(const std::string& id0);          // +[MicroBoards parseForPlayerID:]
-    static ax::Object* parseForAlias(ax::Object* alias0);                 // +[MicroBoards parseForAlias:]
-    static int parseProfileForScore(const std::string& profile0);         // +[MicroBoards parseProfileForScore:]
-    static int parseProfileForVictories(ax::Object* victories0);          // +[MicroBoards parseProfileForVictories:]
-    static int parseProfileForDefeats(ax::Object* defeats0);              // +[MicroBoards parseProfileForDefeats:]
-    static std::string parseProfileForKeyBase(const std::string& base0);  // +[MicroBoards parseProfileForKeyBase:]
-    static ax::Object* parseProfileForTime(ax::Object* time0);            // +[MicroBoards parseProfileForTime:]
-    static ax::Object* componentsForProfile(ax::Object* profile0);        // +[MicroBoards componentsForProfile:]
+    static WebRequest* getProfileForPlayerWithDelegate(
+        const std::string& playerID,
+        WebRequestDelegate* delegate);  // +[MicroBoards getProfileForPlayer:withDelegate:]
+    static WebRequest* getPositionForPlayerWithDelegate(
+        const std::string& playerID,
+        WebRequestDelegate* delegate);  // +[MicroBoards getPositionForPlayer:withDelegate:]
+    static WebRequest* getTopPlayersWithLimitAndDelegate(
+        int limit,
+        WebRequestDelegate* delegate);  // +[MicroBoards getTopPlayersWithLimit:andDelegate:]
+    static WebRequest* reportPlayerVictoryAndKeyWithDelegate(
+        const std::string& playerID,
+        const std::string& key,
+        WebRequestDelegate* delegate);  // +[MicroBoards reportPlayerVictory:andKey:withDelegate:]
+    static WebRequest* reportPlayerDefeatAndKeyWithDelegate(
+        const std::string& playerID,
+        const std::string& key,
+        WebRequestDelegate* delegate);  // +[MicroBoards reportPlayerDefeat:andKey:withDelegate:]
+    static WebRequest* reportPlayerAliasForPlayerAndKeyWithDelegate(
+        const std::string& alias,
+        const std::string& playerID,
+        const std::string& key,
+        WebRequestDelegate* delegate);  // +[MicroBoards reportPlayerAlias:forPlayer:andKey:withDelegate:]
+    static std::string parseForPlayerID(const std::string& profile);        // +[MicroBoards parseForPlayerID:]
+    static std::string parseForAlias(const std::string& profile);           // +[MicroBoards parseForAlias:]
+    static int parseProfileForScore(const std::string& profile);            // +[MicroBoards parseProfileForScore:]
+    static int parseProfileForVictories(const std::string& profile);        // +[MicroBoards parseProfileForVictories:]
+    static int parseProfileForDefeats(const std::string& profile);          // +[MicroBoards parseProfileForDefeats:]
+    static std::string parseProfileForKeyBase(const std::string& profile);  // +[MicroBoards parseProfileForKeyBase:]
+    static std::string parseProfileForTime(const std::string& profile);     // +[MicroBoards parseProfileForTime:]
+    static std::vector<std::string> componentsForProfile(
+        const std::string& profile);  // +[MicroBoards componentsForProfile:]
     static std::string keyForKeyBaseAndPlayerIDAndTime(
-        const std::string& base0,
-        const std::string& id1,
-        ax::Object* time2);  // +[MicroBoards keyForKeyBase:andPlayerID:andTime:]
+        const std::string& keyBase,
+        const std::string& playerID,
+        const std::string& time);  // +[MicroBoards keyForKeyBase:andPlayerID:andTime:]
 
 protected:
     // (no ivars)

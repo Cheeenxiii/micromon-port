@@ -11,10 +11,10 @@ bool FriendSlot::initWithPlayerIDAndAliasAndIndex(const std::string& id0, ax::Ob
 }
 
 // STUB (online feature): -[FriendSlot request:finishedWithData:]
-void FriendSlot::requestFinishedWithData(ax::Object* request0, const ax::ValueMap& data1) {}
+void FriendSlot::requestFinishedWithData(WebRequest* request0, const std::string& data1) {}
 
 // STUB (online feature): -[FriendSlot request:failedWithError:]
-void FriendSlot::requestFailedWithError(ax::Object* request0, ax::Object* error1) {}
+void FriendSlot::requestFailedWithError(WebRequest* request0, offline::Error* error1) {}
 
 // STUB (online feature): -[FriendSlot load]
 void FriendSlot::load() {}

@@ -2,46 +2,48 @@
 
 #include "core/Compat.h"
 #include "game/Forward.h"
+#include "game/WebRequest.h"
 
 namespace mm
 {
-class GameTitle : public ax::Layer
+class GameTitle : public ax::Layer, public WebRequestDelegate
 {
 public:
     GameTitle()           = default;
     ~GameTitle() override = default;
 
-    void requestFinishedWithData(ax::Object* request0,
-                                 const ax::ValueMap& data1);                // -[GameTitle request:finishedWithData:]
-    void waited6Seconds();                                                  // -[GameTitle waited6Seconds]
-    void requestFailedWithError(ax::Object* request0, ax::Object* error1);  // -[GameTitle request:failedWithError:]
-    bool init() override;                                                   // -[GameTitle init]
-    void bah();                                                             // -[GameTitle bah]
-    void killNode(ax::Object* node0);                                       // -[GameTitle killNode:]
-    unsigned int memoryUsage();                                             // -[GameTitle memoryUsage]
-    void loadParticles();                                                   // -[GameTitle loadParticles]
-    void loadSocialButtons();                                               // -[GameTitle loadSocialButtons]
-    void likeButtonPressed();                                               // -[GameTitle likeButtonPressed]
-    void rateButtonPressed();                                               // -[GameTitle rateButtonPressed]
-    void sound();                                                           // -[GameTitle sound]
-    void authenticate();                                                    // -[GameTitle authenticate]
-    void loadButtons();                                                     // -[GameTitle loadButtons]
-    void singlePlayerPressed(ax::Object* pressed0);                         // -[GameTitle singlePlayerPressed:]
-    void multiplayerPressed(ax::Object* pressed0);                          // -[GameTitle multiplayerPressed:]
-    void goToSingleplayer();                                                // -[GameTitle goToSingleplayer]
-    void goToMultiplayer();                                                 // -[GameTitle goToMultiplayer]
-    void spawnRandomParticle();                                             // -[GameTitle spawnRandomParticle]
-    void killParticle(ax::Object* particle0);                               // -[GameTitle killParticle:]
-    void loadDigiFlow();                                                    // -[GameTitle loadDigiFlow]
-    void onEnter() override;                                                // -[GameTitle onEnter]
-    void loadBackground();                                                  // -[GameTitle loadBackground]
-    void scarGlow(ax::Object* glow0);                                       // -[GameTitle scarGlow:]
-    void loadEye();                                                         // -[GameTitle loadEye]
-    void loadClaw();                                                        // -[GameTitle loadClaw]
-    void loadTitle();                                                       // -[GameTitle loadTitle]
-    void loadCharacters();                                                  // -[GameTitle loadCharacters]
-    void loadTap();                                                         // -[GameTitle loadTap]
-    void playMusic();                                                       // -[GameTitle playMusic]
+    void requestFinishedWithData(WebRequest* request0,
+                                 const std::string& data1) override;  // -[GameTitle request:finishedWithData:]
+    void waited6Seconds();                                            // -[GameTitle waited6Seconds]
+    void requestFailedWithError(WebRequest* request0,
+                                offline::Error* error1) override;  // -[GameTitle request:failedWithError:]
+    bool init() override;                                          // -[GameTitle init]
+    void bah();                                                    // -[GameTitle bah]
+    void killNode(ax::Object* node0);                              // -[GameTitle killNode:]
+    unsigned int memoryUsage();                                    // -[GameTitle memoryUsage]
+    void loadParticles();                                          // -[GameTitle loadParticles]
+    void loadSocialButtons();                                      // -[GameTitle loadSocialButtons]
+    void likeButtonPressed();                                      // -[GameTitle likeButtonPressed]
+    void rateButtonPressed();                                      // -[GameTitle rateButtonPressed]
+    void sound();                                                  // -[GameTitle sound]
+    void authenticate();                                           // -[GameTitle authenticate]
+    void loadButtons();                                            // -[GameTitle loadButtons]
+    void singlePlayerPressed(ax::Object* pressed0);                // -[GameTitle singlePlayerPressed:]
+    void multiplayerPressed(ax::Object* pressed0);                 // -[GameTitle multiplayerPressed:]
+    void goToSingleplayer();                                       // -[GameTitle goToSingleplayer]
+    void goToMultiplayer();                                        // -[GameTitle goToMultiplayer]
+    void spawnRandomParticle();                                    // -[GameTitle spawnRandomParticle]
+    void killParticle(ax::Object* particle0);                      // -[GameTitle killParticle:]
+    void loadDigiFlow();                                           // -[GameTitle loadDigiFlow]
+    void onEnter() override;                                       // -[GameTitle onEnter]
+    void loadBackground();                                         // -[GameTitle loadBackground]
+    void scarGlow(ax::Object* glow0);                              // -[GameTitle scarGlow:]
+    void loadEye();                                                // -[GameTitle loadEye]
+    void loadClaw();                                               // -[GameTitle loadClaw]
+    void loadTitle();                                              // -[GameTitle loadTitle]
+    void loadCharacters();                                         // -[GameTitle loadCharacters]
+    void loadTap();                                                // -[GameTitle loadTap]
+    void playMusic();                                              // -[GameTitle playMusic]
     void ccTouchesEndedWithEvent(ax::Object* ended0,
                                  const ax::ValueVector& event1);  // -[GameTitle ccTouchesEnded:withEvent:]
     static ax::Scene* scene();                                    // +[GameTitle scene]

@@ -2,10 +2,11 @@
 
 #include "core/Compat.h"
 #include "game/Forward.h"
+#include "game/WebRequest.h"
 
 namespace mm
 {
-class FriendSlot : public ax::Layer
+class FriendSlot : public ax::Layer, public WebRequestDelegate
 {
 public:
     FriendSlot()           = default;
@@ -14,11 +15,12 @@ public:
     bool initWithPlayerIDAndAliasAndIndex(const std::string& id0,
                                           ax::Object* alias1,
                                           int index2);  // -[FriendSlot initWithPlayerID:andAlias:andIndex:]
-    void requestFinishedWithData(ax::Object* request0,
-                                 const ax::ValueMap& data1);                // -[FriendSlot request:finishedWithData:]
-    void requestFailedWithError(ax::Object* request0, ax::Object* error1);  // -[FriendSlot request:failedWithError:]
-    void load();                                                            // -[FriendSlot load]
-    void challengePressed();                                                // -[FriendSlot challengePressed]
+    void requestFinishedWithData(WebRequest* request0,
+                                 const std::string& data1) override;  // -[FriendSlot request:finishedWithData:]
+    void requestFailedWithError(WebRequest* request0,
+                                offline::Error* error1) override;  // -[FriendSlot request:failedWithError:]
+    void load();                                                   // -[FriendSlot load]
+    void challengePressed();                                       // -[FriendSlot challengePressed]
 
 protected:
     WebRequest* _profileRequest{nullptr};    // 0xec

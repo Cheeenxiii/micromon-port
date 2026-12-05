@@ -1,15 +1,34 @@
 #pragma once
 
+#include <map>
+
 #include "core/Compat.h"
+#include "core/GameKit.h"
 #include "game/Forward.h"
 
 namespace mm
 {
-class GCHelper : public ax::Object
+// What GCHelper tells its delegate.
+class GCHelperDelegate
 {
 public:
-    GCHelper()           = default;
-    ~GCHelper() override = default;
+    virtual ~GCHelperDelegate() = default;
+    virtual void matchStarted() {}
+    virtual void matchEnded() {}
+    virtual void matchDidReceiveDataFromPlayer(gamekit::Match* match,
+                                               const std::string& data,
+                                               const std::string& playerID)
+    {}
+    virtual void inviteReceived() {}
+};
+
+// A generic Game Center matchmaking helper. Nothing in the game uses it (GKNexus and GameKitHelper do the
+// real work).
+class GCHelper : public ax::Object, public gamekit::MatchmakerViewControllerDelegate
+{
+public:
+    GCHelper() = default;
+    ~GCHelper() override;
 
     bool isGameCenterAvailable();  // -[GCHelper isGameCenterAvailable]
     bool init();                   // -[GCHelper init]
@@ -17,53 +36,60 @@ public:
     void lookupPlayers();          // -[GCHelper lookupPlayers]
     void authenticateLocalUser();  // -[GCHelper authenticateLocalUser]
     void findMatchWithMinPlayersMaxPlayersViewControllerDelegate(
-        int players0,
-        int players1,
-        ax::Object* controller2,
-        ax::Object* delegate3);  // -[GCHelper findMatchWithMinPlayers:maxPlayers:viewController:delegate:]
-    void matchmakerViewControllerWasCancelled(
-        ax::Object* cancelled0);  // -[GCHelper matchmakerViewControllerWasCancelled:]
+        int minPlayers,
+        int maxPlayers,
+        void* viewController,
+        GCHelperDelegate* delegate);  // -[GCHelper findMatchWithMinPlayers:maxPlayers:viewController:delegate:]
+    void matchmakerViewControllerWasCancelled() override;  // -[GCHelper matchmakerViewControllerWasCancelled:]
     void matchmakerViewControllerDidFailWithError(
-        ax::Object* controller0,
-        ax::Object* error1);  // -[GCHelper matchmakerViewController:didFailWithError:]
+        offline::Error* error) override;  // -[GCHelper matchmakerViewController:didFailWithError:]
     void matchmakerViewControllerDidFindMatch(
-        ax::Object* controller0,
-        ax::Object* match1);  // -[GCHelper matchmakerViewController:didFindMatch:]
-    void matchDidReceiveDataFromPlayer(ax::Object* match0,
-                                       const ax::ValueMap& data1,
-                                       ax::Object* player2);  // -[GCHelper match:didReceiveData:fromPlayer:]
-    void matchPlayerDidChangeState(ax::Object* match0,
-                                   ax::Object* player1,
-                                   int state2);  // -[GCHelper match:player:didChangeState:]
+        gamekit::Match* match) override;  // -[GCHelper matchmakerViewController:didFindMatch:]
+    void matchDidReceiveDataFromPlayer(gamekit::Match* match,
+                                       const std::string& data,
+                                       const std::string& playerID);  // -[GCHelper match:didReceiveData:fromPlayer:]
+    void matchPlayerDidChangeState(gamekit::Match* match,
+                                   const std::string& playerID,
+                                   int state);  // -[GCHelper match:player:didChangeState:]
     void matchConnectionWithPlayerFailedWithError(
-        ax::Object* match0,
-        ax::Object* failed1,
-        ax::Object* error2);  // -[GCHelper match:connectionWithPlayerFailed:withError:]
-    void matchDidFailWithError(ax::Object* match0, ax::Object* error1);  // -[GCHelper match:didFailWithError:]
+        gamekit::Match* match,
+        const std::string& playerID,
+        offline::Error* error);  // -[GCHelper match:connectionWithPlayerFailed:withError:]
+    void matchDidFailWithError(gamekit::Match* match, offline::Error* error);  // -[GCHelper match:didFailWithError:]
     bool gameCenterAvailable() const
     {
         return _gameCenterAvailable;
     }  // PORT: -[GCHelper gameCenterAvailable] (generated)
-    void* /*UIViewController*/ presentingViewController() const
+    void* presentingViewController() const
     {
         return _presentingViewController;
     }  // PORT: -[GCHelper presentingViewController] (generated)
-    void setPresentingViewController(void* /*UIViewController*/ v)
+    void setPresentingViewController(void* v)
     {
         _presentingViewController = v;
-    }                                                     // PORT: -[GCHelper setPresentingViewController:] (generated)
-    void* /*GKMatch*/ match() const { return _match; }    // PORT: -[GCHelper match] (generated)
-    void setMatch(void* /*GKMatch*/ v) { _match = v; }    // PORT: -[GCHelper setMatch:] (generated)
-    int delegate() const { return _delegate; }            // PORT: -[GCHelper delegate] (generated)
-    void setDelegate(int v) { _delegate = v; }            // PORT: -[GCHelper setDelegate:] (generated)
-    ax::ValueMap& playersDict() { return _playersDict; }  // PORT: -[GCHelper playersDict] (generated)
-    const ax::ValueMap& playersDict() const { return _playersDict; }
-    void setPlayersDict(const ax::ValueMap& v) { _playersDict = v; }  // PORT: -[GCHelper setPlayersDict:] (generated)
-    void* /*GKInvite*/ pendingInvite() const { return _pendingInvite; }  // PORT: -[GCHelper pendingInvite] (generated)
-    void setPendingInvite(void* /*GKInvite*/ v)
+    }  // PORT: -[GCHelper setPresentingViewController:] (generated)
+    gamekit::Match* match() const { return _match; }  // PORT: -[GCHelper match] (generated)
+    void setMatch(gamekit::Match* v)                  // PORT: -[GCHelper setMatch:] (generated)
     {
+        AX_SAFE_RETAIN(v);
+        AX_SAFE_RELEASE(_match);
+        _match = v;
+    }
+    GCHelperDelegate* delegate() const { return _delegate; }  // PORT: -[GCHelper delegate] (generated)
+    void setDelegate(GCHelperDelegate* v) { _delegate = v; }  // PORT: -[GCHelper setDelegate:] (generated)
+    // Player ID → GKPlayer.
+    std::map<std::string, gamekit::Player>& playersDict() { return _playersDict; }  // PORT: -[GCHelper playersDict]
+    void setPlayersDict(const std::map<std::string, gamekit::Player>& v)
+    {
+        _playersDict = v;
+    }  // PORT: -[GCHelper setPlayersDict:] (generated)
+    gamekit::Invite* pendingInvite() const { return _pendingInvite; }  // PORT: -[GCHelper pendingInvite] (generated)
+    void setPendingInvite(gamekit::Invite* v)  // PORT: -[GCHelper setPendingInvite:] (generated)
+    {
+        AX_SAFE_RETAIN(v);
+        AX_SAFE_RELEASE(_pendingInvite);
         _pendingInvite = v;
-    }  // PORT: -[GCHelper setPendingInvite:] (generated)
+    }
     ax::ValueVector& pendingPlayersToInvite()
     {
         return _pendingPlayersToInvite;
@@ -72,18 +98,18 @@ public:
     void setPendingPlayersToInvite(const ax::ValueVector& v)
     {
         _pendingPlayersToInvite = v;
-    }                                   // PORT: -[GCHelper setPendingPlayersToInvite:] (generated)
+    }  // PORT: -[GCHelper setPendingPlayersToInvite:] (generated)
     static GCHelper* sharedInstance();  // +[GCHelper sharedInstance]
 
 protected:
-    bool _gameCenterAvailable{};                             // 0x4
-    bool _userAuthenticated{};                               // 0x5
-    void* /*UIViewController*/ _presentingViewController{};  // 0x8
-    void* /*GKMatch*/ _match{};                              // 0xc
-    bool _matchStarted{};                                    // 0x10
-    int _delegate{};                                         // 0x14
-    ax::ValueMap _playersDict{};                             // 0x18
-    void* /*GKInvite*/ _pendingInvite{};                     // 0x1c
-    ax::ValueVector _pendingPlayersToInvite{};               // 0x20
+    bool _gameCenterAvailable{};                            // 0x4
+    bool _userAuthenticated{};                              // 0x5
+    void* _presentingViewController{};                      // 0x8, a UIViewController
+    gamekit::Match* _match{nullptr};                        // 0xc
+    bool _matchStarted{};                                   // 0x10
+    GCHelperDelegate* _delegate{nullptr};                   // 0x14
+    std::map<std::string, gamekit::Player> _playersDict{};  // 0x18
+    gamekit::Invite* _pendingInvite{nullptr};               // 0x1c
+    ax::ValueVector _pendingPlayersToInvite{};              // 0x20
 };
 }  // namespace mm

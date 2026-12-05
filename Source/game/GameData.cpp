@@ -422,7 +422,7 @@ void GameData::requestFinishedWithData(WebRequest* request0, const std::string& 
 
 // PORT: -[GameData request:failedWithError:]  @ 0x000c12b8
 // Retry logic of the online profile requests: online, not implemented.
-void GameData::requestFailedWithError(WebRequest* request0, ax::Object* error1) {}
+void GameData::requestFailedWithError(WebRequest* request0, offline::Error* error1) {}
 
 // PORT: -[GameData requestPlayerProfileData:]  @ 0x000c15c0
 // MicroBoards profile request: online, not implemented.

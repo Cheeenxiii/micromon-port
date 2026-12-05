@@ -14,7 +14,7 @@
 
 ## Online and store features
 
-- The online code (online arena, the pause menu's Arena screen, leaderboards, friends, Game Center, the game's web services) never uses the network. The game behaves as the original does on an iPhone with no connection: the internet check answers no, web requests fail, Game Center can't sign in, and every screen shows the original's own offline messages. `Source/core/Offline.h` holds the errors iOS reports in that case.
+- The online code (online arena, the pause menu's Arena screen, leaderboards, friends, Game Center, the game's web services) never uses the network. The game behaves as the original does on an iPhone with no connection: the internet check answers no, web requests fail, Game Center can't sign in, and every screen shows the original's own offline messages. `Source/core/Offline.h` holds the errors iOS reports in that case, and `Source/core/GameKit.h` the Game Center classes as they behave offline (never signed in, Game Center's screens close or fail on the next frame). Where the original checks the iOS version, the port answers as iOS 7 or later.
 - cocoslive high scores are dropped: the service no longer exists and the game never shows them.
 - Real-money purchases in the shop succeed for free and grant what they normally would. The in-game currency works as in the original. There is no store SDK.
 - Analytics, ads and crash reporters (Flurry, AppsFlyer, TestFlight, `CPAd`) are dropped.

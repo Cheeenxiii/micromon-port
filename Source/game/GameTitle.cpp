@@ -48,7 +48,7 @@ void GameTitle::initialLoad()
 }
 
 // PORT: -[GameTitle request:finishedWithData:]  @ 0x001510e8
-void GameTitle::requestFinishedWithData(ax::Object* request0, const ax::ValueMap& data1)
+void GameTitle::requestFinishedWithData(WebRequest* request0, const std::string& data1)
 {
     // Online (MicroBoards profile/victory/alias web requests, debug leftovers): not implemented.
 }
@@ -64,7 +64,7 @@ void GameTitle::waited6Seconds()
 }
 
 // PORT: -[GameTitle request:failedWithError:]  @ 0x0015134c
-void GameTitle::requestFailedWithError(ax::Object* request0, ax::Object* error1)
+void GameTitle::requestFailedWithError(WebRequest* request0, offline::Error* error1)
 {
     // Online (web request error log): not implemented.
 }

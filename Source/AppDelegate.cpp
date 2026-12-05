@@ -7,6 +7,7 @@
 #include "audio/AudioEngine.h"
 #include "core/Assets.h"
 #include "game/DebugRoute.h"
+#include "game/GKNexus.h"
 #include "game/Game.h"
 #include "game/GameData.h"
 #include "game/GameTitle.h"
@@ -62,6 +63,8 @@ bool AppDelegate::applicationDidFinishLaunching()
         return false;
     // -[AppDelegate applicationDidFinishLaunching:]: saving needs the password file.
     mm::GameData::sharedData()->createEncryptionPassword();
+    // Game Center invitations open the online battle screen (none arrive in the offline port).
+    mm::GKNexus::sharedNexus()->installInvitationHandler();
     // Fresh data; the title screen's Continue loads the save over it.
     mm::GameData::sharedData()->resetAllData();
     // Developer autopilot (MICROMON_START / MICROMON_SWITCHES / MICROMON_ROUTE); inert when unset.

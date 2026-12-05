@@ -2,10 +2,11 @@
 
 #include "core/Compat.h"
 #include "game/Forward.h"
+#include "game/WebRequest.h"
 
 namespace mm
 {
-class GameData : public ax::Object
+class GameData : public ax::Object, public WebRequestDelegate
 {
 public:
     GameData()           = default;
@@ -25,12 +26,13 @@ public:
     int starsForMicromon(const std::string& micromon0);                       // -[GameData starsForMicromon:]
     int starsForCategory(const std::string& category0);                       // -[GameData starsForCategory:]
     void requestFinishedWithData(WebRequest* request0,
-                                 const std::string& data1);                 // -[GameData request:finishedWithData:]
-    void requestFailedWithError(WebRequest* request0, ax::Object* error1);  // -[GameData request:failedWithError:]
-    void requestPlayerProfileData(const std::string& playerID0);            // -[GameData requestPlayerProfileData:]
-    void requestEnemyProfileData(const std::string& playerID0);             // -[GameData requestEnemyProfileData:]
-    void createPartyBackup();                                               // -[GameData createPartyBackup]
-    void restorePartyBackup();                                              // -[GameData restorePartyBackup]
+                                 const std::string& data1) override;  // -[GameData request:finishedWithData:]
+    void requestFailedWithError(WebRequest* request0,
+                                offline::Error* error1) override;  // -[GameData request:failedWithError:]
+    void requestPlayerProfileData(const std::string& playerID0);   // -[GameData requestPlayerProfileData:]
+    void requestEnemyProfileData(const std::string& playerID0);    // -[GameData requestEnemyProfileData:]
+    void createPartyBackup();                                      // -[GameData createPartyBackup]
+    void restorePartyBackup();                                     // -[GameData restorePartyBackup]
     ax::ValueMap leagueWithNameAndScoreAndLevelAndGraphic(
         const std::string& name0,
         int score1,
@@ -266,7 +268,7 @@ public:
     void setTempPartyLevelUpInfo(const ax::ValueMap& v)
     {
         _tempPartyLevelUpInfo = v;
-    }                                                       // PORT: -[GameData setTempPartyLevelUpInfo:] (generated)
+    }  // PORT: -[GameData setTempPartyLevelUpInfo:] (generated)
     float joystickSpeed() const { return _joystickSpeed; }  // PORT: -[GameData joystickSpeed] (generated)
     void setJoystickSpeed(float v) { _joystickSpeed = v; }  // PORT: -[GameData setJoystickSpeed:] (generated)
     ax::ValueMap& mobsData() { return _mobsData; }          // PORT: -[GameData mobsData] (generated)
@@ -277,7 +279,7 @@ public:
     void setStatusEffectsData(const ax::ValueMap& v)
     {
         _statusEffectsData = v;
-    }                                                    // PORT: -[GameData setStatusEffectsData:] (generated)
+    }  // PORT: -[GameData setStatusEffectsData:] (generated)
     std::string& weatherName() { return _weatherName; }  // PORT: -[GameData weatherName] (generated)
     const std::string& weatherName() const { return _weatherName; }
     void setWeatherName(const std::string& v) { _weatherName = v; }  // PORT: -[GameData setWeatherName:] (generated)
@@ -292,7 +294,7 @@ public:
     void setLatestSchedulerCalls(const ax::ValueVector& v)
     {
         _latestSchedulerCalls = v;
-    }                                            // PORT: -[GameData setLatestSchedulerCalls:] (generated)
+    }  // PORT: -[GameData setLatestSchedulerCalls:] (generated)
     std::string& mapName() { return _mapName; }  // PORT: -[GameData mapName] (generated)
     const std::string& mapName() const { return _mapName; }
     void setMapName(const std::string& v) { _mapName = v; }      // PORT: -[GameData setMapName:] (generated)
@@ -301,24 +303,24 @@ public:
     void setTempQuestSource(const std::string& v)
     {
         _tempQuestSource = v;
-    }                                                            // PORT: -[GameData setTempQuestSource:] (generated)
+    }  // PORT: -[GameData setTempQuestSource:] (generated)
     ax::Vec2 playerPosition() const { return _playerPosition; }  // PORT: -[GameData playerPosition] (generated)
     void setPlayerPosition(const ax::Vec2& v)
     {
         _playerPosition = v;
-    }                                                            // PORT: -[GameData setPlayerPosition:] (generated)
+    }  // PORT: -[GameData setPlayerPosition:] (generated)
     std::string& playerDirection() { return _playerDirection; }  // PORT: -[GameData playerDirection] (generated)
     const std::string& playerDirection() const { return _playerDirection; }
     void setPlayerDirection(const std::string& v)
     {
         _playerDirection = v;
-    }                                                             // PORT: -[GameData setPlayerDirection:] (generated)
+    }  // PORT: -[GameData setPlayerDirection:] (generated)
     ax::ValueMap& mapPropertyData() { return _mapPropertyData; }  // PORT: -[GameData mapPropertyData] (generated)
     const ax::ValueMap& mapPropertyData() const { return _mapPropertyData; }
     void setMapPropertyData(const ax::ValueMap& v)
     {
         _mapPropertyData = v;
-    }                                                 // PORT: -[GameData setMapPropertyData:] (generated)
+    }  // PORT: -[GameData setMapPropertyData:] (generated)
     ax::ValueMap& questData() { return _questData; }  // PORT: -[GameData questData] (generated)
     const ax::ValueMap& questData() const { return _questData; }
     void setQuestData(const ax::ValueMap& v) { _questData = v; }  // PORT: -[GameData setQuestData:] (generated)
@@ -333,7 +335,7 @@ public:
     void setEventQuestSignalData(const ax::ValueMap& v)
     {
         _eventQuestSignalData = v;
-    }                                               // PORT: -[GameData setEventQuestSignalData:] (generated)
+    }  // PORT: -[GameData setEventQuestSignalData:] (generated)
     ax::ValueMap& switches() { return _switches; }  // PORT: -[GameData switches] (generated)
     const ax::ValueMap& switches() const { return _switches; }
     void setSwitches(const ax::ValueMap& v) { _switches = v; }  // PORT: -[GameData setSwitches:] (generated)
@@ -350,7 +352,7 @@ public:
     void setGreenTransferAnimation(bool v)
     {
         _greenTransferAnimation = v;
-    }                                                 // PORT: -[GameData setGreenTransferAnimation:] (generated)
+    }  // PORT: -[GameData setGreenTransferAnimation:] (generated)
     ax::ValueMap& shopsData() { return _shopsData; }  // PORT: -[GameData shopsData] (generated)
     const ax::ValueMap& shopsData() const { return _shopsData; }
     void setShopsData(const ax::ValueMap& v) { _shopsData = v; }  // PORT: -[GameData setShopsData:] (generated)
@@ -378,7 +380,7 @@ public:
     void setNeedTransferRefresh(bool v)
     {
         _needTransferRefresh = v;
-    }                                             // PORT: -[GameData setNeedTransferRefresh:] (generated)
+    }  // PORT: -[GameData setNeedTransferRefresh:] (generated)
     ax::ValueMap& mobimon() { return _mobimon; }  // PORT: -[GameData mobimon] (generated)
     const ax::ValueMap& mobimon() const { return _mobimon; }
     void setMobimon(const ax::ValueMap& v) { _mobimon = v; }  // PORT: -[GameData setMobimon:] (generated)
@@ -440,7 +442,7 @@ public:
     void setAllMapsGrassTimers(const ax::ValueMap& v)
     {
         _allMapsGrassTimers = v;
-    }                                                 // PORT: -[GameData setAllMapsGrassTimers:] (generated)
+    }  // PORT: -[GameData setAllMapsGrassTimers:] (generated)
     int incomingMob() const { return _incomingMob; }  // PORT: -[GameData incomingMob] (generated)
     void setIncomingMob(int v) { _incomingMob = v; }  // PORT: -[GameData setIncomingMob:] (generated)
     std::string& tempBGMBeingPlayed()
@@ -451,7 +453,7 @@ public:
     void setTempBGMBeingPlayed(const std::string& v)
     {
         _tempBGMBeingPlayed = v;
-    }                                               // PORT: -[GameData setTempBGMBeingPlayed:] (generated)
+    }  // PORT: -[GameData setTempBGMBeingPlayed:] (generated)
     ax::ValueMap& newsData() { return _newsData; }  // PORT: -[GameData newsData] (generated)
     const ax::ValueMap& newsData() const { return _newsData; }
     void setNewsData(const ax::ValueMap& v) { _newsData = v; }      // PORT: -[GameData setNewsData:] (generated)
@@ -471,7 +473,7 @@ public:
     void setLastConfirmationBoxAnswer(bool v)
     {
         _lastConfirmationBoxAnswer = v;
-    }                                                   // PORT: -[GameData setLastConfirmationBoxAnswer:] (generated)
+    }  // PORT: -[GameData setLastConfirmationBoxAnswer:] (generated)
     float dayDuration() const { return _dayDuration; }  // PORT: -[GameData dayDuration] (generated)
     void setDayDuration(float v) { _dayDuration = v; }  // PORT: -[GameData setDayDuration:] (generated)
     int testValue() const { return _testValue; }        // PORT: -[GameData testValue] (generated)
@@ -555,20 +557,20 @@ public:
     void setEvolutionData(const ax::ValueMap& v)
     {
         _evolutionData = v;
-    }                                                        // PORT: -[GameData setEvolutionData:] (generated)
+    }  // PORT: -[GameData setEvolutionData:] (generated)
     std::string& tempBattleBGM() { return _tempBattleBGM; }  // PORT: -[GameData tempBattleBGM] (generated)
     const std::string& tempBattleBGM() const { return _tempBattleBGM; }
     void setTempBattleBGM(const std::string& v)
     {
         _tempBattleBGM = v;
-    }                                                              // PORT: -[GameData setTempBattleBGM:] (generated)
+    }  // PORT: -[GameData setTempBattleBGM:] (generated)
     int tempMobToFight() const { return _tempMobToFight; }         // PORT: -[GameData tempMobToFight] (generated)
     void setTempMobToFight(int v) { _tempMobToFight = v; }         // PORT: -[GameData setTempMobToFight:] (generated)
     bool transitioningMaps() const { return _transitioningMaps; }  // PORT: -[GameData transitioningMaps] (generated)
     void setTransitioningMaps(bool v)
     {
         _transitioningMaps = v;
-    }                                                 // PORT: -[GameData setTransitioningMaps:] (generated)
+    }  // PORT: -[GameData setTransitioningMaps:] (generated)
     ax::ValueMap& itemsData() { return _itemsData; }  // PORT: -[GameData itemsData] (generated)
     const ax::ValueMap& itemsData() const { return _itemsData; }
     void setItemsData(const ax::ValueMap& v) { _itemsData = v; }    // PORT: -[GameData setItemsData:] (generated)
@@ -590,13 +592,13 @@ public:
     void setPartyMenuSource(const std::string& v)
     {
         _partyMenuSource = v;
-    }                                                        // PORT: -[GameData setPartyMenuSource:] (generated)
+    }  // PORT: -[GameData setPartyMenuSource:] (generated)
     std::string& tempItemToUse() { return _tempItemToUse; }  // PORT: -[GameData tempItemToUse] (generated)
     const std::string& tempItemToUse() const { return _tempItemToUse; }
     void setTempItemToUse(const std::string& v)
     {
         _tempItemToUse = v;
-    }                                                      // PORT: -[GameData setTempItemToUse:] (generated)
+    }  // PORT: -[GameData setTempItemToUse:] (generated)
     std::string& tempShopName() { return _tempShopName; }  // PORT: -[GameData tempShopName] (generated)
     const std::string& tempShopName() const { return _tempShopName; }
     void setTempShopName(const std::string& v) { _tempShopName = v; }  // PORT: -[GameData setTempShopName:] (generated)
@@ -627,7 +629,7 @@ public:
     void setTempBattleInformation(const ax::ValueMap& v)
     {
         _tempBattleInformation = v;
-    }                                                     // PORT: -[GameData setTempBattleInformation:] (generated)
+    }  // PORT: -[GameData setTempBattleInformation:] (generated)
     ax::ValueMap& trainerData() { return _trainerData; }  // PORT: -[GameData trainerData] (generated)
     const ax::ValueMap& trainerData() const { return _trainerData; }
     void setTrainerData(const ax::ValueMap& v) { _trainerData = v; }  // PORT: -[GameData setTrainerData:] (generated)
@@ -652,7 +654,7 @@ public:
     void setInventorySceneSource(const std::string& v)
     {
         _inventorySceneSource = v;
-    }                                                  // PORT: -[GameData setInventorySceneSource:] (generated)
+    }  // PORT: -[GameData setInventorySceneSource:] (generated)
     std::string& playerName() { return _playerName; }  // PORT: -[GameData playerName] (generated)
     const std::string& playerName() const { return _playerName; }
     void setPlayerName(const std::string& v) { _playerName = v; }  // PORT: -[GameData setPlayerName:] (generated)
@@ -661,7 +663,7 @@ public:
     void setCurrentAvatar(const std::string& v)
     {
         _currentAvatar = v;
-    }                                                  // PORT: -[GameData setCurrentAvatar:] (generated)
+    }  // PORT: -[GameData setCurrentAvatar:] (generated)
     std::string& currentPet() { return _currentPet; }  // PORT: -[GameData currentPet] (generated)
     const std::string& currentPet() const { return _currentPet; }
     void setCurrentPet(const std::string& v) { _currentPet = v; }  // PORT: -[GameData setCurrentPet:] (generated)
@@ -673,7 +675,7 @@ public:
     void setAvatarsAndPetsInfo(const ax::ValueMap& v)
     {
         _avatarsAndPetsInfo = v;
-    }                                                // PORT: -[GameData setAvatarsAndPetsInfo:] (generated)
+    }  // PORT: -[GameData setAvatarsAndPetsInfo:] (generated)
     std::string& oldAvatar() { return _oldAvatar; }  // PORT: -[GameData oldAvatar] (generated)
     const std::string& oldAvatar() const { return _oldAvatar; }
     void setOldAvatar(const std::string& v) { _oldAvatar = v; }  // PORT: -[GameData setOldAvatar:] (generated)
@@ -694,7 +696,7 @@ public:
     void setMicromonTemplates(const ax::ValueMap& v)
     {
         _micromonTemplates = v;
-    }                                                             // PORT: -[GameData setMicromonTemplates:] (generated)
+    }  // PORT: -[GameData setMicromonTemplates:] (generated)
     bool eggHatched() const { return _eggHatched; }               // PORT: -[GameData eggHatched] (generated)
     void setEggHatched(bool v) { _eggHatched = v; }               // PORT: -[GameData setEggHatched:] (generated)
     int glowingGrassTimer() const { return _glowingGrassTimer; }  // PORT: -[GameData glowingGrassTimer] (generated)
@@ -714,21 +716,21 @@ public:
     void setSaveDataWasLoaded(bool v)
     {
         _saveDataWasLoaded = v;
-    }                                                            // PORT: -[GameData setSaveDataWasLoaded:] (generated)
-    bool willStartNewGame() const { return _willStartNewGame; }  // PORT: -[GameData willStartNewGame] (generated)
-    void setWillStartNewGame(bool v) { _willStartNewGame = v; }  // PORT: -[GameData setWillStartNewGame:] (generated)
+    }  // PORT: -[GameData setSaveDataWasLoaded:] (generated)
+    bool willStartNewGame() const { return _willStartNewGame; }    // PORT: -[GameData willStartNewGame] (generated)
+    void setWillStartNewGame(bool v) { _willStartNewGame = v; }    // PORT: -[GameData setWillStartNewGame:] (generated)
     ax::ValueVector& memoryUsageLog() { return _memoryUsageLog; }  // PORT: -[GameData memoryUsageLog] (generated)
     const ax::ValueVector& memoryUsageLog() const { return _memoryUsageLog; }
     void setMemoryUsageLog(const ax::ValueVector& v)
     {
         _memoryUsageLog = v;
-    }                                                         // PORT: -[GameData setMemoryUsageLog:] (generated)
+    }  // PORT: -[GameData setMemoryUsageLog:] (generated)
     ax::ValueMap& temp_mob_data() { return _temp_mob_data; }  // PORT: -[GameData temp_mob_data] (generated)
     const ax::ValueMap& temp_mob_data() const { return _temp_mob_data; }
     void setTemp_mob_data(const ax::ValueMap& v)
     {
         _temp_mob_data = v;
-    }                                                            // PORT: -[GameData setTemp_mob_data:] (generated)
+    }  // PORT: -[GameData setTemp_mob_data:] (generated)
     bool comingFromBattle() const { return _comingFromBattle; }  // PORT: -[GameData comingFromBattle] (generated)
     void setComingFromBattle(bool v) { _comingFromBattle = v; }  // PORT: -[GameData setComingFromBattle:] (generated)
     std::string& lastMapName() { return _lastMapName; }          // PORT: -[GameData lastMapName] (generated)
@@ -741,13 +743,13 @@ public:
     void setHideDialogBackground(bool v)
     {
         _hideDialogBackground = v;
-    }                                                        // PORT: -[GameData setHideDialogBackground:] (generated)
-    bool movieMode() const { return _movieMode; }            // PORT: -[GameData movieMode] (generated)
-    void setMovieMode(bool v) { _movieMode = v; }            // PORT: -[GameData setMovieMode:] (generated)
-    bool comingFromShop() const { return _comingFromShop; }  // PORT: -[GameData comingFromShop] (generated)
-    void setComingFromShop(bool v) { _comingFromShop = v; }  // PORT: -[GameData setComingFromShop:] (generated)
-    bool minimapOpen() const { return _minimapOpen; }        // PORT: -[GameData minimapOpen] (generated)
-    void setMinimapOpen(bool v) { _minimapOpen = v; }        // PORT: -[GameData setMinimapOpen:] (generated)
+    }  // PORT: -[GameData setHideDialogBackground:] (generated)
+    bool movieMode() const { return _movieMode; }                  // PORT: -[GameData movieMode] (generated)
+    void setMovieMode(bool v) { _movieMode = v; }                  // PORT: -[GameData setMovieMode:] (generated)
+    bool comingFromShop() const { return _comingFromShop; }        // PORT: -[GameData comingFromShop] (generated)
+    void setComingFromShop(bool v) { _comingFromShop = v; }        // PORT: -[GameData setComingFromShop:] (generated)
+    bool minimapOpen() const { return _minimapOpen; }              // PORT: -[GameData minimapOpen] (generated)
+    void setMinimapOpen(bool v) { _minimapOpen = v; }              // PORT: -[GameData setMinimapOpen:] (generated)
     bool capturedIsInParty() const { return _capturedIsInParty; }  // PORT: -[GameData capturedIsInParty] (generated)
     void setCapturedIsInParty(bool v)
     {
@@ -768,7 +770,7 @@ public:
     void setFriendlyLastDirection(int v)
     {
         _friendlyLastDirection = v;
-    }                                                  // PORT: -[GameData setFriendlyLastDirection:] (generated)
+    }  // PORT: -[GameData setFriendlyLastDirection:] (generated)
     ax::ValueVector& debugLog() { return _debugLog; }  // PORT: -[GameData debugLog] (generated)
     const ax::ValueVector& debugLog() const { return _debugLog; }
     void setDebugLog(const ax::ValueVector& v) { _debugLog = v; }  // PORT: -[GameData setDebugLog:] (generated)
@@ -792,7 +794,7 @@ public:
     void setShowingInviteHandler(bool v)
     {
         _showingInviteHandler = v;
-    }                                                         // PORT: -[GameData setShowingInviteHandler:] (generated)
+    }  // PORT: -[GameData setShowingInviteHandler:] (generated)
     int currentLanguage() const { return _currentLanguage; }  // PORT: -[GameData currentLanguage] (generated)
     void setCurrentLanguage(int v) { _currentLanguage = v; }  // PORT: -[GameData setCurrentLanguage:] (generated)
     std::string& musicBeforeOnlineBattle()
@@ -810,13 +812,13 @@ public:
     void setWillFightReVaithe(bool v)
     {
         _willFightReVaithe = v;
-    }                                                         // PORT: -[GameData setWillFightReVaithe:] (generated)
-    bool lowQualityMode() const { return _lowQualityMode; }   // PORT: -[GameData lowQualityMode] (generated)
-    void setLowQualityMode(bool v) { _lowQualityMode = v; }   // PORT: -[GameData setLowQualityMode:] (generated)
-    bool fastTraveling() const { return _fastTraveling; }     // PORT: -[GameData fastTraveling] (generated)
-    void setFastTraveling(bool v) { _fastTraveling = v; }     // PORT: -[GameData setFastTraveling:] (generated)
-    int fastTravelIndex() const { return _fastTravelIndex; }  // PORT: -[GameData fastTravelIndex] (generated)
-    void setFastTravelIndex(int v) { _fastTravelIndex = v; }  // PORT: -[GameData setFastTravelIndex:] (generated)
+    }  // PORT: -[GameData setWillFightReVaithe:] (generated)
+    bool lowQualityMode() const { return _lowQualityMode; }        // PORT: -[GameData lowQualityMode] (generated)
+    void setLowQualityMode(bool v) { _lowQualityMode = v; }        // PORT: -[GameData setLowQualityMode:] (generated)
+    bool fastTraveling() const { return _fastTraveling; }          // PORT: -[GameData fastTraveling] (generated)
+    void setFastTraveling(bool v) { _fastTraveling = v; }          // PORT: -[GameData setFastTraveling:] (generated)
+    int fastTravelIndex() const { return _fastTravelIndex; }       // PORT: -[GameData fastTravelIndex] (generated)
+    void setFastTravelIndex(int v) { _fastTravelIndex = v; }       // PORT: -[GameData setFastTravelIndex:] (generated)
     bool guardianActivated() const { return _guardianActivated; }  // PORT: -[GameData guardianActivated] (generated)
     void setGuardianActivated(bool v)
     {
@@ -837,7 +839,7 @@ public:
     void setPlayerToInvite(void* /*GKPlayer*/ v)
     {
         _playerToInvite = v;
-    }                                                      // PORT: -[GameData setPlayerToInvite:] (generated)
+    }  // PORT: -[GameData setPlayerToInvite:] (generated)
     bool friendlyMatch() const { return _friendlyMatch; }  // PORT: -[GameData friendlyMatch] (generated)
     void setFriendlyMatch(bool v) { _friendlyMatch = v; }  // PORT: -[GameData setFriendlyMatch:] (generated)
     int hatcheryRetrieveSwitchIndex() const
@@ -871,7 +873,7 @@ public:
     void setGrowthOfMonsterToCapture(int v)
     {
         _growthOfMonsterToCapture = v;
-    }                                              // PORT: -[GameData setGrowthOfMonsterToCapture:] (generated)
+    }  // PORT: -[GameData setGrowthOfMonsterToCapture:] (generated)
     bool toBuyGold() const { return _toBuyGold; }  // PORT: -[GameData toBuyGold] (generated)
     void setToBuyGold(bool v) { _toBuyGold = v; }  // PORT: -[GameData setToBuyGold:] (generated)
     bool willGoToTitleScreen() const
@@ -886,7 +888,7 @@ public:
     void setNumberOfHitEffects(int v)
     {
         _numberOfHitEffects = v;
-    }                                                          // PORT: -[GameData setNumberOfHitEffects:] (generated)
+    }  // PORT: -[GameData setNumberOfHitEffects:] (generated)
     bool proBarPlaySound() const { return _proBarPlaySound; }  // PORT: -[GameData proBarPlaySound] (generated)
     void setProBarPlaySound(bool v) { _proBarPlaySound = v; }  // PORT: -[GameData setProBarPlaySound:] (generated)
     bool utterCPSceneDestruction() const
@@ -904,7 +906,7 @@ public:
     void setUltraLowQualityMode(bool v)
     {
         _ultraLowQualityMode = v;
-    }                                                    // PORT: -[GameData setUltraLowQualityMode:] (generated)
+    }  // PORT: -[GameData setUltraLowQualityMode:] (generated)
     bool proBarDoEcho() const { return _proBarDoEcho; }  // PORT: -[GameData proBarDoEcho] (generated)
     void setProBarDoEcho(bool v) { _proBarDoEcho = v; }  // PORT: -[GameData setProBarDoEcho:] (generated)
     bool wasInSinglePlayerBattle() const
@@ -914,7 +916,7 @@ public:
     void setWasInSinglePlayerBattle(bool v)
     {
         _wasInSinglePlayerBattle = v;
-    }                                                   // PORT: -[GameData setWasInSinglePlayerBattle:] (generated)
+    }  // PORT: -[GameData setWasInSinglePlayerBattle:] (generated)
     int unseenNews() const { return _unseenNews; }      // PORT: -[GameData unseenNews] (generated)
     void setUnseenNews(int v) { _unseenNews = v; }      // PORT: -[GameData setUnseenNews:] (generated)
     int unseenOffers() const { return _unseenOffers; }  // PORT: -[GameData unseenOffers] (generated)
@@ -934,7 +936,7 @@ public:
     void setAutoSaveInfo(const ax::ValueMap& v)
     {
         _autoSaveInfo = v;
-    }                                                    // PORT: -[GameData setAutoSaveInfo:] (generated)
+    }  // PORT: -[GameData setAutoSaveInfo:] (generated)
     bool needAutoSave() const { return _needAutoSave; }  // PORT: -[GameData needAutoSave] (generated)
     void setNeedAutoSave(bool v) { _needAutoSave = v; }  // PORT: -[GameData setNeedAutoSave:] (generated)
     ax::ValueMap& lastPurchasedProduct()
@@ -984,7 +986,7 @@ public:
     void setQueuedSupportData(const ax::ValueVector& v)
     {
         __queuedSupportData = v;
-    }                                                         // PORT: -[GameData setQueuedSupportData:] (generated)
+    }  // PORT: -[GameData setQueuedSupportData:] (generated)
     ax::ValueVector& partyBackup() { return __partyBackup; }  // PORT: -[GameData partyBackup] (generated)
     const ax::ValueVector& partyBackup() const { return __partyBackup; }
     void setPartyBackup(const ax::ValueVector& v)
@@ -1023,7 +1025,7 @@ public:
     void setLockedBackMonster(const std::string& v)
     {
         __lockedBackMonster = v;
-    }                                                            // PORT: -[GameData setLockedBackMonster:] (generated)
+    }  // PORT: -[GameData setLockedBackMonster:] (generated)
     static GameData* sharedData();                               // +[GameData sharedData]
     static std::string base64forData(const std::string& data0);  // +[GameData base64forData:]
     static GameData* alloc();                                    // +[GameData alloc]

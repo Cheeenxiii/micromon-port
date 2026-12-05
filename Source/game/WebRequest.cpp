@@ -4,25 +4,70 @@ using namespace ax;
 
 namespace mm
 {
-// STUB (online feature): -[WebRequest initWithURL:]
-bool WebRequest::initWithURL(ax::Object* url0)
+// PORT: -[WebRequest initWithURL:]  @ 0x000e2fa4
+bool WebRequest::initWithURL(const std::string& url)
 {
-    return {};
+    // NSURLRequest requestWithURL:cachePolicy:NSURLRequestReloadIgnoringLocalCacheData timeoutInterval:0
+    setUserData(ValueMap{});
+    setDownloadedData("");
+    _url = url;
+    return true;
 }
 
-// STUB (online feature): -[WebRequest start]
-void WebRequest::start() {}
+WebRequest* WebRequest::create(const std::string& url)
+{
+    auto* request = new WebRequest();
+    request->initWithURL(url);
+    request->autorelease();
+    return request;
+}
 
-// STUB (online feature): -[WebRequest cancel]
-void WebRequest::cancel() {}
+// PORT: -[WebRequest start]  @ 0x000e30cc
+void WebRequest::start()
+{
+    if (_started)
+        return;
+    _started = true;
+    // The connection holds on to its delegate (this request) until it ends, then reports that the
+    // device is offline. NSURLConnection never calls back on a cancelled connection.
+    retain();
+    offline::later([this] {
+        if (!_cancelled)
+            connectionDidFailWithError(offline::urlError());
+        release();
+    });
+}
 
-// STUB (online feature): -[WebRequest connection:didReceiveData:]
-void WebRequest::connectionDidReceiveData(ax::Object* connection0, const ax::ValueMap& data1) {}
+// PORT: -[WebRequest cancel]  @ 0x000e30f4
+void WebRequest::cancel()
+{
+    _cancelled = true;
+}
 
-// STUB (online feature): -[WebRequest connectionDidFinishLoading:]
-void WebRequest::connectionDidFinishLoading(ax::Object* loading0) {}
+// PORT: -[WebRequest connection:didReceiveData:]  @ 0x000e311c
+void WebRequest::connectionDidReceiveData(const std::string& data)
+{
+    _downloadedData += data;
+}
 
-// STUB (online feature): -[WebRequest connection:didFailWithError:]
-void WebRequest::connectionDidFailWithError(ax::Object* connection0, ax::Object* error1) {}
+// PORT: -[WebRequest connectionDidFinishLoading:]  @ 0x000e3148
+void WebRequest::connectionDidFinishLoading()
+{
+    if (delegate())
+        delegate()->requestFinishedWithData(this, _downloadedData);
+}
+
+// PORT: -[WebRequest connection:didFailWithError:]  @ 0x000e31ac
+void WebRequest::connectionDidFailWithError(offline::Error* error)
+{
+    if (delegate())
+        delegate()->requestFailedWithError(this, error);
+}
+
+// PORT: -[WebRequest dealloc]  @ 0x000e3210
+WebRequest::~WebRequest()
+{
+    setDelegate(nullptr);
+}
 
 }  // namespace mm

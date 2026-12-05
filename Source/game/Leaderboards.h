@@ -2,28 +2,30 @@
 
 #include "core/Compat.h"
 #include "game/Forward.h"
+#include "game/WebRequest.h"
 
 namespace mm
 {
-class Leaderboards : public ax::Layer
+class Leaderboards : public ax::Layer, public WebRequestDelegate
 {
 public:
     Leaderboards()           = default;
     ~Leaderboards() override = default;
 
     bool init() override;  // -[Leaderboards init]
-    void requestFinishedWithData(ax::Object* request0,
-                                 const ax::ValueMap& data1);                // -[Leaderboards request:finishedWithData:]
-    void requestFailedWithError(ax::Object* request0, ax::Object* error1);  // -[Leaderboards request:failedWithError:]
-    void startRequests();                                                   // -[Leaderboards startRequests]
-    void requestsFinished();                                                // -[Leaderboards requestsFinished]
-    void loadBackground();                                                  // -[Leaderboards loadBackground]
-    void loadBackgroundIcons();                                             // -[Leaderboards loadBackgroundIcons]
-    void loadBars();                                                        // -[Leaderboards loadBars]
-    void loadRotator();                                                     // -[Leaderboards loadRotator]
-    void repositionScrollingTexture();  // -[Leaderboards repositionScrollingTexture]
-    void barsCloseButtonPressed();      // -[Leaderboards barsCloseButtonPressed]
-    static ax::Scene* scene();          // +[Leaderboards scene]
+    void requestFinishedWithData(WebRequest* request0,
+                                 const std::string& data1) override;  // -[Leaderboards request:finishedWithData:]
+    void requestFailedWithError(WebRequest* request0,
+                                offline::Error* error1) override;  // -[Leaderboards request:failedWithError:]
+    void startRequests();                                          // -[Leaderboards startRequests]
+    void requestsFinished();                                       // -[Leaderboards requestsFinished]
+    void loadBackground();                                         // -[Leaderboards loadBackground]
+    void loadBackgroundIcons();                                    // -[Leaderboards loadBackgroundIcons]
+    void loadBars();                                               // -[Leaderboards loadBars]
+    void loadRotator();                                            // -[Leaderboards loadRotator]
+    void repositionScrollingTexture();                             // -[Leaderboards repositionScrollingTexture]
+    void barsCloseButtonPressed();                                 // -[Leaderboards barsCloseButtonPressed]
+    static ax::Scene* scene();                                     // +[Leaderboards scene]
 
 protected:
     ShoppingBars* _bars{nullptr};                  // 0xec

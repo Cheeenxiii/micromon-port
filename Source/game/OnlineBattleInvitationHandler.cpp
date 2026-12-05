@@ -32,8 +32,9 @@ void OnlineBattleInvitationHandler::noPressed() {}
 void OnlineBattleInvitationHandler::goBack() {}
 
 // STUB (online feature): +[OnlineBattleInvitationHandler sceneWithAcceptedInvite:orPlayersToInvite:]
-ax::Object* OnlineBattleInvitationHandler::sceneWithAcceptedInviteOrPlayersToInvite(ax::Object* invite0,
-                                                                                    ax::Object* invite1)
+ax::Scene* OnlineBattleInvitationHandler::sceneWithAcceptedInviteOrPlayersToInvite(
+    gamekit::Invite* acceptedInvite,
+    const ax::ValueVector& playersToInvite)
 {
     return nullptr;
 }

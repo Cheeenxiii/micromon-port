@@ -2,22 +2,26 @@
 
 #include "core/Compat.h"
 #include "game/Forward.h"
+#include "game/WebRequest.h"
 
 namespace mm
 {
-class AuthenticationBox : public ax::Layer
+// The small box that shows the signed-in Game Center player and their battle points.
+class AuthenticationBox : public ax::Layer, public WebRequestDelegate
 {
 public:
-    AuthenticationBox()           = default;
-    ~AuthenticationBox() override = default;
+    AuthenticationBox() = default;
+    ~AuthenticationBox() override;
 
     bool init() override;  // -[AuthenticationBox init]
     void reset();          // -[AuthenticationBox reset]
     void check();          // -[AuthenticationBox check]
-    void requestFinishedWithData(ax::Object* request0,
-                                 const ax::ValueMap& data1);  // -[AuthenticationBox request:finishedWithData:]
-    void requestFailedWithError(ax::Object* request0,
-                                ax::Object* error1);  // -[AuthenticationBox request:failedWithError:]
+    void requestFinishedWithData(WebRequest* request,
+                                 const std::string& data) override;  // -[AuthenticationBox request:finishedWithData:]
+    void requestFailedWithError(WebRequest* request,
+                                offline::Error* error) override;  // -[AuthenticationBox request:failedWithError:]
+
+    CREATE_FUNC(AuthenticationBox);
 
 protected:
     WebRequest* _profileRequest{nullptr};  // 0xec
