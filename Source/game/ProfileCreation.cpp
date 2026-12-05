@@ -284,9 +284,8 @@ void ProfileCreation::askForName()
     addChild(_textDialog, 2);
     _textBox = Sprite::create("ProfileCreationTextField.png");
     addChild(_textBox, 3);
-    // PORT: the original uses the iOS system font HiraKakuProN-W3; the game's KKK.ttf draws the same on every
-    // system.
-    _textField = TextField::create(Size(winSize().width * 0.5f + 80.0f, byDevice(30.0f, 60.0f)), "KKK.ttf",
+    // HiraKakuProN-W3 is an iOS system font; other systems draw the name with their own sans font.
+    _textField = TextField::create(Size(winSize().width * 0.5f + 80.0f, byDevice(30.0f, 60.0f)), "HiraKakuProN-W3",
                                    byDevice(19.0f, 38.0f));
     _textField->setMaxLength(14);
     _textField->setText("");
@@ -304,7 +303,10 @@ void ProfileCreation::askForName()
     schedule([this](float) { checkForGhostName(); }, "checkForGhostName");
     _textDialog->setPosition(Vec2(winSize().width * 0.5f, byDevice(205.0f, 520.0f)));
     _textBox->setPosition(Vec2(winSize().width * 0.5f + byDevice(-50.0f, -100.0f), byDevice(203.0f, 518.0f)));
-    _textField->setPosition(Vec2(byDevice(14.0f, 28.0f), byDevice(-4.0f, -8.0f)));
+    // PORT: the original puts the field at y -4 (-8 on iPad), where CCTextField's own label layout sat inside the
+    // box. The port's field centres its line, so it is placed with its centre on the box's grey area (15 points
+    // up, 30 on iPad).
+    _textField->setPosition(Vec2(byDevice(14.0f, 28.0f), 0.0f));
     nameButton->setPosition(Vec2(_textDialog->getPosition().x + byDevice(115.0f, 230.0f), byDevice(191.0f, 490.0f)));
     _nameMenu->setPosition(Vec2::ZERO);
     _ghostName->setPosition(Vec2(byDevice(15.0f, 30.0f), byDevice(7.5f, 12.5f)));
