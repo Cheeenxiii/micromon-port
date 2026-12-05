@@ -268,8 +268,10 @@ void PremiumView::createSlotForItemIndexAt(int index0, const ax::Vec2& at1)
     }
 
     std::string price;
+    // The original shows the pack's dollar price ("$%.2f" of "USD"). Real-money packs are free in the
+    // port, so they read $0.00.
     if (!at(item, "USD").isNull())
-        price = nsformat("$%.2f", objc::floatValue(at(item, "USD")));
+        price = "$0.00";
     else if (!at(item, "Diamonds").isNull())
         price = nsformat("%d", objc::intValue(at(item, "Diamonds")));
     price = replaceAll(price, "0", "o");
