@@ -34,10 +34,7 @@ bool CloudEngine::initWithMapSizeWithObjectGroup(const ax::Size& size0, ax::TMXO
     loadBatchNode();
     loadGroupObjects();
     schedule([this](float dt) { updateClouds(dt); }, 0.05f, "updateClouds");
-    schedule([this](float dt) {
-        (void)dt;
-        updateRespawn();
-    }, 1.0f, "updateRespawn");
+    schedule([this](float) { updateRespawn(); }, 1.0f, "updateRespawn");
     return true;
 }
 

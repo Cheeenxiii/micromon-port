@@ -13,22 +13,17 @@ bool ShoppingBars::init()
 {
     if (!ax::Layer::init())
         return false;
-    {
-        _usingIPad             = GameData::sharedData()->ipad();
-        _decidedChange         = 0;
-        _decidedChangeDiamonds = 0;
-        _enteredOnce           = false;
-        this->loadBars();
-        this->loadMenu();
-        this->loadCloseButton();
-        this->loadDiamonds();
-        this->loadGold();
-        this->loadBottomLabel();
-        this->schedule([this](float dt) {
-            (void)dt;
-            updateDisplayedData();
-        }, 0.08f, "updateDisplayedData");
-    }
+    _usingIPad             = GameData::sharedData()->ipad();
+    _decidedChange         = 0;
+    _decidedChangeDiamonds = 0;
+    _enteredOnce           = false;
+    loadBars();
+    loadMenu();
+    loadCloseButton();
+    loadDiamonds();
+    loadGold();
+    loadBottomLabel();
+    schedule([this](float) { updateDisplayedData(); }, 0.08f, "updateDisplayedData");
     return true;
 }
 
@@ -37,21 +32,16 @@ bool ShoppingBars::initForMLinker()
 {
     if (!ax::Layer::init())
         return false;
-    {
-        _usingIPad             = GameData::sharedData()->ipad();
-        _decidedChange         = 0;
-        _decidedChangeDiamonds = 0;
-        _enteredOnce           = false;
-        _mLinkerMode           = true;
-        this->loadBars();
-        this->loadMenu();
-        this->loadDiamonds();
-        this->loadGold();
-        this->schedule([this](float dt) {
-            (void)dt;
-            updateDisplayedData();
-        }, 0.08f, "updateDisplayedData");
-    }
+    _usingIPad             = GameData::sharedData()->ipad();
+    _decidedChange         = 0;
+    _decidedChangeDiamonds = 0;
+    _enteredOnce           = false;
+    _mLinkerMode           = true;
+    loadBars();
+    loadMenu();
+    loadDiamonds();
+    loadGold();
+    schedule([this](float) { updateDisplayedData(); }, 0.08f, "updateDisplayedData");
     return true;
 }
 
@@ -60,17 +50,15 @@ bool ShoppingBars::initForManual()
 {
     if (!ax::Layer::init())
         return false;
-    {
-        _usingIPad             = GameData::sharedData()->ipad();
-        _decidedChange         = 0;
-        _decidedChangeDiamonds = 0;
-        _enteredOnce           = false;
-        _manualMode            = true;
-        this->loadBars();
-        this->loadMenu();
-        this->loadCloseButton();
-        this->loadBottomLabel();
-    }
+    _usingIPad             = GameData::sharedData()->ipad();
+    _decidedChange         = 0;
+    _decidedChangeDiamonds = 0;
+    _enteredOnce           = false;
+    _manualMode            = true;
+    loadBars();
+    loadMenu();
+    loadCloseButton();
+    loadBottomLabel();
     return true;
 }
 

@@ -13,11 +13,9 @@ bool NameSelection::init()
 {
     if (!ax::Layer::init())
         return false;
-    {
-        this->loadBackground();
-        this->loadTextField();
-        this->loadButton();
-    }
+    loadBackground();
+    loadTextField();
+    loadButton();
     return true;
 }
 

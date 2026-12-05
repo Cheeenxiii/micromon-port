@@ -366,10 +366,7 @@ void PROBattleMonster::spawnAnimationWithDelayAndWholeDelay(float delay0, float 
     if (delay1 <= 0.0f)
         doSpawnAnimation();
     else
-        schedule([this](float dt) {
-            (void)dt;
-            doSpawnAnimation();
-        }, delay1, "doSpawnAnimation");
+        schedule([this](float) { doSpawnAnimation(); }, delay1, "doSpawnAnimation");
     _sprite->setOpacity(0);
     // The faster ultra low quality path has no frame animation to wait for.
     const bool ultraLow = GameData::sharedData()->ultraLowQualityMode();
@@ -895,10 +892,7 @@ void PROBattleMonster::toggleTurnRing(bool ring0)
         return;
     }
     removeRings();
-    schedule([this](float dt) {
-        (void)dt;
-        spawnTurnRing();
-    }, 0.8f, "spawnTurnRing");
+    schedule([this](float) { spawnTurnRing(); }, 0.8f, "spawnTurnRing");
     auto* arrow = Sprite::create("TurnArrow.png");
     Vec2 pos    = Vec2::ZERO;
     if (_sprite)

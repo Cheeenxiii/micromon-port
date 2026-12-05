@@ -13,12 +13,8 @@ bool PROBattleBackground::initWithFile(const std::string& file0)
 {
     if (!ax::Node::init())
         return false;
-    {
-        auto IVar2 = GameData::sharedData();
-        auto cVar1 = (IVar2)->ipad();
-        _usingIPad = cVar1;
-        this->loadSpriteWithFile(file0);
-    }
+    _usingIPad = GameData::sharedData()->ipad();
+    loadSpriteWithFile(file0);
     return true;
 }
 

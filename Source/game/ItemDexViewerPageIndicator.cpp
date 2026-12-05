@@ -13,11 +13,9 @@ bool ItemDexViewerPageIndicator::initWithNumberOfSlots(int slots0)
 {
     if (!ax::Node::init())
         return false;
-    {
-        _numberOfSlots = slots0;
-        this->loadSlots();
-        this->setSlotWhiteAtIndex(0);
-    }
+    _numberOfSlots = slots0;
+    loadSlots();
+    setSlotWhiteAtIndex(0);
     return true;
 }
 
