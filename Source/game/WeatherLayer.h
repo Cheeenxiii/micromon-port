@@ -11,8 +11,8 @@ public:
     WeatherLayer()           = default;
     ~WeatherLayer() override = default;
 
-    bool init() override;                   // -[WeatherLayer init]
-    void setWeather(ax::Object* weather0);  // -[WeatherLayer setWeather:]
+    bool init() override;                          // -[WeatherLayer init]
+    void setWeather(const std::string& weather0);  // -[WeatherLayer setWeather:]
 
 protected:
     std::string _name{};                        // 0xec
