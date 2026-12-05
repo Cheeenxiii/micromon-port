@@ -44,6 +44,9 @@ bool EagleView::initWithRectanglesAndMapWidthAndMapHeightAndMapNameAndEventsAndE
     // Axmol: the original draws with ccDrawFilledRect inside -draw; we redraw a DrawNode child each frame instead.
     _canvas = DrawNode::create();
     _canvas->setBlendFunc(BlendFunc::ALPHA_NON_PREMULTIPLIED);  // colours below are straight (glColor4f) alpha
+    // The game's ccDrawFilledRect hands its vertices straight to GL, without the content scale factor that
+    // cocos2d 1.x applies to points, so the minimap is drawn in pixels: half size in points on a retina screen.
+    _canvas->setScale(1.0f / Director::getInstance()->getContentScaleFactor());
     addChild(_canvas, 0);
     checkForMapStatus();
     return true;
@@ -120,7 +123,7 @@ void EagleView::drawForIPhone()
             if (it != _signals.end())
             {
                 Sprite* sig = it->second;
-                // Quirk kept: the signal sprite uses pos - offset/2 (not the doubled space of the rectangles).
+                // The signal sprite is placed in points: half the pixel coordinates the rectangles are drawn in.
                 sig->setPosition(Vec2(pos.x - offX * 0.5f, pos.y - offY * 0.5f));
                 sig->setVisible(true);
                 if (sig->getPositionX() < 0.0f || sig->getPositionY() < 0.0f)
