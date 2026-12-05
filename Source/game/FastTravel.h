@@ -19,8 +19,8 @@ public:
     void buttonPressed(ax::Object* pressed0);  // -[FastTravel buttonPressed:]
     void loadPromptWithTextAndYesSelectorAndNoSelector(
         const std::string& text0,
-        SEL_NAME selector1,
-        SEL_NAME selector2);            // -[FastTravel loadPromptWithText:andYesSelector:andNoSelector:]
+        std::function<void()> yes1,
+        std::function<void()> no2);     // -[FastTravel loadPromptWithText:andYesSelector:andNoSelector:]
     void yesTravel();                   // -[FastTravel yesTravel]
     void noTravel();                    // -[FastTravel noTravel]
     void yesBuyCoins();                 // -[FastTravel yesBuyCoins]
