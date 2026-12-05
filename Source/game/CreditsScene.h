@@ -20,9 +20,9 @@ public:
     void finish();               // -[CreditsScene finish]
     void confirmationSaveYes();  // -[CreditsScene confirmationSaveYes]
     void confirmationSaveNo();   // -[CreditsScene confirmationSaveNo]
-    void ccTouchesEndedWithEvent(ax::Object* ended0,
-                                 const ax::ValueVector& event1);  // -[CreditsScene ccTouchesEnded:withEvent:]
-    static ax::Scene* scene();                                    // +[CreditsScene scene]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
+                                 ax::Event* event1);  // -[CreditsScene ccTouchesEnded:withEvent:]
+    static ax::Scene* scene();                        // +[CreditsScene scene]
 
 protected:
     bool _thanked{};                             // 0xea
