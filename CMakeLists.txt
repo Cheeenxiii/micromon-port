@@ -52,6 +52,11 @@ foreach(_opt AX_ENABLE_3D AX_ENABLE_3D_PHYSICS AX_ENABLE_NAVMESH AX_ENABLE_MEDIA
   set(${_opt} OFF CACHE BOOL "" FORCE)
 endforeach()
 
+# cocos2d 1.x, which the game was written for, has no stackable actions: an action sets the node's position
+# outright, so of two moves running on one node the later one wins. Axmol adds them up by default, which put
+# turn-queue slots on top of each other and made battle monsters jitter.
+add_compile_definitions(AX_ENABLE_STACKABLE_ACTIONS=0)
+
 include(AXGameEngineOptions)
 include(AXGameEngineSetup)
 
