@@ -342,9 +342,11 @@ void PROBattleScene::loadBattleTester()
     menu->setPosition(Vec2::ZERO);
     addChild(menu, 100000);
 
-    // The BattleTester panel (added at z 100000, anchor 0,0, at x = screen width) belongs to a debug-only class that
-    // is not ported, so the panel is missing.
-    TODO_PORT();
+    // The panel waits off screen to the right; toggleBattleTester slides the whole scene left to show it.
+    _tester = mm::create<BattleTester>();
+    _tester->setAnchorPoint(Vec2::ZERO);
+    _tester->setPosition(Vec2(winSize().width, 0.0f));
+    addChild(_tester, 100000);
 
     _testData["Background"]      = ax::Value(0);
     _testData["Elements"]        = ax::Value(ax::ValueVector{
@@ -576,8 +578,10 @@ void PROBattleScene::loadStatus()
 // PORT: -[PROBattleScene loadDebugWindow]  @ 0x000f3b8c
 void PROBattleScene::loadDebugWindow()
 {
-    // PRODebugWindow is a debug-only class that is not ported; it would be added hidden at z 1000.
-    TODO_PORT();
+    _debugWindow = mm::create<PRODebugWindow>();
+    _debugWindow->setPosition(Vec2::ZERO);
+    addChild(_debugWindow, 1000);
+    _debugWindow->setVisible(false);
 }
 
 // PORT: -[PROBattleScene loadStatScreen]  @ 0x000f3c34
@@ -803,9 +807,8 @@ void PROBattleScene::spawnEffectForDirectionWithDelay(const std::string& directi
 // PORT: -[PROBattleScene updateDebugWindow]  @ 0x000f535c
 void PROBattleScene::updateDebugWindow()
 {
-    // PRODebugWindow is a debug-only class that is not ported; this would pass it the turn manager's current turn and
-    // refresh it.
-    TODO_PORT();
+    _debugWindow->setCurrentTurn(_turnManager->currentTurn());
+    _debugWindow->refresh();
 }
 
 // PORT: -[PROBattleScene killTimer:]  @ 0x000f53b8

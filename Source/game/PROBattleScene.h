@@ -314,7 +314,7 @@ protected:
     PROBattlePartyIndicator* _frontPartyIndicator{nullptr};         // 0x130
     PROBattleAI* _enemyAI{nullptr};                                 // 0x134
     PROBattleTurnManager* _turnManager{nullptr};                    // 0x138
-    void* /*PRODebugWindow*/ _debugWindow{};                        // 0x13c
+    PRODebugWindow* _debugWindow{nullptr};                          // 0x13c
     PROBattleMenu* _battleMenu{nullptr};                            // 0x140
     PROBattleStatDistribution* _statScreen{nullptr};                // 0x144
     PROBattleScore* _scoreScreen{nullptr};                          // 0x148
@@ -350,7 +350,7 @@ protected:
     bool _pebbleMandrillBattle{};                                   // 0x1ae
     LootLayer* _lootLayer{nullptr};                                 // 0x1b0
     int _testIndex{};                                               // 0x1b4
-    void* /*BattleTester*/ _tester{};                               // 0x1b8
+    BattleTester* _tester{nullptr};                                 // 0x1b8
     ax::MenuItemImage* _testButton{nullptr};                        // 0x1bc
     bool _showingBattleTester{};                                    // 0x1c0
     ax::ValueMap _testData{};                                       // 0x1c4
