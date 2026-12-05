@@ -27,13 +27,13 @@
 namespace
 {
 // -[Game checkJoystick:] constants (read from the binary).
-constexpr float kStepWalk    = 1.9f;  // DAT_0008db6c, per axis
-constexpr float kStepVehicle = 3.5f;  // DAT_0008db70
+constexpr float kStepWalk    = 1.9f;  // per axis
+constexpr float kStepVehicle = 3.5f;
 // Stamina drained per checkJoystick: tick (doubles in the binary).
-constexpr double kRunDrain       = 0.14;  // DAT_0008db78
-constexpr double kRunDrainIPad   = 0.28;  // DAT_0008db80
-constexpr double kAgujaDrain     = 0.35;  // DAT_0008db88
-constexpr double kAgujaDrainIPad = 0.7;   // DAT_0008db90
+constexpr double kRunDrain       = 0.14;
+constexpr double kRunDrainIPad   = 0.28;
+constexpr double kAgujaDrain     = 0.35;
+constexpr double kAgujaDrainIPad = 0.7;
 
 // CGRectIntersectsRect: rectangles that only share an edge do not intersect
 // (Axmol's Rect::intersectsRect counts touching edges, so it is not used here).
@@ -183,12 +183,12 @@ bool Game::isPlayerStuck()
 {
     // Walks up to 50 steps up, down, right, then left from just below the
     // player's centre; the player is stuck only if all four are blocked early.
-    // (The lifted code's loop counters for the last three directions are
+    // (The decompiled code's loop counters for the last three directions are
     // garbled; each direction is taken to count from 0.)
     const Vec2 pp    = _player ? _player->getPosition() : Vec2::ZERO;
     const float x0   = pp.x;
-    const float y0   = pp.y - (_usingIPad ? 30.0f : 15.0f);  // DAT_0006b594 / DAT_0006b590
-    const float step = _usingIPad ? 2.0f : 1.0f;             // DAT_0006b59c / DAT_0006b598
+    const float y0   = pp.y - (_usingIPad ? 30.0f : 15.0f);
+    const float step = _usingIPad ? 2.0f : 1.0f;
     auto freeLine    = [&](float dx, float dy) {
         float x = x0, y = y0;
         for (int i = 0; i < 50; ++i)
@@ -386,7 +386,7 @@ void Game::checkJoystick(float joystick0)
     const bool vehicle = gd->usingVehicle();
     _usingJoystick     = true;
     const float step   = vehicle ? kStepVehicle : kStepWalk;
-    // Raw per-axis step (local_368 = x, local_36c = y).
+    // Raw per-axis step.
     float stepX = 0.0f, stepY = 0.0f;
     std::string direction;
     switch (in.joystickDegrees())
@@ -576,7 +576,7 @@ void Game::checkJoystick(float joystick0)
     const bool onCrack      = playerOnWhatCrack() != 0;
     _playerRunning          = false;
     const bool overburdened = _overburdenIcon || _overburdenSmallIcon;
-    float speedX = 0.0f, speedY = 0.0f;  // local_34c, fVar19
+    float speedX = 0.0f, speedY = 0.0f;
     const bool runRequested = actionHeld() && actionTag() != 3;
     if (!runRequested || at(gd->switches(), "HaveRunningShoes").asString() != "YES")
     {
@@ -771,10 +771,10 @@ void Game::checkJoystick(float joystick0)
     if (!gd->usingVehicle())
     {
         const std::string& dir = _player->sprite()->direction();
-        const float feet       = _usingIPad ? 10.0f : 5.0f;  // DAT_0008fb94 / DAT_0008fb90
+        const float feet       = _usingIPad ? 10.0f : 5.0f;
         if (dir == "Right" || dir == "Left")
         {
-            fy -= _usingIPad ? 44.0f : 22.0f;  // DAT_0008fb8c / DAT_0008fb88
+            fy -= _usingIPad ? 44.0f : 22.0f;
             if (_player->rightFeet())
             {
                 _player->setRightFeet(false);
@@ -802,7 +802,7 @@ void Game::checkJoystick(float joystick0)
     }
     else
     {
-        fy -= _usingIPad ? 50.0f : 25.0f;  // DAT_0008fb84 / DAT_0008fb80
+        fy -= _usingIPad ? 50.0f : 25.0f;
     }
     if (_player->sprite() && !_player->sprite()->direction().empty())
         spawnFootprintAtWithDirection(Vec2(fx, fy), _player->sprite()->direction());
@@ -812,7 +812,7 @@ void Game::checkJoystick(float joystick0)
 bool Game::playerCollidesWithCollision()
 {
     const Rect front  = _player ? _player->getFrontRect() : Rect::ZERO;
-    const float limit = _usingIPad ? 40.0f : 20.0f;  // DAT_00090558 / DAT_0009055c
+    const float limit = _usingIPad ? 40.0f : 20.0f;
     for (const Rect& r : _collisions.rectCollisions())
     {
         // Corner margins: half the rect's size, at most `limit`.
@@ -865,7 +865,7 @@ ax::Rect Game::getBodyRectForDirection(const std::string& direction0)
 {
     // Only used by interpretPushWithDirection:matrixPoint: through
     // rectCollidesWithCollision:, which always answers NO, so the result has no
-    // effect. Translated as lifted (Ghidra lost some lanes, e.g. the zero y).
+    // effect. Translated from the decompiled code (which loses some lanes, e.g. the zero y).
     const Vec2 p         = _player ? _player->getPosition() : Vec2::ZERO;
     SpriteCharacter* sc  = _player ? _player->sprite() : nullptr;
     const Size charSize  = sc ? sc->getContentSize() : Size::ZERO;
@@ -909,8 +909,8 @@ void Game::sendPlayerBack(const ax::Vec2& back0)
 Event* Game::signCollidesWith(const ax::Rect& with0)
 {
     // Returns the first letrero (sign) event whose collision rect intersects.
-    // (The lifted code returns the last enumerated event when none matches;
-    // that is taken as Ghidra noise for "return nil".)
+    // (The decompiled code returns the last enumerated event when none matches;
+    // that is taken as decompiler noise for "return nil".)
     for (auto* ev : _eventNodes)
         if (ev->isLetrero() && cgIntersects(ev->getCollisionRect(), with0))
             return ev;
@@ -929,7 +929,7 @@ bool Game::checkOutsideBounds(const ax::Vec2& bounds0)
     // bounds0 is in the map's parent space (map position + map-local point).
     const Vec2 mp = _map ? _map->getPosition() : Vec2::ZERO;
     const Size ms = (_map && _map->map()) ? _map->map()->getMapSize() : Size::ZERO;
-    const float k = _usingIPad ? 64.0f : 32.0f;  // DAT_00092c98 / DAT_00092c94: tile size in points
+    const float k = _usingIPad ? 64.0f : 32.0f;  // tile size in points
     if (bounds0.x <= mp.x + ms.width * k && mp.x <= bounds0.x && bounds0.y <= mp.y + ms.height * k)
         return bounds0.y < mp.y;
     return true;
@@ -1359,7 +1359,7 @@ void Game::spawnPlayerShadow()
     Sprite* src   = _player->sprite()->sprite();
     auto* shadow  = Sprite::createWithTexture(src->getTexture(), src->getTextureRect());
     const Vec2 pp = _player->getPosition();
-    shadow->setPosition(Vec2(pp.x, pp.y - (_usingIPad ? 10.0f : 5.0f)));  // DAT_000acea0 / DAT_000ace9c
+    shadow->setPosition(Vec2(pp.x, pp.y - (_usingIPad ? 10.0f : 5.0f)));
     _interactiveLayer->addChild(shadow, 2);
     shadow->setFlippedX(src->isFlippedX());
     shadow->setOpacity(200);
@@ -1374,7 +1374,7 @@ int Game::walkablePixelsFromPlayerTowardsAndLimit(int towards0, int limit1)
     // towards0 is a keypad direction: 2 down, 4 left, 6 right, 8 up.
     const Vec2 pp  = _player ? _player->getPosition() : Vec2::ZERO;
     const int s    = _usingIPad ? 2 : 1;
-    float x        = pp.x - (_usingIPad ? 30.0f : 15.0f);  // DAT_000ad008 / DAT_000ad004
+    float x        = pp.x - (_usingIPad ? 30.0f : 15.0f);
     float y        = pp.y - static_cast<float>(s * 22);
     const float wh = static_cast<float>(s * 30);
     float dx = 0.0f, dy = 0.0f;
@@ -1412,7 +1412,7 @@ int Game::walkablePixelsAheadOfPlayerUpTo(int to0)
 {
     const Vec2 pp         = _player ? _player->getPosition() : Vec2::ZERO;
     const int s           = _usingIPad ? 2 : 1;
-    float x               = pp.x - (_usingIPad ? 30.0f : 15.0f);  // DAT_000ad258 / DAT_000ad254
+    float x               = pp.x - (_usingIPad ? 30.0f : 15.0f);
     float y               = pp.y - static_cast<float>(s * 22);
     const float wh        = static_cast<float>(s * 30);
     const std::string dir = lowercase(_player->sprite()->direction());

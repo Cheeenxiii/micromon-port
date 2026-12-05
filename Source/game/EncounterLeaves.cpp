@@ -31,7 +31,7 @@ void EncounterLeaves::loadSprites()
         game->encounterLeavesBatch()->addChild(leaf, 0);
         float rot = (float)randomUniform(0x168);
         leaf->setRotation(rot);
-        // NOTE: the lifted code shows the duration through an int conversion; taken here as the
+        // NOTE: the decompiled code shows the duration through an int conversion; taken here as the
         // plain float (r % 10) * 0.065 + 1.35.
         float dur = (float)((double)randomUniform(10) * 0.065 + 1.35);
         float dy  = (float)(-10 - (int)randomUniform(0x14));

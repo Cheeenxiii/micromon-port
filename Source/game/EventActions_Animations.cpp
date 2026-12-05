@@ -1,6 +1,6 @@
 // Event-script action handlers, group "Animations" .
-// Each handler is one branch of -[Game interpretEvent:] (work/re/ie.m). See EventActions.h
-// for the control-flow legend (continue / return labels, shared tails) and conventions.
+// Each handler is one branch of -[Game interpretEvent:]. See EventActions.h
+// for the control-flow legend and conventions.
 
 #include "game/EventActions.h"
 
@@ -21,7 +21,7 @@ namespace
 {
 // ccColor3B 0xffffff passed to -[Game doFlash:] when ultraLowQualityMode replaces the animation.
 const Color3B kFlashWhite(255, 255, 255);
-// 0x694bff in the lifted code: r = 0xff, g = 0x4b, b = 0x69 (red tint / red flash).
+// 0x694bff in the decompiled code: r = 0xff, g = 0x4b, b = 0x69 (red tint / red flash).
 const Color3B kRed(255, 75, 105);
 
 // "[[action objectForKey:key] intValue]"
@@ -30,7 +30,7 @@ int intAt(const ax::ValueMap& action, const char* key)
     return at(action, key).asInt();
 }
 
-// DAT_000827a4 / DAT_000827a8 = 1.0 / 2.0: the iPad multiplier of coordinates and scales.
+// 1.0 / 2.0: the iPad multiplier of coordinates and scales.
 float padScale(bool usingIPad)
 {
     return usingIPad ? 2.0f : 1.0f;
@@ -111,8 +111,8 @@ EventActions::Flow EventActions::DestroyParticle(Game& game, Event* event, const
     const int tag = intAt(action, "Tag");
     // The original removes every child with this tag from the TMX map (bounded at 50 iterations through
     // a counter shared with the second loop), then from the interactive layer.
-    int counter = 0;  // iVar39 (its initial value was lost by the decompiler; 0 assumed)
-    int bound   = 0;  // iVar19
+    int counter = 0;  // its initial value is lost in the decompiled code; 0 assumed
+    int bound   = 0;
     for (;;)
     {
         ax::Node* child = (game._map && game._map->map()) ? game._map->map()->getChildByTag(tag) : nullptr;
@@ -337,7 +337,7 @@ EventActions::Flow EventActions::RecallAnimationPlayer(Game& game, Event* event,
         game.doFlash(kFlashWhite);
         fadeDelay = 0.2f;
     }
-    // The player's own sprite vanishes (LAB_000825ee / LAB_00081a7e tail).
+    // The player's own sprite vanishes.
     if (game._player && game._player->sprite() && game._player->sprite()->sprite())
         game._player->sprite()->sprite()->runAction(
             ax::Sequence::create(ax::DelayTime::create(fadeDelay), ax::FadeOut::create(0.01f), nullptr));
@@ -352,7 +352,7 @@ EventActions::Flow EventActions::RecallAnimationPlayerRed(Game& game, Event* eve
     float fadeDelay;
     if (GameData::sharedData()->ultraLowQualityMode())
     {
-        game.doFlash(kRed);  // doFlash:0x694bff (shown by the decompiler as the string ":]")
+        game.doFlash(kRed);  // doFlash:0x694bff (the decompiled code shows the selector as the string ":]")
         fadeDelay = 0.2f;
     }
     else

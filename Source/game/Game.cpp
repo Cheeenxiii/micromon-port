@@ -39,8 +39,8 @@
 namespace
 {
 // -[Game checkJoystick:] constants (read from the binary).
-constexpr float kStepWalk                      = 1.9f;  // DAT_0008db6c, per axis
-[[maybe_unused]] constexpr float kStepVehicle  = 3.5f;  // DAT_0008db70
+constexpr float kStepWalk                      = 1.9f;  // per axis
+[[maybe_unused]] constexpr float kStepVehicle  = 3.5f;
 constexpr float kWalkFactor                    = 51.0f;
 constexpr float kRunFactor                     = 80.0f;
 [[maybe_unused]] constexpr float kCrackFactor  = 8.0f;

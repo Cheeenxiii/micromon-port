@@ -1,6 +1,6 @@
 // Event-script action handlers, group "Effects".
-// Each handler is one branch of -[Game interpretEvent:] (work/re/ie.m). See EventActions.h
-// for the control-flow legend (continue / return labels, shared tails) and conventions.
+// Each handler is one branch of -[Game interpretEvent:]. See EventActions.h
+// for the control-flow legend and conventions.
 
 #include "game/EventActions.h"
 

@@ -1,6 +1,6 @@
 // Event-script action handlers, group "Movement" (movement / camera / transfers).
-// Each handler is one branch of -[Game interpretEvent:] (work/re/ie.m). See EventActions.h
-// for the control-flow legend (continue / return labels, shared tails) and conventions.
+// Each handler is one branch of -[Game interpretEvent:]. See EventActions.h
+// for the control-flow legend and conventions.
 
 #include "game/EventActions.h"
 
@@ -34,8 +34,8 @@ Event* findEventExact(const ax::Vector<Event*>& events, const std::string& name)
 }
 
 // "a,b" -> (a, b) as ints converted to floats ([[s componentsSeparatedByString:@","] intValue]).
-// The lifted code shows @"." here, but that label is shared by 17 one-character strings
-// (tools/re/lift.py lists only six). The game data is all "x,y", so the separator is ",".
+// The decompiled code shows @"." here, but that string is shared by 17 one-character strings.
+// The game data is all "x,y", so the separator is ",".
 ax::Vec2 pointFromDotted(const std::string& s)
 {
     const std::vector<std::string> parts = split(s, ",");
@@ -133,7 +133,7 @@ EventActions::Flow EventActions::NinjaUp(Game& game, Event* event, const ax::Val
         const ax::Value& smoke = at(action, "Smoke");
         if (smoke.isNull() || !boolValue(smoke))
             return Flow::Continue;
-        game.spawnSmokeAt(e->getPosition());  // LAB_00080822
+        game.spawnSmokeAt(e->getPosition());
     }
     return Flow::Continue;
 }
@@ -232,7 +232,7 @@ EventActions::Flow EventActions::ModifyEventPosition(Game& game, Event* event, c
 {
     float x = at(action, "X").asFloat();
     float y = at(action, "Y").asFloat();
-    if (GameData::sharedData()->ipad())  // conditional lost by Ghidra (as in ModifyPlayerPosition)
+    if (GameData::sharedData()->ipad())  // conditional lost in the decompiled code (as in ModifyPlayerPosition)
     {
         y = y + y;
         x = x + x;
@@ -260,7 +260,7 @@ EventActions::Flow EventActions::ModifyEventPosition(Game& game, Event* event, c
 
 // PORT-ACTION: Direction
 // Not used by EventActionsData_SYSTEM.plist.
-// Note: Value "Player" means the opposite of the player direction (lines 5033-5047).
+// Note: Value "Player" means the opposite of the player direction.
 EventActions::Flow EventActions::Direction(Game& game, Event* event, const ax::ValueMap& action)
 {
     std::string dir;

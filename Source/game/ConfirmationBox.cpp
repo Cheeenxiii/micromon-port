@@ -95,7 +95,7 @@ void ConfirmationBox::chooseNO()
 // PORT: -[ConfirmationBox reportData]  @ 0x000e2e94
 void ConfirmationBox::reportData()
 {
-    // Control flow checked against the disassembly (the lifted code aliases
+    // Control flow checked against the disassembly (the decompiled code aliases
     // self/parent): the parent is told, then the box removes itself; for any
     // other parent class it just returns without removing itself.
     GameData::sharedData()->setLastConfirmationBoxAnswer(_answer);

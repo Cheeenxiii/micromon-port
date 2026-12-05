@@ -15,8 +15,8 @@
 namespace
 {
 // -[Game checkJoystick:] constants (read from the binary).
-constexpr float kStepWalk                      = 1.9f;  // DAT_0008db6c, per axis
-[[maybe_unused]] constexpr float kStepVehicle  = 3.5f;  // DAT_0008db70
+constexpr float kStepWalk                      = 1.9f;  // per axis
+[[maybe_unused]] constexpr float kStepVehicle  = 3.5f;
 constexpr float kWalkFactor                    = 51.0f;
 constexpr float kRunFactor                     = 80.0f;
 [[maybe_unused]] constexpr float kCrackFactor  = 8.0f;
@@ -96,7 +96,7 @@ void applyPerfectCamera(OMap* mapNode, Player* player, const Vec2& cameraOffset,
         {
             // Player left of centre: scroll right, stop when the left edge reaches 0.
             dx = half - (px + mapNode->getPosition().x);
-            // Stop when the left edge reaches 0. (The decompile reads as if dx were kept when
+            // Stop when the left edge reaches 0. (The decompiled code reads as if dx were kept when
             // the map x is already >= 0, which would lift the map off the edge: a misreading.)
             if (0.0f <= dx + mapNode->getPosition().x)
                 dx = static_cast<float>(std::abs(static_cast<int>(std::min(0.0f, mapNode->getPosition().x))));
@@ -152,7 +152,7 @@ void Game::spawnGreenParticlesAt(const ax::Vec2& at0)
     {
         auto* p           = Sprite::create("GreenParticle.png");
         const int m       = _usingIPad ? 2 : 1;
-        const float dx    = _usingIPad ? 50.0f : 25.0f;  // DAT_0006c694 / UNK_0006c690
+        const float dx    = _usingIPad ? 50.0f : 25.0f;
         const uint32_t rx = randomUniform(m * 50);
         const uint32_t ry = randomUniform(_usingIPad ? 110 : 55);
         p->setPosition(
@@ -175,7 +175,7 @@ void Game::spawnTopGreenParticlesAt(const ax::Vec2& at0)
     {
         auto* p           = Sprite::create("GreenParticle.png");
         const int m       = _usingIPad ? 2 : 1;
-        const float dx    = _usingIPad ? 50.0f : 25.0f;  // DAT_0006c9bc / UNK_0006c9b8
+        const float dx    = _usingIPad ? 50.0f : 25.0f;
         const uint32_t rx = randomUniform(m * 50);
         const uint32_t ry = randomUniform(_usingIPad ? 110 : 55);
         p->setPosition(
@@ -365,7 +365,7 @@ void Game::spawnCanisterParticleForIndex(int index0)
     sprite->setOpacity(0);
     sprite->runAction(FadeIn::create(0.3f));
     const float jumpY      = _usingIPad ? 80.0f : 40.0f;
-    const float jumpHeight = _usingIPad ? 100.0f : 50.0f;  // DAT_0009ba70 / DAT_0009ba6c
+    const float jumpHeight = _usingIPad ? 100.0f : 50.0f;
     sprite->runAction(Sequence::create(JumpBy::create(0.3f, Vec2(0, jumpY), jumpHeight, 1), DelayTime::create(0.03f),
                                        EaseOut::create(MoveBy::create(0.2f, Vec2(33.0f, 0)), 2.0f),
                                        CallFunc::create([this] { killParticleSprite(); }), nullptr));
@@ -407,7 +407,7 @@ void Game::checkForFoam()
     auto* tmx     = _map->map();
     auto* gd      = GameData::sharedData();
     const float s = _usingIPad ? 2.0f : 1.0f;
-    const float o = _usingIPad ? 32.0f : 16.0f;  // DAT_0009edfc / DAT_0009edf8
+    const float o = _usingIPad ? 32.0f : 16.0f;
     auto place    = [&](Foam* foam, const ValueMap& data) {
         // Axmol gives object coordinates in points; the original read 64 px tile pixels (x2).
         const float x = at(data, "x").asFloat() * AX_CONTENT_SCALE_FACTOR();
@@ -586,8 +586,9 @@ void Game::checkForLavaGlow()
                 spr->runAction(RepeatForever::create(
                     Sequence::create(FadeTo::create(1.6f, 100), DelayTime::create(0.35f), FadeTo::create(1.6f, 255),
                                      DelayTime::create(0.35f), nullptr)));
-                // NOTE: the lifted code runs this MoveTo on the Game's player (not the sprite),
-                // towards batch position + sprite position. Kept as lifted; no shipped map has a LAVAGLOW group.
+                // NOTE: the decompiled code runs this MoveTo on the Game's player (not the sprite),
+                // towards batch position + sprite position. Kept as in the decompiled code; no shipped map has a
+                // LAVAGLOW group.
                 if (_player)
                     _player->runAction(MoveTo::create(3.0f, batch->getPosition() + spr->getPosition()));
             }
@@ -747,8 +748,8 @@ void Game::checkForAutoFootprintsAndSmoke()
             const std::string& dir = _player->sprite()->direction();
             if (dir == "Right" || dir == "Left")
             {
-                p.y -= ipad ? 44.0f : 22.0f;            // DAT_000ab74c / DAT_000ab748
-                const float off = ipad ? 10.0f : 5.0f;  // DAT_000ab754 / DAT_000ab750
+                p.y -= ipad ? 44.0f : 22.0f;
+                const float off = ipad ? 10.0f : 5.0f;
                 if (_player->rightFeet())
                 {
                     _player->setRightFeet(false);
@@ -777,7 +778,7 @@ void Game::checkForAutoFootprintsAndSmoke()
         }
         else
         {
-            p.y -= ipad ? 60.0f : 30.0f;  // DAT_000ab744 / DAT_000ab740
+            p.y -= ipad ? 60.0f : 30.0f;
         }
         spawnFootprintAtWithDirection(p, _player->sprite()->direction());
     }

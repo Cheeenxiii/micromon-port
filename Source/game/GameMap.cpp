@@ -26,8 +26,8 @@
 namespace
 {
 // -[Game checkJoystick:] constants (read from the binary).
-constexpr float kStepWalk                      = 1.9f;  // DAT_0008db6c, per axis
-[[maybe_unused]] constexpr float kStepVehicle  = 3.5f;  // DAT_0008db70
+constexpr float kStepWalk                      = 1.9f;  // per axis
+[[maybe_unused]] constexpr float kStepVehicle  = 3.5f;
 constexpr float kWalkFactor                    = 51.0f;
 constexpr float kRunFactor                     = 80.0f;
 [[maybe_unused]] constexpr float kCrackFactor  = 8.0f;
@@ -371,7 +371,7 @@ void Game::loadDexAndBackpackButtons()
         _microDexButton->setOpacity(0x78);
     if (!isYes(at(gd->switches(), "HaveBackpack")))
         _backpackButton->setOpacity(0x78);
-    // The lifted code shows only the first item of the variadic +[CCMenu menuWithItems:].
+    // The decompiled code shows only the first item of the variadic +[CCMenu menuWithItems:].
     auto* menu = Menu::create(_microDexButton, _backpackButton, nullptr);
     menu->setPosition(Vec2::ZERO);
     addChild(menu, 500);
@@ -541,7 +541,7 @@ void Game::createMapSprites()
                 if (data.count("_rotation"))
                     sprite->setRotation(static_cast<float>(at(data, "_rotation").asInt()));
                 // Object x/y are in points (bottom-left origin); +16 centres on the 32x32 tile.
-                // PORT: the lifted code shows ((x*0.5)+16)*2 on TMX pixels; with Axmol's
+                // PORT: the decompiled code shows ((x*0.5)+16)*2 on TMX pixels; with Axmol's
                 // already-halved coordinates the tile centre is x+16, y+16.
                 const float px = at(data, "x").asFloat() + 16.0f;
                 const float py = at(data, "y").asFloat() + 16.0f - static_cast<float>(offset);
@@ -963,7 +963,7 @@ bool Game::checkForTransferCollisionWithFrontRect(const ax::Rect& rect0)
             auto* animate = Animate::create(anim);  // restoreOriginalFrame = NO
             animate->getAnimation()->setRestoreOriginalFrame(false);
             fx->runAction(Sequence::create(animate, CallFuncN::create([this](Node* n) { killSprite(n); }), nullptr));
-            fx->setScale(_usingIPad ? 1.2f : 0.6f);  // DAT_000ae184 / DAT_000ae188
+            fx->setScale(_usingIPad ? 1.2f : 0.6f);
             fx->setPosition(Vec2(tx, ty));
             fx->setColor(Color3B(0x50, 0xF0, 0x46));
             _player->sprite()->sprite()->runAction(
@@ -975,7 +975,7 @@ bool Game::checkForTransferCollisionWithFrontRect(const ax::Rect& rect0)
         // Position saved with the auto-save data: the player's position pushed one
         // step against the last joystick direction (15 points, 30 on iPad).
         Vec2 savePos     = _player ? _player->getPosition() : Vec2::ZERO;
-        const float step = _usingIPad ? 30.0f : 15.0f;  // DAT_000ae18c / DAT_000ae190
+        const float step = _usingIPad ? 30.0f : 15.0f;
         switch (_lastKnownJoystickDirection)
         {
         case 2:

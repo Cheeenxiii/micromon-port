@@ -14,8 +14,8 @@
 namespace
 {
 // -[Game checkJoystick:] constants (read from the binary).
-constexpr float kStepWalk                      = 1.9f;  // DAT_0008db6c, per axis
-[[maybe_unused]] constexpr float kStepVehicle  = 3.5f;  // DAT_0008db70
+constexpr float kStepWalk                      = 1.9f;  // per axis
+[[maybe_unused]] constexpr float kStepVehicle  = 3.5f;
 constexpr float kWalkFactor                    = 51.0f;
 constexpr float kRunFactor                     = 80.0f;
 [[maybe_unused]] constexpr float kCrackFactor  = 8.0f;
@@ -72,8 +72,8 @@ ax::Vec2 pointFromValue(const ax::Value& v)
 }
 
 // "12,34" -> (12, 34): componentsSeparatedByString:@"," + intValue.
-// The lifted code shows @"." here, but that label is shared by 17 one-character strings
-// (tools/re/lift.py lists only six). The game data is all "x,y", so the separator is ",".
+// The decompiled code shows @"." here, but that string is shared by 17 one-character strings.
+// The game data is all "x,y", so the separator is ",".
 ax::Vec2 dottedPoint(const std::string& s)
 {
     auto parts = split(s, ",");
@@ -374,7 +374,7 @@ void Game::checkLavaBubbles()
         const float wait = static_cast<float>(static_cast<double>(r1 % 6) * 0.05 + 0.7 +
                                               static_cast<double>(r2 % 6) * 0.06 + static_cast<double>(r3 % 6) * 0.06);
         auto* delay      = DelayTime::create(wait);
-        // The lifted code drops the Sequence arguments; fade in, animate, fade out, wait.
+        // The decompiled code drops the Sequence arguments; fade in, animate, fade out, wait.
         bubble->runAction(RepeatForever::create(Sequence::create(fadeIn, animate, fadeOut, delay, nullptr)));
     }
 }
@@ -820,7 +820,7 @@ void Game::spawnBalanceWind()
     auto* fadeOut = FadeTo::create(0.01f, 0);
     auto* delay   = DelayTime::create(static_cast<float>(static_cast<double>(randomUniform(7)) * 0.13 + 1.1));
     auto* kill    = CallFuncN::create([this](Node* n) { killSprite(n); });
-    // The lifted code drops the Sequence arguments (dead code, see above).
+    // The decompiled code drops the Sequence arguments (dead code, see above).
     wind->runAction(Sequence::create(fadeIn, animate, delay, fadeOut, kill, nullptr));
     addChild(wind, 100);
     if (_balanceWind > 0.0f)

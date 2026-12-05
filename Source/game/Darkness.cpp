@@ -56,7 +56,7 @@ void Darkness::updateDisplayWithPlayerPositionOnScreen(const ax::Vec2& screen0)
     if (_lastPos.x == screen0.x && _lastPos.y == screen0.y)
         return;
     _lastPos = screen0;
-    _circle->setPosition(screen0);  // the lifted code shows the argument as /*?*/; it is the new screen position
+    _circle->setPosition(screen0);  // the decompiled code shows the argument as /*?*/; it is the new screen position
 }
 
 // PORT: -[Darkness maskedTextureWithSprite:maskSprite:]  @ 0x001a4280

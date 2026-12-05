@@ -1,6 +1,6 @@
 // Event-script action handlers, group "Misc" (stubs).
-// Each handler is one branch of -[Game interpretEvent:] (work/re/ie.m). See EventActions.h
-// for the control-flow legend (continue / return labels, shared tails) and conventions.
+// Each handler is one branch of -[Game interpretEvent:]. See EventActions.h
+// for the control-flow legend and conventions.
 
 #include "game/EventActions.h"
 
@@ -79,7 +79,7 @@ EventActions::Flow EventActions::ForceCurrencyView(Game& game, Event* event, con
 }
 
 // PORT-ACTION: CheckForCPAd
-// Original branch: ie.m lines 857-862 ([game checkForCPAd]). Ads are dropped: no-op, script continues.
+// [game checkForCPAd]. Ads are dropped: no-op, script continues.
 EventActions::Flow EventActions::CheckForCPAd(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -104,7 +104,7 @@ EventActions::Flow EventActions::UnforceCurrencyView(Game& game, Event* event, c
 }
 
 // PORT-ACTION: RequestReview
-// Original branch: ie.m lines 1089-1095 ([GameData requestReview]). App Store review prompt dropped.
+// [GameData requestReview]. App Store review prompt dropped.
 EventActions::Flow EventActions::RequestReview(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -123,14 +123,14 @@ EventActions::Flow EventActions::RewardBoard(Game& game, Event* event, const ax:
     // Quirk kept: sets the "SelectingInitialMicromon" switch (copy-paste in the original).
     GameData::sharedData()->switches()["SelectingInitialMicromon"] = ax::Value("YES");
     pushSceneIfAny(mm::RewardBoard::scene());
-    return Flow::Stop;  // LAB_00087d0c
+    return Flow::Stop;
 }
 
 // PORT-ACTION: Popup
 EventActions::Flow EventActions::Popup(Game& game, Event* event, const ax::ValueMap& action)
 {
     game.popupWithText(at(action, "Text").asString());
-    event->setActionIndex(0);  // LAB_00087d06, then return
+    event->setActionIndex(0);
     return Flow::Stop;
 }
 
@@ -143,7 +143,7 @@ EventActions::Flow EventActions::OpenManual(Game& game, Event* event, const ax::
     // Quirk kept: sets the "SelectingInitialMicromon" switch (copy-paste in the original).
     GameData::sharedData()->switches()["SelectingInitialMicromon"] = ax::Value("YES");
     pushSceneIfAny(ManualScene::scene());
-    return Flow::Stop;  // LAB_00087d0c
+    return Flow::Stop;
 }
 
 // PORT-ACTION: OpenSilverMicroWheel
@@ -153,7 +153,7 @@ EventActions::Flow EventActions::OpenSilverMicroWheel(Game& game, Event* event, 
     (void)event;
     (void)action;
     pushSceneIfAny(MicroWheel::sceneWithEggType(0));
-    return Flow::Stop;  // LAB_00087d0c
+    return Flow::Stop;
 }
 
 // PORT-ACTION: Hatchery
@@ -168,7 +168,7 @@ EventActions::Flow EventActions::Hatchery(Game& game, Event* event, const ax::Va
     gd->setTempScreenshot(takeScreenshotTexture());
     game.savePlayerPosition();
     pushSceneIfAny(mm::Hatchery::scene());
-    return Flow::Continue;  // quirk kept: the original goes on with the next action (LAB_0007bf2e)
+    return Flow::Continue;  // quirk kept: the original goes on with the next action
 }
 
 // PORT-ACTION: Credits
@@ -388,13 +388,13 @@ EventActions::Flow EventActions::Custom(Game& game, Event* event, const ax::Valu
             game.addChild(game._hitRockLayer, 1000000);
         }
         game.hideInterface();
-        return Flow::Stop;  // LAB_00087d0c
+        return Flow::Stop;
     }
     return Flow::Continue;
 }
 
 // PORT-ACTION: FlurryEvent
-// Original branch: ie.m lines 3301-3308 ([Flurry logEvent:Text]). Analytics dropped: no-op.
+// [Flurry logEvent:Text]. Analytics dropped: no-op.
 EventActions::Flow EventActions::FlurryEvent(Game& game, Event* event, const ax::ValueMap& action)
 {
     (void)game;
@@ -438,7 +438,7 @@ EventActions::Flow EventActions::UITutorial(Game& game, Event* event, const ax::
     game.showInterface();
     if (game._currencyView)
         game._currencyView->disable();
-    return Flow::Stop;  // LAB_00087d0c
+    return Flow::Stop;
 }
 
 // PORT-ACTION: ForceToPressShop
@@ -537,7 +537,7 @@ EventActions::Flow EventActions::Shop(Game& game, Event* event, const ax::ValueM
     pushSceneIfAny(Agora::scene());
     if (game._actionButton)
         game._actionButton->setEnabled(false);  // [actionButton setIsEnabled:NO]
-    return Flow::Stop;                          // LAB_00087d06 then return
+    return Flow::Stop;
 }
 
 }  // namespace mm

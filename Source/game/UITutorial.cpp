@@ -59,7 +59,7 @@ ax::Vec2 UITutorial::arrowPosition()
 // PORT: -[UITutorial repeatAction]  @ 0x001ab7dc
 ax::Action* UITutorial::repeatAction()
 {
-    // Ghidra lost some lanes of these offsets; the missing ones are assumed
+    // The decompiled code loses some lanes of these offsets; the missing ones are assumed
     // (Quests y = 8, Run x = 0).
     Vec2 d;
     if (_mode == "MLinker")

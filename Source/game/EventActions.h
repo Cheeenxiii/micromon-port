@@ -1,29 +1,23 @@
 #pragma once
 // Event-script interpreter, split out of -[Game interpretEvent:] (one huge method in the
-// original, cleaned extract: work/re/ie.m). EventActions::interpretEvent is the framework
-// (action index, "Conditions", common prologue, dispatch); each action "Type" has one handler.
+// original). EventActions::interpretEvent is the framework (action index, "Conditions", common
+// prologue, dispatch); each action "Type" has one handler.
 //
 // Handler files:
-//   EventActions.cpp            framework + fully translated handlers (most used types)
-//   EventActions_Movement.cpp   movement / camera / transfers (stubs)
-//   EventActions_Effects.cpp    screen effects, shakes, music (stubs)
-//   EventActions_Animations.cpp particles, recall/hit/spawn animations, emotions (stubs)
-//   EventActions_Battles.cpp    battles, party (stubs)
-//   EventActions_Items.cpp      items, quests, currencies, notifications (stubs)
-//   EventActions_Misc.cpp       UI, scenes, Custom sub-actions (stubs)
-// Every handler has a "// PORT-ACTION: <Type>" line and a comment with its branch in ie.m.
+//   EventActions.cpp            framework and the most used types
+//   EventActions_Movement.cpp   movement, camera, transfers
+//   EventActions_Effects.cpp    screen effects, shakes, music
+//   EventActions_Animations.cpp particles, recall/hit/spawn animations, emotions
+//   EventActions_Battles.cpp    battles, party
+//   EventActions_Items.cpp      items, quests, currencies, notifications
+//   EventActions_Misc.cpp       UI, scenes, Custom sub-actions
+// Every handler has a "// PORT-ACTION: <Type>" line.
 //
-// Control flow of the original branch (labels in ie.m):
-//   LAB_0008766e / LAB_0008766a       continue with the next action      -> return Flow::Continue
-//   LAB_00087666                      [pcVar28 pcVar30] then continue
-//   LAB_0007bf2e                      [pcVar28 pcVar30:pcVar17] then continue
-//   LAB_0007b8c0                      [pcVar28 pcVar30:pcVar17 :pcVar18] then continue
-//   LAB_0007be76                      [pcVar27 pcVar30:pcVar17] then continue
-//   LAB_00087d0c                      return (the event waits: dialog, Wait, scene change...) -> Flow::Stop
-//   LAB_00087d06                      [pcVar28 pcVar30:0] then return     -> Flow::Stop
-//   LAB_00087694                      end of script: actionIndex = 0, shownTalkingBubble = NO
-// pcVar30 / local_xxx selector and ivar names are assigned at the top of ie.m (lines 70-550).
-// Stubs return Flow::Continue so scripts keep running until they are translated.
+// Each branch of the original ends in one of a few ways:
+//   - go on with the next action (sometimes after one more message to the game) -> Flow::Continue;
+//   - leave the method, the event waits (dialog, Wait, scene change...)          -> Flow::Stop;
+//   - reset the action index to 0, then leave                                  -> Flow::Stop;
+//   - end of script: action index 0, talking bubble no longer shown.
 //
 // Game.h declares `friend struct EventActions;`, so handlers use Game's members directly.
 // Inside EventActions, handler names hide classes with the same name (Bubblex, Bubble, Dialog,

@@ -1,6 +1,6 @@
 // Event-script action handlers, group "Items" .
-// Each handler is one branch of -[Game interpretEvent:] (work/re/ie.m). See EventActions.h
-// for the control-flow legend (continue / return labels, shared tails) and conventions.
+// Each handler is one branch of -[Game interpretEvent:]. See EventActions.h
+// for the control-flow legend and conventions.
 
 #include "game/EventActions.h"
 
@@ -110,7 +110,7 @@ EventActions::Flow EventActions::LoseItem(Game& game, Event* event, const ax::Va
     auto& items            = gd->itemsData();
     int remaining          = at(asMap(at(items, name)), "Amount").asInt() - amount;
     if (remaining < 1)
-        remaining = 0;  // clamped (the lifted `if (iVar39 < 1) {}` lost its assignment)
+        remaining = 0;  // clamped (the decompiled code has an empty `if (remaining < 1) {}` that lost its assignment)
     auto it = items.find(name);
     if (it != items.end() && it->second.getType() == ax::Value::Type::MAP)
         it->second.asValueMap()["Amount"] = ax::Value(remaining);
@@ -148,7 +148,7 @@ EventActions::Flow EventActions::Abort(Game& game, Event* event, const ax::Value
 {
     (void)game;
     (void)action;
-    event->setActionIndex(0);  // LAB_00088c78 then return
+    event->setActionIndex(0);
     return Flow::Stop;
 }
 

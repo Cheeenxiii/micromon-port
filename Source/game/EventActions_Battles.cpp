@@ -1,6 +1,6 @@
 // Event-script action handlers, group "Battles" (stubs).
-// Each handler is one branch of -[Game interpretEvent:] (work/re/ie.m). See EventActions.h
-// for the control-flow legend (continue / return labels, shared tails) and conventions.
+// Each handler is one branch of -[Game interpretEvent:]. See EventActions.h
+// for the control-flow legend and conventions.
 
 #include "game/EventActions.h"
 
@@ -189,7 +189,7 @@ EventActions::Flow EventActions::TrainerBattle(Game& game, Event* event, const a
     info["TerrainElement"] =
         terrain.isNull() ? ax::Value("Normal") : ax::Value(capitalized(lowercase(terrain.asString())));
     game.transitionToBattle();
-    return Flow::Stop;  // LAB_00087d0c
+    return Flow::Stop;
 }
 
 // PORT-ACTION: ReVaitheBattle
@@ -211,7 +211,7 @@ EventActions::Flow EventActions::ReVaitheBattle(Game& game, Event* event, const 
     info["Background"]     = ax::Value("BattleBackground_Digital.png");
     info["BGM"]            = ax::Value("BattleBGM_Champion.mp3");
     info["TerrainElement"] = ax::Value("Normal");
-    game.transitionToBattle();  // LAB_00088b8c
+    game.transitionToBattle();
     return Flow::Stop;
 }
 
@@ -225,7 +225,7 @@ EventActions::Flow EventActions::Battle(Game& game, Event* event, const ax::Valu
     gd->setTempMobToFight(at(action, "Mob").asInt());
     game.saveMapData();
     gd->setExtraPostion(ax::Vec2(0.0f, 0.0f));
-    game.transitionToBattle();  // LAB_00088b8c
+    game.transitionToBattle();
     return Flow::Stop;
 }
 
@@ -277,7 +277,7 @@ EventActions::Flow EventActions::FoughtVaithe(Game& game, Event* event, const ax
 {
     (void)event;
     (void)action;
-    game._foughtVaithe = true;  // LAB_00083b62
+    game._foughtVaithe = true;
     return Flow::Continue;
 }
 
@@ -299,7 +299,7 @@ EventActions::Flow EventActions::InitialMicromonSelection(Game& game, Event* eve
     if (game._canInteract || !game._playerRunning)
     {
         if (game._canTalkToEvent)
-            interpretEvent(game, hit);  // LAB_00089178
+            interpretEvent(game, hit);
     }
     return Flow::Stop;
 }
@@ -360,7 +360,7 @@ EventActions::Flow EventActions::Kill(Game& game, Event* event, const ax::ValueM
     (void)action;
     // PORT: the running event stays alive through interpretEvent's RetainGuard.
     event->removeFromParentAndCleanup(true);
-    game._eventNodes.eraseObject(event, true);  // LAB_00089178 ([events removeObject:event])
+    game._eventNodes.eraseObject(event, true);  // [events removeObject:event]
     return Flow::Stop;
 }
 

@@ -240,7 +240,7 @@ EventActions::Handler EventActions::handlerForType(const std::string& type)
     return it == table.end() ? nullptr : it->second;
 }
 
-// PORT: -[Game interpretEvent:]  @ 0x00079ddc  (framework; ie.m lines 1-560 and 6561-6573)
+// PORT: -[Game interpretEvent:]  @ 0x00079ddc  (framework)
 void EventActions::interpretEvent(Game& game, Event* event)
 {
     if (game._dashing)
@@ -282,7 +282,7 @@ void EventActions::interpretEvent(Game& game, Event* event)
         {
             const ax::ValueVector& list = asList(conds);
             if (!list.empty() && !interpretCondition(game, list))
-                run = false;  // goto LAB_0008766e
+                run = false;  // skip to the next action
         }
 
         if (run)
@@ -319,7 +319,7 @@ void EventActions::interpretEvent(Game& game, Event* event)
             if (Handler handler = handlerForType(type))
             {
                 if (handler(game, event, action) == Flow::Stop)
-                    return;  // LAB_00087d0c
+                    return;  // the event waits
             }
         }
 
@@ -722,7 +722,8 @@ EventActions::Flow EventActions::ModifyPlayerPosition(Game& game, Event* event, 
     (void)event;
     float x = at(action, "X").asFloat();
     float y = at(action, "Y").asFloat();
-    if (GameData::sharedData()->ipad())  // conditional lost by Ghidra, checked in the disassembly (0x83d84)
+    // x2 on iPad: the decompiled code loses this conditional, the disassembly has it (0x83d84).
+    if (GameData::sharedData()->ipad())
     {
         y = y + y;
         x = x + x;
@@ -793,7 +794,7 @@ EventActions::Flow EventActions::SetEventPosition(Game& game, Event* event, cons
 {
     (void)event;
     const std::string target = lowercase(at(action, "Target").asString());
-    // x2 on iPad (vmovne at 0x807c0 in the disassembly; Ghidra lost the conditional).
+    // x2 on iPad (vmovne at 0x807c0 in the disassembly; the decompiled code loses the conditional).
     const float scale = game._usingIPad ? 2.0f : 1.0f;
     const ax::Vec2 pos(at(action, "X").asFloat() * scale, at(action, "Y").asFloat() * scale);
     if (target == "player")
