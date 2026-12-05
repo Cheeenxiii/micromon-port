@@ -25,6 +25,10 @@ The port is AI-assisted.
 
 The port running on desktop with the original game's assets (© MOGA Interactive). The images are not part of this repository.
 
+## Save editor
+
+[micromon-save-editor](https://github.com/Cheeenxiii/micromon-save-editor) edits the port's saves on Windows and Linux, with a layout after PKHeX.
+
 ## Documentation
 
 - [docs/building.md](docs/building.md): build the port and make an APK from your IPA.
