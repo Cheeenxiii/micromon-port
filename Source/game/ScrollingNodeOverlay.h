@@ -2,24 +2,22 @@
 
 #include "core/Compat.h"
 #include "game/Forward.h"
+#include "ui/UIScrollView.h"
 
 namespace mm
 {
-class ScrollingNodeOverlay : public ax::Object
+// The original subclasses UIScrollView. An ax::ui::ScrollView stands in for it.
+class ScrollingNodeOverlay : public ax::ui::ScrollView
 {
 public:
     ScrollingNodeOverlay()           = default;
     ~ScrollingNodeOverlay() override = default;
 
-    void touchesBeganWithEvent(ax::Object* began0,
-                               const ax::ValueVector& event1);  // -[ScrollingNodeOverlay touchesBegan:withEvent:]
-    void touchesCancelledWithEvent(
-        ax::Object* cancelled0,
-        const ax::ValueVector& event1);  // -[ScrollingNodeOverlay touchesCancelled:withEvent:]
-    void touchesEndedWithEvent(ax::Object* ended0,
-                               const ax::ValueVector& event1);  // -[ScrollingNodeOverlay touchesEnded:withEvent:]
+    bool initWithFrame(const ax::Rect& frame);  // -[UIScrollView initWithFrame:]
 
-protected:
-    // (no ivars)
+    bool onTouchBegan(ax::Touch* touch, ax::Event* event) override;  // -[ScrollingNodeOverlay touchesBegan:withEvent:]
+    void onTouchCancelled(ax::Touch* touch,
+                          ax::Event* event) override;  // -[ScrollingNodeOverlay touchesCancelled:withEvent:]
+    void onTouchEnded(ax::Touch* touch, ax::Event* event) override;  // -[ScrollingNodeOverlay touchesEnded:withEvent:]
 };
 }  // namespace mm

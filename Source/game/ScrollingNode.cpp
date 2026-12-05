@@ -1,5 +1,7 @@
 #include "game/ScrollingNode.h"
 
+#include "game/ScrollingNodeOverlay.h"
+
 using namespace ax;
 
 namespace mm
@@ -15,16 +17,16 @@ void ScrollingNode::scrollViewDidScroll(const ax::Vec2& contentOffset)
 void ScrollingNode::onEnter()
 {
     ax::Node::onEnter();
-    // Missing: the original adds its UIScrollView to the GL view here. UIKit has no equivalent in Axmol.
-    TODO_PORT();
+    // The original adds the scroll view to the GL view, above everything cocos2d draws.
+    if (Scene* scene = getScene())
+        scene->addChild(_scrollView_, std::numeric_limits<int>::max());
 }
 
 // PORT: -[ScrollingNode onExit]  @ 0x0011f99c
 void ScrollingNode::onExit()
 {
-    // Missing: the original removes its UIScrollView from the GL view here (see onEnter).
-    TODO_PORT();
     ax::Node::onExit();
+    _scrollView_->removeFromParent();
 }
 
 // PORT: -[ScrollingNode init]  @ 0x0011f9e8
@@ -32,10 +34,24 @@ bool ScrollingNode::init()
 {
     if (!ax::Node::init())
         return false;
-    // Missing: the original creates a 960x640 ScrollingNodeOverlay (a UIScrollView) with this node as its
-    // delegate. UIKit has no equivalent in Axmol, so _scrollView_ stays null.
-    TODO_PORT();
+    _scrollView_ = new ScrollingNodeOverlay();
+    _scrollView_->initWithFrame(Rect(0, 0, 960, 640));
+    // Delegate: UIKit's content offset is how far the content has moved up and left.
+    _scrollView_->addEventListener([this](Object*, ui::ScrollView::EventType type) {
+        if (type == ui::ScrollView::EventType::CONTAINER_MOVED)
+        {
+            const Vec2 inner = _scrollView_->getInnerContainerPosition();
+            const float top  = _scrollView_->getContentSize().height - _scrollView_->getInnerContainerSize().height;
+            scrollViewDidScroll(Vec2(-inner.x, inner.y - top));
+        }
+    });
     return true;
+}
+
+// PORT: -[ScrollingNode dealloc]  @ 0x0011fa8c
+ScrollingNode::~ScrollingNode()
+{
+    AX_SAFE_RELEASE(_scrollView_);
 }
 
 }  // namespace mm
