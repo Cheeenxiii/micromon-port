@@ -16,10 +16,12 @@ The port is AI-assisted.
 |:-:|:-:|
 | <img src="https://github.com/user-attachments/assets/e3f5604d-b263-41cb-8a9b-49365000dbfb" width="400" alt="Title screen"> | <img src="https://github.com/user-attachments/assets/101a5125-0c60-4409-9009-a6fd63999478" width="400" alt="Overworld"> |
 | Title screen | Overworld |
-| <img src="https://github.com/user-attachments/assets/4563412e-8d6e-4ec5-8128-191942b26aac" width="400" alt="Battle"> | <img src="https://github.com/user-attachments/assets/c092d2b1-d08e-4c51-a170-6e400690a829" width="400" alt="M-Linker main menu"> |
+| <img src="https://github.com/user-attachments/assets/bb86fc04-200e-4ca8-95d3-ef327aa07a00" width="400" alt="Battle"> | <img src="https://github.com/user-attachments/assets/c092d2b1-d08e-4c51-a170-6e400690a829" width="400" alt="M-Linker main menu"> |
 | Battle | M-Linker main menu |
-| <img src="https://github.com/user-attachments/assets/5377fd1d-2661-4171-aa6f-8881308319b0" width="400" alt="Premium shop"> | |
-| Premium shop | |
+| <img src="https://github.com/user-attachments/assets/0ead222a-e3f6-4b78-8373-d393b5f21ccc" width="400" alt="M-Linker party menu"> | <img src="https://github.com/user-attachments/assets/7e2910cc-cbf2-4828-87b9-272850884947" width="400" alt="Database"> |
+| M-Linker party menu | Database |
+| <img src="https://github.com/user-attachments/assets/5377fd1d-2661-4171-aa6f-8881308319b0" width="400" alt="Premium shop"> | <img src="https://github.com/user-attachments/assets/3c1db61a-32d2-4522-8379-4b9f792f8ac7" width="400" alt="Battle arena"> |
+| Premium shop | Battle arena |
 
 The port running on desktop with the original game's assets (© MOGA Interactive). The images are not part of this repository.
 
