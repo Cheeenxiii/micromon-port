@@ -1468,9 +1468,8 @@ int Game::amountForCategory(int category0)
 // PORT: -[Game cocos2DScreenShot]  @ 0x000a7aa0
 ax::Object* Game::cocos2DScreenShot()
 {
-    // Original: [AWScreenshot takeAsTexture]. No synchronous screen capture helper exists in the port yet.
-    TODO_PORT();
-    return nullptr;
+    // [AWScreenshot takeAsTexture]
+    return takeScreenshotTexture();
 }
 
 // PORT: -[Game killBlackScreen]  @ 0x000a8b6c
