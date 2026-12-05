@@ -101,7 +101,7 @@ void Grass::fix()
         {
             s->stopAllActions();
             s->setSkewX(0.0f);
-            // The lifted code selects "setToWake" (not "still") when not vibrating; kept as is.
+            // The original selects "setToWake" (not "still") when not vibrating; kept as is.
             if (!_vibrating)
                 setToWake();
             else
@@ -110,18 +110,16 @@ void Grass::fix()
     }
 }
 
-// PORT: -[Grass stopActions]
-// PORT-AUTO
+// PORT: -[Grass stopActions]  @ 0x000d636c
 void Grass::stopActions()
 {
-    return;
+    // Empty in the original.
 }
 
-// PORT: -[Grass resumeActions]
-// PORT-AUTO
+// PORT: -[Grass resumeActions]  @ 0x000d6370
 void Grass::resumeActions()
 {
-    return;
+    // Empty in the original.
 }
 
 // PORT: -[Grass resetSkew]  @ 0x000d6374
@@ -221,13 +219,11 @@ void Grass::glow()
     schedule([this](float) { spawnGlows(); }, 0.12f, "spawnGlows");
 }
 
-// PORT: -[Grass unglow]
-// PORT-AUTO
+// PORT: -[Grass unglow]  @ 0x000d6bec
 void Grass::unglow()
 {
-    _glowing = 0;
-    this->unschedule("spawnGlows");
-    return;
+    _glowing = false;
+    unschedule("spawnGlows");
 }
 
 // PORT: -[Grass spawnGlows]  @ 0x000d6c1c
@@ -282,13 +278,11 @@ void Grass::setToSleep()
     schedule([this](float) { spawnSleep(); }, 1.15f, "spawnSleep");
 }
 
-// PORT: -[Grass setToWake]
-// PORT-AUTO
+// PORT: -[Grass setToWake]  @ 0x000d6fac
 void Grass::setToWake()
 {
-    _sleeping = 0;
-    this->unschedule("spawnSleep");
-    return;
+    _sleeping = false;
+    unschedule("spawnSleep");
 }
 
 // PORT: -[Grass spawnSleep]  @ 0x000d6fdc
@@ -341,12 +335,10 @@ int Grass::height()
     return (int)_sprites.at(0)->getContentSize().height;
 }
 
-// PORT: -[Grass hasItems]
-// PORT-AUTO
+// PORT: -[Grass hasItems]  @ 0x000d730c
 bool Grass::hasItems()
 {
-    auto IVar1 = mm::objc::count(_items);
-    return IVar1 != 0;
+    return objc::count(_items) != 0;
 }
 
 // PORT: -[Grass setMonsterName:]  @ 0x000d7338
@@ -355,15 +347,13 @@ void Grass::setMonsterName(const std::string& name0)
     _monsterName = name0;
 }
 
-// PORT: -[Grass touchedByPlayer]
-// PORT-AUTO
+// PORT: -[Grass touchedByPlayer]  @ 0x000d737c
 void Grass::touchedByPlayer()
 {
-    return;
+    // Empty in the original.
 }
 
-// PORT: -[Grass getMonsterName]
-// PORT-AUTO
+// PORT: -[Grass getMonsterName]  @ 0x000d7380
 std::string Grass::getMonsterName()
 {
     return _monsterName;

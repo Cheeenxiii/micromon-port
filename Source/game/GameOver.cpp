@@ -56,13 +56,11 @@ void GameOver::playMusic()
     GameData::sharedData()->setTempBGMBeingPlayed("GameTitleBGM.wav");
 }
 
-// PORT: -[GameOver allowTap]
-// PORT-AUTO
+// PORT: -[GameOver allowTap]  @ 0x001b41c8
 void GameOver::allowTap()
 {
-    this->unschedule("allowTap");
-    _tapAllowed = 1;
-    return;
+    unschedule("allowTap");
+    _tapAllowed = true;
 }
 
 // PORT: -[GameOver ccTouchesEnded:withEvent:]  @ 0x001b4200

@@ -61,9 +61,8 @@ void PopupManager::showNextPopup()
         ax::Texture2D::setDefaultAlphaPixelFormat(ax::backend::PixelFormat::RGB5A1);
 }
 
-// PORT: -[PopupManager ccTouchesEnded:withEvent:]
-// PORT-AUTO
-void PopupManager::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1)
+// PORT: -[PopupManager ccTouchesEnded:withEvent:]  @ 0x001b6d88
+void PopupManager::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended, ax::Event* event)
 {
     if (!active())
         return;

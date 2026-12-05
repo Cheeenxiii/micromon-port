@@ -22,26 +22,19 @@ bool LoadingScreen::init()
     return true;
 }
 
-// PORT: -[LoadingScreen onEnter]
-// PORT-AUTO
+// PORT: -[LoadingScreen onEnter]  @ 0x0019c8bc
 void LoadingScreen::onEnter()
 {
     ax::Layer::onEnter();
-    auto IVar1 = ax::Director::getInstance();
-    (IVar1)->drawScene();
-    this->startLoading();
-    return;
+    // [CCDirector drawScene]: no equivalent. The original draws the loading image once before it starts loading.
+    startLoading();
 }
 
-// PORT: -[LoadingScreen startLoading]
-// PORT-AUTO
+// PORT: -[LoadingScreen startLoading]  @ 0x0019c928
 void LoadingScreen::startLoading()
 {
-    this->unschedule("startLoading");
-    auto IVar1 = ax::Director::getInstance();
-    auto IVar2 = Game::scene();
-    (IVar1)->replaceScene(IVar2);
-    return;
+    unschedule("startLoading");
+    Director::getInstance()->replaceScene(Game::scene());
 }
 
 // PORT: -[LoadingScreen loadBackground]  @ 0x0019c99c

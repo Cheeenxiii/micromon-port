@@ -8,22 +8,14 @@ using namespace ax;
 
 namespace mm
 {
-// PORT: -[FogScreen init]
-// PORT-AUTO
+// PORT: -[FogScreen init]  @ 0x001af350
 bool FogScreen::init()
 {
     if (!ax::Layer::init())
         return false;
-    {
-        auto IVar2 = GameData::sharedData();
-        auto cVar1 = (IVar2)->ipad();
-        _usingIPad = cVar1;
-        this->loadFog();
-        this->schedule([this](float dt) {
-            (void)dt;
-            updateFog();
-        }, 0.03f, "updateFog");
-    }
+    _usingIPad = GameData::sharedData()->ipad();
+    loadFog();
+    schedule([this](float) { updateFog(); }, 0.03f, "updateFog");
     return true;
 }
 

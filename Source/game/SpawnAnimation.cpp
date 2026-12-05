@@ -56,8 +56,7 @@ void SpawnAnimation::loadBody()
     _body->setScale(1.55f);
 }
 
-// PORT: -[SpawnAnimation getBody]
-// PORT-AUTO
+// PORT: -[SpawnAnimation getBody]  @ 0x001b5b68
 ax::Sprite* SpawnAnimation::getBody()
 {
     return _body;
@@ -89,8 +88,7 @@ void SpawnAnimation::step()
     _finished = true;
 }
 
-// PORT: -[SpawnAnimation isFinished]
-// PORT-AUTO
+// PORT: -[SpawnAnimation isFinished]  @ 0x001b5cc0
 bool SpawnAnimation::isFinished()
 {
     return _finished;

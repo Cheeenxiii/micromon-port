@@ -8,19 +8,16 @@ using namespace ax;
 
 namespace mm
 {
-// PORT: -[CanisterTracker init]
-// PORT-AUTO
+// PORT: -[CanisterTracker init]  @ 0x0003edd0
 bool CanisterTracker::init()
 {
     if (!ax::Layer::init())
         return false;
-    {
-        _canisterValue = 0;
-        this->loadCanisterBars();
-        this->loadCanisterLoading();
-        this->loadOverlay();
-        this->refresh();
-    }
+    _canisterValue = 0;
+    loadCanisterBars();
+    loadCanisterLoading();
+    loadOverlay();
+    refresh();
     return true;
 }
 
@@ -99,15 +96,13 @@ void CanisterTracker::refresh()
     _canisterBars->setVisible(_canisterValue > 0);
 }
 
-// PORT: -[CanisterTracker doEcho]
-// PORT-AUTO
+// PORT: -[CanisterTracker doEcho]  @ 0x0003f314
 void CanisterTracker::doEcho()
 {
-    this->unschedule("doEcho");
-    this->echoFromSprite(_background);
-    this->echoFromSprite(_canisterBars);
-    this->echoFromSprite(_overlay);
-    return;
+    unschedule("doEcho");
+    echoFromSprite(_background);
+    echoFromSprite(_canisterBars);
+    echoFromSprite(_overlay);
 }
 
 // PORT: -[CanisterTracker echoFromSprite:]  @ 0x0003f38c

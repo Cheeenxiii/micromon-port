@@ -13,13 +13,13 @@ public:
 
     bool init() override;  // -[NotificationManager init]
     void addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeader(
-        const ax::ValueVector& lines0,
-        const std::string& icon1,
-        const std::string& sound2,
-        float duration3,
-        const std::string& background4,
-        const std::string& header5);  // -[NotificationManager
-                                      // addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:]
+        const ax::ValueVector& lines,
+        const std::string& icon,
+        const std::string& sound,
+        float duration,
+        const std::string& background,
+        const std::string& header);  // -[NotificationManager
+                                     // addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:]
     void addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(
         const ax::ValueVector& lines0,
         const std::string& icon1,

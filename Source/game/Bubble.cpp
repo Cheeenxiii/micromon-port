@@ -8,21 +8,17 @@ using namespace ax;
 
 namespace mm
 {
-// PORT: -[Bubble initWithType:]
-// PORT-AUTO
-bool Bubble::initWithType(const std::string& type0)
+// PORT: -[Bubble initWithType:]  @ 0x000e4728
+bool Bubble::initWithType(const std::string& type)
 {
     if (!ax::Node::init())
         return false;
-    {
-        _type = type0;
-        this->loadSprite();
-    }
+    _type = type;
+    loadSprite();
     return true;
 }
 
-// PORT: -[Bubble getSprite]
-// PORT-AUTO
+// PORT: -[Bubble getSprite]  @ 0x000e477c
 ax::Sprite* Bubble::getSprite()
 {
     return _sprite;

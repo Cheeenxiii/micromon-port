@@ -77,12 +77,10 @@ void SafariTimer::pause()
     _working = false;
 }
 
-// PORT: -[SafariTimer resume]
-// PORT-AUTO
+// PORT: -[SafariTimer resume]  @ 0x001b19dc
 void SafariTimer::resume()
 {
-    _working = 1;
-    return;
+    _working = true;
 }
 
 }  // namespace mm

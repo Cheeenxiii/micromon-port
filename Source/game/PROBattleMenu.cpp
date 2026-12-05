@@ -633,24 +633,18 @@ void PROBattleMenu::itemChosen(const std::string& chosen0)
     battleScene()->executeItemNamedFrom(chosen0, "Back");
 }
 
-// PORT: -[PROBattleMenu partySelectorBackButtonPressed]
-// PORT-AUTO
+// PORT: -[PROBattleMenu partySelectorBackButtonPressed]  @ 0x00118dc4
 void PROBattleMenu::partySelectorBackButtonPressed()
 {
-    this->closePartySelector();
-    auto IVar1 = GameData::sharedData();
-    (IVar1)->setMenuToEnabledValue(_primaryMenu, '\x01');
-    return;
+    closePartySelector();
+    GameData::sharedData()->setMenuToEnabledValue(_primaryMenu, true);
 }
 
-// PORT: -[PROBattleMenu itemSelectorBackButtonPressed]
-// PORT-AUTO
+// PORT: -[PROBattleMenu itemSelectorBackButtonPressed]  @ 0x00118e1c
 void PROBattleMenu::itemSelectorBackButtonPressed()
 {
-    this->closeItemSelector();
-    auto IVar1 = GameData::sharedData();
-    (IVar1)->setMenuToEnabledValue(_primaryMenu, '\x01');
-    return;
+    closeItemSelector();
+    GameData::sharedData()->setMenuToEnabledValue(_primaryMenu, true);
 }
 
 // PORT: -[PROBattleMenu removeSender:]  @ 0x00118e74
@@ -659,12 +653,10 @@ void PROBattleMenu::removeSender(ax::Node* sender0)
     removeChild(sender0, true);
 }
 
-// PORT: -[PROBattleMenu battleScene]
-// PORT-AUTO
+// PORT: -[PROBattleMenu battleScene]  @ 0x00118e88
 PROBattleScene* PROBattleMenu::battleScene()
 {
-    auto IVar1 = this->getParent();
-    return dynamic_cast<PROBattleScene*>(IVar1);
+    return dynamic_cast<PROBattleScene*>(getParent());
 }
 
 // PORT: -[PROBattleMenu closePartySelector]  @ 0x00118e98
@@ -687,29 +679,25 @@ void PROBattleMenu::closeItemSelector()
     _itemSelector = nullptr;
 }
 
-// PORT: -[PROBattleMenu getPrimaryMenu]
-// PORT-AUTO
+// PORT: -[PROBattleMenu getPrimaryMenu]  @ 0x00118f78
 ax::Menu* PROBattleMenu::getPrimaryMenu()
 {
     return _primaryMenu;
 }
 
-// PORT: -[PROBattleMenu getSkillsMenu]
-// PORT-AUTO
+// PORT: -[PROBattleMenu getSkillsMenu]  @ 0x00118f88
 ax::Menu* PROBattleMenu::getSkillsMenu()
 {
     return _skillsMenu;
 }
 
-// PORT: -[PROBattleMenu getPartySelector]
-// PORT-AUTO
+// PORT: -[PROBattleMenu getPartySelector]  @ 0x00118f98
 PROBattlePartySelector* PROBattleMenu::getPartySelector()
 {
     return _partySelector;
 }
 
-// PORT: -[PROBattleMenu getItemSelector]
-// PORT-AUTO
+// PORT: -[PROBattleMenu getItemSelector]  @ 0x00118fa8
 PROBattleItemSelector* PROBattleMenu::getItemSelector()
 {
     return _itemSelector;

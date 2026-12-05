@@ -8,16 +8,13 @@ using namespace ax;
 
 namespace mm
 {
-// PORT: -[Sunburst init]
-// PORT-AUTO
+// PORT: -[Sunburst init]  @ 0x001c1cf0
 bool Sunburst::init()
 {
     if (!ax::Layer::init())
         return false;
-    {
-        _spriteScaling = 0.75f;
-        this->loadSprite();
-    }
+    _spriteScaling = 0.75f;
+    loadSprite();
     return true;
 }
 
@@ -50,8 +47,7 @@ void Sunburst::loadSprite()
         ax::Texture2D::setDefaultAlphaPixelFormat(ax::backend::PixelFormat::RGB5A1);  // cocos2d format 7
 }
 
-// PORT: -[Sunburst getBase]
-// PORT-AUTO
+// PORT: -[Sunburst getBase]  @ 0x001c1ffc
 ax::Node* Sunburst::getBase()
 {
     return _base;

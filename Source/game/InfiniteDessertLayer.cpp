@@ -8,16 +8,13 @@ using namespace ax;
 
 namespace mm
 {
-// PORT: -[InfiniteDessertLayer init]
-// PORT-AUTO
+// PORT: -[InfiniteDessertLayer init]  @ 0x00129dc4
 bool InfiniteDessertLayer::init()
 {
     if (!ax::Node::init())
         return false;
-    {
-        this->loadBatchNode();
-        this->loadSprites();
-    }
+    loadBatchNode();
+    loadSprites();
     return true;
 }
 

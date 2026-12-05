@@ -8,18 +8,13 @@ using namespace ax;
 
 namespace mm
 {
-// PORT: -[PROBattlePartyIndicator init]
-// PORT-AUTO
+// PORT: -[PROBattlePartyIndicator init]  @ 0x001223e0
 bool PROBattlePartyIndicator::init()
 {
-    if (!ax::Node::init())
+    if (!Node::init())
         return false;
-    {
-        auto IVar2 = GameData::sharedData();
-        auto cVar1 = (IVar2)->ipad();
-        _usingIPad = cVar1;
-        this->loadBackground();
-    }
+    _usingIPad = GameData::sharedData()->ipad();
+    loadBackground();
     return true;
 }
 

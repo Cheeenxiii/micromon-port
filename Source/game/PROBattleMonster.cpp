@@ -231,22 +231,18 @@ void PROBattleMonster::playAnimationWithName(const std::string& name0)
                                       8));
 }
 
-// PORT: -[PROBattleMonster playIdleAnimation]
-// PORT-AUTO
+// PORT: -[PROBattleMonster playIdleAnimation]  @ 0x000eb828
 void PROBattleMonster::playIdleAnimation()
 {
-    this->unschedule("playIdleAnimation");
-    this->playAnimationWithName(std::string("Idle"));
-    return;
+    unschedule("playIdleAnimation");
+    playAnimationWithName("Idle");
 }
 
-// PORT: -[PROBattleMonster playAttackAnimation]
-// PORT-AUTO
+// PORT: -[PROBattleMonster playAttackAnimation]  @ 0x000eb86c
 void PROBattleMonster::playAttackAnimation()
 {
-    this->unschedule("playAttackAnimation");
-    this->playAnimationWithName(std::string("Attack"));
-    return;
+    unschedule("playAttackAnimation");
+    playAnimationWithName("Attack");
 }
 
 // PORT: -[PROBattleMonster playDeathAnimation]  @ 0x000eb8b0
@@ -276,12 +272,10 @@ void PROBattleMonster::spawnShadow()
         Sequence::create(FadeTo::create(0.4f, 0), CallFuncN::create([this](Node* n) { killSprite(n); }), nullptr));
 }
 
-// PORT: -[PROBattleMonster stopSpawningShadows]
-// PORT-AUTO
+// PORT: -[PROBattleMonster stopSpawningShadows]  @ 0x000ebb7c
 void PROBattleMonster::stopSpawningShadows()
 {
-    this->unschedule("spawnShadow");
-    return;
+    unschedule("spawnShadow");
 }
 
 // PORT: -[PROBattleMonster playReviveAnimation]  @ 0x000ebb98
@@ -330,12 +324,10 @@ ax::Vector<ax::SpriteFrame*> PROBattleMonster::animationFramesForName(const std:
     return frames;
 }
 
-// PORT: -[PROBattleMonster prepareForReplacement]
-// PORT-AUTO
+// PORT: -[PROBattleMonster prepareForReplacement]  @ 0x000ebfe8
 void PROBattleMonster::prepareForReplacement()
 {
-    this->unloadCache();
-    return;
+    unloadCache();
 }
 
 // PORT: -[PROBattleMonster battlePosition]  @ 0x000ebff8
@@ -362,12 +354,10 @@ ax::Vec2 PROBattleMonster::battlePosition()
     return Vec2(static_cast<float>(objc::intValue(parts[xi]) * k), static_cast<float>(objc::intValue(parts[yi]) * k));
 }
 
-// PORT: -[PROBattleMonster spawnAnimationWithDelay:]
-// PORT-AUTO
-void PROBattleMonster::spawnAnimationWithDelay(float delay0)
+// PORT: -[PROBattleMonster spawnAnimationWithDelay:]  @ 0x000ec1d8
+void PROBattleMonster::spawnAnimationWithDelay(float delay)
 {
-    this->spawnAnimationWithDelayAndWholeDelay(delay0, 0.0f);
-    return;
+    spawnAnimationWithDelayAndWholeDelay(delay, 0.0f);
 }
 
 // PORT: -[PROBattleMonster spawnAnimationWithDelay:andWholeDelay:]  @ 0x000ec1f0
@@ -466,15 +456,10 @@ void PROBattleMonster::doSlamHitAnimation()
     runAction(Sequence::create(jump, shake, CallFunc::create([this] { reposition(); }), nullptr));
 }
 
-// PORT: -[PROBattleMonster recallAnimationWithDelay:]
-// PORT-AUTO
-void PROBattleMonster::recallAnimationWithDelay(float delay0)
+// PORT: -[PROBattleMonster recallAnimationWithDelay:]  @ 0x000eca70
+void PROBattleMonster::recallAnimationWithDelay(float delay)
 {
-    this->schedule([this](float dt) {
-        (void)dt;
-        doRecallAnimation();
-    }, delay0, "doRecallAnimation");
-    return;
+    schedule([this](float) { doRecallAnimation(); }, delay, "doRecallAnimation");
 }
 
 // PORT: -[PROBattleMonster doRecallAnimation]  @ 0x000eca90
@@ -632,8 +617,7 @@ void PROBattleMonster::doBlueRecallAnimation()
     teleport->setScale(0.9f);
 }
 
-// PORT: -[PROBattleMonster getInstanceData]
-// PORT-AUTO
+// PORT: -[PROBattleMonster getInstanceData]  @ 0x000edccc
 ax::ValueMap& PROBattleMonster::getInstanceData()
 {
     return *_instance_Data;
@@ -646,8 +630,7 @@ void PROBattleMonster::overwriteInstanceData(const ax::ValueMap& data0)
         (*_instance_Data)[kv.first] = kv.second;
 }
 
-// PORT: -[PROBattleMonster getCoreData]
-// PORT-AUTO
+// PORT: -[PROBattleMonster getCoreData]  @ 0x000edcfc
 ax::ValueMap& PROBattleMonster::getCoreData()
 {
     return _core_Data;
@@ -703,12 +686,10 @@ void PROBattleMonster::removeStatusEffectNamed(const std::string& named0)
                        effects->end());
 }
 
-// PORT: -[PROBattleMonster receiveStatusEffect:withDuration:]
-// PORT-AUTO
-void PROBattleMonster::receiveStatusEffectWithDuration(const std::string& effect0, int duration1)
+// PORT: -[PROBattleMonster receiveStatusEffect:withDuration:]  @ 0x000ee2a4
+void PROBattleMonster::receiveStatusEffectWithDuration(const std::string& effect, int duration)
 {
-    this->receiveStatusEffectWithDurationAndIgnoreIfMultiplayer(effect0, duration1, 1);
-    return;
+    receiveStatusEffectWithDurationAndIgnoreIfMultiplayer(effect, duration, true);
 }
 
 // PORT: -[PROBattleMonster receiveStatusEffect:withDuration:andIgnoreIfMultiplayer:]  @ 0x000ee2c8
@@ -956,12 +937,10 @@ bool PROBattleMonster::isBack()
     return lowercase(_direction) == "back";
 }
 
-// PORT: -[PROBattleMonster isFront]
-// PORT-AUTO
+// PORT: -[PROBattleMonster isFront]  @ 0x000f04b8
 bool PROBattleMonster::isFront()
 {
-    auto IVar1 = this->isBack();
-    return IVar1 ^ 1;
+    return !isBack();
 }
 
 // PORT: -[PROBattleMonster reposition]  @ 0x000f04d4
@@ -971,12 +950,10 @@ void PROBattleMonster::reposition()
         _sprite->setPosition(battlePosition());
 }
 
-// PORT: -[PROBattleMonster getDirection]
-// PORT-AUTO
+// PORT: -[PROBattleMonster getDirection]  @ 0x000f0524
 std::string PROBattleMonster::getDirection()
 {
-    auto IVar1 = std::string(_direction);
-    return IVar1;
+    return _direction;
 }
 
 }  // namespace mm

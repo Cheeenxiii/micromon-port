@@ -8,17 +8,14 @@ using namespace ax;
 
 namespace mm
 {
-// PORT: -[GameCharacter initWithFile:andDirection:]
-// PORT-AUTO
-bool GameCharacter::initWithFileAndDirection(const std::string& file0, const std::string& direction1)
+// PORT: -[GameCharacter initWithFile:andDirection:]  @ 0x000b97e8
+bool GameCharacter::initWithFileAndDirection(const std::string& file, const std::string& direction)
 {
     if (!ax::Node::init())
         return false;
-    {
-        _file      = file0;
-        _direction = direction1;
-        this->loadSprite();
-    }
+    _file      = file;
+    _direction = direction;
+    loadSprite();
     return true;
 }
 

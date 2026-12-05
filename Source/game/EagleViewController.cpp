@@ -218,20 +218,16 @@ void EagleViewController::removeButtonPressed()
         ScaleTo::create(d, 1.0f), nullptr));
 }
 
-// PORT: -[EagleViewController buttonFinishedExpanding]
-// PORT-AUTO
+// PORT: -[EagleViewController buttonFinishedExpanding]  @ 0x0012bd08
 void EagleViewController::buttonFinishedExpanding()
 {
-    (_button)->setVisible(0);
-    return;
+    _button->setVisible(false);
 }
 
-// PORT: -[EagleViewController recoverExpandedButton]
-// PORT-AUTO
+// PORT: -[EagleViewController recoverExpandedButton]  @ 0x0012bd28
 void EagleViewController::recoverExpandedButton()
 {
-    (_button)->setVisible(1);
-    return;
+    _button->setVisible(true);
 }
 
 // PORT: -[EagleViewController allowOpen]  @ 0x0012bd48
@@ -265,13 +261,11 @@ void EagleViewController::displayMap()
     _noDataSprite->setVisible(!_map->hasMap());
 }
 
-// PORT: -[EagleViewController hideMap]
-// PORT-AUTO
+// PORT: -[EagleViewController hideMap]  @ 0x0012c114
 void EagleViewController::hideMap()
 {
-    (_map)->setVisible(0);
-    (_noDataSprite)->setVisible(0);
-    return;
+    _map->setVisible(false);
+    _noDataSprite->setVisible(false);
 }
 
 // PORT: -[EagleViewController hideBorder]  @ 0x0012c158

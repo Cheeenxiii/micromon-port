@@ -23,7 +23,7 @@ bool ipad()
 
 float retinaScale()
 {
-    return GameData::sharedData()->ipadRetina() ? 2.0f : 1.0f;  // DAT_0019942c / DAT_00199430 (same values everywhere)
+    return GameData::sharedData()->ipadRetina() ? 2.0f : 1.0f;
 }
 
 // Label helper: BMFont label at the left/bottom with the 0.6 scale used for the slot info.
@@ -52,23 +52,18 @@ bool DataScreen::init()
     return true;
 }
 
-// PORT: -[DataScreen shouldCallSupport]
-// PORT-AUTO
+// PORT: -[DataScreen shouldCallSupport]  @ 0x0019911c
 void DataScreen::shouldCallSupport()
 {
-    this->unschedule("shouldCallSupport");
-    _callSupport = 1;
-    return;
+    unschedule("shouldCallSupport");
+    _callSupport = true;
 }
 
-// PORT: -[DataScreen onEnter]
-// PORT-AUTO
+// PORT: -[DataScreen onEnter]  @ 0x00199154
 void DataScreen::onEnter()
 {
     ax::Layer::onEnter();
-    auto IVar1 = GameData::sharedData();
-    (IVar1)->setGameState(1);
-    return;
+    GameData::sharedData()->setGameState(1);
 }
 
 // PORT: -[DataScreen loadBG]  @ 0x001991b0

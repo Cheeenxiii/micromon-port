@@ -11,7 +11,7 @@ public:
     PROBattleScene() = default;
     ~PROBattleScene() override;
 
-    void setPassiveLabelTextTo(const std::string& to0);     // -[PROBattleScene setPassiveLabelTextTo:]
+    void setPassiveLabelTextTo(const std::string& to);      // -[PROBattleScene setPassiveLabelTextTo:]
     bool init() override;                                   // -[PROBattleScene init]
     void showGoSprite();                                    // -[PROBattleScene showGoSprite]
     void goSound();                                         // -[PROBattleScene goSound]
@@ -173,15 +173,15 @@ public:
     PROBattleMonster* monsterForDirection(const std::string& direction0);  // -[PROBattleScene monsterForDirection:]
     ax::ValueVector& getLocalPlayerPartyData();                            // -[PROBattleScene getLocalPlayerPartyData]
     int getPartyMonsterIndex();                                            // -[PROBattleScene getPartyMonsterIndex]
-    void setPartyMonsterIndex(int index0);                                 // -[PROBattleScene setPartyMonsterIndex:]
+    void setPartyMonsterIndex(int index);                                  // -[PROBattleScene setPartyMonsterIndex:]
     void removeSender(ax::Node* sender0);                                  // -[PROBattleScene removeSender:]
     void goToMap();                                                        // -[PROBattleScene goToMap]
     void saveBattleData();                                                 // -[PROBattleScene saveBattleData]
     ax::ValueMap& getBattleInformation();                                  // -[PROBattleScene getBattleInformation]
     ax::ValueMap* firstAliveMicromonInPlayerParty();  // -[PROBattleScene firstAliveMicromonInPlayerParty]
     int indexOfFirstAliveMicromonInPlayerParty();     // -[PROBattleScene indexOfFirstAliveMicromonInPlayerParty]
-    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
-                                 ax::Event* event1);   // -[PROBattleScene ccTouchesEnded:withEvent:]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended,
+                                 ax::Event* event);    // -[PROBattleScene ccTouchesEnded:withEvent:]
     void updateHatchingEggs();                         // -[PROBattleScene updateHatchingEggs]
     ax::ValueMap* getCapturedMonsterData();            // -[PROBattleScene getCapturedMonsterData]
     int backMaxStamina();                              // -[PROBattleScene backMaxStamina]
@@ -204,7 +204,7 @@ public:
     void healBackMicromonStaminaFor(int for0);         // -[PROBattleScene healBackMicromonStaminaFor:]
     float captureChancesUsingChipOfLevel(int level0);  // -[PROBattleScene captureChancesUsingChipOfLevel:]
     unsigned int memoryUsage();                        // -[PROBattleScene memoryUsage]
-    void changeStaminaZOrderTo(int to0);               // -[PROBattleScene changeStaminaZOrderTo:]
+    void changeStaminaZOrderTo(int to);                // -[PROBattleScene changeStaminaZOrderTo:]
     void changeStaminaOpacityTo(int to0);              // -[PROBattleScene changeStaminaOpacityTo:]
     void hideStamina();                                // -[PROBattleScene hideStamina]
     void showStamina();                                // -[PROBattleScene showStamina]
@@ -215,7 +215,7 @@ public:
         const std::string& host0,
         const std::string& monster1,
         int value2);                            // -[PROBattleScene setBufferFromMultiplayerHost:forMonster:withValue:]
-    void updateChanceToReboot(int reboot0);     // -[PROBattleScene updateChanceToReboot:]
+    void updateChanceToReboot(int reboot);      // -[PROBattleScene updateChanceToReboot:]
     PROBattleTurnManager* getTurnManager();     // -[PROBattleScene getTurnManager]
     void multiplayerLocalPlayerDisconnected();  // -[PROBattleScene multiplayerLocalPlayerDisconnected]
     void multiplayerEnemyPlayerDisconnected();  // -[PROBattleScene multiplayerEnemyPlayerDisconnected]

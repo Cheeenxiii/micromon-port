@@ -30,23 +30,23 @@ public:
     void playReviveAnimation();                               // -[PROBattleMonster playReviveAnimation]
     ax::Animate* animationForName(const std::string& name0);  // -[PROBattleMonster animationForName:]
     ax::Vector<ax::SpriteFrame*> animationFramesForName(
-        const std::string& name0);               // -[PROBattleMonster animationFramesForName:]
-    void prepareForReplacement();                // -[PROBattleMonster prepareForReplacement]
-    ax::Vec2 battlePosition();                   // -[PROBattleMonster battlePosition]
-    void spawnAnimationWithDelay(float delay0);  // -[PROBattleMonster spawnAnimationWithDelay:]
+        const std::string& name0);              // -[PROBattleMonster animationFramesForName:]
+    void prepareForReplacement();               // -[PROBattleMonster prepareForReplacement]
+    ax::Vec2 battlePosition();                  // -[PROBattleMonster battlePosition]
+    void spawnAnimationWithDelay(float delay);  // -[PROBattleMonster spawnAnimationWithDelay:]
     void spawnAnimationWithDelayAndWholeDelay(
         float delay0,
-        float delay1);                            // -[PROBattleMonster spawnAnimationWithDelay:andWholeDelay:]
-    void doSpawnAnimation();                      // -[PROBattleMonster doSpawnAnimation]
-    void doRedSpawnAnimation();                   // -[PROBattleMonster doRedSpawnAnimation]
-    void doSlamHitAnimation();                    // -[PROBattleMonster doSlamHitAnimation]
-    void recallAnimationWithDelay(float delay0);  // -[PROBattleMonster recallAnimationWithDelay:]
-    void doRecallAnimation();                     // -[PROBattleMonster doRecallAnimation]
-    void doRecallAnimationForEvolution();         // -[PROBattleMonster doRecallAnimationForEvolution]
-    void doHitEffectAnimation();                  // -[PROBattleMonster doHitEffectAnimation]
-    void doHealEffectAnimation();                 // -[PROBattleMonster doHealEffectAnimation]
-    void doBlueRecallAnimation();                 // -[PROBattleMonster doBlueRecallAnimation]
-    ax::ValueMap& getInstanceData();              // -[PROBattleMonster getInstanceData]
+        float delay1);                           // -[PROBattleMonster spawnAnimationWithDelay:andWholeDelay:]
+    void doSpawnAnimation();                     // -[PROBattleMonster doSpawnAnimation]
+    void doRedSpawnAnimation();                  // -[PROBattleMonster doRedSpawnAnimation]
+    void doSlamHitAnimation();                   // -[PROBattleMonster doSlamHitAnimation]
+    void recallAnimationWithDelay(float delay);  // -[PROBattleMonster recallAnimationWithDelay:]
+    void doRecallAnimation();                    // -[PROBattleMonster doRecallAnimation]
+    void doRecallAnimationForEvolution();        // -[PROBattleMonster doRecallAnimationForEvolution]
+    void doHitEffectAnimation();                 // -[PROBattleMonster doHitEffectAnimation]
+    void doHealEffectAnimation();                // -[PROBattleMonster doHealEffectAnimation]
+    void doBlueRecallAnimation();                // -[PROBattleMonster doBlueRecallAnimation]
+    ax::ValueMap& getInstanceData();             // -[PROBattleMonster getInstanceData]
     void overwriteInstanceData(const ax::ValueMap& data0);    // -[PROBattleMonster overwriteInstanceData:]
     ax::ValueMap& getCoreData();                              // -[PROBattleMonster getCoreData]
     ax::ValueVector getActiveSkills();                        // -[PROBattleMonster getActiveSkills]
@@ -56,8 +56,8 @@ public:
     void reduceHPBy(int by0);                                 // -[PROBattleMonster reduceHPBy:]
     void reduceStaminaBy(int by0);                            // -[PROBattleMonster reduceStaminaBy:]
     void removeStatusEffectNamed(const std::string& named0);  // -[PROBattleMonster removeStatusEffectNamed:]
-    void receiveStatusEffectWithDuration(const std::string& effect0,
-                                         int duration1);  // -[PROBattleMonster receiveStatusEffect:withDuration:]
+    void receiveStatusEffectWithDuration(const std::string& effect,
+                                         int duration);  // -[PROBattleMonster receiveStatusEffect:withDuration:]
     void receiveStatusEffectWithDurationAndIgnoreIfMultiplayer(
         const std::string& effect0,
         int duration1,

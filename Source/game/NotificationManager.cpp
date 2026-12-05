@@ -21,18 +21,17 @@ bool NotificationManager::init()
 }
 
 // PORT: -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:]
-// PORT-AUTO
+// @ 0x0018d5a4
 void NotificationManager::addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeader(
-    const ax::ValueVector& lines0,
-    const std::string& icon1,
-    const std::string& sound2,
-    float duration3,
-    const std::string& background4,
-    const std::string& header5)
+    const ax::ValueVector& lines,
+    const std::string& icon,
+    const std::string& sound,
+    float duration,
+    const std::string& background,
+    const std::string& header)
 {
-    this->addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(
-        lines0, icon1, sound2, duration3, background4, header5, 0.01f);
-    return;
+    addNotificationWithLinesAndIconAndSoundAndDurationAndBackgroundAndHeaderWithDelay(lines, icon, sound, duration,
+                                                                                      background, header, 0.01f);
 }
 
 // PORT: -[NotificationManager addNotificationWithLines:andIcon:andSound:andDuration:andBackground:andHeader:withDelay:]
@@ -195,14 +194,12 @@ void NotificationManager::notificationDone(ax::Node* node)
     executeNotification();
 }
 
-// PORT: -[NotificationManager clearAllNotifications]
-// PORT-AUTO
+// PORT: -[NotificationManager clearAllNotifications]  @ 0x0018e878
 void NotificationManager::clearAllNotifications()
 {
-    _runningNotification = 0;
-    mm::objc::removeAllObjects(_notifications);
-    this->removeAllChildrenWithCleanup(1);
-    return;
+    _runningNotification = false;
+    objc::removeAllObjects(_notifications);
+    removeAllChildrenWithCleanup(true);
 }
 
 }  // namespace mm

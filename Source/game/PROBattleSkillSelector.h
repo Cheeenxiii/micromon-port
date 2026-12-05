@@ -17,14 +17,14 @@ public:
     void loadSkillsMenu();    // -[PROBattleSkillSelector loadSkillsMenu]
     void loadStaminaLabel();  // -[PROBattleSkillSelector loadStaminaLabel]
     ax::MenuItemImage* skillSlotForSkillName(
-        const std::string& name0);                 // -[PROBattleSkillSelector skillSlotForSkillName:]
-    void skillSlotChosen(ax::Object* chosen0);     // -[PROBattleSkillSelector skillSlotChosen:]
-    void loadBackMenu();                           // -[PROBattleSkillSelector loadBackMenu]
-    void backButtonPressed(ax::Object* pressed0);  // -[PROBattleSkillSelector backButtonPressed:]
-    PROBattleMenu* battleMenu();                   // -[PROBattleSkillSelector battleMenu]
-    PROBattleScene* battleScene();                 // -[PROBattleSkillSelector battleScene]
-    ax::ValueVector backMonsterSkills();           // -[PROBattleSkillSelector backMonsterSkills]
-    ax::Menu* getMenu();                           // -[PROBattleSkillSelector getMenu]
+        const std::string& name0);                // -[PROBattleSkillSelector skillSlotForSkillName:]
+    void skillSlotChosen(ax::Object* chosen0);    // -[PROBattleSkillSelector skillSlotChosen:]
+    void loadBackMenu();                          // -[PROBattleSkillSelector loadBackMenu]
+    void backButtonPressed(ax::Object* pressed);  // -[PROBattleSkillSelector backButtonPressed:]
+    PROBattleMenu* battleMenu();                  // -[PROBattleSkillSelector battleMenu]
+    PROBattleScene* battleScene();                // -[PROBattleSkillSelector battleScene]
+    ax::ValueVector backMonsterSkills();          // -[PROBattleSkillSelector backMonsterSkills]
+    ax::Menu* getMenu();                          // -[PROBattleSkillSelector getMenu]
 
 protected:
     ax::Sprite* _background{nullptr};  // 0xe8

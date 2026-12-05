@@ -25,22 +25,16 @@ bool MatrixFragments::init()
     return true;
 }
 
-// PORT: -[MatrixFragments loadCache]
-// PORT-AUTO
+// PORT: -[MatrixFragments loadCache]  @ 0x001b0fb4
 void MatrixFragments::loadCache()
 {
-    auto IVar1 = ax::SpriteFrameCache::getInstance();
-    (IVar1)->addSpriteFramesWithFile(std::string("MatrixFragments.plist"));
-    return;
+    SpriteFrameCache::getInstance()->addSpriteFramesWithFile("MatrixFragments.plist");
 }
 
-// PORT: -[MatrixFragments unloadCache]
-// PORT-AUTO
+// PORT: -[MatrixFragments unloadCache]  @ 0x001b0ff4
 void MatrixFragments::unloadCache()
 {
-    auto IVar1 = ax::SpriteFrameCache::getInstance();
-    (IVar1)->removeSpriteFramesFromFile(std::string("MatrixFragments.plist"));
-    return;
+    SpriteFrameCache::getInstance()->removeSpriteFramesFromFile("MatrixFragments.plist");
 }
 
 // PORT: -[MatrixFragments spawnRandomFragment]  @ 0x001b1034

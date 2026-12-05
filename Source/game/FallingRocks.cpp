@@ -62,22 +62,16 @@ void FallingRocks::killRock(ax::Node* rock0)
     }
 }
 
-// PORT: -[FallingRocks loadCache]
-// PORT-AUTO
+// PORT: -[FallingRocks loadCache]  @ 0x001c6de8
 void FallingRocks::loadCache()
 {
-    auto IVar1 = ax::SpriteFrameCache::getInstance();
-    (IVar1)->addSpriteFramesWithFile(std::string("FallingRocks.plist"));
-    return;
+    SpriteFrameCache::getInstance()->addSpriteFramesWithFile("FallingRocks.plist");
 }
 
-// PORT: -[FallingRocks unloadCache]
-// PORT-AUTO
+// PORT: -[FallingRocks unloadCache]  @ 0x001c6e28
 void FallingRocks::unloadCache()
 {
-    auto IVar1 = ax::SpriteFrameCache::getInstance();
-    (IVar1)->removeSpriteFramesFromFile(std::string("FallingRocks.plist"));
-    return;
+    SpriteFrameCache::getInstance()->removeSpriteFramesFromFile("FallingRocks.plist");
 }
 
 }  // namespace mm

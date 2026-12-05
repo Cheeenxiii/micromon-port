@@ -37,7 +37,7 @@ void LeavesLayer::spawnLeaves()
         leaf->setRotation((float)randomUniform(360));
         leaf->runAction(RepeatForever::create(RotateBy::create(3.5f, 360.0f)));
         float mx = (float)((int)randomUniform((uint32_t)(k * 400)) + (_usingIPad ? 600 : 300));
-        // The lifted code hides the modulus of this one; the binary uses 300 (600 on iPad).
+        // The decompiled code hides the modulus of this one; the binary uses 300 (600 on iPad).
         float my = (float)(k * -250 - (int)randomUniform(_usingIPad ? 600 : 300));
         leaf->runAction(MoveBy::create(8.0f, Vec2(mx, my)));
         leaf->runAction(Sequence::create(DelayTime::create(1.5f), FadeOut::create(8.5f),
@@ -57,22 +57,16 @@ void LeavesLayer::loadBatch()
     addChild(_batch, 0);
 }
 
-// PORT: -[LeavesLayer loadCache]
-// PORT-AUTO
+// PORT: -[LeavesLayer loadCache]  @ 0x001b68a8
 void LeavesLayer::loadCache()
 {
-    auto IVar1 = ax::SpriteFrameCache::getInstance();
-    (IVar1)->addSpriteFramesWithFile(std::string("Leaves.plist"));
-    return;
+    SpriteFrameCache::getInstance()->addSpriteFramesWithFile("Leaves.plist");
 }
 
-// PORT: -[LeavesLayer unloadCache]
-// PORT-AUTO
+// PORT: -[LeavesLayer unloadCache]  @ 0x001b68e8
 void LeavesLayer::unloadCache()
 {
-    auto IVar1 = ax::SpriteFrameCache::getInstance();
-    (IVar1)->removeSpriteFramesFromFile(std::string("Leaves.plist"));
-    return;
+    SpriteFrameCache::getInstance()->removeSpriteFramesFromFile("Leaves.plist");
 }
 
 // PORT: -[LeavesLayer killSprite:]  @ 0x001b6928

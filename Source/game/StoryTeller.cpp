@@ -227,11 +227,10 @@ void StoryTeller::dismissDialog()
     }
 }
 
-// PORT: -[StoryTeller doLogic]
-// PORT-AUTO
+// PORT: -[StoryTeller doLogic]  @ 0x0019becc
 void StoryTeller::doLogic()
 {
-    return;
+    // Empty in the original.
 }
 
 // PORT: -[StoryTeller finalSlide]  @ 0x0019bed0
@@ -274,15 +273,11 @@ void StoryTeller::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
         _step = 0xd;
 }
 
-// PORT: -[StoryTeller goToProfileCreation]
-// PORT-AUTO
+// PORT: -[StoryTeller goToProfileCreation]  @ 0x0019c128
 void StoryTeller::goToProfileCreation()
 {
-    this->unschedule("goToProfileCreation");
-    auto IVar1 = ax::Director::getInstance();
-    auto IVar2 = ProfileCreation::scene();
-    (IVar1)->replaceScene(IVar2);
-    return;
+    unschedule("goToProfileCreation");
+    Director::getInstance()->replaceScene(ProfileCreation::scene());
 }
 
 // PORT: -[StoryTeller tiledAnimation]  @ 0x0019c19c

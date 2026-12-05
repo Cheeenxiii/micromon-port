@@ -21,22 +21,16 @@ bool Poseidon::initWithWidthAndHeight(float width0, float height1)
     return true;
 }
 
-// PORT: -[Poseidon loadCache]
-// PORT-AUTO
+// PORT: -[Poseidon loadCache]  @ 0x001b5db8
 void Poseidon::loadCache()
 {
-    auto IVar1 = ax::SpriteFrameCache::getInstance();
-    (IVar1)->addSpriteFramesWithFile(std::string("PoseidonWaves.plist"));
-    return;
+    SpriteFrameCache::getInstance()->addSpriteFramesWithFile("PoseidonWaves.plist");
 }
 
-// PORT: -[Poseidon unloadCache]
-// PORT-AUTO
+// PORT: -[Poseidon unloadCache]  @ 0x001b5df8
 void Poseidon::unloadCache()
 {
-    auto IVar1 = ax::SpriteFrameCache::getInstance();
-    (IVar1)->removeSpriteFramesFromFile(std::string("PoseidonWaves.plist"));
-    return;
+    SpriteFrameCache::getInstance()->removeSpriteFramesFromFile("PoseidonWaves.plist");
 }
 
 // PORT: -[Poseidon loadBackground]  @ 0x001b5e38

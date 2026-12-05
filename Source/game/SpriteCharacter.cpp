@@ -189,12 +189,10 @@ Action* SpriteCharacter::getActionsForAnimation(const std::string& animation0)
     return Animate::create(Animation::createWithSpriteFrames(list, interval));
 }
 
-// PORT: -[SpriteCharacter getAnimationName]
-// PORT-AUTO
+// PORT: -[SpriteCharacter getAnimationName]  @ 0x000dd664
 std::string SpriteCharacter::getAnimationName()
 {
-    auto IVar1 = std::string(_animation);
-    return IVar1;
+    return _animation;
 }
 
 }  // namespace mm

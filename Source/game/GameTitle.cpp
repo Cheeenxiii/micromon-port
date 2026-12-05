@@ -64,14 +64,11 @@ void GameTitle::requestFinishedWithData(WebRequest* request, const std::string& 
     // (TFLog of the victory, alias and other answers dropped)
 }
 
-// PORT: -[GameTitle waited6Seconds]
-// PORT-AUTO
+// PORT: -[GameTitle waited6Seconds]  @ 0x001512f4
 void GameTitle::waited6Seconds()
 {
-    auto IVar1 = GameData::sharedData();
-    (IVar1)->setWaited6SecondsInTitleScreen('\x01');
-    this->unschedule("waited6Seconds");
-    return;
+    GameData::sharedData()->setWaited6SecondsInTitleScreen(true);
+    unschedule("waited6Seconds");
 }
 
 // PORT: -[GameTitle request:failedWithError:]  @ 0x0015134c
@@ -177,24 +174,18 @@ void GameTitle::rateButtonPressed()
     // openURL (App Store page): online, not implemented.
 }
 
-// PORT: -[GameTitle sound]
-// PORT-AUTO
+// PORT: -[GameTitle sound]  @ 0x00151e2c
 void GameTitle::sound()
 {
-    this->unschedule("sound");
-    auto IVar1 = (&mm::Audio::shared());
-    (IVar1)->playEffect(std::string("AchievementSound.wav"));
-    return;
+    unschedule("sound");
+    Audio::shared().playEffect("AchievementSound.wav");
 }
 
-// PORT: -[GameTitle authenticate]
-// PORT-AUTO
+// PORT: -[GameTitle authenticate]  @ 0x00151e88
 void GameTitle::authenticate()
 {
-    this->unschedule("authenticate");
-    auto IVar1 = GKNexus::sharedNexus();
-    (IVar1)->authenticateLocalPlayer();
-    return;
+    unschedule("authenticate");
+    GKNexus::sharedNexus()->authenticateLocalPlayer();
 }
 
 // PORT: -[GameTitle loadButtons]  @ 0x00151ed8
@@ -336,11 +327,10 @@ void GameTitle::killParticle(ax::Object* particle0)
     spawnRandomParticle();
 }
 
-// PORT: -[GameTitle loadDigiFlow]
-// PORT-AUTO
+// PORT: -[GameTitle loadDigiFlow]  @ 0x00152e70
 void GameTitle::loadDigiFlow()
 {
-    return;
+    // Empty in the original.
 }
 
 // PORT: -[GameTitle onEnter]  @ 0x00152e74
@@ -439,7 +429,7 @@ void GameTitle::loadBackground()
     like->runAction(Sequence::create(DelayTime::create(1.2f), ScaleTo::create(0.13f, 1.25f),
                                      ScaleTo::create(0.09f, 1.0f), nullptr));
 
-    // The original's argument list is cut in the lifted code; all four items are in this menu.
+    // The original's argument list is cut in the decompiled code; all four items are in this menu.
     _newMenu = Menu::create(_singlePlayer, _multiPlayer, like, rate, nullptr);
     _newMenu->setPosition(Vec2::ZERO);
     addChild(_newMenu, 100000);

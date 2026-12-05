@@ -11,12 +11,12 @@ public:
     GameCharacter()           = default;
     ~GameCharacter() override = default;
 
-    bool initWithFileAndDirection(const std::string& file0,
-                                  const std::string& direction1);  // -[GameCharacter initWithFile:andDirection:]
-    void changeDirection(const std::string& direction0);           // -[GameCharacter changeDirection:]
-    void loadSprite();                                             // -[GameCharacter loadSprite]
-    CharacterSprite* sprite() const { return _sprite; }            // PORT: -[GameCharacter sprite] (generated)
-    void setSprite(CharacterSprite* v) { _sprite = v; }            // PORT: -[GameCharacter setSprite:] (generated)
+    bool initWithFileAndDirection(const std::string& file,
+                                  const std::string& direction);  // -[GameCharacter initWithFile:andDirection:]
+    void changeDirection(const std::string& direction0);          // -[GameCharacter changeDirection:]
+    void loadSprite();                                            // -[GameCharacter loadSprite]
+    CharacterSprite* sprite() const { return _sprite; }           // PORT: -[GameCharacter sprite] (generated)
+    void setSprite(CharacterSprite* v) { _sprite = v; }           // PORT: -[GameCharacter setSprite:] (generated)
 
 protected:
     CharacterSprite* _sprite{nullptr};  // 0xe8

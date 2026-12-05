@@ -25,12 +25,11 @@ bool Foam::initWithName(const std::string& name0)
     return true;
 }
 
-// PORT: -[Foam onEnter]
-// PORT-AUTO
+// PORT: -[Foam onEnter]  @ 0x000d9910
 void Foam::onEnter()
 {
-    this->appear();
-    return;
+    // Does not call the superclass onEnter, like the original.
+    appear();
 }
 
 // PORT: -[Foam appear]  @ 0x000d9920

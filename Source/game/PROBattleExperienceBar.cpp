@@ -8,16 +8,13 @@ using namespace ax;
 
 namespace mm
 {
-// PORT: -[PROBattleExperienceBar init]
-// PORT-AUTO
+// PORT: -[PROBattleExperienceBar init]  @ 0x00119040
 bool PROBattleExperienceBar::init()
 {
-    if (!ax::Node::init())
+    if (!Node::init())
         return false;
-    {
-        this->loadSprites();
-        this->loadBar();
-    }
+    loadSprites();
+    loadBar();
     return true;
 }
 

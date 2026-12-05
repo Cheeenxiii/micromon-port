@@ -38,11 +38,10 @@ bool CircleBar::init()
     return true;
 }
 
-// PORT: -[CircleBar updateDisplay]
-// PORT-AUTO
+// PORT: -[CircleBar updateDisplay]  @ 0x000e2678
 void CircleBar::updateDisplay()
 {
-    return;
+    // Empty in the original.
 }
 
 // PORT: -[CircleBar maskedTextureWithSprite:maskSprite:]  @ 0x000e267c

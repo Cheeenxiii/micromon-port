@@ -8,18 +8,13 @@ using namespace ax;
 
 namespace mm
 {
-// PORT: -[DigitalFloor init]
-// PORT-AUTO
+// PORT: -[DigitalFloor init]  @ 0x001b05d8
 bool DigitalFloor::init()
 {
     if (!ax::Layer::init())
         return false;
-    {
-        auto IVar2 = GameData::sharedData();
-        auto cVar1 = (IVar2)->ipad();
-        _usingIPad = cVar1;
-        this->loadBackground();
-    }
+    _usingIPad = GameData::sharedData()->ipad();
+    loadBackground();
     return true;
 }
 
@@ -68,7 +63,7 @@ void DigitalFloor::spawnTriangles()
     for (; rows > 0; rows -= 25, y += 25)
     {
         int cols = (int)ws.width;
-        int x    = 0;  // lifted code does not visibly reset x per row; assumed
+        int x    = 0;  // the decompiled code does not visibly reset x per row; assumed
         for (; cols > 0; cols -= 25, x += 25)
             spawnTriangleAt(Vec2((float)x, (float)y));
     }
@@ -103,22 +98,16 @@ void DigitalFloor::refreshActionsForTriangle(ax::Node* triangle0)
         DelayTime::create(dur), CallFuncN::create([this](Node* n) { refreshActionsForTriangle(n); }), nullptr));
 }
 
-// PORT: -[DigitalFloor loadCache]
-// PORT-AUTO
+// PORT: -[DigitalFloor loadCache]  @ 0x001b0d90
 void DigitalFloor::loadCache()
 {
-    auto IVar1 = ax::SpriteFrameCache::getInstance();
-    (IVar1)->addSpriteFramesWithFile(std::string("DigitalTriangles.plist"));
-    return;
+    SpriteFrameCache::getInstance()->addSpriteFramesWithFile("DigitalTriangles.plist");
 }
 
-// PORT: -[DigitalFloor unloadCache]
-// PORT-AUTO
+// PORT: -[DigitalFloor unloadCache]  @ 0x001b0dd0
 void DigitalFloor::unloadCache()
 {
-    auto IVar1 = ax::SpriteFrameCache::getInstance();
-    (IVar1)->removeSpriteFramesFromFile(std::string("DigitalTriangles.plist"));
-    return;
+    SpriteFrameCache::getInstance()->removeSpriteFramesFromFile("DigitalTriangles.plist");
 }
 
 }  // namespace mm

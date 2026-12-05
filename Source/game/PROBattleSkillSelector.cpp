@@ -8,27 +8,22 @@ using namespace ax;
 
 namespace mm
 {
-// PORT: -[PROBattleSkillSelector init]
-// PORT-AUTO
+// PORT: -[PROBattleSkillSelector init]  @ 0x00119310
 bool PROBattleSkillSelector::init()
 {
-    if (!ax::Node::init())
+    if (!Node::init())
         return false;
-    {
-        this->loadBackground();
-        this->loadBackMenu();
-    }
+    loadBackground();
+    loadBackMenu();
     return true;
 }
 
-// PORT: -[PROBattleSkillSelector onEnter]
-// PORT-AUTO
+// PORT: -[PROBattleSkillSelector onEnter]  @ 0x00119368
 void PROBattleSkillSelector::onEnter()
 {
-    ax::Node::onEnter();
-    this->loadSkillsMenu();
-    this->loadStaminaLabel();
-    return;
+    Node::onEnter();
+    loadSkillsMenu();
+    loadStaminaLabel();
 }
 
 // PORT: -[PROBattleSkillSelector loadBackground]  @ 0x001193bc
@@ -178,28 +173,23 @@ void PROBattleSkillSelector::loadBackMenu()
     addChild(menu, 1);
 }
 
-// PORT: -[PROBattleSkillSelector backButtonPressed:]
-// PORT-AUTO
-void PROBattleSkillSelector::backButtonPressed(ax::Object* pressed0)
+// PORT: -[PROBattleSkillSelector backButtonPressed:]  @ 0x0011a198
+void PROBattleSkillSelector::backButtonPressed(ax::Object* pressed)
 {
-    return;
+    // Empty in the original.
 }
 
-// PORT: -[PROBattleSkillSelector battleMenu]
-// PORT-AUTO
+// PORT: -[PROBattleSkillSelector battleMenu]  @ 0x0011a19c
 PROBattleMenu* PROBattleSkillSelector::battleMenu()
 {
-    auto IVar1 = this->getParent();
-    return dynamic_cast<PROBattleMenu*>(IVar1);
+    return dynamic_cast<PROBattleMenu*>(getParent());
 }
 
-// PORT: -[PROBattleSkillSelector battleScene]
-// PORT-AUTO
+// PORT: -[PROBattleSkillSelector battleScene]  @ 0x0011a1ac
 PROBattleScene* PROBattleSkillSelector::battleScene()
 {
-    auto IVar1 = this->getParent();
-    IVar1      = (IVar1)->getParent();
-    return dynamic_cast<PROBattleScene*>(IVar1);
+    auto* menu = getParent();
+    return menu ? dynamic_cast<PROBattleScene*>(menu->getParent()) : nullptr;
 }
 
 // PORT: -[PROBattleSkillSelector backMonsterSkills]  @ 0x0011a1cc
@@ -208,8 +198,7 @@ ax::ValueVector PROBattleSkillSelector::backMonsterSkills()
     return asList(at(battleScene()->getMonsterInstanceDataForDirection("Back"), "Skills"));
 }
 
-// PORT: -[PROBattleSkillSelector getMenu]
-// PORT-AUTO
+// PORT: -[PROBattleSkillSelector getMenu]  @ 0x0011a218
 ax::Menu* PROBattleSkillSelector::getMenu()
 {
     return _skillsMenu;

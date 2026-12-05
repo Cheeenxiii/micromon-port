@@ -198,8 +198,7 @@ void EagleView::drawForIPad()
     }
 }
 
-// PORT: -[EagleView getEvents]
-// PORT-AUTO
+// PORT: -[EagleView getEvents]  @ 0x00127228
 ax::Vector<Event*>& EagleView::getEvents()
 {
     return _events;
@@ -227,12 +226,10 @@ ax::Rect EagleView::fixRect(const ax::Rect& rect0)
     return Rect(x, y, w, h);
 }
 
-// PORT: -[EagleView disable]
-// PORT-AUTO
+// PORT: -[EagleView disable]  @ 0x001272b0
 void EagleView::disable()
 {
-    _enabled = 0;
-    return;
+    _enabled = false;
 }
 
 // PORT: -[EagleView updateWithPlayerPosition:]  @ 0x001272c4
@@ -267,12 +264,10 @@ void EagleView::updateQuestSignals()
     }
 }
 
-// PORT: -[EagleView checkForMapStatus]
-// PORT-AUTO
+// PORT: -[EagleView checkForMapStatus]  @ 0x00127698
 void EagleView::checkForMapStatus()
 {
-    _hasMap = 1;
-    return;
+    _hasMap = true;
 }
 
 }  // namespace mm

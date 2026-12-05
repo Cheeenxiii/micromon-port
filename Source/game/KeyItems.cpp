@@ -97,46 +97,40 @@ void KeyItems::toggle()
     }
 }
 
-// PORT: -[KeyItems useLamp]
-// PORT-AUTO
+// PORT: -[KeyItems useLamp]  @ 0x000e42d0
 void KeyItems::useLamp()
 {
-    return;
+    // Empty in the original.
 }
 
-// PORT: -[KeyItems useAxe]
-// PORT-AUTO
+// PORT: -[KeyItems useAxe]  @ 0x000e42d4
 void KeyItems::useAxe()
 {
-    return;
+    // Empty in the original.
 }
 
-// PORT: -[KeyItems usePickaxe]
-// PORT-AUTO
+// PORT: -[KeyItems usePickaxe]  @ 0x000e42d8
 void KeyItems::usePickaxe()
 {
-    return;
+    // Empty in the original.
 }
 
-// PORT: -[KeyItems useShovel]
-// PORT-AUTO
+// PORT: -[KeyItems useShovel]  @ 0x000e42dc
 void KeyItems::useShovel()
 {
-    return;
+    // Empty in the original.
 }
 
-// PORT: -[KeyItems useRod]
-// PORT-AUTO
+// PORT: -[KeyItems useRod]  @ 0x000e42e0
 void KeyItems::useRod()
 {
-    return;
+    // Empty in the original.
 }
 
-// PORT: -[KeyItems useBomb]
-// PORT-AUTO
+// PORT: -[KeyItems useBomb]  @ 0x000e42e4
 void KeyItems::useBomb()
 {
-    return;
+    // Empty in the original.
 }
 
 // PORT: -[KeyItems updateMovement]  @ 0x000e42e8
@@ -155,7 +149,7 @@ void KeyItems::updateMovement()
         if (_background->getPositionX() <= 0.0f)
             return;
         _background->setPosition(Vec2(0.0f, _background->getPositionY()));
-        // The lifted final call is garbled (a setTextureRect with unrecovered arguments);
+        // The decompiled final call is garbled (a setTextureRect with unrecovered arguments);
         // the panel is fully closed here, so an empty rect is used.
         _background->setTextureRect(ax::Rect(0, 0, 0, ts.height));
         return;

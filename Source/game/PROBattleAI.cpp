@@ -80,27 +80,15 @@ bool PROBattleAI::initWithTypeAndBattleInformationAndScene(int type0,
     return true;
 }
 
-// PORT: -[PROBattleAI checkForAIType]
-// PORT-AUTO
+// PORT: -[PROBattleAI checkForAIType]  @ 0x0010cd70
 void PROBattleAI::checkForAIType()
 {
-    auto iVar1 = _type;
-    if (iVar1 == 2)
-    {
-        this->loadEnemyData();
-        return;
-    }
-    if (iVar1 == 1)
-    {
-        this->loadTrainerAI();
-        return;
-    }
-    if (iVar1 == 0)
-    {
-        this->loadWildAI();
-        return;
-    }
-    return;
+    if (_type == 2)
+        loadEnemyData();
+    else if (_type == 1)
+        loadTrainerAI();
+    else if (_type == 0)
+        loadWildAI();
 }
 
 // PORT: -[PROBattleAI checkForShinyWildMonster]  @ 0x0010cdbc
@@ -447,8 +435,7 @@ void PROBattleAI::currentMicromonDied()
     _scene->replaceMonsterAtDirectionWithData("Front", party[_monsterPartyIndex].asValueMap());
 }
 
-// PORT: -[PROBattleAI getCurrentMonsterPartyIndex]
-// PORT-AUTO
+// PORT: -[PROBattleAI getCurrentMonsterPartyIndex]  @ 0x0010f6d0
 int PROBattleAI::getCurrentMonsterPartyIndex()
 {
     return _monsterPartyIndex;

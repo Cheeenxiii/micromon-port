@@ -37,20 +37,17 @@ void MapBanner::loadSprite()
         ax::CallFunc::create([this] { killSprite(); }), nullptr));
 }
 
-// PORT: -[MapBanner getSprite]
-// PORT-AUTO
+// PORT: -[MapBanner getSprite]  @ 0x001ac378
 ax::Sprite* MapBanner::getSprite()
 {
     return _spriteNew;
 }
 
-// PORT: -[MapBanner killSprite]
-// PORT-AUTO
+// PORT: -[MapBanner killSprite]  @ 0x001ac388
 void MapBanner::killSprite()
 {
-    this->unschedule("killSprite");
-    (_spriteNew)->removeFromParentAndCleanup(1);
-    return;
+    unschedule("killSprite");
+    _spriteNew->removeFromParentAndCleanup(true);
 }
 
 }  // namespace mm

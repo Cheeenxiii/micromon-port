@@ -11,10 +11,10 @@ public:
     Bubble()           = default;
     ~Bubble() override = default;
 
-    bool initWithType(const std::string& type0);  // -[Bubble initWithType:]
-    ax::Sprite* getSprite();                      // -[Bubble getSprite]
-    void loadSprite();                            // -[Bubble loadSprite]
-    void kill();                                  // -[Bubble kill]
+    bool initWithType(const std::string& type);  // -[Bubble initWithType:]
+    ax::Sprite* getSprite();                     // -[Bubble getSprite]
+    void loadSprite();                           // -[Bubble loadSprite]
+    void kill();                                 // -[Bubble kill]
 
 protected:
     std::string _type{};           // 0xe8

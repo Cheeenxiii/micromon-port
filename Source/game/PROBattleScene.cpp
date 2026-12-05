@@ -14,11 +14,10 @@ using namespace ax;
 
 namespace mm
 {
-// PORT: -[PROBattleScene setPassiveLabelTextTo:]
-// PORT-AUTO
-void PROBattleScene::setPassiveLabelTextTo(const std::string& to0)
+// PORT: -[PROBattleScene setPassiveLabelTextTo:]  @ 0x000f0740
+void PROBattleScene::setPassiveLabelTextTo(const std::string& to)
 {
-    return;
+    // Empty in the original.
 }
 
 // PORT: -[PROBattleScene init]  @ 0x000f0744
@@ -219,26 +218,20 @@ void PROBattleScene::showGoSprite()
                                      CallFuncN::create([this](ax::Node* n) { killSprite(n); }), nullptr));
 }
 
-// PORT: -[PROBattleScene goSound]
-// PORT-AUTO
+// PORT: -[PROBattleScene goSound]  @ 0x000f19a8
 void PROBattleScene::goSound()
 {
-    auto IVar1 = (&mm::Audio::shared());
-    (IVar1)->playEffect(std::string("PROBattleIntroSound.wav"));
-    return;
+    Audio::shared().playEffect("PROBattleIntroSound.wav");
 }
 
-// PORT: -[PROBattleScene noBattleReadyMessageFromEnemy]
-// PORT-AUTO
+// PORT: -[PROBattleScene noBattleReadyMessageFromEnemy]  @ 0x000f19e8
 void PROBattleScene::noBattleReadyMessageFromEnemy()
 {
-    this->unschedule("noBattleReadyMessageFromEnemy");
-    if (_multiplayerBattle == '\0')
-    {
+    unschedule("noBattleReadyMessageFromEnemy");
+    if (!_multiplayerBattle)
         return;
-    }
-    this->getChildByTag(0x852ae);
-    return;
+    // The original looks up the sync overlay (tag 0x852ae) and does nothing with it.
+    getChildByTag(0x852ae);
 }
 
 // PORT: -[PROBattleScene zoom:]  @ 0x000f1a40
@@ -303,13 +296,11 @@ void PROBattleScene::reportReadyForBattle()
     unschedule("reportReadyForBattle");
 }
 
-// PORT: -[PROBattleScene postIntro]
-// PORT-AUTO
+// PORT: -[PROBattleScene postIntro]  @ 0x000f1fdc
 void PROBattleScene::postIntro()
 {
-    this->unschedule("postIntro");
-    this->executeTurn();
-    return;
+    unschedule("postIntro");
+    executeTurn();
 }
 
 // PORT: -[PROBattleScene onEnter]  @ 0x000f2018
@@ -437,11 +428,10 @@ void PROBattleScene::loadBase()
     addChild(_statusBase, 2);
 }
 
-// PORT: -[PROBattleScene loadIslands]
-// PORT-AUTO
+// PORT: -[PROBattleScene loadIslands]  @ 0x000f2bd0
 void PROBattleScene::loadIslands()
 {
-    return;
+    // Empty in the original.
 }
 
 // PORT: -[PROBattleScene loadEnemyAI]  @ 0x000f2bd4
@@ -865,13 +855,11 @@ void PROBattleScene::showOnlineTimerForSubject(int subject0)
     _lastTimerSubject = subject0;
 }
 
-// PORT: -[PROBattleScene lastTimerFullyAnimated]
-// PORT-AUTO
+// PORT: -[PROBattleScene lastTimerFullyAnimated]  @ 0x000f57b4
 void PROBattleScene::lastTimerFullyAnimated()
 {
-    this->unschedule("lastTimerFullyAnimated");
-    _lastTimerFullyAnimated = 1;
-    return;
+    unschedule("lastTimerFullyAnimated");
+    _lastTimerFullyAnimated = true;
 }
 
 // PORT: -[PROBattleScene enemyTakingTooLong]  @ 0x000f57ec
@@ -936,12 +924,11 @@ void PROBattleScene::onlineTimerIsOverForSubject(int subject0)
     }
 }
 
-// PORT: -[PROBattleScene animateFrontIsland]
-// PORT-AUTO
+// PORT: -[PROBattleScene animateFrontIsland]  @ 0x001035f0
 void PROBattleScene::animateFrontIsland()
 {
-    this->unschedule("animateFrontIsland");
-    return;
+    // The original only unschedules itself here.
+    unschedule("animateFrontIsland");
 }
 
 // PORT: -[PROBattleScene beginCaughtMonsterSequence]  @ 0x001055b0
@@ -954,13 +941,11 @@ void PROBattleScene::beginCaughtMonsterSequence()
     loadPostScreenWithMode("captured");
 }
 
-// PORT: -[PROBattleScene allowTouchOnEvolutionScreen]
-// PORT-AUTO
+// PORT: -[PROBattleScene allowTouchOnEvolutionScreen]  @ 0x00105de0
 void PROBattleScene::allowTouchOnEvolutionScreen()
 {
-    this->unschedule("allowTouchOnEvolutionScreen");
-    _canExitFromEvolutionScreen = 1;
-    return;
+    unschedule("allowTouchOnEvolutionScreen");
+    _canExitFromEvolutionScreen = true;
 }
 
 // PORT: -[PROBattleScene showInterface]  @ 0x00107abc
@@ -1000,61 +985,48 @@ void PROBattleScene::hideInterface()
         _frontPartyIndicator->setVisible(false);
 }
 
-// PORT: -[PROBattleScene allowExitFromCaughtMicromonScene]
-// PORT-AUTO
+// PORT: -[PROBattleScene allowExitFromCaughtMicromonScene]  @ 0x00107eb4
 void PROBattleScene::allowExitFromCaughtMicromonScene()
 {
-    this->unschedule("allowExitFromCaughtMicromonScene");
-    _canExitFromCaughtMicromonScene = 1;
-    return;
+    unschedule("allowExitFromCaughtMicromonScene");
+    _canExitFromCaughtMicromonScene = true;
 }
 
-// PORT: -[PROBattleScene allowExitFromLootScene]
-// PORT-AUTO
+// PORT: -[PROBattleScene allowExitFromLootScene]  @ 0x00107eec
 void PROBattleScene::allowExitFromLootScene()
 {
-    this->unschedule("allowExitFromLootScene");
-    _canExitFromLootScreen = 1;
-    return;
+    unschedule("allowExitFromLootScene");
+    _canExitFromLootScreen = true;
 }
 
-// PORT: -[PROBattleScene getBattleLoot]
-// PORT-AUTO
+// PORT: -[PROBattleScene getBattleLoot]  @ 0x001089a0
 ax::ValueVector PROBattleScene::getBattleLoot()
 {
-    auto IVar1 = (_enemyAI)->getBattleLoot();
-    return IVar1;
+    return _enemyAI->getBattleLoot();
 }
 
-// PORT: -[PROBattleScene getPartyMonsterIndex]
-// PORT-AUTO
+// PORT: -[PROBattleScene getPartyMonsterIndex]  @ 0x00108a34
 int PROBattleScene::getPartyMonsterIndex()
 {
     return _partyMonsterIndex;
 }
 
-// PORT: -[PROBattleScene setPartyMonsterIndex:]
-// PORT-AUTO
-void PROBattleScene::setPartyMonsterIndex(int index0)
+// PORT: -[PROBattleScene setPartyMonsterIndex:]  @ 0x00108a44
+void PROBattleScene::setPartyMonsterIndex(int index)
 {
-    _partyMonsterIndex = index0;
-    return;
+    _partyMonsterIndex = index;
 }
 
-// PORT: -[PROBattleScene ccTouchesEnded:withEvent:]
-// PORT-AUTO
-void PROBattleScene::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0, ax::Event* event1)
+// PORT: -[PROBattleScene ccTouchesEnded:withEvent:]  @ 0x00108fc8
+void PROBattleScene::ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended, ax::Event* event)
 {
-    return;
+    // Empty in the original.
 }
 
-// PORT: -[PROBattleScene updateHatchingEggs]
-// PORT-AUTO
+// PORT: -[PROBattleScene updateHatchingEggs]  @ 0x00108fcc
 void PROBattleScene::updateHatchingEggs()
 {
-    auto IVar1 = GameData::sharedData();
-    (IVar1)->updateEggHatchingCounters();
-    return;
+    GameData::sharedData()->updateEggHatchingCounters();
 }
 
 // PORT: -[PROBattleScene getCapturedMonsterData]
@@ -1063,8 +1035,7 @@ ax::ValueMap* PROBattleScene::getCapturedMonsterData()
     return _capturedMonsterData;
 }
 
-// PORT: -[PROBattleScene getTimesUsedGreed]
-// PORT-AUTO
+// PORT: -[PROBattleScene getTimesUsedGreed]  @ 0x0010912c
 int PROBattleScene::getTimesUsedGreed()
 {
     return _timesUsedGreed;
@@ -1092,15 +1063,13 @@ void PROBattleScene::enableAllInteractions()
     unschedule("enableAllInteractions");
 }
 
-// PORT: -[PROBattleScene getBattleMenu]
-// PORT-AUTO
+// PORT: -[PROBattleScene getBattleMenu]  @ 0x0010a134
 PROBattleMenu* PROBattleScene::getBattleMenu()
 {
     return _battleMenu;
 }
 
-// PORT: -[PROBattleScene getBattleBuffers]
-// PORT-AUTO
+// PORT: -[PROBattleScene getBattleBuffers]  @ 0x0010a144
 PROBattleBuffers* PROBattleScene::getBattleBuffers()
 {
     return _buffers;
@@ -1279,14 +1248,12 @@ unsigned int PROBattleScene::memoryUsage()
     return 0;
 }
 
-// PORT: -[PROBattleScene changeStaminaZOrderTo:]
-// PORT-AUTO
-void PROBattleScene::changeStaminaZOrderTo(int to0)
+// PORT: -[PROBattleScene changeStaminaZOrderTo:]  @ 0x0010b998
+void PROBattleScene::changeStaminaZOrderTo(int to)
 {
-    this->reorderChild(_staminaBarBackground, to0 - 1);
-    this->reorderChild(_staminaBar, to0);
-    this->reorderChild(_staminaLabel, to0);
-    return;
+    reorderChild(_staminaBarBackground, to - 1);
+    reorderChild(_staminaBar, to);
+    reorderChild(_staminaLabel, to);
 }
 
 // PORT: -[PROBattleScene changeStaminaOpacityTo:]  @ 0x0010b9f8
@@ -1321,16 +1288,13 @@ void PROBattleScene::showStamina()
         _staminaBar->setVisible(true);
 }
 
-// PORT: -[PROBattleScene updateChanceToReboot:]
-// PORT-AUTO
-void PROBattleScene::updateChanceToReboot(int reboot0)
+// PORT: -[PROBattleScene updateChanceToReboot:]  @ 0x0010be10
+void PROBattleScene::updateChanceToReboot(int reboot)
 {
-    _currentChanceForReboot = reboot0;
-    return;
+    _currentChanceForReboot = reboot;
 }
 
-// PORT: -[PROBattleScene getTurnManager]
-// PORT-AUTO
+// PORT: -[PROBattleScene getTurnManager]  @ 0x0010be20
 PROBattleTurnManager* PROBattleScene::getTurnManager()
 {
     return _turnManager;
@@ -1358,30 +1322,23 @@ void PROBattleScene::multiplayerEnemyPlayerDisconnected()
         ax::Director::getInstance()->replaceScene(ax::TransitionFade::create(3.0f, next));
 }
 
-// PORT: -[PROBattleScene zoomToEnemy]
-// PORT-AUTO
+// PORT: -[PROBattleScene zoomToEnemy]  @ 0x0010bfa4
 void PROBattleScene::zoomToEnemy()
 {
-    this->zoom(2);
-    return;
+    zoom(2);
 }
 
-// PORT: -[PROBattleScene zoomToLocal]
-// PORT-AUTO
+// PORT: -[PROBattleScene zoomToLocal]  @ 0x0010bfb8
 void PROBattleScene::zoomToLocal()
 {
-    this->zoom(1);
-    return;
+    zoom(1);
 }
 
-// PORT: -[PROBattleScene playTurnSound]
-// PORT-AUTO
+// PORT: -[PROBattleScene playTurnSound]  @ 0x0010bfcc
 void PROBattleScene::playTurnSound()
 {
-    this->unschedule("playTurnSound");
-    auto IVar1 = (&mm::Audio::shared());
-    (IVar1)->playEffect(std::string("AchievementSound.wav"));
-    return;
+    unschedule("playTurnSound");
+    Audio::shared().playEffect("AchievementSound.wav");
 }
 
 // The AI and the buffer table are not children of the scene: they are retained when loaded.

@@ -79,12 +79,10 @@ void Aguja::setBelow()
             layer->reorderChild(this, -2);
 }
 
-// PORT: -[Aguja stopMoving]
-// PORT-AUTO
+// PORT: -[Aguja stopMoving]  @ 0x000dc3c0
 void Aguja::stopMoving()
 {
-    _moving = 0;
-    return;
+    _moving = false;
 }
 
 // PORT: -[Aguja updateWithPlayerPosition:]  @ 0x000dc3d4

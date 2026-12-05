@@ -22,19 +22,15 @@ Vec2 center()
 
 namespace mm
 {
-// PORT: -[IntroToGame init]
-// PORT-AUTO
+// PORT: -[IntroToGame init]  @ 0x001adac0
 bool IntroToGame::init()
 {
     if (!ax::Layer::init())
         return false;
-    {
-        auto IVar1 = (&mm::Audio::shared());
-        (IVar1)->playEffect(std::string("Tunnel SFX.mp3"));
-        this->loadBackground();
-        this->loadParticles();
-        this->loadPlayer();
-    }
+    Audio::shared().playEffect("Tunnel SFX.mp3");
+    loadBackground();
+    loadParticles();
+    loadPlayer();
     return true;
 }
 
@@ -45,7 +41,6 @@ void IntroToGame::loadBackground()
     bg->setAnchorPoint(Vec2::ZERO);
     bg->setPosition(Vec2::ZERO);
     addChild(bg, 0);
-    // DAT_001adc20 / DAT_001adc24 (iPhone / iPad).
     bg->setScale(GameData::sharedData()->ipad() ? 1.35f : 1.0f);
 }
 
@@ -89,7 +84,7 @@ void IntroToGame::loadPlayer()
 void IntroToGame::rotatePlayerBase()
 {
     _playerBase->runAction(RepeatForever::create(RotateBy::create(1.5f, -360.0f)));
-    // (the decompiler reused `self` for playerBase here; the schedules belong to the layer)
+    // (the decompiled code shows playerBase as the receiver; the schedules belong to the layer)
     schedule([this](float) { loadFlares(); }, 1.5f, "loadFlares");
     schedule([this](float) { reduceFlares(); }, 2.0f, "reduceFlares");
     schedule([this](float) { reduceParticles(); }, 3.0f, "reduceParticles");
@@ -186,15 +181,12 @@ void IntroToGame::blackOut()
     black->runAction(FadeIn::create(0.5f));
 }
 
-// PORT: -[IntroToGame showMessage]
-// PORT-AUTO
+// PORT: -[IntroToGame showMessage]  @ 0x001aee50
 void IntroToGame::showMessage()
 {
-    auto IVar1 = (&mm::Audio::shared());
-    (IVar1)->stopBackgroundMusic();
-    this->unschedule("showMessage");
-    this->goToGame();
-    return;
+    Audio::shared().stopBackgroundMusic();
+    unschedule("showMessage");
+    goToGame();
 }
 
 // PORT: -[IntroToGame goToGame]  @ 0x001aeeb8

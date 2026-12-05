@@ -219,13 +219,10 @@ void Guardian::analyzeDiamondsAndCorrectThem(bool them0)
         addCorrecti0n();
 }
 
-// PORT: -[Guardian addCorrecti0n]
-// PORT-AUTO
+// PORT: -[Guardian addCorrecti0n]  @ 0x0000d9e0
 void Guardian::addCorrecti0n()
 {
-    auto IVar1 = GameData::sharedData();
-    (IVar1)->addCorrection();
-    return;
+    GameData::sharedData()->addCorrection();
 }
 
 // PORT: +[Guardian sharedGuardian]  @ 0x0000da14

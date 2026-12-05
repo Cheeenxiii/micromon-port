@@ -8,26 +8,18 @@ using namespace ax;
 
 namespace mm
 {
-// PORT: -[CurrencyView init]
-// PORT-AUTO
+// PORT: -[CurrencyView init]  @ 0x00127c80
 bool CurrencyView::init()
 {
     if (!ax::Layer::init())
         return false;
-    {
-        auto IVar1          = GameData::sharedData();
-        auto iVar2          = (IVar1)->diamonds();
-        _displayingDiamonds = iVar2;
-        _displayedTotalEggs = 0;
-        _pressAble          = 1;
-        this->loadMenu();
-        this->updateCurrencyLabels();
-        this->schedule([this](float dt) {
-            (void)dt;
-            updateCurrencyLabels();
-        }, 0.09f, "updateCurrencyLabels");
-        this->loadEggsIndicator();
-    }
+    _displayingDiamonds = GameData::sharedData()->diamonds();
+    _displayedTotalEggs = 0;
+    _pressAble          = true;
+    loadMenu();
+    updateCurrencyLabels();
+    schedule([this](float) { updateCurrencyLabels(); }, 0.09f, "updateCurrencyLabels");
+    loadEggsIndicator();
     return true;
 }
 
@@ -44,7 +36,7 @@ void CurrencyView::onEnter()
 // PORT: -[CurrencyView loadMenu]  @ 0x00127e2c
 void CurrencyView::loadMenu()
 {
-    // iPhone layout only (iVar12 == 1 in the original; the iPad branches are dropped).
+    // iPhone layout only (the iPad branches are dropped).
     _menu = ax::Menu::create();
     _menu->setPosition(Vec2::ZERO);
     addChild(_menu, 2);
@@ -98,7 +90,7 @@ void CurrencyView::loadMenu()
         auto online = ax::MenuItemImage::create("CurrencyViewOnline1.png", "CurrencyViewOnline2.png",
                                                 [this](ax::Object*) { onlineButtonPressed(); });
         online->setPosition(Vec2(190.0f, 295.0f));
-        // The lifted call is garbled (z is "/*?*/"); the button is added to the menu.
+        // The decompiled call is garbled (z is "/*?*/"); the button is added to the menu.
         _menu->addChild(online, 0);
     }
 }
@@ -153,7 +145,7 @@ void CurrencyView::updateCurrencyLabels()
     int eggs = gd->silverEggs() + gd->goldenEggs();
     if (eggs < 1)
     {
-        // The lifted call is garbled; the indicator is hidden when there are no eggs.
+        // The decompiled call is garbled; the indicator is hidden when there are no eggs.
         // (init runs this before loadEggsIndicator: nil messages in the original.)
         if (_eggsIndicatorSprite)
             _eggsIndicatorSprite->setVisible(false);
@@ -269,14 +261,10 @@ void CurrencyView::wheelButtonPressed()
                                                          : MicroWheelSelection::scene());
 }
 
-// PORT: -[CurrencyView onlineButtonPressed]
-// PORT-AUTO
+// PORT: -[CurrencyView onlineButtonPressed]  @ 0x00129618
 void CurrencyView::onlineButtonPressed()
 {
-    auto IVar1 = ax::Director::getInstance();
-    auto IVar2 = OnlineArena::scene();
-    (IVar1)->pushScene(IVar2);
-    return;
+    Director::getInstance()->pushScene(OnlineArena::scene());
 }
 
 }  // namespace mm
