@@ -1,4 +1,4 @@
-#include "stubs/IAPHelper.h"
+#include "game/IAPHelper.h"
 
 using namespace ax;
 

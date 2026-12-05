@@ -1,4 +1,4 @@
-#include "stubs/OnlineCircleBar.h"
+#include "game/OnlineCircleBar.h"
 
 using namespace ax;
 

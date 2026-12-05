@@ -1,4 +1,4 @@
-#include "stubs/AuthenticationBox.h"
+#include "game/AuthenticationBox.h"
 
 using namespace ax;
 

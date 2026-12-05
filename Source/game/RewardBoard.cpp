@@ -3,8 +3,8 @@
 #include "core/Audio.h"
 #include "core/ObjC.h"
 #include "game/All.h"
-#include "stubs/GKNexus.h"
-#include "stubs/OnlineArena.h"
+#include "game/GKNexus.h"
+#include "game/OnlineArena.h"
 
 using namespace ax;
 

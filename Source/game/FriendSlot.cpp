@@ -1,4 +1,4 @@
-#include "stubs/FriendSlot.h"
+#include "game/FriendSlot.h"
 
 using namespace ax;
 

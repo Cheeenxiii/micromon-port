@@ -7,8 +7,8 @@
 
 #include "game/GameData.h"
 #include "game/DataScreen.h"
-#include "stubs/OnlineArena.h"
-#include "stubs/GKNexus.h"
+#include "game/OnlineArena.h"
+#include "game/GKNexus.h"
 
 using namespace ax;
 

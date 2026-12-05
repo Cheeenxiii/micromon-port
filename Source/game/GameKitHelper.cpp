@@ -1,4 +1,4 @@
-#include "stubs/GameKitHelper.h"
+#include "game/GameKitHelper.h"
 
 using namespace ax;
 

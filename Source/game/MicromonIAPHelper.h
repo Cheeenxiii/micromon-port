@@ -2,7 +2,7 @@
 
 #include "core/Compat.h"
 #include "game/Forward.h"
-#include "stubs/IAPHelper.h"
+#include "game/IAPHelper.h"
 
 namespace mm
 {

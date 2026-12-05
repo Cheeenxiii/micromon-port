@@ -1,4 +1,4 @@
-#include "stubs/OnlinePostBattle.h"
+#include "game/OnlinePostBattle.h"
 
 using namespace ax;
 

@@ -1,4 +1,4 @@
-#include "stubs/IAPBuyer.h"
+#include "game/IAPBuyer.h"
 
 using namespace ax;
 

@@ -1,4 +1,4 @@
-#include "stubs/OnlineBattleManager.h"
+#include "game/OnlineBattleManager.h"
 
 using namespace ax;
 

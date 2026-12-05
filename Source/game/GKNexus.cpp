@@ -1,4 +1,4 @@
-#include "stubs/GKNexus.h"
+#include "game/GKNexus.h"
 
 using namespace ax;
 

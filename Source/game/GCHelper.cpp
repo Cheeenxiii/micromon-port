@@ -1,4 +1,4 @@
-#include "stubs/GCHelper.h"
+#include "game/GCHelper.h"
 
 using namespace ax;
 

@@ -1,4 +1,4 @@
-#include "stubs/OnlineArena.h"
+#include "game/OnlineArena.h"
 
 using namespace ax;
 

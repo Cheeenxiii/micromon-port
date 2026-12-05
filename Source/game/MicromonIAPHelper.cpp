@@ -1,4 +1,4 @@
-#include "stubs/MicromonIAPHelper.h"
+#include "game/MicromonIAPHelper.h"
 
 using namespace ax;
 

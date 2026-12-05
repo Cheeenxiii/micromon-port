@@ -30,7 +30,7 @@
 #include "game/SafariTimer.h"
 #include "game/SpriteCharacter.h"
 #include "game/StoryTeller.h"
-#include "stubs/OnlineArena.h"
+#include "game/OnlineArena.h"
 #include "ui/VirtualJoystick.h"
 
 #include <cmath>

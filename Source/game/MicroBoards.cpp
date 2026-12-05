@@ -1,4 +1,4 @@
-#include "stubs/MicroBoards.h"
+#include "game/MicroBoards.h"
 
 using namespace ax;
 

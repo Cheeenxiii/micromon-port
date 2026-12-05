@@ -1,4 +1,4 @@
-#include "stubs/LeaderboardsMenuSlot.h"
+#include "game/LeaderboardsMenuSlot.h"
 
 using namespace ax;
 

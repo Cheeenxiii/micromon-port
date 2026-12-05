@@ -1,4 +1,4 @@
-#include "stubs/OnlineBattleInvitationHandler.h"
+#include "game/OnlineBattleInvitationHandler.h"
 
 using namespace ax;
 
