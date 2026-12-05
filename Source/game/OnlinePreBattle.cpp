@@ -97,9 +97,9 @@ void OnlinePreBattle::tryToLoadPhotosWithEnemyID(const std::string& id0) {}
 void OnlinePreBattle::checkForBattlePoints() {}
 
 // STUB (online feature): +[OnlinePreBattle sceneWithType:]
-std::string OnlinePreBattle::sceneWithType(int type0)
+ax::Scene* OnlinePreBattle::sceneWithType(int type0)
 {
-    return {};
+    return nullptr;
 }
 
 }  // namespace mm

@@ -43,7 +43,7 @@ public:
     void spawnWaitingCircle();                                // -[OnlinePreBattle spawnWaitingCircle]
     void tryToLoadPhotosWithEnemyID(const std::string& id0);  // -[OnlinePreBattle tryToLoadPhotosWithEnemyID:]
     void checkForBattlePoints();                              // -[OnlinePreBattle checkForBattlePoints]
-    static std::string sceneWithType(int type0);              // +[OnlinePreBattle sceneWithType:]
+    static ax::Scene* sceneWithType(int type0);               // +[OnlinePreBattle sceneWithType:]
 
 protected:
     ax::Label* _statusLabel{nullptr};          // 0xec

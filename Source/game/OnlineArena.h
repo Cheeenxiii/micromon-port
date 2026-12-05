@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/Compat.h"
+#include "core/GameKit.h"
 #include "game/Forward.h"
 
 namespace mm
@@ -56,9 +57,9 @@ public:
         ax::Object* cancelled0);  // -[OnlineArena matchmakerViewControllerWasCancelled:]
     void leaderboardViewControllerDidFinish(ax::Object* finish0);  // -[OnlineArena leaderboardViewControllerDidFinish:]
     static ax::Scene* scene();                                     // +[OnlineArena scene]
-    static ax::Object* sceneWithAcceptedInviteOrPlayersToInvite(
-        ax::Object* invite0,
-        ax::Object* invite1);  // +[OnlineArena sceneWithAcceptedInvite:orPlayersToInvite:]
+    static ax::Scene* sceneWithAcceptedInviteOrPlayersToInvite(
+        gamekit::Invite* acceptedInvite,
+        const ax::ValueVector& playersToInvite);  // +[OnlineArena sceneWithAcceptedInvite:orPlayersToInvite:]
 
 protected:
     ax::Menu* _mainMenu{nullptr};                      // 0xec

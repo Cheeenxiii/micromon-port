@@ -123,7 +123,8 @@ ax::Scene* OnlineArena::scene()
 }
 
 // STUB (online feature): +[OnlineArena sceneWithAcceptedInvite:orPlayersToInvite:]
-ax::Object* OnlineArena::sceneWithAcceptedInviteOrPlayersToInvite(ax::Object* invite0, ax::Object* invite1)
+ax::Scene* OnlineArena::sceneWithAcceptedInviteOrPlayersToInvite(gamekit::Invite* acceptedInvite,
+                                                                 const ax::ValueVector& playersToInvite)
 {
     return nullptr;
 }
