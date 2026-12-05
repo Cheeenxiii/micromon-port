@@ -2180,8 +2180,8 @@ ax::ValueVector GameData::lootItems()
 }
 
 // PORT: -[GameData averageLevelOfThreeStrongestMicromon]  @ 0x000cbb40
-// Quirk kept: the average of the 5 strongest levels is computed (and only
-// logged in the original), but the method always returns 99.
+// Despite the name, the original averages the 5 strongest levels (1 for each
+// missing monster).
 int GameData::averageLevelOfThreeStrongestMicromon()
 {
     ValueVector all = asList(at(_playerData, "PlayerMobimon"));
