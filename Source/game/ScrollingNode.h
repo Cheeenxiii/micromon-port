@@ -11,7 +11,8 @@ public:
     ScrollingNode()           = default;
     ~ScrollingNode() override = default;
 
-    void scrollViewDidScroll(ax::Object* scroll0);                      // -[ScrollingNode scrollViewDidScroll:]
+    // -[ScrollingNode scrollViewDidScroll:] receives the UIScrollView; its content offset is passed instead.
+    void scrollViewDidScroll(const ax::Vec2& contentOffset);
     void onEnter() override;                                            // -[ScrollingNode onEnter]
     void onExit() override;                                             // -[ScrollingNode onExit]
     bool init() override;                                               // -[ScrollingNode init]

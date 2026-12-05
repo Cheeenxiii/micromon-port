@@ -11,8 +11,8 @@ public:
     PROScrollBar()           = default;
     ~PROScrollBar() override = default;
 
-    bool initWithBackgroundBarAndListHeight(ax::Object* background0,
-                                            ax::Object* bar1,
+    bool initWithBackgroundBarAndListHeight(const std::string& background0,
+                                            const std::string& bar1,
                                             int height2);   // -[PROScrollBar initWithBackground:bar:andListHeight:]
     void loadBackgroundWithFile(const std::string& file0);  // -[PROScrollBar loadBackgroundWithFile:]
     void loadSpriteWithFile(const std::string& file0);      // -[PROScrollBar loadSpriteWithFile:]

@@ -3,6 +3,8 @@
 #include "core/Compat.h"
 #include "game/Forward.h"
 
+#include <vector>
+
 namespace mm
 {
 class TiledSprite : public ax::Layer
@@ -24,10 +26,10 @@ public:
     void randomShowTilesSlowly();                         // -[TiledSprite randomShowTilesSlowly]
 
 protected:
-    ax::Sprite* _originalSprite{nullptr};      // 0xec
-    ax::Texture2D* _originalTexture{nullptr};  // 0xf0
-    int _horizontalTiles{};                    // 0xf4
-    int _verticalTiles{};                      // 0xf8
-    ax::ValueVector _tiles{};                  // 0xfc
+    ax::Sprite* _originalSprite{nullptr};           // 0xec
+    ax::Texture2D* _originalTexture{nullptr};       // 0xf0
+    int _horizontalTiles{};                         // 0xf4
+    int _verticalTiles{};                           // 0xf8
+    std::vector<ax::Vector<ax::Sprite*>> _tiles{};  // 0xfc (rows of tiles, bottom row first)
 };
 }  // namespace mm

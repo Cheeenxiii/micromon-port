@@ -11,16 +11,16 @@ public:
     FogTerrain()           = default;
     ~FogTerrain() override = default;
 
-    bool init() override;              // -[FogTerrain init]
-    void onEnter() override;           // -[FogTerrain onEnter]
-    void spawnInitialFogs();           // -[FogTerrain spawnInitialFogs]
-    void updateFogsZ();                // -[FogTerrain updateFogsZ]
-    void updateWind();                 // -[FogTerrain updateWind]
-    void moveBy(const ax::Vec2& by0);  // -[FogTerrain moveBy:]
-    ax::Object* topBatch();            // -[FogTerrain topBatch]
-    ax::Object* bottomBatch();         // -[FogTerrain bottomBatch]
+    bool init() override;                // -[FogTerrain init]
+    void onEnter() override;             // -[FogTerrain onEnter]
+    void spawnInitialFogs();             // -[FogTerrain spawnInitialFogs]
+    void updateFogsZ();                  // -[FogTerrain updateFogsZ]
+    void updateWind();                   // -[FogTerrain updateWind]
+    void moveBy(const ax::Vec2& by0);    // -[FogTerrain moveBy:]
+    ax::SpriteBatchNode* topBatch();     // -[FogTerrain topBatch]
+    ax::SpriteBatchNode* bottomBatch();  // -[FogTerrain bottomBatch]
 
 protected:
-    ax::ValueVector _fogs{};  // 0xec
+    ax::Vector<ax::Sprite*> _fogs;  // 0xec
 };
 }  // namespace mm
