@@ -8,8 +8,8 @@ namespace mm
 class IAPBuyer : public ax::Layer
 {
 public:
-    IAPBuyer()           = default;
-    ~IAPBuyer() override = default;
+    IAPBuyer() = default;
+    ~IAPBuyer() override;
 
     bool initWithProductIDAndReceiveData(const std::string& id0,
                                          const ax::ValueMap& data1);  // -[IAPBuyer initWithProductID:andReceiveData:]

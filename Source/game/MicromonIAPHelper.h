@@ -6,6 +6,7 @@
 
 namespace mm
 {
+// The game's IAPHelper, set up with its seven diamond packs.
 class MicromonIAPHelper : public IAPHelper
 {
 public:
