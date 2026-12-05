@@ -27,6 +27,19 @@ constexpr float kDesignWidth  = 568.0f;
 constexpr float kDesignHeight = 320.0f;
 // Assets are the original Retina (-hd) files: 2 pixels per point.
 constexpr float kContentScale = 2.0f;
+
+// When Android recreates the GL context (back from the background), Axmol restores the contents of
+// static buffers only. A tile layer's index buffer is dynamic, so it comes back empty and the layer
+// only refills it once the camera moves by a tile: the map stays black while the sprites draw.
+// Touching the opacity marks the layer dirty, so it rebuilds its buffers on the next frame.
+void refreshTileLayers(Node* node)
+{
+    // FastTMXLayer::setOpacity is protected; the Node call reaches it virtually.
+    if (dynamic_cast<TMXLayer*>(node))
+        node->setOpacity(node->getOpacity());
+    for (auto* child : node->getChildren())
+        refreshTileLayers(child);
+}
 }  // namespace
 
 AppDelegate::AppDelegate() {}
@@ -58,6 +71,10 @@ bool AppDelegate::applicationDidFinishLaunching()
     director->setAnimationInterval(1.0f / 60);
     renderView->setDesignResolutionSize(kDesignWidth, kDesignHeight, ResolutionPolicy::SHOW_ALL);
     director->setContentScaleFactor(kContentScale);
+    director->getEventDispatcher()->addCustomEventListener(EVENT_RENDERER_RECREATED, [](EventCustom*) {
+        if (auto* scene = Director::getInstance()->getRunningScene())
+            refreshTileLayers(scene);
+    });
 
     if (!mm::assets::init() || !mm::GameData::sharedData())
         return false;
