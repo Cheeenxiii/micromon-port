@@ -24,7 +24,7 @@ public:
     void startUpdatingSlots();  // -[OnlinePostBattle startUpdatingSlots]
     void updateSlots();         // -[OnlinePostBattle updateSlots]
     void showContinueButton();  // -[OnlinePostBattle showContinueButton]
-    std::string slotForPlayerWithIDAndIndex(const std::string& id0,
+    ax::Sprite* slotForPlayerWithIDAndIndex(const std::string& id0,
                                             int index1);  // -[OnlinePostBattle slotForPlayerWithID:andIndex:]
     void loadBanner();                                    // -[OnlinePostBattle loadBanner]
     void playBGM();                                       // -[OnlinePostBattle playBGM]
@@ -35,7 +35,7 @@ public:
                                  const ax::ValueVector& event1);  // -[OnlinePostBattle ccTouchesEnded:withEvent:]
     void barsCloseButtonPressed();                                // -[OnlinePostBattle barsCloseButtonPressed]
     void leave();                                                 // -[OnlinePostBattle leave]
-    static ax::Object* sceneWithStatus(int status0);              // +[OnlinePostBattle sceneWithStatus:]
+    static ax::Scene* sceneWithStatus(int status0);               // +[OnlinePostBattle sceneWithStatus:]
 
 protected:
     int _status{};                 // 0xec
@@ -46,9 +46,11 @@ protected:
     ax::Sprite* _left{nullptr};    // 0xf8
     ax::Sprite* _right{nullptr};   // 0xfc
     int _updatedTimes{};           // 0x100
-    int _displayingSlot1{};        // 0x104
-    int _displayingSlot2{};        // 0x110
-    int _expectedSlot1{};          // 0x11c
-    int _expectedSlot2{};          // 0x128
+    // Per player: the value shown now, as three floats (battle points, change, new total).
+    float _displayingSlot1[3]{};  // 0x104
+    float _displayingSlot2[3]{};  // 0x110
+    // Per player: the values to count up to, same three entries.
+    int _expectedSlot1[3]{};  // 0x11c
+    int _expectedSlot2[3]{};  // 0x128
 };
 }  // namespace mm

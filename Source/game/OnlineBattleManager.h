@@ -1,41 +1,44 @@
 #pragma once
 
 #include "core/Compat.h"
+#include "core/GameKit.h"
 #include "game/Forward.h"
 
 namespace mm
 {
-class OnlineBattleManager : public ax::Object
+// Talks to the opponent over the Game Center match during an online battle. It is the match's delegate.
+class OnlineBattleManager : public ax::Object, public gamekit::MatchDelegate
 {
 public:
     OnlineBattleManager()           = default;
     ~OnlineBattleManager() override = default;
 
-    bool init();                                             // -[OnlineBattleManager init]
-    void reset();                                            // -[OnlineBattleManager reset]
-    void clearProcessedMessageHistory();                     // -[OnlineBattleManager clearProcessedMessageHistory]
-    bool isMessageProcessed(const std::string& processed0);  // -[OnlineBattleManager isMessageProcessed:]
-    void addProcessedMessage(const std::string& message0);   // -[OnlineBattleManager addProcessedMessage:]
-    void recoverPartyFor(int for0);                          // -[OnlineBattleManager recoverPartyFor:]
-    ax::ValueMap playerDataFor(int for0);                    // -[OnlineBattleManager playerDataFor:]
-    bool matchShouldReinvitePlayer(ax::Object* match0,
-                                   ax::Object* player1);  // -[OnlineBattleManager match:shouldReinvitePlayer:]
-    bool sendMessage(const ax::ValueMap& message0);       // -[OnlineBattleManager sendMessage:]
-    void interpretMessage(const std::string& message0);   // -[OnlineBattleManager interpretMessage:]
-    void localPlayerDisconnected();                       // -[OnlineBattleManager localPlayerDisconnected]
-    void enemyPlayerDisconnected();                       // -[OnlineBattleManager enemyPlayerDisconnected]
-    void returnedFromBackground();                        // -[OnlineBattleManager returnedFromBackground]
-    void matchDidReceiveDataFromPlayer(ax::Object* match0,
-                                       const ax::ValueMap& data1,
-                                       ax::Object* player2);  // -[OnlineBattleManager match:didReceiveData:fromPlayer:]
-    void matchPlayerDidChangeState(ax::Object* match0,
-                                   ax::Object* player1,
-                                   int state2);  // -[OnlineBattleManager match:player:didChangeState:]
-    void matchDidFailWithError(ax::Object* match0,
-                               ax::Object* error1);   // -[OnlineBattleManager match:didFailWithError:]
-    ax::Object* currentMatch();                       // -[OnlineBattleManager currentMatch]
-    PROBattleScene* scene() const { return _scene; }  // PORT: -[OnlineBattleManager scene] (generated)
-    void setScene(PROBattleScene* v) { _scene = v; }  // PORT: -[OnlineBattleManager setScene:] (generated)
+    bool init();                                              // -[OnlineBattleManager init]
+    void reset();                                             // -[OnlineBattleManager reset]
+    void clearProcessedMessageHistory();                      // -[OnlineBattleManager clearProcessedMessageHistory]
+    bool isMessageProcessed(const ax::ValueMap& processed0);  // -[OnlineBattleManager isMessageProcessed:]
+    void addProcessedMessage(const ax::ValueMap& message0);   // -[OnlineBattleManager addProcessedMessage:]
+    void recoverPartyFor(int for0);                           // -[OnlineBattleManager recoverPartyFor:]
+    ax::ValueMap& playerDataFor(int for0);                    // -[OnlineBattleManager playerDataFor:]
+    bool matchShouldReinvitePlayer(gamekit::Match* match0,
+                                   const std::string& player1);  // -[OnlineBattleManager match:shouldReinvitePlayer:]
+    bool sendMessage(const ax::ValueMap& message0);              // -[OnlineBattleManager sendMessage:]
+    void interpretMessage(const ax::ValueMap& message0);         // -[OnlineBattleManager interpretMessage:]
+    void localPlayerDisconnected();                              // -[OnlineBattleManager localPlayerDisconnected]
+    void enemyPlayerDisconnected();                              // -[OnlineBattleManager enemyPlayerDisconnected]
+    void returnedFromBackground();                               // -[OnlineBattleManager returnedFromBackground]
+    void matchDidReceiveDataFromPlayer(
+        gamekit::Match* match0,
+        const std::string& data1,
+        const std::string& player2) override;  // -[OnlineBattleManager match:didReceiveData:fromPlayer:]
+    void matchPlayerDidChangeState(gamekit::Match* match0,
+                                   const std::string& player1,
+                                   int state2) override;  // -[OnlineBattleManager match:player:didChangeState:]
+    void matchDidFailWithError(gamekit::Match* match0,
+                               offline::Error* error1) override;  // -[OnlineBattleManager match:didFailWithError:]
+    gamekit::Match* currentMatch();                               // -[OnlineBattleManager currentMatch]
+    PROBattleScene* scene() const { return _scene; }              // PORT: -[OnlineBattleManager scene] (generated)
+    void setScene(PROBattleScene* v) { _scene = v; }              // PORT: -[OnlineBattleManager setScene:] (generated)
     ax::ValueMap& localPlayerData()
     {
         return _localPlayerData;
@@ -165,8 +168,12 @@ public:
     {
         _cameFromBackground = v;
     }  // PORT: -[OnlineBattleManager setCameFromBackground:] (generated)
+    // The archives the game sends through the match: an NSKeyedArchiver archive that holds one object under
+    // a key (see OnlineBattleManager.cpp for the format the port uses).
+    static std::string archiveObject(const ax::Value& object0, const std::string& key1);
+    static bool unarchiveObject(const std::string& data0, const std::string& key1, ax::Value& object2);
     static OnlineBattleManager* sharedManager();  // +[OnlineBattleManager sharedManager]
-    static ax::Object* alloc();                   // +[OnlineBattleManager alloc]
+    static OnlineBattleManager* alloc();          // +[OnlineBattleManager alloc]
 
 protected:
     ax::ValueMap _localPlayerData{};               // 0x4

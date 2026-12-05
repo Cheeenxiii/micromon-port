@@ -1,19 +1,22 @@
 #pragma once
 
 #include "core/Compat.h"
+#include "core/GameKit.h"
 #include "game/Forward.h"
 
 namespace mm
 {
-class OnlinePreBattle : public ax::Layer
+// The screen between finding an online match and the battle: shows both players' profiles and parties,
+// swaps the party data with the opponent and counts down to the battle.
+class OnlinePreBattle : public ax::Layer, public gamekit::MatchDelegate
 {
 public:
-    OnlinePreBattle()           = default;
-    ~OnlinePreBattle() override = default;
+    OnlinePreBattle() = default;
+    ~OnlinePreBattle() override;
 
     bool initWithType(int type0);       // -[OnlinePreBattle initWithType:]
     void spawnDot();                    // -[OnlinePreBattle spawnDot]
-    void killNode(ax::Object* node0);   // -[OnlinePreBattle killNode:]
+    void killNode(ax::Node* node0);     // -[OnlinePreBattle killNode:]
     void onEnter() override;            // -[OnlinePreBattle onEnter]
     void loadBackgroundIcons();         // -[OnlinePreBattle loadBackgroundIcons]
     void repositionScrollingTexture();  // -[OnlinePreBattle repositionScrollingTexture]
@@ -31,13 +34,15 @@ public:
     void enterBattle();                 // -[OnlinePreBattle enterBattle]
     void waitForPlayers();              // -[OnlinePreBattle waitForPlayers]
     void waitForData();                 // -[OnlinePreBattle waitForData]
-    void matchDidReceiveDataFromPlayer(ax::Object* match0,
-                                       const ax::ValueMap& data1,
-                                       ax::Object* player2);  // -[OnlinePreBattle match:didReceiveData:fromPlayer:]
-    void matchDidFailWithError(ax::Object* match0, ax::Object* error1);  // -[OnlinePreBattle match:didFailWithError:]
-    void matchPlayerDidChangeState(ax::Object* match0,
-                                   ax::Object* player1,
-                                   int state2);               // -[OnlinePreBattle match:player:didChangeState:]
+    void matchDidReceiveDataFromPlayer(
+        gamekit::Match* match0,
+        const std::string& data1,
+        const std::string& player2) override;  // -[OnlinePreBattle match:didReceiveData:fromPlayer:]
+    void matchDidFailWithError(gamekit::Match* match0,
+                               offline::Error* error1) override;  // -[OnlinePreBattle match:didFailWithError:]
+    void matchPlayerDidChangeState(gamekit::Match* match0,
+                                   const std::string& player1,
+                                   int state2) override;      // -[OnlinePreBattle match:player:didChangeState:]
     void waitingTimeOut();                                    // -[OnlinePreBattle waitingTimeOut]
     void abort();                                             // -[OnlinePreBattle abort]
     void spawnWaitingCircle();                                // -[OnlinePreBattle spawnWaitingCircle]
@@ -55,7 +60,7 @@ protected:
     ax::Label* _enemyAliasJapanese{nullptr};   // 0x104
     ax::Label* _playerPoints{nullptr};         // 0x108
     ax::Label* _enemyPoints{nullptr};          // 0x10c
-    ax::Label* _timerBox{nullptr};             // 0x110
+    ax::Sprite* _timerBox{nullptr};            // 0x110
     ax::Sprite* _statusBox{nullptr};           // 0x114
     ax::Label* _timerLabel{nullptr};           // 0x118
     int _timer{};                              // 0x11c
