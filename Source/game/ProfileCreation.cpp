@@ -284,8 +284,9 @@ void ProfileCreation::askForName()
     addChild(_textDialog, 2);
     _textBox = Sprite::create("ProfileCreationTextField.png");
     addChild(_textBox, 3);
-    // HiraKakuProN-W3 is an iOS system font; other systems draw the name with their own sans font.
-    _textField = TextField::create(Size(winSize().width * 0.5f + 80.0f, byDevice(30.0f, 60.0f)), "HiraKakuProN-W3",
+    // PORT: the original uses the iOS system font HiraKakuProN-W3; the game's KKK.ttf draws the same on every
+    // system.
+    _textField = TextField::create(Size(winSize().width * 0.5f + 80.0f, byDevice(30.0f, 60.0f)), "KKK.ttf",
                                    byDevice(19.0f, 38.0f));
     _textField->setMaxLength(14);
     _textField->setText("");

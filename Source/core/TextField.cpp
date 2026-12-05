@@ -35,6 +35,8 @@ bool TextField::init(const Size& fieldSize, std::string_view fontName, float fon
     _label = TextFieldTTF::textFieldWithPlaceHolder("", Vec2(fieldSize.width, fieldSize.height), TextHAlignment::LEFT,
                                                     fontName, fontSize);
     _label->setTextColor(Color4B::BLACK);
+    // While typing, the original showed a UIKit text field, which centres its line vertically.
+    _label->setVerticalAlignment(TextVAlignment::CENTER);
     _label->setCursorEnabled(true);
     _label->setDelegate(this);
     // The touch area is the field size the game asked for; an empty label reports no size.
