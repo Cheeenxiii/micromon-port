@@ -26,8 +26,8 @@ public:
     void leaderboards();        // -[MLinkerArena leaderboards]
     void showBlock();           // -[MLinkerArena showBlock]
     void closeBlock();          // -[MLinkerArena closeBlock]
-    void ccTouchesEndedWithEvent(ax::Object* ended0,
-                                 const ax::ValueVector& event1);  // -[MLinkerArena ccTouchesEnded:withEvent:]
+    void ccTouchesEndedWithEvent(const std::vector<ax::Touch*>& ended0,
+                                 ax::Event* event1);  // -[MLinkerArena ccTouchesEnded:withEvent:]
 
 protected:
     ax::Sprite* _background{nullptr};  // 0xec

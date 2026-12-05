@@ -31,6 +31,6 @@ protected:
     ax::Label* _timerLabel{nullptr};  // 0x100
     bool _instant{};                  // 0x104
     ax::Sprite* _box{nullptr};        // 0x108
-    ax::ValueVector _dots{};          // 0x10c
+    ax::Vector<ax::Sprite*> _dots{};  // 0x10c
 };
 }  // namespace mm

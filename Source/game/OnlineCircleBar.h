@@ -8,14 +8,14 @@ namespace mm
 class OnlineCircleBar : public ax::Node
 {
 public:
-    OnlineCircleBar()           = default;
-    ~OnlineCircleBar() override = default;
+    OnlineCircleBar() = default;
+    ~OnlineCircleBar() override;
 
     bool init() override;  // -[OnlineCircleBar init]
     void updateDisplay();  // -[OnlineCircleBar updateDisplay]
-    ax::Object* maskedTextureWithSpriteMaskSprite(
-        ax::Object* sprite0,
-        ax::Object* sprite1);  // -[OnlineCircleBar maskedTextureWithSprite:maskSprite:]
+    ax::Texture2D* maskedTextureWithSpriteMaskSprite(
+        ax::Sprite* sprite0,
+        ax::Sprite* sprite1);  // -[OnlineCircleBar maskedTextureWithSprite:maskSprite:]
     OnlineCircleBarSprite* barSprite() const { return _barSprite; }  // PORT: -[OnlineCircleBar barSprite] (generated)
     void setBarSprite(OnlineCircleBarSprite* v)
     {

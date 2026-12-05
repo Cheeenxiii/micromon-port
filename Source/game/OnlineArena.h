@@ -6,62 +6,61 @@
 
 namespace mm
 {
-class OnlineArena : public ax::Layer
+// The online arena hub: the sign-in box, ranked match, friendly match, leaderboards and the party shown while
+// the player is signed in. Offline the rotator keeps spinning and the matches can't be entered.
+class OnlineArena : public ax::Layer,
+                    public gamekit::GameCenterControllerDelegate,
+                    public gamekit::MatchmakerViewControllerDelegate,
+                    public gamekit::LeaderboardViewControllerDelegate
 {
 public:
-    OnlineArena()           = default;
-    ~OnlineArena() override = default;
+    OnlineArena() = default;
+    ~OnlineArena() override;
 
     bool init() override;  // -[OnlineArena init]
     bool initWithAcceptedInviteOrPlayersToInvite(
-        ax::Object* invite0,
-        ax::Object* invite1);             // -[OnlineArena initWithAcceptedInvite:orPlayersToInvite:]
-    void applicationEnteredForeground();  // -[OnlineArena applicationEnteredForeground]
-    void onEnter() override;              // -[OnlineArena onEnter]
-    void onExit() override;               // -[OnlineArena onExit]
-    void loadBackground();                // -[OnlineArena loadBackground]
-    void loadBackIcons();                 // -[OnlineArena loadBackIcons]
-    void loadBars();                      // -[OnlineArena loadBars]
-    void repositionScrollingTexture();    // -[OnlineArena repositionScrollingTexture]
-    void loadMainMenu();                  // -[OnlineArena loadMainMenu]
-    void loadParty();                     // -[OnlineArena loadParty]
-    void loadGameCenterMenu();            // -[OnlineArena loadGameCenterMenu]
-    void loadBackMenu();                  // -[OnlineArena loadBackMenu]
-    void loadAuthenticationLabel();       // -[OnlineArena loadAuthenticationLabel]
-    void loadFriendlyLabel();             // -[OnlineArena loadFriendlyLabel]
-    void rankedButtonPressed();           // -[OnlineArena rankedButtonPressed]
-    void alertViewClickedButtonAtIndex(ax::Object* view0,
-                                       int index1);               // -[OnlineArena alertView:clickedButtonAtIndex:]
-    void casualButtonPressed();                                   // -[OnlineArena casualButtonPressed]
-    void boardsButtonPressed();                                   // -[OnlineArena boardsButtonPressed]
-    void gameCenterButtonPressed();                               // -[OnlineArena gameCenterButtonPressed]
-    void backButtonPressed();                                     // -[OnlineArena backButtonPressed]
-    void barsCloseButtonPressed();                                // -[OnlineArena barsCloseButtonPressed]
-    void checkForAuthentication();                                // -[OnlineArena checkForAuthentication]
-    void spawnDot();                                              // -[OnlineArena spawnDot]
-    void killNode(ax::Object* node0);                             // -[OnlineArena killNode:]
-    void gameCenterViewControllerDidFinish(ax::Object* finish0);  // -[OnlineArena gameCenterViewControllerDidFinish:]
+        gamekit::Invite* invite0,
+        const ax::ValueVector& players1);               // -[OnlineArena initWithAcceptedInvite:orPlayersToInvite:]
+    void applicationEnteredForeground();                // -[OnlineArena applicationEnteredForeground]
+    void onEnter() override;                            // -[OnlineArena onEnter]
+    void onExit() override;                             // -[OnlineArena onExit]
+    void loadBackground();                              // -[OnlineArena loadBackground]
+    void loadBackIcons();                               // -[OnlineArena loadBackIcons]
+    void loadBars();                                    // -[OnlineArena loadBars]
+    void repositionScrollingTexture();                  // -[OnlineArena repositionScrollingTexture]
+    void loadMainMenu();                                // -[OnlineArena loadMainMenu]
+    void loadParty();                                   // -[OnlineArena loadParty]
+    void loadGameCenterMenu();                          // -[OnlineArena loadGameCenterMenu]
+    void loadBackMenu();                                // -[OnlineArena loadBackMenu]
+    void loadAuthenticationLabel();                     // -[OnlineArena loadAuthenticationLabel]
+    void loadFriendlyLabel();                           // -[OnlineArena loadFriendlyLabel]
+    void rankedButtonPressed();                         // -[OnlineArena rankedButtonPressed]
+    void alertViewClickedButtonAtIndex(int index1);     // -[OnlineArena alertView:clickedButtonAtIndex:]
+    void casualButtonPressed();                         // -[OnlineArena casualButtonPressed]
+    void boardsButtonPressed();                         // -[OnlineArena boardsButtonPressed]
+    void gameCenterButtonPressed();                     // -[OnlineArena gameCenterButtonPressed]
+    void backButtonPressed();                           // -[OnlineArena backButtonPressed]
+    void barsCloseButtonPressed();                      // -[OnlineArena barsCloseButtonPressed]
+    void checkForAuthentication();                      // -[OnlineArena checkForAuthentication]
+    void spawnDot();                                    // -[OnlineArena spawnDot]
+    void killNode(ax::Node* node0);                     // -[OnlineArena killNode:]
+    void gameCenterViewControllerDidFinish() override;  // -[OnlineArena gameCenterViewControllerDidFinish:]
     void matchmakerViewControllerDidFindMatch(
-        ax::Object* controller0,
-        ax::Object* match1);  // -[OnlineArena matchmakerViewController:didFindMatch:]
-    void matchmakerViewControllerDidFindPlayers(
-        ax::Object* controller0,
-        ax::Object* players1);  // -[OnlineArena matchmakerViewController:didFindPlayers:]
-    void matchmakerViewControllerDidReceiveAcceptFromHostedPlayer(
-        ax::Object* controller0,
-        ax::Object* player1);  // -[OnlineArena matchmakerViewController:didReceiveAcceptFromHostedPlayer:]
+        gamekit::Match* match) override;  // -[OnlineArena matchmakerViewController:didFindMatch:]
     void matchmakerViewControllerDidFailWithError(
-        ax::Object* controller0,
-        ax::Object* error1);  // -[OnlineArena matchmakerViewController:didFailWithError:]
-    void matchmakerViewControllerWasCancelled(
-        ax::Object* cancelled0);  // -[OnlineArena matchmakerViewControllerWasCancelled:]
-    void leaderboardViewControllerDidFinish(ax::Object* finish0);  // -[OnlineArena leaderboardViewControllerDidFinish:]
-    static ax::Scene* scene();                                     // +[OnlineArena scene]
+        offline::Error* error) override;                   // -[OnlineArena matchmakerViewController:didFailWithError:]
+    void matchmakerViewControllerWasCancelled() override;  // -[OnlineArena matchmakerViewControllerWasCancelled:]
+    void leaderboardViewControllerDidFinish() override;    // -[OnlineArena leaderboardViewControllerDidFinish:]
+    static ax::Scene* scene();                             // +[OnlineArena scene]
     static ax::Scene* sceneWithAcceptedInviteOrPlayersToInvite(
         gamekit::Invite* acceptedInvite,
         const ax::ValueVector& playersToInvite);  // +[OnlineArena sceneWithAcceptedInvite:orPlayersToInvite:]
 
 protected:
+    // The "Waiting" message the arena shows when a match is chosen before the sign-in is done.
+    void showWaitingAlert();
+    void dismissWaitingAlert();
+
     ax::Menu* _mainMenu{nullptr};                      // 0xec
     ax::Menu* _gameCenterMenu{nullptr};                // 0xf0
     ax::Menu* _backMenu{nullptr};                      // 0xf4
@@ -69,7 +68,7 @@ protected:
     ax::Label* _japaneseAuthenticationLabel{nullptr};  // 0xfc
     ax::Label* _friendlyLabel{nullptr};                // 0x100
     int _originalGameState{};                          // 0x104
-    void* /*GKInvite*/ _acceptedInvite{};              // 0x108
+    gamekit::Invite* _acceptedInvite{nullptr};         // 0x108
     ax::ValueVector _playersToInvite{};                // 0x10c
     std::string _savedMusicName{};                     // 0x110
     bool _usingIPad{};                                 // 0x114
@@ -81,5 +80,6 @@ protected:
     bool _generatedParty{};                            // 0x12c
     ax::Sprite* _rotator{nullptr};                     // 0x130
     std::string _knownPlayerID{};                      // 0x134
+    ax::Node* _waitingAlert{nullptr};
 };
 }  // namespace mm

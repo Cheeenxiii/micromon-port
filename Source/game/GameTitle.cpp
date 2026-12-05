@@ -244,10 +244,6 @@ void GameTitle::singlePlayerPressed(ax::Object* pressed0)
 // PORT: -[GameTitle multiplayerPressed:]  @ 0x00152640
 void GameTitle::multiplayerPressed(ax::Object* pressed0)
 {
-    // The Online Arena button is online-only: kept visually, the action is a no-op.
-    constexpr bool kOnlineArenaAvailable = false;
-    if (!kOnlineArenaAvailable)
-        return;
     authenticate();
     auto* sprite = Sprite::create("GameTitleMultiplayer01.png");
     Vec2 menuPos = _newMenu ? _newMenu->getPosition() : Vec2::ZERO;
@@ -280,12 +276,9 @@ void GameTitle::goToSingleplayer()
 void GameTitle::goToMultiplayer()
 {
     unschedule("goToMultiplayer");
-    // Online Arena: not implemented (the stub returns no scene); keep the title usable.
-    Scene* arena = OnlineArena::scene();
-    if (!arena)
-        return;
     pause();  // pauseSchedulerAndActions
-    Director::getInstance()->pushScene(arena);
+    // [CCTextureCache stopDisposalPoolNamed:@"title"] / [CCDirector drawScene]: no equivalent.
+    Director::getInstance()->pushScene(OnlineArena::scene());
 }
 
 // PORT: -[GameTitle spawnRandomParticle]  @ 0x00152ad8
