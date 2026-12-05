@@ -7,7 +7,7 @@
 | `com.mogainteractive.micromon_1.3_ios-6.1_micromon_c2a3988f.ipa` | 1.3 | `1c945d3e739b5fb7df054912ecbad4deea9fc95427c5c738747e385132663fd8` |
 | `com.mogainteractive.micromon_1.5.1_ios-6.1_micromon_a87387e9.ipa` | 1.5.1 | `9df55e949622dbeb4a7e2ad00e36a73adfd92e144393cc1a77421b61ce1991c4` |
 
-The port is translated from the 1.3 binary. Both IPAs convert with `tools/ipa2apk.py`, which checks the hash and warns on any other file. The code changes of 1.5.1 (below) are not ported.
+The port is translated from the 1.3 binary. Both IPAs convert with `tools/ipa2apk.py`, which checks the hash and warns on any other file. The port follows 1.5.1 where its code changes still matter off iOS: the save version, the arena exit and the sign-in box (below).
 
 Check a file with `sha256sum <file>` (or `Get-FileHash <file>` in PowerShell).
 
@@ -16,12 +16,16 @@ Check a file with `sha256sum <file>` (or `Get-FileHash <file>` in PowerShell).
 Of 4,474 files, 4,466 are byte-identical. The rest:
 
 - **Version:** `CFBundleShortVersionString` is `1.5` and `CFBundleVersion` is `1.5.1`. Built with Xcode 6.1 and the iOS 8.1 SDK (1.3: Xcode 6.0, iOS 8.0 SDK).
-- **Map data:** `town_aera_1-hd.tmx` has different `RECTCOLLISIONS`: about 20 rectangles moved or resized, one removed and one added. No other map, plist, image or sound changed.
+- **Map data:** `town_aera_1-hd.tmx` has different `RECTCOLLISIONS` (105 rectangles become 104). They close gaps where the player could walk into scenery or off the map: the west and east edges, north of the centre, and next to the two doors. No other map, plist, image or sound changed. The port reads the map from the IPA, so only a build from the 1.5.1 IPA has the fix.
 - **Icon:** `iTunesArtwork` is a JPEG instead of a PNG.
-- **Binary:** same 540 classes, ivars and method signatures. `-[RootViewController willRotateToInterfaceOrientation:duration:]` was removed. About 20 methods changed:
-  - `-[AppDelegate applicationDidFinishLaunching:]` (32-bit and iPad Retina checks) and `-[GameTitle init]`.
-  - `-[GameData createPartyBackup]`, `restorePartyBackup` and `setupMobsStats`.
-  - Online code: `+[MicroBoards parse*]`, `-[OnlineArena onExit]`, `-[OnlineBattleManager recoverPartyFor:]`, `WebRequest`.
+- **Binary:** same 540 classes, ivars and method signatures, and no game string or plist key changed. What changed:
+  - Party backup: `-[GameData createPartyBackup]` and `restorePartyBackup` keep the party mutable and skip an empty backup. In 1.3 a restored party was immutable, so changing it later could crash. The port's party is a value copy and already behaves like 1.5.1.
+  - Save version: `-[GameData loadGame]` writes `GameVersion` 5 instead of 4. Nothing reads the difference. The port writes 5.
+  - Arena exit: `-[OnlineArena onExit]` no longer restores the party backup. It ran when the arena pushed the battle scene. The port follows 1.5.1.
+  - Sign-in box: `-[AuthenticationBox dealloc]` cancels its profile request before releasing it. The port does the same.
+  - iOS 8 display: `-[AppDelegate applicationDidFinishLaunching:]` also keeps Retina off for an iPad in landscape, and `-[RootViewController willRotateToInterfaceOrientation:duration:]` (a width/height swap on rotation) was removed. Not relevant to the port.
+  - Logs only: `-[GameTitle init]` logs "32-BIT"; `-[OnlineBattleManager recoverPartyFor:]` logs the party.
+  - No effect: `+[MicroBoards parse*]` check for a nil line, and `WebRequest` returns early on a nil connection or delegate.
 - **Packaging:** `ResourceRules.plist` is gone; the code signature and `iTunesMetadata.plist` differ.
 
 ## What the IPA contains

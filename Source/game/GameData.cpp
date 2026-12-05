@@ -1049,7 +1049,9 @@ void GameData::loadGame()
                 quests->push_back(oQuests[i]);
         }
     }
-    _playerData["GameVersion"] = Value(4);
+    // 1.3 writes 4 here, 1.5.1 writes 5. Nothing reads the difference; the port follows 1.5.1 so its saves
+    // match the newer game.
+    _playerData["GameVersion"] = Value(5);
     int taintingLevel          = iv(at(_playerData, "TaintingLevel"));
     int goldValue              = sumOfDecodedPieces(this, asList(at(_playerData, "gg")), taintingLevel);
     int diamondValue           = sumOfDecodedPieces(this, asList(at(_playerData, "dd")), taintingLevel);

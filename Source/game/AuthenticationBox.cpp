@@ -117,10 +117,11 @@ void AuthenticationBox::requestFailedWithError(WebRequest* request, offline::Err
 // PORT: -[AuthenticationBox dealloc]  @ 0x000531d0
 AuthenticationBox::~AuthenticationBox()
 {
-    // The original only releases the request and leaves itself as its delegate, so a request still in
-    // flight would call back a freed box. The port clears the delegate first.
+    // 1.5.1 cancels the request before releasing it, so a request still in flight can't call back a freed
+    // box (1.3 only releases it). The port also clears the delegate, since its requests outlive the release.
     if (_profileRequest)
     {
+        _profileRequest->cancel();
         _profileRequest->setDelegate(nullptr);
         _profileRequest->release();
     }

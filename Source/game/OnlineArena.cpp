@@ -27,10 +27,12 @@ void OnlineArena::onEnter()
     ax::Layer::onEnter();
 }
 
-// STUB (online feature): -[OnlineArena onExit]
+// PORT: -[OnlineArena onExit]  @ 0x00130f7c
 void OnlineArena::onExit()
 {
-    TODO_PORT();
+    // 1.3 also restores the party backup and clears it here. onExit runs when the arena pushes the battle
+    // scene, so the party was restored before the battle had used it. 1.5.1 removed the restore; the port
+    // follows 1.5.1. The arena's other exits still restore the backup.
     ax::Layer::onExit();
 }
 
