@@ -11,18 +11,18 @@ public:
     BalanceInterface()           = default;
     ~BalanceInterface() override = default;
 
-    bool initWithAxis(ax::Object* axis0);                   // -[BalanceInterface initWithAxis:]
-    void updateAxisWithAxis(ax::Object* axis0);             // -[BalanceInterface updateAxisWithAxis:]
+    bool initWithAxis(const std::string& axis0);            // -[BalanceInterface initWithAxis:]
+    void updateAxisWithAxis(const std::string& axis0);      // -[BalanceInterface updateAxisWithAxis:]
     void loadHorizontalBG();                                // -[BalanceInterface loadHorizontalBG]
     void loadVerticalBG();                                  // -[BalanceInterface loadVerticalBG]
     void loadHorizontalArrow();                             // -[BalanceInterface loadHorizontalArrow]
     void loadVerticalArrow();                               // -[BalanceInterface loadVerticalArrow]
     void updateArrowWithAcceleration(float acceleration0);  // -[BalanceInterface updateArrowWithAcceleration:]
     void loadDirectionMenuWithDirections(
-        const std::string& directions0);                     // -[BalanceInterface loadDirectionMenuWithDirections:]
-    void directionOptionChosen(const std::string& chosen0);  // -[BalanceInterface directionOptionChosen:]
-    int getLoseStatus();                                     // -[BalanceInterface getLoseStatus]
-    int getLoseStatusFromDeathArea();                        // -[BalanceInterface getLoseStatusFromDeathArea]
+        const std::string& directions0);              // -[BalanceInterface loadDirectionMenuWithDirections:]
+    void directionOptionChosen(ax::Object* sender0);  // -[BalanceInterface directionOptionChosen:]
+    int getLoseStatus();                              // -[BalanceInterface getLoseStatus]
+    int getLoseStatusFromDeathArea();                 // -[BalanceInterface getLoseStatusFromDeathArea]
 
 protected:
     ax::Sprite* _bg{nullptr};     // 0xe8
