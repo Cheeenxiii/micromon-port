@@ -188,7 +188,15 @@ void PROBattleMonster::playAnimationWithName(const std::string& name0)
     if (name0 == "Idle")
     {
         if (!gd->ultraLowQualityMode())
-            _sprite->runAction(RepeatForever::create(animationForName(name0)));
+        {
+            // PORT: the original never stops the previous idle loop, so after each attack one more loop runs on the
+            // sprite. cocos2d 1.x set the frame on every tick and the newest loop won; Axmol's Animate sets it only
+            // when its next frame starts, so the loops took turns and the monster jittered. Tagging the loop lets the
+            // stopActionByTag above remove the old one, which gives the original's picture.
+            auto* idle = RepeatForever::create(animationForName(name0));
+            idle->setTag(500);
+            _sprite->runAction(idle);
+        }
         return;
     }
     if (name0 != "Attack" && name0 != "Hit")
