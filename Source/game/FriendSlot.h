@@ -9,11 +9,11 @@ namespace mm
 class FriendSlot : public ax::Layer, public WebRequestDelegate
 {
 public:
-    FriendSlot()           = default;
-    ~FriendSlot() override = default;
+    FriendSlot() = default;
+    ~FriendSlot() override;
 
     bool initWithPlayerIDAndAliasAndIndex(const std::string& id0,
-                                          ax::Object* alias1,
+                                          const std::string& alias1,
                                           int index2);  // -[FriendSlot initWithPlayerID:andAlias:andIndex:]
     void requestFinishedWithData(WebRequest* request0,
                                  const std::string& data1) override;  // -[FriendSlot request:finishedWithData:]

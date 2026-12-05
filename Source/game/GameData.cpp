@@ -611,7 +611,7 @@ bool GameData::init()
     setLatestEnemyProfileData("");
     setWillInvitePlayerAtOnlineArena(false);
     setLoadedOnce(false);
-    setPlayerToInvite(nullptr);
+    setPlayerToInvite({});
     setStuckInfo(ValueMap());
     setNumberOfHitEffects(1);
     setUnseenNews(0);

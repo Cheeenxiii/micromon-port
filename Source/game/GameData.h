@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/Compat.h"
+#include "core/GameKit.h"
 #include "game/Forward.h"
 #include "game/WebRequest.h"
 
@@ -832,11 +833,12 @@ public:
     {
         _willInvitePlayerAtOnlineArena = v;
     }  // PORT: -[GameData setWillInvitePlayerAtOnlineArena:] (generated)
-    void* /*GKPlayer*/ playerToInvite() const
+    // The friend picked in the friend list; an empty player ID when none (nil).
+    const gamekit::Player& playerToInvite() const
     {
         return _playerToInvite;
     }  // PORT: -[GameData playerToInvite] (generated)
-    void setPlayerToInvite(void* /*GKPlayer*/ v)
+    void setPlayerToInvite(const gamekit::Player& v)
     {
         _playerToInvite = v;
     }  // PORT: -[GameData setPlayerToInvite:] (generated)
@@ -1146,7 +1148,7 @@ protected:
     ax::Vector<ax::SpriteFrame*> _hitAnimationFrames{};     // 0x198
     ax::Vector<ax::SpriteFrame*> _healAnimationFrames{};    // 0x19c
     bool _willInvitePlayerAtOnlineArena{};                  // 0x1a0
-    void* /*GKPlayer*/ _playerToInvite{};                   // 0x1a4
+    gamekit::Player _playerToInvite{};                      // 0x1a4
     bool _friendlyMatch{};                                  // 0x1a8
     SystemPrompt* _prompt{nullptr};                         // 0x1ac
     int _hatcheryRetrieveSwitchIndex{};                     // 0x1b0
