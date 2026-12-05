@@ -133,8 +133,9 @@ void GCHelper::matchmakerViewControllerDidFailWithError(offline::Error* error)
 // PORT: -[GCHelper matchmakerViewController:didFindMatch:]  @ 0x001db2e0
 void GCHelper::matchmakerViewControllerDidFindMatch(gamekit::Match* match)
 {
-    // [presentingViewController dismissModalViewControllerAnimated:YES]; the match's delegate becomes self.
+    // [presentingViewController dismissModalViewControllerAnimated:YES]
     setMatch(match);
+    _match->setDelegate(this);
     if (_matchStarted)
         return;
     if (_match->expectedPlayerCount() == 0)

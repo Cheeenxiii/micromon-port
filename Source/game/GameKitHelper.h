@@ -1,97 +1,128 @@
 #pragma once
 
+#include <map>
+
 #include "core/Compat.h"
+#include "core/GameKit.h"
 #include "game/Forward.h"
 
 namespace mm
 {
-class GameKitHelper : public ax::Object
+// GameKitHelperProtocol: what GameKitHelper reports to its delegate.
+class GameKitHelperProtocol
 {
 public:
-    GameKitHelper()           = default;
-    ~GameKitHelper() override = default;
+    virtual ~GameKitHelperProtocol() = default;
+    virtual void onLocalPlayerAuthenticationChanged() {}
+    virtual void onFriendListReceived(const std::vector<std::string>* friends) {}
+    virtual void onPlayerInfoReceived(const std::vector<gamekit::Player>* players) {}
+    virtual void onScoresSubmitted(bool success) {}
+    virtual void onScoresReceived(const std::vector<int64_t>* scores) {}
+    virtual void onAchievementReported(const gamekit::Achievement& achievement) {}
+    virtual void onAchievementsLoaded(const std::map<std::string, gamekit::Achievement>& achievements) {}
+    virtual void onResetAchievements(bool success) {}
+    virtual void onMatchFound(gamekit::Match* match) {}
+    virtual void onPlayersAddedToMatch(bool success) {}
+    virtual void onReceivedMatchmakingActivity(int activity) {}
+    virtual void onPlayerConnected(const std::string& playerID) {}
+    virtual void onPlayerDisconnected(const std::string& playerID) {}
+    virtual void onStartMatch() {}
+    virtual void onReceivedData(const std::string& data, const std::string& playerID) {}
+    virtual void onMatchmakingViewDismissed() {}
+    virtual void onMatchmakingViewError() {}
+};
 
-    bool init();                                    // -[GameKitHelper init]
-    void setLastError(ax::Object* error0);          // -[GameKitHelper setLastError:]
-    void authenticateLocalPlayer();                 // -[GameKitHelper authenticateLocalPlayer]
-    void onLocalPlayerAuthenticationChanged();      // -[GameKitHelper onLocalPlayerAuthenticationChanged]
-    void registerForLocalPlayerAuthChange();        // -[GameKitHelper registerForLocalPlayerAuthChange]
-    void getLocalPlayerFriends();                   // -[GameKitHelper getLocalPlayerFriends]
-    void getPlayerInfo(const ax::ValueMap& info0);  // -[GameKitHelper getPlayerInfo:]
-    void submitScoreCategory(int64_t score0, const std::string& category1);  // -[GameKitHelper submitScore:category:]
+// A general Game Center helper (sign-in, scores, achievements, matchmaking). Nothing in the game uses it:
+// GKNexus does the game's Game Center work.
+class GameKitHelper : public ax::Object,
+                      public gamekit::MatchDelegate,
+                      public gamekit::MatchmakerViewControllerDelegate,
+                      public gamekit::LeaderboardViewControllerDelegate,
+                      public gamekit::AchievementViewControllerDelegate
+{
+public:
+    GameKitHelper() = default;
+    ~GameKitHelper() override;
+
+    bool init();                                // -[GameKitHelper init]
+    void setLastError(offline::Error* error);   // -[GameKitHelper setLastError:]
+    void authenticateLocalPlayer();             // -[GameKitHelper authenticateLocalPlayer]
+    void onLocalPlayerAuthenticationChanged();  // -[GameKitHelper onLocalPlayerAuthenticationChanged]
+    void registerForLocalPlayerAuthChange();    // -[GameKitHelper registerForLocalPlayerAuthChange]
+    void getLocalPlayerFriends();               // -[GameKitHelper getLocalPlayerFriends]
+    void getPlayerInfo(const std::vector<std::string>& playerIDs);         // -[GameKitHelper getPlayerInfo:]
+    void submitScoreCategory(int64_t score, const std::string& category);  // -[GameKitHelper submitScore:category:]
     void retrieveScoresForPlayersCategoryRangePlayerScopeTimeScope(
-        ax::Object* players0,
-        const std::string& category1,
-        ax::Value /*struct*/ range2,
-        int scope3,
-        int scope4);  // -[GameKitHelper retrieveScoresForPlayers:category:range:playerScope:timeScope:]
-    void retrieveTopTenAllTimeGlobalScores();                // -[GameKitHelper retrieveTopTenAllTimeGlobalScores]
-    void loadAchievements();                                 // -[GameKitHelper loadAchievements]
-    std::string getAchievementByID(const std::string& id0);  // -[GameKitHelper getAchievementByID:]
+        const std::vector<std::string>& playerIDs,
+        const std::string& category,
+        int rangeLocation,
+        int rangeLength,
+        int playerScope,
+        int timeScope);  // -[GameKitHelper retrieveScoresForPlayers:category:range:playerScope:timeScope:]
+    void retrieveTopTenAllTimeGlobalScores();  // -[GameKitHelper retrieveTopTenAllTimeGlobalScores]
+    void loadAchievements();                   // -[GameKitHelper loadAchievements]
+    gamekit::Achievement* getAchievementByID(const std::string& identifier);  // -[GameKitHelper getAchievementByID:]
     void reportAchievementWithIDPercentComplete(
-        const std::string& id0,
-        float complete1);                               // -[GameKitHelper reportAchievementWithID:percentComplete:]
-    void resetAchievements();                           // -[GameKitHelper resetAchievements]
-    void reportCachedAchievements();                    // -[GameKitHelper reportCachedAchievements]
-    bool initCachedAchievements();                      // -[GameKitHelper initCachedAchievements]
-    void saveCachedAchievements();                      // -[GameKitHelper saveCachedAchievements]
-    void cacheAchievement(ax::Object* achievement0);    // -[GameKitHelper cacheAchievement:]
-    void uncacheAchievement(ax::Object* achievement0);  // -[GameKitHelper uncacheAchievement:]
-    void disconnectCurrentMatch();                      // -[GameKitHelper disconnectCurrentMatch]
-    void setCurrentMatch(ax::Object* match0);           // -[GameKitHelper setCurrentMatch:]
-    bool initMatchInvitationHandler();                  // -[GameKitHelper initMatchInvitationHandler]
-    void findMatchForRequest(ax::Object* request0);     // -[GameKitHelper findMatchForRequest:]
-    void addPlayersToMatch(ax::Object* match0);         // -[GameKitHelper addPlayersToMatch:]
-    void cancelMatchmakingRequest();                    // -[GameKitHelper cancelMatchmakingRequest]
-    void queryMatchmakingActivity();                    // -[GameKitHelper queryMatchmakingActivity]
-    void matchPlayerDidChangeState(ax::Object* match0,
-                                   ax::Object* player1,
-                                   int state2);  // -[GameKitHelper match:player:didChangeState:]
-    void sendDataToAllPlayersLength(void* players0,
-                                    unsigned int length1);  // -[GameKitHelper sendDataToAllPlayers:length:]
-    void matchDidReceiveDataFromPlayer(ax::Object* match0,
-                                       const ax::ValueMap& data1,
-                                       ax::Object* player2);  // -[GameKitHelper match:didReceiveData:fromPlayer:]
-    ax::Object* getRootViewController();                      // -[GameKitHelper getRootViewController]
-    void presentViewController(ax::Object* controller0);      // -[GameKitHelper presentViewController:]
-    void dismissModalViewController();                        // -[GameKitHelper dismissModalViewController]
-    void showLeaderboard();                                   // -[GameKitHelper showLeaderboard]
-    void leaderboardViewControllerDidFinish(
-        ax::Object* finish0);  // -[GameKitHelper leaderboardViewControllerDidFinish:]
-    void showAchievements();   // -[GameKitHelper showAchievements]
-    void achievementViewControllerDidFinish(
-        ax::Object* finish0);                              // -[GameKitHelper achievementViewControllerDidFinish:]
-    void showMatchmakerWithInvite(ax::Object* invite0);    // -[GameKitHelper showMatchmakerWithInvite:]
-    void showMatchmakerWithRequest(ax::Object* request0);  // -[GameKitHelper showMatchmakerWithRequest:]
-    void matchmakerViewControllerWasCancelled(
-        ax::Object* cancelled0);  // -[GameKitHelper matchmakerViewControllerWasCancelled:]
+        const std::string& identifier,
+        float percentComplete);       // -[GameKitHelper reportAchievementWithID:percentComplete:]
+    void resetAchievements();         // -[GameKitHelper resetAchievements]
+    void reportCachedAchievements();  // -[GameKitHelper reportCachedAchievements]
+    void initCachedAchievements();    // -[GameKitHelper initCachedAchievements]
+    void saveCachedAchievements();    // -[GameKitHelper saveCachedAchievements]
+    void cacheAchievement(const gamekit::Achievement& achievement);    // -[GameKitHelper cacheAchievement:]
+    void uncacheAchievement(const gamekit::Achievement& achievement);  // -[GameKitHelper uncacheAchievement:]
+    void disconnectCurrentMatch();                                     // -[GameKitHelper disconnectCurrentMatch]
+    void setCurrentMatch(gamekit::Match* match);                       // -[GameKitHelper setCurrentMatch:]
+    void initMatchInvitationHandler();                                 // -[GameKitHelper initMatchInvitationHandler]
+    void findMatchForRequest(const gamekit::MatchRequest& request);    // -[GameKitHelper findMatchForRequest:]
+    void addPlayersToMatch(const gamekit::MatchRequest& request);      // -[GameKitHelper addPlayersToMatch:]
+    void cancelMatchmakingRequest();                                   // -[GameKitHelper cancelMatchmakingRequest]
+    void queryMatchmakingActivity();                                   // -[GameKitHelper queryMatchmakingActivity]
+    void matchPlayerDidChangeState(gamekit::Match* match,
+                                   const std::string& playerID,
+                                   int state) override;  // -[GameKitHelper match:player:didChangeState:]
+    void sendDataToAllPlayersLength(const void* data,
+                                    unsigned int length);  // -[GameKitHelper sendDataToAllPlayers:length:]
+    void matchDidReceiveDataFromPlayer(
+        gamekit::Match* match,
+        const std::string& data,
+        const std::string& playerID) override;               // -[GameKitHelper match:didReceiveData:fromPlayer:]
+    void* getRootViewController();                           // -[GameKitHelper getRootViewController]
+    void dismissModalViewController();                       // -[GameKitHelper dismissModalViewController]
+    void showLeaderboard();                                  // -[GameKitHelper showLeaderboard]
+    void leaderboardViewControllerDidFinish() override;      // -[GameKitHelper leaderboardViewControllerDidFinish:]
+    void showAchievements();                                 // -[GameKitHelper showAchievements]
+    void achievementViewControllerDidFinish() override;      // -[GameKitHelper achievementViewControllerDidFinish:]
+    void showMatchmakerWithInvite(gamekit::Invite* invite);  // -[GameKitHelper showMatchmakerWithInvite:]
+    void showMatchmakerWithRequest(
+        const gamekit::MatchRequest& request);             // -[GameKitHelper showMatchmakerWithRequest:]
+    void matchmakerViewControllerWasCancelled() override;  // -[GameKitHelper matchmakerViewControllerWasCancelled:]
     void matchmakerViewControllerDidFailWithError(
-        ax::Object* controller0,
-        ax::Object* error1);  // -[GameKitHelper matchmakerViewController:didFailWithError:]
+        offline::Error* error) override;  // -[GameKitHelper matchmakerViewController:didFailWithError:]
     void matchmakerViewControllerDidFindMatch(
-        ax::Object* controller0,
-        ax::Object* match1);                    // -[GameKitHelper matchmakerViewController:didFindMatch:]
-    int delegate() const { return _delegate; }  // PORT: -[GameKitHelper delegate] (generated)
-    void setDelegate(int v) { _delegate = v; }  // PORT: -[GameKitHelper setDelegate:] (generated)
+        gamekit::Match* match) override;  // -[GameKitHelper matchmakerViewController:didFindMatch:]
+    GameKitHelperProtocol* delegate() const { return _delegate; }  // PORT: -[GameKitHelper delegate] (generated)
+    void setDelegate(GameKitHelperProtocol* v) { _delegate = v; }  // PORT: -[GameKitHelper setDelegate:] (generated)
     bool isGameCenterAvailable() const
     {
         return _isGameCenterAvailable;
     }  // PORT: -[GameKitHelper isGameCenterAvailable] (generated)
-    void* /*NSError*/ lastError() const { return _lastError; }  // PORT: -[GameKitHelper lastError] (generated)
-    ax::ValueMap& achievements() { return _achievements; }      // PORT: -[GameKitHelper achievements] (generated)
-    const ax::ValueMap& achievements() const { return _achievements; }
-    void* /*GKMatch*/ currentMatch() const { return _currentMatch; }  // PORT: -[GameKitHelper currentMatch] (generated)
-    bool matchStarted() const { return _matchStarted; }               // PORT: -[GameKitHelper matchStarted] (generated)
-    static ax::Object* alloc();                                       // +[GameKitHelper alloc]
-    static GameKitHelper* sharedGameKitHelper();                      // +[GameKitHelper sharedGameKitHelper]
+    offline::Error* lastError() const { return _lastError; }  // PORT: -[GameKitHelper lastError] (generated)
+    std::map<std::string, gamekit::Achievement>& achievements()
+    {
+        return _achievements;
+    }  // PORT: -[GameKitHelper achievements] (generated)
+    gamekit::Match* currentMatch() const { return _currentMatch; }  // PORT: -[GameKitHelper currentMatch] (generated)
+    bool matchStarted() const { return _matchStarted; }             // PORT: -[GameKitHelper matchStarted] (generated)
+    static GameKitHelper* sharedGameKitHelper();                    // +[GameKitHelper sharedGameKitHelper]
 
 protected:
-    int _delegate{};                     // 0x4
-    bool _isGameCenterAvailable{};       // 0x8
-    void* /*NSError*/ _lastError{};      // 0xc
-    ax::ValueMap _achievements{};        // 0x10
-    ax::ValueMap _cachedAchievements{};  // 0x14
-    void* /*GKMatch*/ _currentMatch{};   // 0x18
-    bool _matchStarted{};                // 0x1c
+    GameKitHelperProtocol* _delegate{nullptr};                          // 0x4
+    bool _isGameCenterAvailable{};                                      // 0x8
+    offline::Error* _lastError{nullptr};                                // 0xc
+    std::map<std::string, gamekit::Achievement> _achievements{};        // 0x10
+    std::map<std::string, gamekit::Achievement> _cachedAchievements{};  // 0x14
+    gamekit::Match* _currentMatch{nullptr};                             // 0x18
+    bool _matchStarted{};                                               // 0x1c
 };
 }  // namespace mm

@@ -24,7 +24,7 @@ public:
 
 // A generic Game Center matchmaking helper. Nothing in the game uses it (GKNexus and GameKitHelper do the
 // real work).
-class GCHelper : public ax::Object, public gamekit::MatchmakerViewControllerDelegate
+class GCHelper : public ax::Object, public gamekit::MatchmakerViewControllerDelegate, public gamekit::MatchDelegate
 {
 public:
     GCHelper() = default;
@@ -45,17 +45,19 @@ public:
         offline::Error* error) override;  // -[GCHelper matchmakerViewController:didFailWithError:]
     void matchmakerViewControllerDidFindMatch(
         gamekit::Match* match) override;  // -[GCHelper matchmakerViewController:didFindMatch:]
-    void matchDidReceiveDataFromPlayer(gamekit::Match* match,
-                                       const std::string& data,
-                                       const std::string& playerID);  // -[GCHelper match:didReceiveData:fromPlayer:]
+    void matchDidReceiveDataFromPlayer(
+        gamekit::Match* match,
+        const std::string& data,
+        const std::string& playerID) override;  // -[GCHelper match:didReceiveData:fromPlayer:]
     void matchPlayerDidChangeState(gamekit::Match* match,
                                    const std::string& playerID,
-                                   int state);  // -[GCHelper match:player:didChangeState:]
+                                   int state) override;  // -[GCHelper match:player:didChangeState:]
     void matchConnectionWithPlayerFailedWithError(
         gamekit::Match* match,
         const std::string& playerID,
-        offline::Error* error);  // -[GCHelper match:connectionWithPlayerFailed:withError:]
-    void matchDidFailWithError(gamekit::Match* match, offline::Error* error);  // -[GCHelper match:didFailWithError:]
+        offline::Error* error) override;  // -[GCHelper match:connectionWithPlayerFailed:withError:]
+    void matchDidFailWithError(gamekit::Match* match,
+                               offline::Error* error) override;  // -[GCHelper match:didFailWithError:]
     bool gameCenterAvailable() const
     {
         return _gameCenterAvailable;
