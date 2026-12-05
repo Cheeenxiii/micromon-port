@@ -125,9 +125,12 @@ void Game::checkForIcebergs()
         if (!frame)
             continue;
         auto* berg = Sprite::createWithTexture(_icebergBatch->getTexture(), frame->getRect());
-        // Quirk kept: the original computes (x * 0.5 + 16) * 2 on the raw TMX pixels (= 2 * (x_pt + 16)
-        // with Axmol's point coordinates), without any iPad condition.
-        berg->setPosition(Vec2((at(o, "x").asFloat() + 16.0f) * 2.0f, (at(o, "y").asFloat() + 16.0f) * 2.0f));
+        // Same placement as the water glows: 64 px tile pixels to points plus half a tile, doubled on iPad
+        // only. Axmol gives object coordinates in points.
+        const float x = at(o, "x").asFloat() * AX_CONTENT_SCALE_FACTOR();
+        const float y = at(o, "y").asFloat() * AX_CONTENT_SCALE_FACTOR();
+        const float s = _usingIPad ? 2.0f : 1.0f;
+        berg->setPosition(Vec2((x * 0.015625f * 32.0f + 16.0f) * s, (y * 0.015625f * 32.0f + 16.0f) * s));
         _icebergBatch->addChild(berg, 0);
         const double r1 = randomUniform(5), r2 = randomUniform(5), r3 = randomUniform(5);
         berg->runAction(RepeatForever::create(
