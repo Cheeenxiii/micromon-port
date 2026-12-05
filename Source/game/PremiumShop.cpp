@@ -396,8 +396,7 @@ void PremiumShop::barsCloseButtonPressed()
     Audio::shared().playEffect("UI Back.wav");
     if (!_view)
     {
-        // The original fades out over 0.6 s while popping; Axmol's popScene has no transition.
-        Director::getInstance()->popScene();
+        popSceneWithFade(0.6f);
         return;
     }
     _view->removeFromParentAndCleanup(true);

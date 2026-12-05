@@ -105,4 +105,8 @@ ax::Sprite* spriteWithFrameName(std::string_view name);
 // [CCMenuItemSprite setOpacity:]. In cocos2d 1.x it changes only the item's own images; Axmol cascades the
 // opacity to every child, so an icon added on top of an item hidden this way would vanish with it.
 void setItemImagesOpacity(ax::MenuItemSprite* item, uint8_t opacity);
+
+// [[CCDirector sharedDirector] popSceneWithTransition:[CCTransitionFade class] duration:t]: pops the running
+// scene and shows the one below through a fade to black, like the game's cocos2d 1.x director did.
+void popSceneWithFade(float duration);
 }  // namespace mm

@@ -311,8 +311,7 @@ void MicroWheelSelection::barsWantToBuyGoldenEgg()
 void MicroWheelSelection::barsCloseButtonPressed()
 {
     Audio::shared().playEffect("UI Back.wav");
-    // The original leaves with a 0.6 second fade; Axmol's popScene has no transition.
-    Director::getInstance()->popScene();
+    popSceneWithFade(0.6f);
 }
 
 // PORT: -[MicroWheelSelection getMoreDiamondsPromptYesPressed]  @ 0x001c8cec

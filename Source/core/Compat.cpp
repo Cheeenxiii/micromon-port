@@ -213,4 +213,29 @@ void setItemImagesOpacity(MenuItemSprite* item, uint8_t opacity)
         if (image)
             image->setOpacity(opacity);
 }
+namespace
+{
+// Axmol keeps the scene stack and the next scene protected; a pointer to member reaches them without
+// changing the engine.
+struct DirectorAccess : ax::Director
+{
+    static ax::Vector<ax::Scene*>& stack(ax::Director* d) { return d->*(&DirectorAccess::_scenesStack); }
+    static ax::Scene*& next(ax::Director* d) { return d->*(&DirectorAccess::_nextScene); }
+};
+}  // namespace
+
+void popSceneWithFade(float duration)
+{
+    auto* director = Director::getInstance();
+    director->popScene();
+    Scene* below = director->getNextScene();
+    if (!below)
+        return;
+    // As cocos2d 1.x: the scene below is replaced on the stack by a transition that holds it.
+    auto* fade   = TransitionFade::create(duration, below);
+    auto& scenes = DirectorAccess::stack(director);
+    scenes.replace(scenes.size() - 1, fade);
+    DirectorAccess::next(director) = fade;
+}
+
 }  // namespace mm

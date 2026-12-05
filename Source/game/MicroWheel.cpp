@@ -429,8 +429,7 @@ void MicroWheel::barsCloseButtonPressed()
     Audio::shared().playEffect("UI Back.wav");
     if (_showingReward || _spinning)
         return;
-    // The original leaves with a 0.6 second fade; Axmol's popScene has no transition.
-    Director::getInstance()->popScene();
+    popSceneWithFade(0.6f);
 }
 
 // PORT: -[MicroWheel startSpin]  @ 0x001bfc40

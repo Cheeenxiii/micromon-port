@@ -1501,9 +1501,8 @@ void PROBattlePostScreen::nameChosen(const std::string& chosen0)
 void PROBattlePostScreen::popScene()
 {
     unschedule("popScene");
-    // The original also released the battle scene's extra retains (a cocos2d 1.x workaround) and faded
-    // out over 0.6 s; Axmol's popScene has no transition.
-    Director::getInstance()->popScene();
+    // The original also released the battle scene's extra retains (a cocos2d 1.x workaround).
+    popSceneWithFade(0.6f);
 }
 
 // PORT: -[PROBattlePostScreen flash]  @ 0x0015da58
