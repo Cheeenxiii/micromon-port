@@ -578,6 +578,8 @@ void applyStartState()
             gd->setMapName(parts[0]);
             gd->setPlayerPosition(Vec2(ax::Value(parts[1]).asFloat(), ax::Value(parts[2]).asFloat()));
             gd->setPlayerDirection("Down");
+            // A loaded save stores the position in points, so Game would not convert the tile.
+            gd->setSaveDataWasLoaded(false);
             AXLOGW("ROUTE start {}", start);
         }
     }
