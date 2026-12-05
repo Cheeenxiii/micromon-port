@@ -243,7 +243,7 @@ void PremiumView::createSlotForItemIndexAt(int index0, const ax::Vec2& at1)
         description->setAnchorPoint(Vec2(0.0f, 0.5f));
         description->setPosition(Vec2(slotSize.width * 0.5f - 10.0f * k, 174.0f * k));
         auto* icon = Sprite::create("PremiumDiamond.png");
-        icon->setPosition(Vec2(174.0f * k, 45.0f * k));
+        icon->setPosition(Vec2(45.0f * k, 174.0f * k));
         slot->addChild(icon, 100);
     }
     else if (_categoryIndex == 0)
@@ -252,7 +252,7 @@ void PremiumView::createSlotForItemIndexAt(int index0, const ax::Vec2& at1)
         description->setAnchorPoint(Vec2(0.0f, 0.5f));
         description->setPosition(Vec2(slotSize.width * 0.5f - 10.0f * k, 174.0f * k));
         auto* icon = Sprite::create("PremiumGold.png");
-        icon->setPosition(Vec2(174.0f * k, 45.0f * k));
+        icon->setPosition(Vec2(45.0f * k, 174.0f * k));
         slot->addChild(icon, 100);
     }
     else
