@@ -8,8 +8,8 @@ namespace mm
 class Poseidon : public ax::Layer
 {
 public:
-    Poseidon()           = default;
-    ~Poseidon() override = default;
+    Poseidon() = default;
+    ~Poseidon() override;  // -[Poseidon dealloc]
 
     bool initWithWidthAndHeight(float width0, float height1);  // -[Poseidon initWithWidth:andHeight:]
     void loadCache();                                          // -[Poseidon loadCache]
