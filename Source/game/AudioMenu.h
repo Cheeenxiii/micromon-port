@@ -11,16 +11,16 @@ public:
     AudioMenu()           = default;
     ~AudioMenu() override = default;
 
-    bool init() override;                                // -[AudioMenu init]
-    void loadBackground();                               // -[AudioMenu loadBackground]
-    void loadBackgroundIcons();                          // -[AudioMenu loadBackgroundIcons]
-    void loadBars();                                     // -[AudioMenu loadBars]
-    void loadMenu();                                     // -[AudioMenu loadMenu]
-    void bgmButtonPressed(const std::string& pressed0);  // -[AudioMenu bgmButtonPressed:]
-    void seButtonPressed(ax::Object* pressed0);          // -[AudioMenu seButtonPressed:]
-    void repositionScrollingTexture();                   // -[AudioMenu repositionScrollingTexture]
-    void barsCloseButtonPressed();                       // -[AudioMenu barsCloseButtonPressed]
-    static ax::Scene* scene();                           // +[AudioMenu scene]
+    bool init() override;                         // -[AudioMenu init]
+    void loadBackground();                        // -[AudioMenu loadBackground]
+    void loadBackgroundIcons();                   // -[AudioMenu loadBackgroundIcons]
+    void loadBars();                              // -[AudioMenu loadBars]
+    void loadMenu();                              // -[AudioMenu loadMenu]
+    void bgmButtonPressed(ax::Object* pressed0);  // -[AudioMenu bgmButtonPressed:]
+    void seButtonPressed(ax::Object* pressed0);   // -[AudioMenu seButtonPressed:]
+    void repositionScrollingTexture();            // -[AudioMenu repositionScrollingTexture]
+    void barsCloseButtonPressed();                // -[AudioMenu barsCloseButtonPressed]
+    static ax::Scene* scene();                    // +[AudioMenu scene]
 
 protected:
     ax::ValueVector _bgmList{};              // 0xec
