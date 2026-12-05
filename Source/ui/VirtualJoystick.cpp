@@ -33,6 +33,15 @@ bool VirtualJoystick::init()
     }
     if (_thumb)
         addChild(_thumb, 1);
+    // The game's own copy of SneakyJoystick adds a ring around the stick (-[SneakyJoystick initWithRect:]):
+    // hidden and shrunk until a touch starts.
+    _ring = Sprite::create("JoystickRing.png");
+    if (_ring)
+    {
+        _ring->setOpacity(0);
+        _ring->setScale(0.01f);
+        addChild(_ring, 100);
+    }
     setVisible(false);
 
     auto* listener           = EventListenerTouchAllAtOnce::create();
@@ -69,6 +78,17 @@ void VirtualJoystick::begin(const Vec2& p)
     setPosition(p);
     if (_thumb)
         _thumb->setPosition(Vec2::ZERO);
+    // -[SneakyJoystick ccTouchBegan:withEvent:]: the ring grows to 1.2 and fades in over 0.25 s, then turns
+    // once every 5.5 s. The original never stops the ring's actions, so every touch adds another rotation.
+    if (_ring)
+    {
+        _ring->setPosition(Vec2::ZERO);
+        _ring->setOpacity(0);
+        _ring->setScale(0.01f);
+        _ring->runAction(ScaleTo::create(0.25f, 1.2f));
+        _ring->runAction(FadeIn::create(0.25f));
+        _ring->runAction(RepeatForever::create(RotateBy::create(5.5f, 360.0f)));
+    }
     setVisible(true);
     Input::shared().setTouchStick(false, 0);
 }

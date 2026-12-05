@@ -3,7 +3,8 @@
 //
 // Matches the original setup in -[Game createJoystick]: hidden until touched,
 // appears under the finger, 128x128 point area, background at opacity 125,
-// skinned with JoystickBase.png / JoystickButton.png. Output goes to mm::Input.
+// skinned with JoystickBase.png / JoystickButton.png, with the game's spinning
+// JoystickRing.png around the stick. Output goes to mm::Input.
 
 #include "axmol.h"
 
@@ -25,6 +26,7 @@ private:
 
     ax::Sprite* _base  = nullptr;
     ax::Sprite* _thumb = nullptr;
+    ax::Sprite* _ring  = nullptr;
     ax::Rect _activeArea;
     ax::Vec2 _center;
     int _touchId                       = -1;
