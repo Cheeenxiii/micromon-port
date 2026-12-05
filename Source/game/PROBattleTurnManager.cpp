@@ -246,7 +246,13 @@ void PROBattleTurnManager::spendTurn()
         _slots.erase(0);
     }
 
+    const ssize_t before = _slots.size();
     executeLogic();
+    // PORT: the new slot gets a MoveTo from executeLogic and the MoveBy below. cocos2d 1.x actions set the
+    // position outright, so the later MoveBy won and the slot slid from the left edge into the first free place.
+    // Axmol adds the two up, which put it one slot too far, on top of its neighbour. Only the MoveBy is kept.
+    if (_slots.size() > before)
+        _slots.back()->stopAllActions();
 
     // The remaining slots shift over by one slot width.
     for (Sprite* slot : _slots)
