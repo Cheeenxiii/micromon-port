@@ -126,6 +126,27 @@ def convert_cgbi(data: bytes, out: Path) -> None:
         raise RuntimeError(f"ffmpeg failed on {out.name}: {p.stderr.decode(errors='replace')[:400]}")
 
 
+def is_grey_png(data: bytes) -> bool:
+    """Greyscale PNG, with or without alpha (IHDR colour type 0 or 4)."""
+    return data[:8] == PNG_SIG and data[12:16] == b"IHDR" and data[25] in (0, 4)
+
+
+def convert_grey_png(data: bytes, out: Path) -> None:
+    """Re-encode a greyscale PNG as RGB(A) with the same pixels.
+
+    iOS expanded these to RGBA when loading them. Axmol 2.11 loads them as R8/RG8 and expands them wrongly
+    (grey+alpha becomes grey, alpha, grey, alpha: a green tint; grey becomes grey in every channel,
+    alpha included), so the smoke puffs, some fonts and attack effects came out green or see-through.
+    """
+    has_alpha = data[25] == 4
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "png_pipe", "-i", "-",
+           "-pix_fmt", "rgba" if has_alpha else "rgb24", "-pred", "mixed",
+           "-frames:v", "1", "-update", "1", str(out)]
+    p = subprocess.run(cmd, input=data, capture_output=True)
+    if p.returncode != 0:
+        raise RuntimeError(f"ffmpeg failed on {out.name}: {p.stderr.decode(errors='replace')[:400]}")
+
+
 # --------------------------------------------------------------------------
 # Other converters
 # --------------------------------------------------------------------------
@@ -297,6 +318,9 @@ def _job(ipa: str, entry: str, rel: str, out_dir: str, ogg: bool) -> tuple[str, 
         if is_cgbi(data):
             convert_cgbi(data, out)
             return rel, rel, "png-cgbi"
+        if is_grey_png(data):
+            convert_grey_png(data, out)
+            return rel, rel, "png-grey"
         out.write_bytes(data)
         return rel, rel, "png"
     if ext == ".plist":

@@ -51,6 +51,7 @@ Known gaps in the original data:
 `tools/ipa2apk.py extract` writes the converted assets to a folder; `tools/ipa2apk.py build` also packs them into the shell APK and signs it (see [building.md](building.md)).
 
 - **Images:** 2,899 PNGs are Apple "CgBI" PNGs (BGRA, premultiplied alpha, raw deflate) that Android can't decode. They are rebuilt as standard PNGs.
+- **Greyscale images:** 43 PNGs are greyscale (41 with alpha), among them the walking smoke, clouds, fog, some attack effects and bitmap fonts. iOS expanded them to RGBA on load. Axmol 2.11 expands them wrongly (grey with alpha comes out green, plain grey turns see-through), so they are re-encoded as RGB(A) with the same pixels.
 - **Data:** `NSKeyedArchiver` archives and binary plists become XML plists, which is what Axmol reads.
 - **Maps:** TMX tilesets point to `../../Official_Tilesets/...`; the paths are rewritten to flat file names.
 - **Audio:** WAV becomes OGG Vorbis (optional). Renamed files are listed in `micromon_assets.json`.
