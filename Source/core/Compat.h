@@ -109,4 +109,9 @@ void setItemImagesOpacity(ax::MenuItemSprite* item, uint8_t opacity);
 // [[CCDirector sharedDirector] popSceneWithTransition:[CCTransitionFade class] duration:t]: pops the running
 // scene and shows the one below through a fade to black, like the game's cocos2d 1.x director did.
 void popSceneWithFade(float duration);
+
+// Folder for the save and other files the game writes (iOS: the app's Documents folder). On Android it is
+// the app's external files folder, Android/data/<package>/files, so the save can be copied over USB; a save
+// left in the private folder by an older build is moved there once. Ends with '/'.
+std::string writablePath();
 }  // namespace mm

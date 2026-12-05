@@ -1,5 +1,9 @@
 #include "core/Compat.h"
 
+#if AX_TARGET_PLATFORM == AX_PLATFORM_ANDROID
+#    include "platform/android/jni/JniHelper.h"
+#endif
+
 #include <algorithm>
 #include <cctype>
 
@@ -236,6 +240,35 @@ void popSceneWithFade(float duration)
     auto& scenes = DirectorAccess::stack(director);
     scenes.replace(scenes.size() - 1, fade);
     DirectorAccess::next(director) = fade;
+}
+
+std::string writablePath()
+{
+    static const std::string path = [] {
+        auto* fu                = FileUtils::getInstance();
+        const std::string inner = fu->getWritablePath();
+#if AX_TARGET_PLATFORM == AX_PLATFORM_ANDROID
+        std::string outer = JniHelper::callStaticStringMethod("dev.axmol.lib.AxmolEngine", "getExternalFilesDir");
+        if (outer.empty())
+            return inner;  // no shared storage mounted: keep the private folder
+        outer += '/';
+        for (const char* name : {"DATA", "DUMMY", "DEBUGLOG", "CachedAchievements.archive"})
+        {
+            const std::string from = inner + name;
+            const std::string to   = outer + name;
+            if (!fu->isFileExist(from) || fu->isFileExist(to))
+                continue;
+            // The two folders are on different file systems, so the file is copied, then removed.
+            const Data data = fu->getDataFromFile(from);
+            if (!data.isNull() && fu->writeDataToFile(data, to))
+                fu->removeFile(from);
+        }
+        return outer;
+#else
+        return inner;
+#endif
+    }();
+    return path;
 }
 
 }  // namespace mm

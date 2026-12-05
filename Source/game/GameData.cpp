@@ -156,7 +156,7 @@ void sortCaseInsensitive(ValueVector& v)
 // NSSearchPathForDirectoriesInDomains(NSDocumentDirectory...)[0] + component
 std::string documentsPath(const std::string& component)
 {
-    return FileUtils::getInstance()->getWritablePath() + component;
+    return writablePath() + component;
 }
 // Makes a value tree writable by FileUtils' plist writer: it only emits 32-bit
 // signed integers and silently drops other integer types and null values,
@@ -882,7 +882,7 @@ void GameData::dummyFile()
 // PORT: -[GameData saveGame]  @ 0x000c39e4
 // The original archived the dictionary with NSKeyedArchiver (+ base64) into
 // Documents/DATA. The port writes the same dictionary (same keys and structure)
-// as a plist at getWritablePath()/DATA, through a temp file + rename.
+// as a plist at writablePath()/DATA, through a temp file + rename.
 void GameData::saveGame()
 {
     Guardian::sharedGuardian()->update();

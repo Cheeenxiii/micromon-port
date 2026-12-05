@@ -12,7 +12,7 @@ GameKitHelper* instanceOfGameKitHelper = nullptr;
 // identifier → percent complete.
 std::string cachedAchievementsPath()
 {
-    return FileUtils::getInstance()->getWritablePath() + "CachedAchievements.archive";
+    return writablePath() + "CachedAchievements.archive";
 }
 }  // namespace
 

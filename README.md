@@ -27,7 +27,7 @@ The port running on desktop with the original game's assets (© MOGA Interactive
 
 ## Save editor
 
-[micromon-save-editor](https://github.com/Cheeenxiii/micromon-save-editor) edits the port's saves on Windows and Linux, with a layout after PKHeX.
+[micromon-save-editor](https://github.com/Cheeenxiii/micromon-save-editor) edits the port's saves on Windows and Linux, with a layout after PKHeX. On Android the save is `Android/data/org.micromonport.game/files/DATA`, reachable over USB file transfer; close the game before putting an edited save back.
 
 ## Documentation
 

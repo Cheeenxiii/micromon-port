@@ -24,5 +24,6 @@
 Android is the target. The Linux desktop build is used for development, and desktop platforms may become targets later. To keep the code portable:
 
 - Game code never calls Android or JNI directly.
-- Asset access and save paths go through one interface.
+- Asset access and save paths go through one interface (`mm::writablePath()` for the save).
+- On Android the save is `Android/data/org.micromonport.game/files/DATA`, in the app's external files folder, so it can be copied over USB without root. A save from an older build, kept in the private folder, is moved there at the first launch.
 - The screen is the original's 4-inch iPhone screen: 568×320 points, the `-hd` assets at scale 2. Other screens show it whole, scaled to fit, with black bars; nothing is stretched or widened, because the full-screen art, battle backgrounds and menus were made for that size.
