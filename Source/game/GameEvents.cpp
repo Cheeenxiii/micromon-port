@@ -524,7 +524,7 @@ void Game::buttonPressed(ax::Object* pressed0)
         y   = 3.0f;
         break;
     case 12:
-        map = "Clone World";
+        map = "CloneWorld";
         dir = "RIGHT";
         x   = 18.0f;
         y   = 3.0f;
@@ -604,6 +604,16 @@ void Game::buttonPressed(ax::Object* pressed0)
         y   = 6.0f;
         break;
     case 22:
+    {
+        auto* gd          = GameData::sharedData();
+        ax::ValueMap data = gd->generateDataForMicromonWithLevelAndGrowthRate("Eldergust", 25, 1);
+        data["Skills"]    = ax::ValueVector{Value("Focus Attack")};
+        gd->tempBattleInformation()["Background"]     = "BattleBackground_Magma.png";
+        gd->tempBattleInformation()["TerrainElement"] = "Normal";
+        gd->setTemp_mob_data(data);
+        transitionToBattle();
+        return;
+    }
     case 30:
     case 31:
     case 32:
@@ -611,17 +621,21 @@ void Game::buttonPressed(ax::Object* pressed0)
     case 34:
     case 35:
     case 36:
-        // Test battles: temp_mob_data = [GameData generateDataForMicromon:<name> withLevel:L andGrowthRate:G]
-        //   22: "Eldergust" 25/1, Skills = ("FocusAttack"), Background BattleBackground_Magma.png,
-        //       TerrainElement "Normal"
-        //   30: "Aquarion" 15/10 BattleBackground_Navia.png      31: "Caterpot" 15/10 BattleBackground_Magma.png
-        //   32: "Nocturna" 15/10 BattleBackground_Aera.png       33: "Rabsey" 15/10 BattleBackground_Mineralia.png
-        //   34: "Simia" 15/10 BattleBackground_Route1.png        35: "Parco" 15/10 BattleBackground_Route2.png
-        //   36: "Spicus" 15/10 BattleBackground_Dungeon.png
-        // then [self transitionToBattle]. Not translated: GameData::generateDataForMicromonWithLevelAndGrowthRate
-        // takes a ValueMap but the original passes the micromon name (NSString).
-        TODO_PORT();
+    {
+        // Test battles against a level 15 wild monster on each region's background.
+        static const char* const kMonsters[]    = {"Aquarion", "Caterpot", "Nocturna", "Rabsey",
+                                                   "Simia",    "Parco",    "Spicus"};
+        static const char* const kBackgrounds[] = {"BattleBackground_Navia.png",  "BattleBackground_Magma.png",
+                                                   "BattleBackground_Aera.png",   "BattleBackground_Mineralia.png",
+                                                   "BattleBackground_Route1.png", "BattleBackground_Route2.png",
+                                                   "BattleBackground_Dungeon.png"};
+        auto* gd                                = GameData::sharedData();
+        ax::ValueMap data = gd->generateDataForMicromonWithLevelAndGrowthRate(kMonsters[tag - 30], 15, 10);
+        gd->tempBattleInformation()["Background"] = kBackgrounds[tag - 30];
+        gd->setTemp_mob_data(data);
+        transitionToBattle();
         return;
+    }
     case 37:
         if (getChildByTag(0xaf173))
         {
