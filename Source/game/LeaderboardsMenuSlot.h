@@ -13,9 +13,9 @@ public:
 
     bool initWithLeaderboardPositionAndProfile(
         int position0,
-        ax::Object* profile1);  // -[LeaderboardsMenuSlot initWithLeaderboardPosition:andProfile:]
-    void loadFields();          // -[LeaderboardsMenuSlot loadFields]
-    ax::Object* getSprite();    // -[LeaderboardsMenuSlot getSprite]
+        const ax::ValueMap& profile1);  // -[LeaderboardsMenuSlot initWithLeaderboardPosition:andProfile:]
+    void loadFields();                  // -[LeaderboardsMenuSlot loadFields]
+    ax::Sprite* getSprite();            // -[LeaderboardsMenuSlot getSprite]
 
 protected:
     int _leaderboardPosition{};    // 0xec

@@ -9,8 +9,8 @@ namespace mm
 class Leaderboards : public ax::Layer, public WebRequestDelegate
 {
 public:
-    Leaderboards()           = default;
-    ~Leaderboards() override = default;
+    Leaderboards() = default;
+    ~Leaderboards() override;
 
     bool init() override;  // -[Leaderboards init]
     void requestFinishedWithData(WebRequest* request0,

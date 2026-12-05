@@ -4,13 +4,17 @@ using namespace ax;
 
 namespace mm
 {
-// STUB (online feature): -[LeaderboardSlot initForIndex:]
+// PORT: -[LeaderboardSlot initForIndex:]  @ 0x001c62e8
 bool LeaderboardSlot::initForIndex(int index0)
 {
-    return {};
+    if (!ax::Node::init())
+        return false;
+    _leaderboardIndex = index0;
+    return true;
 }
 
-// STUB (online feature): -[LeaderboardSlot loadSlot]
+// PORT: -[LeaderboardSlot loadSlot]  @ 0x001c6328
+// The original is empty: the slot never gets any content.
 void LeaderboardSlot::loadSlot() {}
 
 }  // namespace mm
