@@ -3,8 +3,11 @@
 #include "core/Audio.h"
 #include "game/Game.h"
 #include "game/Guardian.h"
+#include "game/MicroBoards.h"
+#include "game/OnlineBattleManager.h"
 #include "game/SystemPrompt.h"
 #include "game/Treasure.h"
+#include "game/WebRequest.h"
 
 #include <algorithm>
 #include <cmath>
@@ -415,22 +418,138 @@ int GameData::starsForCategory(const std::string& category0)
 }
 
 // PORT: -[GameData request:finishedWithData:]  @ 0x000c0cf0
-// Delegate of the online profile / support-code WebRequests (MicroBoards,
-// micromongame.com). Those requests are never made in the port (online features
-// are not implemented), so there is nothing to handle.
-void GameData::requestFinishedWithData(WebRequest* request0, const std::string& data1) {}
+void GameData::requestFinishedWithData(WebRequest* request, const std::string& data)
+{
+    if (request == _playerProfileRequest)
+    {
+        setLatestPlayerProfileData(data);
+        AX_SAFE_RELEASE_NULL(_playerProfileRequest);
+        if (data.size() > 3)
+        {
+            auto* manager = OnlineBattleManager::sharedManager();
+            manager->setMyBattlePoints(MicroBoards::parseProfileForScore(data));
+            manager->setMyVictories(MicroBoards::parseProfileForVictories(data));
+            manager->setMyBattles(MicroBoards::parseProfileForVictories(data) +
+                                  MicroBoards::parseProfileForDefeats(data));
+        }
+    }
+    else if (request == _enemyProfileRequest)
+    {
+        setLatestEnemyProfileData(data);
+        AX_SAFE_RELEASE_NULL(_enemyProfileRequest);
+        if (data.size() > 3)
+        {
+            auto* manager = OnlineBattleManager::sharedManager();
+            manager->setEnemyBattlePoints(MicroBoards::parseProfileForScore(data));
+            manager->setEnemyVictories(MicroBoards::parseProfileForVictories(data));
+            manager->setEnemyBattles(MicroBoards::parseProfileForVictories(data) +
+                                     MicroBoards::parseProfileForDefeats(data));
+        }
+    }
+    else if (request == _supportRequest)
+    {
+        // (TFLog "SUPPORT DATA DOWNLOADED." dropped)
+        queuedSupportData().clear();
+        // The answer to a support code: "ok", then five lines per gift (diamonds, gold, repositions, heals,
+        // seconds) up to an empty line.
+        const bool ascii = std::all_of(data.begin(), data.end(), [](unsigned char c) { return c < 0x80; });
+        if (data.size() > 6 && ascii && _playerData.count("SupportCode") && _playerData.count("UsedSupportIDs"))
+        {
+            std::vector<std::string> lines = split(data, "\n");
+            if (lowercase(lines[0]) == "ok")
+            {
+                lines.erase(lines.begin());
+                ValueVector gifts;
+                if (lines.size() > 3)
+                {
+                    // The original reads past the end (an exception) when the last gift has fewer than five
+                    // lines; the port stops there.
+                    for (size_t i = 0; i + 4 < lines.size() && !lines[i].empty(); i += 5)
+                    {
+                        ValueMap gift;
+                        gift["Diamonds"]   = lines[i];
+                        gift["Gold"]       = lines[i + 1];
+                        gift["Reposition"] = lines[i + 2];
+                        gift["Heal"]       = lines[i + 3];
+                        gift["Seconds"]    = lines[i + 4];
+                        gifts.push_back(Value(gift));
+                    }
+                }
+                auto& queued = queuedSupportData();
+                queued.insert(queued.end(), gifts.begin(), gifts.end());
+            }
+        }
+        // (TFLog "SUPPORT DATA: %@" dropped)
+        AX_SAFE_RELEASE_NULL(_supportRequest);
+    }
+}
 
 // PORT: -[GameData request:failedWithError:]  @ 0x000c12b8
-// Retry logic of the online profile requests: online, not implemented.
-void GameData::requestFailedWithError(WebRequest* request0, offline::Error* error1) {}
+void GameData::requestFailedWithError(WebRequest* request, offline::Error* error)
+{
+    const ValueMap& info = request->userData();
+    if (!info.count("Target") || !info.count("PlayerID"))
+        return;
+    const std::string target   = info.at("Target").asString();
+    const std::string playerID = info.at("PlayerID").asString();
+    const bool failedOnce      = info.count("FailedOnce") > 0;
+    if (target == "Player")
+    {
+        _playerProfileRequest->cancel();
+        AX_SAFE_RELEASE_NULL(_playerProfileRequest);
+    }
+    else if (target == "Enemy")
+    {
+        _enemyProfileRequest->cancel();
+        AX_SAFE_RELEASE_NULL(_enemyProfileRequest);
+    }
+    // A profile request is tried a second time before giving up.
+    if (failedOnce)
+        return;
+    WebRequest* retry;
+    if (target == "Player")
+        retry = _playerProfileRequest = MicroBoards::getProfileForPlayerWithDelegate(playerID, this);
+    else if (target == "Enemy")
+        retry = _enemyProfileRequest = MicroBoards::getProfileForPlayerWithDelegate(playerID, this);
+    else
+        return;
+    retry->retain();
+    retry->userData()["Target"]     = target;
+    retry->userData()["PlayerID"]   = playerID;
+    retry->userData()["FailedOnce"] = "YES";
+}
 
 // PORT: -[GameData requestPlayerProfileData:]  @ 0x000c15c0
-// MicroBoards profile request: online, not implemented.
-void GameData::requestPlayerProfileData(const std::string& playerID0) {}
+void GameData::requestPlayerProfileData(const std::string& playerID)
+{
+    if (_playerProfileRequest)
+    {
+        _playerProfileRequest->cancel();
+        AX_SAFE_RELEASE_NULL(_playerProfileRequest);
+    }
+    // The original tags the request with Target and PlayerID here, before it exists, so the tags go to nil
+    // and a failed player profile request is never retried.
+    _playerProfileRequest = MicroBoards::getProfileForPlayerWithDelegate(playerID, this);
+    _playerProfileRequest->retain();
+}
 
 // PORT: -[GameData requestEnemyProfileData:]  @ 0x000c16a0
-// MicroBoards profile request: online, not implemented.
-void GameData::requestEnemyProfileData(const std::string& playerID0) {}
+void GameData::requestEnemyProfileData(const std::string& playerID)
+{
+    if (_enemyProfileRequest)
+    {
+        _enemyProfileRequest->cancel();
+        AX_SAFE_RELEASE_NULL(_enemyProfileRequest);
+    }
+    // The original writes the tags into the player profile request, not the new enemy one.
+    if (_playerProfileRequest)
+    {
+        _playerProfileRequest->userData()["Target"]   = "Enemy";
+        _playerProfileRequest->userData()["PlayerID"] = playerID;
+    }
+    _enemyProfileRequest = MicroBoards::getProfileForPlayerWithDelegate(playerID, this);
+    _enemyProfileRequest->retain();
+}
 
 // PORT: -[GameData createPartyBackup]  @ 0x000c1788
 void GameData::createPartyBackup()
@@ -941,14 +1060,25 @@ void GameData::loadGame()
 }
 
 // PORT: -[GameData checkForSupport]  @ 0x000c54a4
-// Support-code check (WebRequest to micromongame.com/aqua/check.php): online,
-// not implemented. Only the "already requested" flag is kept.
 void GameData::checkForSupport()
 {
-    if (!_requestedSupport)
+    // Asked once per launch: a support code entered for the player gives gifts sent from the server.
+    if (_requestedSupport)
+        return;
+    if (_supportRequest)
     {
-        _requestedSupport = true;
+        _supportRequest->cancel();
+        AX_SAFE_RELEASE_NULL(_supportRequest);
     }
+    _requestedSupport = true;
+    auto it           = _playerData.find("SupportCode");
+    if (it == _playerData.end())
+        return;
+    _supportRequest = new WebRequest();
+    _supportRequest->initWithURL(
+        addingPercentEscapes(nsformat("http://www.micromongame.com/aqua/check.php?code=%@", it->second.asString())));
+    _supportRequest->setDelegate(this);
+    _supportRequest->start();
 }
 
 // PORT: -[GameData productForProductID:]  @ 0x000c55f4

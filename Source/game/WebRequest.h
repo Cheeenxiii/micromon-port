@@ -51,4 +51,7 @@ protected:
     bool _cancelled{};
     ax::ValueMap _userData{};  // 0x10
 };
+// stringByAddingPercentEscapesUsingEncoding:NSASCIIStringEncoding, which the game applies to every
+// request URL. A string that is not ASCII gives nil (an empty string).
+std::string addingPercentEscapes(const std::string& s);
 }  // namespace mm

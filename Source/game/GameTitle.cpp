@@ -1,5 +1,7 @@
 #include "game/GameTitle.h"
 
+#include "game/MicroBoards.h"
+
 #include "core/Audio.h"
 #include "core/Screenshot.h"
 #include "core/ObjC.h"
@@ -48,9 +50,18 @@ void GameTitle::initialLoad()
 }
 
 // PORT: -[GameTitle request:finishedWithData:]  @ 0x001510e8
-void GameTitle::requestFinishedWithData(WebRequest* request0, const std::string& data1)
+void GameTitle::requestFinishedWithData(WebRequest* request, const std::string& data)
 {
-    // Online (MicroBoards profile/victory/alias web requests, debug leftovers): not implemented.
+    // A leftover server test: nothing in the game starts these requests. A downloaded profile is answered
+    // with a victory for a fixed Game Center player.
+    if (request == _profileRequest)
+    {
+        const std::string key = MicroBoards::keyForKeyBaseAndPlayerIDAndTime(
+            MicroBoards::parseProfileForKeyBase(data), "G:953781267", MicroBoards::parseProfileForTime(data));
+        _victoryRequest = MicroBoards::reportPlayerVictoryAndKeyWithDelegate("G:953781267", key, this);
+        _victoryRequest->retain();
+    }
+    // (TFLog of the victory, alias and other answers dropped)
 }
 
 // PORT: -[GameTitle waited6Seconds]
@@ -64,9 +75,9 @@ void GameTitle::waited6Seconds()
 }
 
 // PORT: -[GameTitle request:failedWithError:]  @ 0x0015134c
-void GameTitle::requestFailedWithError(WebRequest* request0, offline::Error* error1)
+void GameTitle::requestFailedWithError(WebRequest* request, offline::Error* error)
 {
-    // Online (web request error log): not implemented.
+    // (TFLog "WEBREQUEST ERROR: %@" dropped)
 }
 
 // PORT: -[GameTitle init]  @ 0x00151380

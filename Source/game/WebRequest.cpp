@@ -70,4 +70,25 @@ WebRequest::~WebRequest()
     setDelegate(nullptr);
 }
 
+// Escapes the characters that are not legal in a URL and keeps the reserved ones.
+std::string addingPercentEscapes(const std::string& s)
+{
+    static const char hex[] = "0123456789ABCDEF";
+    std::string out;
+    for (unsigned char c : s)
+    {
+        if (c >= 0x80)
+            return {};
+        if (c <= 0x20 || c == 0x7f || std::string_view("\"%<>[\\]^`{|}").find(char(c)) != std::string_view::npos)
+        {
+            out += '%';
+            out += hex[c >> 4];
+            out += hex[c & 0xf];
+        }
+        else
+            out += char(c);
+    }
+    return out;
+}
+
 }  // namespace mm

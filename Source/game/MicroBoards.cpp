@@ -13,31 +13,9 @@ namespace
 {
 const char* const kServer = "http://www.micromongame.com/Zeus/";
 
-// stringByAddingPercentEscapesUsingEncoding:NSASCIIStringEncoding. Escapes the characters that are not
-// legal in a URL and keeps the reserved ones; a string that is not ASCII gives nil.
-std::string percentEscaped(const std::string& s)
-{
-    static const char hex[] = "0123456789ABCDEF";
-    std::string out;
-    for (unsigned char c : s)
-    {
-        if (c >= 0x80)
-            return {};
-        if (c <= 0x20 || c == 0x7f || std::string_view("\"%<>[\\]^`{|}").find(char(c)) != std::string_view::npos)
-        {
-            out += '%';
-            out += hex[c >> 4];
-            out += hex[c & 0xf];
-        }
-        else
-            out += char(c);
-    }
-    return out;
-}
-
 WebRequest* startRequest(const std::string& url, WebRequestDelegate* delegate)
 {
-    auto* request = WebRequest::create(percentEscaped(url));
+    auto* request = WebRequest::create(addingPercentEscapes(url));
     request->setDelegate(delegate);
     request->start();
     return request;
