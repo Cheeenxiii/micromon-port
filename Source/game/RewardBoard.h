@@ -2,6 +2,7 @@
 
 #include "core/Compat.h"
 #include "game/Forward.h"
+#include "game/RewardBox.h"
 
 namespace mm
 {
@@ -36,7 +37,7 @@ protected:
     ax::Sprite* _background{nullptr};         // 0xec
     ax::Sprite* _scrollingTexture{nullptr};   // 0xf0
     ShoppingBars* _bars{nullptr};             // 0xf4
-    ax::ValueVector _slots{};                 // 0xf8
+    ax::Vector<RewardBox*> _slots{};          // 0xf8
     int _totalRewards{};                      // 0xfc
     int _firstIndexBeingDisplayed{};          // 0x100
     int _lastIndexBeingDisplayed{};           // 0x104

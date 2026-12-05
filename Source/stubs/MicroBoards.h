@@ -35,7 +35,7 @@ public:
         ax::Object* delegate3);  // +[MicroBoards reportPlayerAlias:forPlayer:andKey:withDelegate:]
     static std::string parseForPlayerID(const std::string& id0);          // +[MicroBoards parseForPlayerID:]
     static ax::Object* parseForAlias(ax::Object* alias0);                 // +[MicroBoards parseForAlias:]
-    static int parseProfileForScore(ax::Object* score0);                  // +[MicroBoards parseProfileForScore:]
+    static int parseProfileForScore(const std::string& profile0);         // +[MicroBoards parseProfileForScore:]
     static int parseProfileForVictories(ax::Object* victories0);          // +[MicroBoards parseProfileForVictories:]
     static int parseProfileForDefeats(ax::Object* defeats0);              // +[MicroBoards parseProfileForDefeats:]
     static std::string parseProfileForKeyBase(const std::string& base0);  // +[MicroBoards parseProfileForKeyBase:]

@@ -60,7 +60,7 @@ ax::Object* MicroBoards::parseForAlias(ax::Object* alias0)
 }
 
 // STUB (online feature): +[MicroBoards parseProfileForScore:]
-int MicroBoards::parseProfileForScore(ax::Object* score0)
+int MicroBoards::parseProfileForScore(const std::string& profile0)
 {
     return {};
 }
