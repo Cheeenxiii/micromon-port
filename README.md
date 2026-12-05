@@ -4,7 +4,7 @@ A native port of Micromon (iOS, 2013) to Android, written in C++ on [Axmol](http
 
 The original game's Objective-C classes are translated one by one into C++, with cocos2d-iphone calls mapped to Axmol.
 
-This is a work in progress. The overworld and the opening of the game play on desktop and Android; the battle system and most menus are not ported yet.
+All of the original's classes are translated. The story, battles and menus play on desktop and Android; testing is still going on (see [docs/known-issues.md](docs/known-issues.md)). The online features are translated too, but there is no server: they fail the way the original does without a connection.
 
 Requires your own copy of the game (`.ipa`). This repository contains code only: the game's assets are converted from your IPA and are never committed here. Supported files are listed in [docs/game-files.md](docs/game-files.md).
 
